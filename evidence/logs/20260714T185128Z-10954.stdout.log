@@ -1,0 +1,4 @@
+{"raw": 1048, "cleaned": 1047, "output": "datasets/processed/documents.jsonl", "report": "datasets/statistics/cleaning-report.json"}
+{"schema_version": 1, "input": "datasets/processed/documents.jsonl", "output": "datasets/processed/chunks.jsonl", "documents": 1047, "chunks": 4672, "max_chars": 1200, "overlap_chars": 150, "strategy": "blank-line/section aware packing with deterministic character fallback"}
+{"raw": 1048, "cleaned": 1047, "chunks": 4672, "statistics": "datasets/statistics/corpus-statistics.json"}
+{"artifact_count": 18, "output": "evidence/hashes/corpus-sha256.json"}

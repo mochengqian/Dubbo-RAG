@@ -1,0 +1,60 @@
+{
+  "raw_records": 1048,
+  "cleaned_records": 1047,
+  "filtered_records": 1,
+  "filter_reason_counts": {
+    "bot_comment": 20,
+    "duplicate_comment": 2,
+    "duplicate_content": 1,
+    "nontechnical_short_comment": 124,
+    "retained_comment": 370,
+    "trivial_comment": 15
+  },
+  "chunks": 4672,
+  "document_length_chars": {
+    "count": 1047,
+    "max": 129909,
+    "mean": 2721.089780324737,
+    "min": 0,
+    "p50": 856,
+    "p95": 8778
+  },
+  "chunk_length_chars": {
+    "count": 4672,
+    "max": 1200,
+    "mean": 848.556506849315,
+    "min": 7,
+    "p50": 982.0,
+    "p95": 1200
+  },
+  "source_type_counts_cleaned": {
+    "config_example": 105,
+    "documentation": 622,
+    "issue": 119,
+    "pull_request": 120,
+    "readme": 13,
+    "release": 64,
+    "release_document": 4
+  },
+  "repository_counts_cleaned": {
+    "apache/dubbo-admin": 185,
+    "apache/dubbo-go": 127,
+    "apache/dubbo-go-pixiu": 173,
+    "apache/dubbo-website": 562
+  },
+  "state_distributions": {
+    "issue": {
+      "closed": 65,
+      "open": 54
+    },
+    "pull_request": {
+      "closed": 35,
+      "merged": 34,
+      "open": 51
+    },
+    "release": {
+      "published": 64
+    }
+  },
+  "release_count": 64
+}

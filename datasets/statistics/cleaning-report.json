@@ -1,0 +1,27 @@
+{
+  "cleaned_records": 1047,
+  "filtered_records": 1,
+  "inputs": {
+    "datasets/raw/git-documents.jsonl": 744,
+    "datasets/raw/github-records.jsonl": 304
+  },
+  "raw_records": 1048,
+  "reason_counts": {
+    "bot_comment": 20,
+    "duplicate_comment": 2,
+    "duplicate_content": 1,
+    "nontechnical_short_comment": 124,
+    "redacted_jwt_example": 4,
+    "redacted_known_secret_example": 0,
+    "retained_comment": 370,
+    "trivial_comment": 15
+  },
+  "rules": {
+    "bots": "author login ending [bot]/-bot or known automation account",
+    "deduplication": "raw_id first, then exact normalized title/body/retained-comment SHA-256 within repository",
+    "secret_examples": "preserve raw source, but redact JWT and known provider token formats from processed text",
+    "technical": "retain maintainer comments or non-maintainer comments with technical signals/at least 120 characters",
+    "trivial": "exact low-information acknowledgements such as +1, same issue, thanks, LGTM, or <8 characters"
+  },
+  "schema_version": 1
+}

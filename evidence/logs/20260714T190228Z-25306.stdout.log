@@ -1,0 +1,5 @@
+scripts/dubbo/collect/__pycache__
+scripts/dubbo/chunk/__pycache__
+scripts/dubbo/clean/__pycache__
+scripts/dubbo/report/__pycache__
+scripts/dubbo/import/__pycache__

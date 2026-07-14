@@ -1,0 +1,12 @@
+dimension,value,raw_count,cleaned_count,chunk_count
+repository,apache/dubbo-admin,186,185,1639
+repository,apache/dubbo-go,127,127,706
+repository,apache/dubbo-go-pixiu,173,173,975
+repository,apache/dubbo-website,562,562,1348
+source_type,config_example,105,105,1054
+source_type,documentation,622,622,1630
+source_type,issue,120,119,428
+source_type,pull_request,120,120,1182
+source_type,readme,13,13,53
+source_type,release,64,64,185
+source_type,release_document,4,4,136

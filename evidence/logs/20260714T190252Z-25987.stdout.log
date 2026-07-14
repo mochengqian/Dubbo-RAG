@@ -1,0 +1,64 @@
+datasets/statistics/corpus-counts.csv:1: trailing whitespace.
++dimension,value,raw_count,cleaned_count,chunk_count
+datasets/statistics/corpus-counts.csv:2: trailing whitespace.
++repository,apache/dubbo-admin,186,185,1639
+datasets/statistics/corpus-counts.csv:3: trailing whitespace.
++repository,apache/dubbo-go,127,127,706
+datasets/statistics/corpus-counts.csv:4: trailing whitespace.
++repository,apache/dubbo-go-pixiu,173,173,975
+datasets/statistics/corpus-counts.csv:5: trailing whitespace.
++repository,apache/dubbo-website,562,562,1348
+datasets/statistics/corpus-counts.csv:6: trailing whitespace.
++source_type,config_example,105,105,1054
+datasets/statistics/corpus-counts.csv:7: trailing whitespace.
++source_type,documentation,622,622,1630
+datasets/statistics/corpus-counts.csv:8: trailing whitespace.
++source_type,issue,120,119,428
+datasets/statistics/corpus-counts.csv:9: trailing whitespace.
++source_type,pull_request,120,120,1182
+datasets/statistics/corpus-counts.csv:10: trailing whitespace.
++source_type,readme,13,13,53
+datasets/statistics/corpus-counts.csv:11: trailing whitespace.
++source_type,release,64,64,185
+datasets/statistics/corpus-counts.csv:12: trailing whitespace.
++source_type,release_document,4,4,136
+datasets/statistics/missing-fields.csv:1: trailing whitespace.
++field,missing_count,record_count,missing_ratio
+datasets/statistics/missing-fields.csv:2: trailing whitespace.
++source_type,0,1048,0.0
+datasets/statistics/missing-fields.csv:3: trailing whitespace.
++repository,0,1048,0.0
+datasets/statistics/missing-fields.csv:4: trailing whitespace.
++source_id,0,1048,0.0
+datasets/statistics/missing-fields.csv:5: trailing whitespace.
++number,808,1048,0.7709923664122137
+datasets/statistics/missing-fields.csv:6: trailing whitespace.
++title,0,1048,0.0
+datasets/statistics/missing-fields.csv:7: trailing whitespace.
++body,3,1048,0.0028625954198473282
+datasets/statistics/missing-fields.csv:8: trailing whitespace.
++comments,847,1048,0.808206106870229
+datasets/statistics/missing-fields.csv:9: trailing whitespace.
++state,0,1048,0.0
+datasets/statistics/missing-fields.csv:10: trailing whitespace.
++labels,899,1048,0.857824427480916
+datasets/statistics/missing-fields.csv:11: trailing whitespace.
++author,744,1048,0.7099236641221374
+datasets/statistics/missing-fields.csv:12: trailing whitespace.
++created_at,744,1048,0.7099236641221374
+datasets/statistics/missing-fields.csv:13: trailing whitespace.
++updated_at,0,1048,0.0
+datasets/statistics/missing-fields.csv:14: trailing whitespace.
++closed_at,913,1048,0.8711832061068703
+datasets/statistics/missing-fields.csv:15: trailing whitespace.
++merged_at,1014,1048,0.9675572519083969
+datasets/statistics/missing-fields.csv:16: trailing whitespace.
++milestone,1047,1048,0.9990458015267175
+datasets/statistics/missing-fields.csv:17: trailing whitespace.
++release_tag,984,1048,0.9389312977099237
+datasets/statistics/missing-fields.csv:18: trailing whitespace.
++url,0,1048,0.0
+datasets/statistics/missing-fields.csv:19: trailing whitespace.
++collected_at,0,1048,0.0
+datasets/statistics/missing-fields.csv:20: trailing whitespace.
++upstream_commit_or_version,0,1048,0.0

@@ -44,6 +44,9 @@ dist/
 .env.local
 infra/.env
 infra/.env.local
+work/
+__pycache__/
+*.py[cod]
 
 ### Tmp Out ###
 .output/

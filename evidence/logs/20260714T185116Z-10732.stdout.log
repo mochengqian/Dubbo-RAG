@@ -1,0 +1,5 @@
+53:ALLOWED_SUFFIXES = {".md", ".markdown", ".html", ".yaml", ".yml", ".properties", ".toml", ".json", ".conf", ".xml", ".go"}
+74:def source_type(path: pathlib.Path) -> str:
+154:            if suffix not in ALLOWED_SUFFIXES:
+176:            stype = source_type(rel)
+179:                "source_type": stype,

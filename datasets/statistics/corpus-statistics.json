@@ -1,0 +1,213 @@
+{
+  "chunk_length_chars": {
+    "count": 4668,
+    "max": 1200,
+    "mean": 848.6520994001713,
+    "min": 7,
+    "p50": 982.0,
+    "p95": 1200
+  },
+  "chunks": 4668,
+  "cleaned_records": 1047,
+  "document_length_chars": {
+    "count": 1047,
+    "max": 129909,
+    "mean": 2719.50811843362,
+    "min": 0,
+    "p50": 856,
+    "p95": 8778
+  },
+  "filter_reason_counts": {
+    "bot_comment": 20,
+    "duplicate_comment": 2,
+    "duplicate_content": 1,
+    "nontechnical_short_comment": 124,
+    "redacted_jwt_example": 4,
+    "redacted_known_secret_example": 0,
+    "retained_comment": 370,
+    "trivial_comment": 15
+  },
+  "filtered_records": 1,
+  "missing_fields": [
+    {
+      "field": "source_type",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "repository",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "source_id",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "number",
+      "missing_count": 808,
+      "missing_ratio": 0.7709923664122137,
+      "record_count": 1048
+    },
+    {
+      "field": "title",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "body",
+      "missing_count": 3,
+      "missing_ratio": 0.0028625954198473282,
+      "record_count": 1048
+    },
+    {
+      "field": "comments",
+      "missing_count": 847,
+      "missing_ratio": 0.808206106870229,
+      "record_count": 1048
+    },
+    {
+      "field": "state",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "labels",
+      "missing_count": 899,
+      "missing_ratio": 0.857824427480916,
+      "record_count": 1048
+    },
+    {
+      "field": "author",
+      "missing_count": 744,
+      "missing_ratio": 0.7099236641221374,
+      "record_count": 1048
+    },
+    {
+      "field": "created_at",
+      "missing_count": 744,
+      "missing_ratio": 0.7099236641221374,
+      "record_count": 1048
+    },
+    {
+      "field": "updated_at",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "closed_at",
+      "missing_count": 913,
+      "missing_ratio": 0.8711832061068703,
+      "record_count": 1048
+    },
+    {
+      "field": "merged_at",
+      "missing_count": 1014,
+      "missing_ratio": 0.9675572519083969,
+      "record_count": 1048
+    },
+    {
+      "field": "milestone",
+      "missing_count": 1047,
+      "missing_ratio": 0.9990458015267175,
+      "record_count": 1048
+    },
+    {
+      "field": "release_tag",
+      "missing_count": 984,
+      "missing_ratio": 0.9389312977099237,
+      "record_count": 1048
+    },
+    {
+      "field": "url",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "collected_at",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    },
+    {
+      "field": "upstream_commit_or_version",
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "record_count": 1048
+    }
+  ],
+  "raw_inputs": {
+    "datasets/raw/git-documents.jsonl": 744,
+    "datasets/raw/github-records.jsonl": 304
+  },
+  "raw_records": 1048,
+  "release_count": 64,
+  "repository_counts_chunks": {
+    "apache/dubbo-admin": 1639,
+    "apache/dubbo-go": 706,
+    "apache/dubbo-go-pixiu": 975,
+    "apache/dubbo-website": 1348
+  },
+  "repository_counts_cleaned": {
+    "apache/dubbo-admin": 185,
+    "apache/dubbo-go": 127,
+    "apache/dubbo-go-pixiu": 173,
+    "apache/dubbo-website": 562
+  },
+  "repository_counts_raw": {
+    "apache/dubbo-admin": 186,
+    "apache/dubbo-go": 127,
+    "apache/dubbo-go-pixiu": 173,
+    "apache/dubbo-website": 562
+  },
+  "schema_version": 1,
+  "source_type_counts_chunks": {
+    "config_example": 1054,
+    "documentation": 1630,
+    "issue": 428,
+    "pull_request": 1182,
+    "readme": 53,
+    "release": 185,
+    "release_document": 136
+  },
+  "source_type_counts_cleaned": {
+    "config_example": 105,
+    "documentation": 622,
+    "issue": 119,
+    "pull_request": 120,
+    "readme": 13,
+    "release": 64,
+    "release_document": 4
+  },
+  "source_type_counts_raw": {
+    "config_example": 105,
+    "documentation": 622,
+    "issue": 120,
+    "pull_request": 120,
+    "readme": 13,
+    "release": 64,
+    "release_document": 4
+  },
+  "state_distributions": {
+    "issue": {
+      "closed": 65,
+      "open": 54
+    },
+    "pull_request": {
+      "closed": 35,
+      "merged": 34,
+      "open": 51
+    },
+    "release": {
+      "published": 64
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "collected_at": "2026-07-14T18:48:27Z",
+  "comment_limit_per_record": 20,
+  "issue_pr_limit_per_repository": 40,
+  "output": "datasets/raw/github-records.jsonl",
+  "rate_limit_after": {
+    "limit": 5000,
+    "remaining": 4246,
+    "reset": 1784057467,
+    "used": 754
+  },
+  "rate_limit_before": {
+    "limit": 5000,
+    "remaining": 4246,
+    "reset": 1784057467,
+    "used": 754
+  },
+  "record_count": 304,
+  "schema_version": 1,
+  "source": "github_graphql_authenticated_via_gh",
+  "sources": [
+    {
+      "commit": "b87881aa2982cdef7b8e7a74a78b3b9682c5af48",
+      "commit_date": "2026-07-11T11:39:26Z",
+      "default_branch": "main",
+      "graphql_rate": {
+        "cost": 2,
+        "limit": 5000,
+        "remaining": 4994,
+        "resetAt": "2026-07-14T19:30:55Z",
+        "used": 6
+      },
+      "issues": {
+        "collected": 40,
+        "total": 1009
+      },
+      "pull_requests": {
+        "collected": 40,
+        "total": 2423
+      },
+      "raw_response": "datasets/raw/api-responses/apache__dubbo-go.graphql.json",
+      "releases": {
+        "collected": 44,
+        "total": 44
+      },
+      "repository": "apache/dubbo-go"
+    },
+    {
+      "commit": "08c072042220cf33f6b9af2d74a5f8c49a430971",
+      "commit_date": "2026-07-13T01:28:40Z",
+      "default_branch": "develop",
+      "graphql_rate": {
+        "cost": 2,
+        "limit": 5000,
+        "remaining": 4992,
+        "resetAt": "2026-07-14T19:30:55Z",
+        "used": 8
+      },
+      "issues": {
+        "collected": 40,
+        "total": 227
+      },
+      "pull_requests": {
+        "collected": 40,
+        "total": 739
+      },
+      "raw_response": "datasets/raw/api-responses/apache__dubbo-go-pixiu.graphql.json",
+      "releases": {
+        "collected": 13,
+        "total": 13
+      },
+      "repository": "apache/dubbo-go-pixiu"
+    },
+    {
+      "commit": "b4c6cbfcc546d19fd19acda72c52a830941e2c6d",
+      "commit_date": "2026-05-10T08:06:50Z",
+      "default_branch": "develop",
+      "graphql_rate": {
+        "cost": 2,
+        "limit": 5000,
+        "remaining": 4990,
+        "resetAt": "2026-07-14T19:30:55Z",
+        "used": 10
+      },
+      "issues": {
+        "collected": 40,
+        "total": 775
+      },
+      "pull_requests": {
+        "collected": 40,
+        "total": 662
+      },
+      "raw_response": "datasets/raw/api-responses/apache__dubbo-admin.graphql.json",
+      "releases": {
+        "collected": 7,
+        "total": 7
+      },
+      "repository": "apache/dubbo-admin"
+    }
+  ],
+  "truncation": {
+    "condition": "latest 40 issues and 40 pull requests per repository; first 20 comments per record; up to 100 releases",
+    "order": "UPDATED_AT DESC",
+    "possible_bias": "over-represents recently active work; long discussions may omit conclusions after the comment cap",
+    "reason": "bounded two-day collection and independent evidence verification budget"
+  }
+}

@@ -1,0 +1,8 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/IntentTreeController.java:75:    @DeleteMapping("/intent-tree/{id}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/ConversationController.java:71:    @DeleteMapping("/conversations/{conversationId}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/QueryTermMappingController.java:82:    @DeleteMapping("/mappings/{id}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/SampleQuestionController.java:92:    @DeleteMapping("/sample-questions/{id}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeBaseController.java:73:    @DeleteMapping("/knowledge-base/{kb-id}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeBaseController.java:74:    public Result<Void> deleteKnowledgeBase(@PathVariable("kb-id") String kbId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeDocumentController.java:104:    @DeleteMapping("/knowledge-base/docs/{doc-id}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java:83:    @DeleteMapping("/knowledge-base/docs/{doc-id}/chunks/{chunk-id}")

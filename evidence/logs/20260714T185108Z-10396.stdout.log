@@ -1,0 +1,24 @@
+{
+  "repository": "apache/dubbo-website",
+  "records": 562,
+  "skipped_binary_or_extension": 2,
+  "skipped_large": 0
+}
+{
+  "repository": "apache/dubbo-go",
+  "records": 3,
+  "skipped_binary_or_extension": 22,
+  "skipped_large": 0
+}
+{
+  "repository": "apache/dubbo-go-pixiu",
+  "records": 80,
+  "skipped_binary_or_extension": 24,
+  "skipped_large": 0
+}
+{
+  "repository": "apache/dubbo-admin",
+  "records": 99,
+  "skipped_binary_or_extension": 5,
+  "skipped_large": 7
+}

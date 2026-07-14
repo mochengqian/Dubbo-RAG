@@ -1,0 +1,1 @@
+{"status": "valid", "raw_records": 1048, "processed_documents": 1047, "chunks": 4672, "checks": ["required_fields", "unique_ids", "referential_integrity", "content_sha256", "max_chunk_length"]}

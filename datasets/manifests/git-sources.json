@@ -1,0 +1,121 @@
+{
+  "collected_at": "2026-07-14T18:50:10Z",
+  "output": "datasets/raw/git-documents.jsonl",
+  "record_count": 744,
+  "schema_version": 1,
+  "source": "github_git_tree_plus_raw_blob_at_frozen_commit",
+  "sources": [
+    {
+      "branch": "master",
+      "commit": "1f46aa33e570bb29b74ca11e38a7b09b7600c984",
+      "commit_date": "2026-06-23T02:09:33Z",
+      "max_file_bytes": 512000,
+      "records": 562,
+      "repository": "apache/dubbo-website",
+      "selected_paths": [
+        "README.md",
+        "content/en/overview/mannual/golang-sdk",
+        "content/en/overview/mannual/java-sdk/reference-manual/config",
+        "content/en/overview/mannual/java-sdk/reference-manual/faq",
+        "content/zh-cn/overview/mannual/golang-sdk",
+        "content/zh-cn/overview/mannual/java-sdk/reference-manual/config",
+        "content/zh-cn/overview/mannual/java-sdk/reference-manual/faq"
+      ],
+      "skipped_binary_or_extension": 2,
+      "skipped_large": 0,
+      "skipped_large_paths": [],
+      "tree_response": "datasets/raw/api-responses/apache__dubbo-website.tree.json"
+    },
+    {
+      "branch": "main",
+      "commit": "b87881aa2982cdef7b8e7a74a78b3b9682c5af48",
+      "commit_date": "2026-07-11T11:39:26Z",
+      "max_file_bytes": 512000,
+      "records": 3,
+      "repository": "apache/dubbo-go",
+      "selected_paths": [
+        "README.md",
+        "README_CN.md",
+        "CHANGELOG.md",
+        "doc"
+      ],
+      "skipped_binary_or_extension": 22,
+      "skipped_large": 0,
+      "skipped_large_paths": [],
+      "tree_response": "datasets/raw/api-responses/apache__dubbo-go.tree.json"
+    },
+    {
+      "branch": "develop",
+      "commit": "08c072042220cf33f6b9af2d74a5f8c49a430971",
+      "commit_date": "2026-07-13T01:28:40Z",
+      "max_file_bytes": 512000,
+      "records": 80,
+      "repository": "apache/dubbo-go-pixiu",
+      "selected_paths": [
+        "README.md",
+        "README_CN.md",
+        "CHANGELOG.md",
+        "CHANGELOG_CN.md",
+        "docs",
+        "configs",
+        "docker-compose.yml"
+      ],
+      "skipped_binary_or_extension": 24,
+      "skipped_large": 0,
+      "skipped_large_paths": [],
+      "tree_response": "datasets/raw/api-responses/apache__dubbo-go-pixiu.tree.json"
+    },
+    {
+      "branch": "develop",
+      "commit": "b4c6cbfcc546d19fd19acda72c52a830941e2c6d",
+      "commit_date": "2026-05-10T08:06:50Z",
+      "max_file_bytes": 512000,
+      "records": 99,
+      "repository": "apache/dubbo-admin",
+      "selected_paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "docs",
+        "release"
+      ],
+      "skipped_binary_or_extension": 5,
+      "skipped_large": 7,
+      "skipped_large_paths": [
+        {
+          "path": "release/kubernetes/monitoring/grafana-dashboardDefinitions.yaml",
+          "size_bytes": 1421411
+        },
+        {
+          "path": "release/kubernetes/monitoring/setup/0alertmanagerConfigCustomResourceDefinition.yaml",
+          "size_bytes": 704423
+        },
+        {
+          "path": "release/kubernetes/monitoring/setup/0alertmanagerCustomResourceDefinition.yaml",
+          "size_bytes": 583377
+        },
+        {
+          "path": "release/kubernetes/monitoring/setup/0prometheusCustomResourceDefinition.yaml",
+          "size_bytes": 778761
+        },
+        {
+          "path": "release/kubernetes/monitoring/setup/0prometheusagentCustomResourceDefinition.yaml",
+          "size_bytes": 657871
+        },
+        {
+          "path": "release/kubernetes/monitoring/setup/0scrapeconfigCustomResourceDefinition.yaml",
+          "size_bytes": 670196
+        },
+        {
+          "path": "release/kubernetes/monitoring/setup/0thanosrulerCustomResourceDefinition.yaml",
+          "size_bytes": 564993
+        }
+      ],
+      "tree_response": "datasets/raw/api-responses/apache__dubbo-admin.tree.json"
+    }
+  ],
+  "truncation": {
+    "condition": "selected paths, text extensions, and files <= 512000 bytes",
+    "possible_bias": "excludes unrelated website sections, most source code comments, binaries, and oversized generated documents",
+    "reason": "bounded two-day reproducible corpus focused on Dubbo Go, Pixiu, and Admin documentation/configuration"
+  }
+}
