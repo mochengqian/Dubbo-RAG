@@ -1,0 +1,38 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:31:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:117:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/IndexerNode.java:22:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/IndexerNode.java:59:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/IndexerNode.java:64:    public IndexerNode(ObjectMapper objectMapper,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnricherNode.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnricherNode.java:49:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnricherNode.java:52:    public EnricherNode(ObjectMapper objectMapper, LLMService llmService) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ParserNode.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ParserNode.java:50:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ParserNode.java:53:    public ParserNode(ObjectMapper objectMapper, DocumentParserSelector parserSelector) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IngestionTaskServiceImpl.java:26:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IngestionTaskServiceImpl.java:81:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/support/BizChangeLogContext.java:22:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/support/BizChangeLogContext.java:50:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnhancerNode.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnhancerNode.java:48:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnhancerNode.java:51:    public EnhancerNode(ObjectMapper objectMapper, LLMService llmService) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:23:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:49:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ChunkerNode.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ChunkerNode.java:48:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IngestionPipelineServiceImpl.java:26:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IngestionPipelineServiceImpl.java:63:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/engine/ConditionEvaluator.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/engine/ConditionEvaluator.java:40:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/engine/ConditionEvaluator.java:43:    public ConditionEvaluator(ObjectMapper objectMapper) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUClient.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUClient.java:58:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUClient.java:62:                        ObjectMapper objectMapper,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/DemoModeInterceptor.java:20:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/DemoModeInterceptor.java:42:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:20:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:39:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:40:    private final ObjectMapper objectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:21:import com.fasterxml.jackson.databind.ObjectMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:41:    private final ObjectMapper objectMapper;

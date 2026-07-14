@@ -23,6 +23,8 @@ import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch.core.SearchResponse;
 import co.elastic.clients.elasticsearch.core.search.Hit;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
 import com.nageoffer.ai.ragent.rag.config.KeywordProperties;
 import lombok.Getter;
@@ -32,7 +34,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 基于 Elasticsearch 的关键词检索服务
@@ -96,7 +100,14 @@ public class EsKeywordRetrieverService implements KeywordRetrieverService {
         KeywordHitDocument source = hit.source();
         String content = source == null || source.getContent() == null ? "" : source.getContent();
         float score = hit.score() == null ? 0f : hit.score().floatValue();
-        return new RetrievedChunk(hit.id(), content, score);
+        Map<String, Object> metadata = source == null ? new HashMap<>() : source.toMetadata();
+        return RetrievedChunk.builder()
+                .id(hit.id())
+                .text(content)
+                .score(score)
+                .metadata(metadata)
+                .citation(ChunkCitation.from(hit.id(), metadata))
+                .build();
     }
 
     @Setter
@@ -105,5 +116,58 @@ public class EsKeywordRetrieverService implements KeywordRetrieverService {
     private static class KeywordHitDocument {
 
         private String content;
+        @JsonProperty("collection_name")
+        private String collectionName;
+        @JsonProperty("chunk_id")
+        private String chunkId;
+        @JsonProperty("raw_id")
+        private String rawId;
+        @JsonProperty("source_type")
+        private String sourceType;
+        private String repository;
+        private Object number;
+        private Object version;
+        private String title;
+        private String url;
+        @JsonProperty("collected_at")
+        private String collectedAt;
+        private String state;
+        @JsonProperty("release_tag")
+        private String releaseTag;
+        @JsonProperty("config_keys")
+        private Object configKeys;
+        @JsonProperty("class_names")
+        private Object classNames;
+        @JsonProperty("exception_names")
+        private Object exceptionNames;
+        @JsonProperty("related_release_tags")
+        private Object relatedReleaseTags;
+
+        private Map<String, Object> toMetadata() {
+            Map<String, Object> metadata = new HashMap<>();
+            put(metadata, "collection_name", collectionName);
+            put(metadata, "chunk_id", chunkId);
+            put(metadata, "raw_id", rawId);
+            put(metadata, "source_type", sourceType);
+            put(metadata, "repository", repository);
+            put(metadata, "number", number);
+            put(metadata, "version", version);
+            put(metadata, "title", title);
+            put(metadata, "url", url);
+            put(metadata, "collected_at", collectedAt);
+            put(metadata, "state", state);
+            put(metadata, "release_tag", releaseTag);
+            put(metadata, "config_keys", configKeys);
+            put(metadata, "class_names", classNames);
+            put(metadata, "exception_names", exceptionNames);
+            put(metadata, "related_release_tags", relatedReleaseTags);
+            return metadata;
+        }
+
+        private static void put(Map<String, Object> metadata, String key, Object value) {
+            if (value != null) {
+                metadata.put(key, value);
+            }
+        }
     }
 }

@@ -1,0 +1,50 @@
+ evidence/logs/20260714T190244Z-25559.stderr.log    |     0
+ evidence/logs/20260714T190244Z-25559.stdout.log    |     0
+ evidence/logs/20260714T190252Z-25987.stderr.log    |     0
+ evidence/logs/20260714T190252Z-25987.stdout.log    |    64 +
+ evidence/logs/20260714T190325Z-26656.stderr.log    |     0
+ evidence/logs/20260714T190325Z-26656.stdout.log    |     0
+ evidence/logs/20260714T190335Z-27194.stderr.log    |     0
+ evidence/logs/20260714T190335Z-27194.stdout.log    |     0
+ .../chunk/__pycache__/chunk_corpus.cpython-314.pyc |   Bin 0 -> 9433 bytes
+ scripts/dubbo/chunk/chunk_corpus.py                |   125 +
+ .../clean/__pycache__/clean_corpus.cpython-314.pyc |   Bin 0 -> 14952 bytes
+ scripts/dubbo/clean/clean_corpus.py                |   211 +
+ .../collect_git_sources.cpython-314.pyc            |   Bin 0 -> 14847 bytes
+ .../__pycache__/collect_github.cpython-314.pyc     |   Bin 0 -> 15793 bytes
+ scripts/dubbo/collect/collect_git_sources.py       |   241 +
+ scripts/dubbo/collect/collect_github.py            |   229 +
+ scripts/dubbo/collect/run_pipeline.sh              |    15 +
+ .../__pycache__/import_to_ragent.cpython-314.pyc   |   Bin 0 -> 13206 bytes
+ scripts/dubbo/import/import_to_ragent.py           |   168 +
+ .../build_corpus_manifest.cpython-314.pyc          |   Bin 0 -> 3035 bytes
+ .../__pycache__/corpus_statistics.cpython-314.pyc  |   Bin 0 -> 10509 bytes
+ .../__pycache__/hash_artifacts.cpython-314.pyc     |   Bin 0 -> 3921 bytes
+ .../render_corpus_summary.cpython-314.pyc          |   Bin 0 -> 5508 bytes
+ .../__pycache__/validate_corpus.cpython-314.pyc    |   Bin 0 -> 5174 bytes
+ scripts/dubbo/report/build_corpus_manifest.py      |    53 +
+ scripts/dubbo/report/corpus_statistics.py          |   125 +
+ scripts/dubbo/report/hash_artifacts.py             |    43 +
+ scripts/dubbo/report/render_corpus_summary.py      |    70 +
+ scripts/dubbo/report/validate_corpus.py            |    80 +
+ 231 files changed, 91520 insertions(+)
+A  scripts/dubbo/collect/run_pipeline.sh
+A  scripts/dubbo/import/__pycache__/import_to_ragent.cpython-314.pyc
+A  scripts/dubbo/import/import_to_ragent.py
+A  scripts/dubbo/report/__pycache__/build_corpus_manifest.cpython-314.pyc
+A  scripts/dubbo/report/__pycache__/corpus_statistics.cpython-314.pyc
+A  scripts/dubbo/report/__pycache__/hash_artifacts.cpython-314.pyc
+A  scripts/dubbo/report/__pycache__/render_corpus_summary.cpython-314.pyc
+A  scripts/dubbo/report/__pycache__/validate_corpus.cpython-314.pyc
+A  scripts/dubbo/report/build_corpus_manifest.py
+A  scripts/dubbo/report/corpus_statistics.py
+A  scripts/dubbo/report/hash_artifacts.py
+A  scripts/dubbo/report/render_corpus_summary.py
+A  scripts/dubbo/report/validate_corpus.py
+?? evidence/logs/20260714T190344Z-27473.stderr.log
+?? evidence/logs/20260714T190344Z-27473.stdout.log
+?? evidence/logs/20260714T190353Z-27960.stderr.log
+?? evidence/logs/20260714T190353Z-27960.stdout.log
+?? findings.md
+?? progress.md
+?? task_plan.md

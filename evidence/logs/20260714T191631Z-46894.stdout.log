@@ -1,0 +1,181 @@
+diff --git a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java
+index 58cc2dd..639cc35 100644
+--- a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java
++++ b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java
+@@ -18,9 +18,12 @@
+ package com.nageoffer.ai.ragent.rag.core.retrieve;
+ 
+ import cn.hutool.core.util.StrUtil;
+-import com.nageoffer.ai.ragent.rag.config.RAGDefaultProperties;
++import com.google.gson.Gson;
++import com.google.gson.reflect.TypeToken;
++import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
+ import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+ import com.nageoffer.ai.ragent.infra.embedding.EmbeddingService;
++import com.nageoffer.ai.ragent.rag.config.RAGDefaultProperties;
+ import io.milvus.v2.client.MilvusClientV2;
+ import io.milvus.v2.service.vector.request.SearchReq;
+ import io.milvus.v2.service.vector.request.data.BaseVector;
+@@ -43,6 +46,8 @@ import java.util.stream.Collectors;
+ @ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+ public class MilvusRetrieverService implements RetrieverService {
+ 
++    private static final Gson GSON = new Gson();
++
+     private final EmbeddingService embeddingService;
+     private final MilvusClientV2 milvusClient;
+     private final RAGDefaultProperties ragDefaultProperties;
+@@ -112,13 +117,37 @@ public class MilvusRetrieverService implements RetrieverService {
+         }
+ 
+         return results.get(0).stream()
+-                .map(r -> new RetrievedChunk(
+-                        Objects.toString(r.getEntity().get("id"), ""),
+-                        Objects.toString(r.getEntity().get("content"), ""),
+-                        r.getScore()))
++                .map(r -> {
++                    String id = Objects.toString(r.getEntity().get("id"), "");
++                    Map<String, Object> metadata = parseMetadata(r.getEntity().get("metadata"));
++                    return RetrievedChunk.builder()
++                            .id(id)
++                            .text(Objects.toString(r.getEntity().get("content"), ""))
++                            .score(r.getScore())
++                            .metadata(metadata)
++                            .citation(ChunkCitation.from(id, metadata))
++                            .build();
++                })
+                 .collect(Collectors.toList());
+     }
+ 
++    private Map<String, Object> parseMetadata(Object value) {
++        if (value == null) {
++            return new HashMap<>();
++        }
++        try {
++            if (value instanceof Map<?, ?> values) {
++                Map<String, Object> metadata = new HashMap<>();
++                values.forEach((key, item) -> metadata.put(String.valueOf(key), item));
++                return metadata;
++            }
++            return GSON.fromJson(String.valueOf(value), new TypeToken<Map<String, Object>>() { }.getType());
++        } catch (Exception e) {
++            log.warn("Failed to parse Milvus chunk metadata", e);
++            return new HashMap<>();
++        }
++    }
++
+     private static float[] toArray(List<Float> list) {
+         float[] arr = new float[list.size()];
+         for (int i = 0; i < list.size(); i++) arr[i] = list.get(i);
+diff --git a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java
+index 78960d0..cf0d795 100644
+--- a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java
++++ b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java
+@@ -17,6 +17,9 @@
+ 
+ package com.nageoffer.ai.ragent.rag.core.retrieve;
+ 
++import com.fasterxml.jackson.core.type.TypeReference;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
+ import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+ import com.nageoffer.ai.ragent.infra.embedding.EmbeddingService;
+ import lombok.RequiredArgsConstructor;
+@@ -25,7 +28,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+ import org.springframework.jdbc.core.JdbcTemplate;
+ import org.springframework.stereotype.Service;
+ 
++import java.util.HashMap;
+ import java.util.List;
++import java.util.Map;
+ 
+ @Slf4j
+ @Service
+@@ -35,6 +40,7 @@ public class PgRetrieverService implements RetrieverService {
+ 
+     private final JdbcTemplate jdbcTemplate;
+     private final EmbeddingService embeddingService;
++    private final ObjectMapper objectMapper;
+ 
+     @Override
+     public List<RetrievedChunk> retrieve(RetrieveRequest request) {
+@@ -89,16 +95,35 @@ public class PgRetrieverService implements RetrieverService {
+         args[collectionNames.size() + 2] = limit;
+ 
+         // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+-        return jdbcTemplate.query("SELECT id, content, 1 - (embedding <=> ?::vector) AS score FROM t_knowledge_vector WHERE collection_name IN (" + placeholders + ") ORDER BY embedding <=> ?::vector LIMIT ?",
+-                (rs, rowNum) -> RetrievedChunk.builder()
+-                        .id(rs.getString("id"))
+-                        .text(rs.getString("content"))
+-                        .score(rs.getFloat("score"))
+-                        .build(),
++        return jdbcTemplate.query("SELECT id, content, collection_name, metadata, 1 - (embedding <=> ?::vector) AS score FROM t_knowledge_vector WHERE collection_name IN (" + placeholders + ") ORDER BY embedding <=> ?::vector LIMIT ?",
++                (rs, rowNum) -> {
++                    String id = rs.getString("id");
++                    Map<String, Object> metadata = parseMetadata(id, rs.getString("metadata"));
++                    metadata.putIfAbsent("collection_name", rs.getString("collection_name"));
++                    return RetrievedChunk.builder()
++                            .id(id)
++                            .text(rs.getString("content"))
++                            .score(rs.getFloat("score"))
++                            .metadata(metadata)
++                            .citation(ChunkCitation.from(id, metadata))
++                            .build();
++                },
+                 args
+         );
+     }
+ 
++    private Map<String, Object> parseMetadata(String chunkId, String json) {
++        if (json == null || json.isBlank()) {
++            return new HashMap<>();
++        }
++        try {
++            return new HashMap<>(objectMapper.readValue(json, new TypeReference<Map<String, Object>>() { }));
++        } catch (Exception e) {
++            log.warn("Failed to parse vector metadata, chunkId={}", chunkId, e);
++            return new HashMap<>();
++        }
++    }
++
+     private float[] normalize(float[] vector) {
+         float norm = 0;
+         for (float v : vector) {
+diff --git a/framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java b/framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java
+index cbdc173..00b5017 100644
+--- a/framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java
++++ b/framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java
+@@ -22,6 +22,9 @@ import lombok.Builder;
+ import lombok.Data;
+ import lombok.NoArgsConstructor;
+ 
++import java.util.HashMap;
++import java.util.Map;
++
+ /**
+  * RAG 检索命中结果
+  * <p>
+@@ -51,4 +54,23 @@ public class RetrievedChunk {
+      * 数值越大表示与查询的相关性越高
+      */
+     private Float score;
++
++    /**
++     * Backend-native metadata retained for fielded retrieval and trace output.
++     */
++    @Builder.Default
++    private Map<String, Object> metadata = new HashMap<>();
++
++    /**
++     * Stable, backend-independent citation projection.
++     */
++    private ChunkCitation citation;
++
++    public RetrievedChunk(String id, String text, Float score) {
++        this.id = id;
++        this.text = text;
++        this.score = score;
++        this.metadata = new HashMap<>();
++        this.citation = ChunkCitation.from(id, this.metadata);
++    }
+ }

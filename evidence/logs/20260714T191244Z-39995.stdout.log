@@ -1,0 +1,21 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:240:                    .map(each -> VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:301:                VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:460:                    .map(c -> VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:553:        VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:758:                    VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/strategy/FixedSizeTextChunker.java:62:            return List.of(VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/strategy/FixedSizeTextChunker.java:96:                chunks.add(VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/strategy/StructureAwareTextChunker.java:73:            VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/strategy/StructureAwareTextChunker.java:89:            VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/strategy/StructureAwareTextChunker.java:285:            VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/CodeChunker.java:46:        VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ParagraphChunker.java:54:            VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:207:        return VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/TableChunker.java:96:        return VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ListChunker.java:83:        return VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ImageChunker.java:59:        VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/StructuredChunkingService.java:133:        VectorChunk chunk = VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IngestionTaskServiceImpl.java:226:        task.setMetadataJson(writeJson(buildTaskMetadata(context)));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/IndexerNode.java:168:            return VectorChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnricherNode.java:78:                chunk.setMetadata(new HashMap<>());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/EnhancerNode.java:68:            context.setMetadata(new HashMap<>());

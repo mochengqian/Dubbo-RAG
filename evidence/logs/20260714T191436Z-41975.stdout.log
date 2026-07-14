@@ -1,0 +1,9 @@
+docs/audit/runtime-audit.md:11:| Java | Initial Homebrew OpenJDK 25.0.2; installed OpenJDK 17.0.19 at `/opt/homebrew/opt/openjdk@17` | JDK 25 compilation did not run Lombok processing; JDK 17 package succeeds |
+scripts/dubbo/runtime/build.sh:5:JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}"
+scripts/dubbo/runtime/build.sh:7:if [[ ! -x "$JAVA_HOME/bin/java" ]]; then
+scripts/dubbo/runtime/build.sh:8:  echo "JDK 17 not found at JAVA_HOME=$JAVA_HOME" >&2
+scripts/dubbo/runtime/build.sh:12:export JAVA_HOME
+scripts/dubbo/runtime/build.sh:13:export PATH="$JAVA_HOME/bin:$PATH"
+scripts/dubbo/runtime/start-backend.sh:6:JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}"
+scripts/dubbo/runtime/start-backend.sh:18:export JAVA_HOME
+scripts/dubbo/runtime/start-backend.sh:19:export PATH="$JAVA_HOME/bin:$PATH"

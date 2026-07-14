@@ -52,6 +52,10 @@ import java.util.Map;
 public class EsKeywordIndexService implements KeywordIndexService {
 
     private static final int MAX_CONTENT_LENGTH = 65535;
+    private static final List<String> DUBBO_METADATA_FIELDS = List.of(
+            "chunk_id", "raw_id", "source_type", "repository", "number", "version", "title", "url",
+            "collected_at", "state", "release_tag", "config_keys", "class_names", "exception_names",
+            "related_release_tags");
 
     private final ElasticsearchClient esClient;
     private final KeywordProperties keywordProperties;
@@ -198,6 +202,7 @@ public class EsKeywordIndexService implements KeywordIndexService {
         try {
             boolean exists = esClient.indices().exists(e -> e.index(index)).value();
             if (exists) {
+                ensureDubboMetadataMapping(index);
                 return;
             }
             String analyzer = keywordProperties.getEs().getAnalyzer();
@@ -210,7 +215,22 @@ public class EsKeywordIndexService implements KeywordIndexService {
                             .properties("collection_name", p -> p.keyword(k -> k))
                             .properties("doc_id", p -> p.keyword(k -> k))
                             .properties("block_type", p -> p.keyword(k -> k))
-                            .properties("chunk_index", p -> p.integer(i -> i))));
+                            .properties("chunk_index", p -> p.integer(i -> i))
+                            .properties("chunk_id", p -> p.keyword(k -> k))
+                            .properties("raw_id", p -> p.keyword(k -> k))
+                            .properties("source_type", p -> p.keyword(k -> k))
+                            .properties("repository", p -> p.keyword(k -> k))
+                            .properties("number", p -> p.keyword(k -> k))
+                            .properties("version", p -> p.keyword(k -> k))
+                            .properties("title", p -> p.text(t -> t.analyzer(analyzer).searchAnalyzer(searchAnalyzer)))
+                            .properties("url", p -> p.keyword(k -> k))
+                            .properties("collected_at", p -> p.keyword(k -> k))
+                            .properties("state", p -> p.keyword(k -> k))
+                            .properties("release_tag", p -> p.keyword(k -> k))
+                            .properties("config_keys", p -> p.keyword(k -> k))
+                            .properties("class_names", p -> p.keyword(k -> k))
+                            .properties("exception_names", p -> p.keyword(k -> k))
+                            .properties("related_release_tags", p -> p.keyword(k -> k))));
             log.info("ES 关键词共享索引已创建, index={}, analyzer={}/{}", index, analyzer, searchAnalyzer);
         } catch (Exception e) {
             if (isAlreadyExists(e)) {
@@ -241,7 +261,41 @@ public class EsKeywordIndexService implements KeywordIndexService {
         if (CollUtil.isNotEmpty(chunk.getOutlinePath())) {
             doc.put("outline", String.join(" / ", chunk.getOutlinePath()));
         }
+        Map<String, Object> metadata = chunk.getMetadata();
+        if (metadata != null) {
+            for (String field : DUBBO_METADATA_FIELDS) {
+                Object value = metadata.get(field);
+                if (value != null) {
+                    doc.put(field, value);
+                }
+            }
+        }
+        doc.putIfAbsent("chunk_id", chunk.getChunkId());
         return doc;
+    }
+
+    /** Adds fields to an existing shared index without changing existing mappings or documents. */
+    private void ensureDubboMetadataMapping(String index) {
+        try {
+            esClient.indices().putMapping(p -> p
+                    .index(index)
+                    .properties("chunk_id", f -> f.keyword(k -> k))
+                    .properties("raw_id", f -> f.keyword(k -> k))
+                    .properties("source_type", f -> f.keyword(k -> k))
+                    .properties("repository", f -> f.keyword(k -> k))
+                    .properties("number", f -> f.keyword(k -> k))
+                    .properties("version", f -> f.keyword(k -> k))
+                    .properties("url", f -> f.keyword(k -> k))
+                    .properties("collected_at", f -> f.keyword(k -> k))
+                    .properties("state", f -> f.keyword(k -> k))
+                    .properties("release_tag", f -> f.keyword(k -> k))
+                    .properties("config_keys", f -> f.keyword(k -> k))
+                    .properties("class_names", f -> f.keyword(k -> k))
+                    .properties("exception_names", f -> f.keyword(k -> k))
+                    .properties("related_release_tags", f -> f.keyword(k -> k)));
+        } catch (Exception e) {
+            throw new RuntimeException("ES Dubbo metadata mapping update failed, index=" + index, e);
+        }
     }
 
     private String sharedIndex() {
