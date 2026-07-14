@@ -1,0 +1,110 @@
+infra/init/003-local-vector-dimension.sql
+-- Local resource profile: Qwen3-Embedding-0.6B supports output dimensions up to 1024.
+-- Keep the upstream schema untouched and adapt only the derived local PostgreSQL image.
+DROP INDEX IF EXISTS idx_kv_embedding;
+ALTER TABLE t_knowledge_vector
+    ALTER COLUMN embedding TYPE vector(1024);
+CREATE INDEX idx_kv_embedding
+    ON t_knowledge_vector USING hnsw (embedding vector_cosine_ops);
+infra/.env.local
+RAG_POSTGRES_DB=ragent
+RAG_POSTGRES_USER=postgres
+RAG_POSTGRES_PASSWORD=dubbo-rag-local-postgres
+RAG_POSTGRES_PORT=5432
+RAG_REDIS_PASSWORD=dubbo-rag-local-redis
+RAG_REDIS_PORT=6379
+RAG_S3_ACCESS_KEY=dubboraglocal
+RAG_S3_SECRET_KEY=dubbo-rag-local-minio-secret
+RAG_S3_ENDPOINT=http://127.0.0.1:9000
+RAG_S3_PORT=9000
+RAG_S3_CONSOLE_PORT=9001
+RAG_OLLAMA_ENDPOINT=http://127.0.0.1:11434
+infra/docker-compose.local.yml
+name: dubbo-rag-local
+
+services:
+  postgres:
+    image: dubbo-rag-postgres:pg16-vector0.8.1
+    build:
+      context: ..
+      dockerfile: infra/postgres.Dockerfile
+    environment:
+      POSTGRES_DB: ${RAG_POSTGRES_DB:?set RAG_POSTGRES_DB}
+      POSTGRES_USER: ${RAG_POSTGRES_USER:?set RAG_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${RAG_POSTGRES_PASSWORD:?set RAG_POSTGRES_PASSWORD}
+    ports:
+      - "${RAG_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${RAG_REDIS_PASSWORD:?set RAG_REDIS_PASSWORD}"]
+    ports:
+      - "${RAG_REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$${RAG_REDIS_PASSWORD}\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    environment:
+      RAG_REDIS_PASSWORD: ${RAG_REDIS_PASSWORD:?set RAG_REDIS_PASSWORD}
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${RAG_S3_ACCESS_KEY:?set RAG_S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${RAG_S3_SECRET_KEY:?set RAG_S3_SECRET_KEY}
+    ports:
+      - "${RAG_S3_PORT:-9000}:9000"
+      - "${RAG_S3_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+infra/postgres.Dockerfile
+FROM pgvector/pgvector:0.8.1-pg16
+
+COPY resources/database/schema_pg.sql /docker-entrypoint-initdb.d/001-schema.sql
+COPY resources/database/init_data_pg.sql /docker-entrypoint-initdb.d/002-init-data.sql
+COPY infra/init/003-local-vector-dimension.sql /docker-entrypoint-initdb.d/003-local-vector-dimension.sql
+infra/env.example
+# Copy to infra/.env.local. This example contains no usable remote credentials.
+RAG_POSTGRES_DB=ragent
+RAG_POSTGRES_USER=postgres
+RAG_POSTGRES_PASSWORD=replace-with-local-password
+RAG_POSTGRES_PORT=5432
+
+RAG_REDIS_PASSWORD=replace-with-local-password
+RAG_REDIS_PORT=6379
+
+RAG_S3_ACCESS_KEY=replace-with-local-access-key
+RAG_S3_SECRET_KEY=replace-with-local-secret-key-at-least-8-chars
+RAG_S3_ENDPOINT=http://127.0.0.1:9000
+RAG_S3_PORT=9000
+RAG_S3_CONSOLE_PORT=9001
+
+# Local model endpoint. Exact model IDs are frozen in experiment configs.
+RAG_OLLAMA_ENDPOINT=http://127.0.0.1:11434
+
+# Optional remote providers. Never commit the populated values.
+BAILIAN_API_KEY=
+AIHUBMIX_API_KEY=
+SILICONFLOW_API_KEY=
+MINERU_API_KEY=

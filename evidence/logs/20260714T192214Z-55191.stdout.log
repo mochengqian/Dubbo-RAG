@@ -1,0 +1,6 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:58:    void batchCreate(String docId, List<KnowledgeChunkCreateRequest> requestParams);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:67:    void batchCreate(String docId, List<KnowledgeChunkCreateRequest> requestParams, boolean writeVector);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:168:    public void batchCreate(String docId, List<KnowledgeChunkCreateRequest> requestParams) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:169:        batchCreate(docId, requestParams, false);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:174:    public void batchCreate(String docId, List<KnowledgeChunkCreateRequest> requestParams, boolean writeVector) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:307:            knowledgeChunkService.batchCreate(docId, chunks);

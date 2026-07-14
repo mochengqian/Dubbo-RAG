@@ -22,6 +22,7 @@ import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
 import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
 import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchChannelResult;
 import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchContext;
+import com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -108,7 +109,9 @@ public class FusionPostProcessor implements SearchResultPostProcessor {
         List<RetrievedChunk> fused = new ArrayList<>(chunks);
         for (RetrievedChunk chunk : fused) {
             Double score = rrfScores.get(chunkKey(chunk));
-            chunk.setScore(score != null ? score.floatValue() : 0f);
+            float domainBoost = domainBoostOf(chunk);
+            float fusedScore = score != null ? score.floatValue() : 0f;
+            chunk.setScore(fusedScore * (1f + domainBoost));
         }
         fused.sort((a, b) -> Float.compare(b.getScore(), a.getScore()));
         return fused;
@@ -141,5 +144,13 @@ public class FusionPostProcessor implements SearchResultPostProcessor {
         return chunk.getId() != null
                 ? chunk.getId()
                 : DigestUtil.sha256Hex(chunk.getText() == null ? "" : chunk.getText());
+    }
+
+    private float domainBoostOf(RetrievedChunk chunk) {
+        if (chunk.getMetadata() == null) {
+            return 0f;
+        }
+        Object value = chunk.getMetadata().get(DubboFieldedRetrievalPostProcessor.BOOST_METADATA_KEY);
+        return value instanceof Number number ? Math.max(0f, number.floatValue()) : 0f;
     }
 }

@@ -1,0 +1,71 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-07-15T03:29:35.434+08:00  INFO 71320 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : Starting RagentApplication using Java 17.0.19 with PID 71320 (/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar started by luan in /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com)
+2026-07-15T03:29:35.435+08:00  INFO 71320 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : The following 1 profile is active: "local"
+2026-07-15T03:29:36.172+08:00  INFO 71320 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-15T03:29:36.174+08:00  INFO 71320 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-07-15T03:29:36.205+08:00  INFO 71320 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 0 Redis repository interfaces.
+2026-07-15T03:29:36.619+08:00  WARN 71320 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mzt.logapi.starter.configuration.LogRecordProxyAutoConfiguration' of type [com.mzt.logapi.starter.configuration.LogRecordProxyAutoConfiguration$$SpringCGLIB$$0] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [keywordSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-07-15T03:29:36.633+08:00  WARN 71320 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'mzt.log.record-com.mzt.logapi.starter.configuration.LogRecordProperties' of type [com.mzt.logapi.starter.configuration.LogRecordProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [keywordSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-07-15T03:29:36.640+08:00  WARN 71320 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'logRecordPerformanceMonitor' of type [com.mzt.logapi.service.impl.DefaultLogRecordPerformanceMonitor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [keywordSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-07-15T03:29:36.910+08:00  INFO 71320 --- [ragent-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2026-07-15T03:29:36.921+08:00  INFO 71320 --- [ragent-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-15T03:29:36.921+08:00  INFO 71320 --- [ragent-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-07-15T03:29:36.944+08:00  INFO 71320 --- [ragent-service] [           main] o.a.c.c.C.[.[localhost].[/api/ragent]    : Initializing Spring embedded WebApplicationContext
+2026-07-15T03:29:36.945+08:00  INFO 71320 --- [ragent-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1485 ms
+2026-07-15T03:29:36.979+08:00  INFO 71320 --- [ragent-service] [           main] org.redisson.Version                     : Redisson 4.0.0
+2026-07-15T03:29:37.482+08:00  INFO 71320 --- [ragent-service] [isson-netty-1-4] o.redisson.connection.ConnectionsHolder  : 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-07-15T03:29:37.521+08:00  INFO 71320 --- [ragent-service] [sson-netty-1-19] o.redisson.connection.ConnectionsHolder  : 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.14 
+2026-07-15T03:29:38.844+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.c.p.m.MinerUPollingExecutor      : MinerUPollingExecutor 启动: schedulerThreads=4
+2026-07-15T03:29:38.854+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.c.p.mineru.MinerUDocumentParser  : MinerU 分布式解析限流初始化: semaphoreName=rag:mineru:parse, maxConcurrent=5
+2026-07-15T03:29:39.111+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.k.config.SemaphoreInitializer    : Initialized document upload semaphore: name=rag:document:upload, maxConcurrent=10
+2026-07-15T03:29:39.172+08:00  INFO 71320 --- [ragent-service] [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (ragent-producer_pg) init on namesrv 127.0.0.1:9876
+2026-07-15T03:29:39.500+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.rag.config.StorageInitializer    : 对象存储桶就绪 bucket=ragent-sources
+2026-07-15T03:29:39.526+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.rag.config.StorageInitializer    : 对象存储桶就绪（公共读）bucket=ragent-assets
+2026-07-15T03:29:39.532+08:00  INFO 71320 --- [ragent-service] [           main] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Starting...
+2026-07-15T03:29:39.619+08:00  INFO 71320 --- [ragent-service] [           main] com.zaxxer.hikari.pool.HikariPool        : RagentHikariPool - Added connection org.postgresql.jdbc.PgConnection@507c795e
+2026-07-15T03:29:39.620+08:00  INFO 71320 --- [ragent-service] [           main] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Start completed.
+2026-07-15T03:29:39.631+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.r.config.VectorSpaceInitializer  : 向量共享空间就绪 collection=rag_default_store
+2026-07-15T03:29:39.706+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具注册跳过, 未发现任何工具执行器
+2026-07-15T03:29:39.706+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具自动注册完成, 共注册 0 个工具
+2026-07-15T03:29:39.771+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.r.c.m.McpClientAutoConfiguration : 未配置 MCP Server，跳过远程工具注册
+2026-07-15T03:29:39.810+08:00  INFO 71320 --- [ragent-service] [           main] c.n.a.r.f.d.SnowflakeIdInitializer       : 分布式Snowflake初始化完成, workerId: 3, datacenterId: 0
+2026-07-15T03:29:40.025+08:00  INFO 71320 --- [ragent-service] [           main] m.e.s.MybatisPlusApplicationContextAware : Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@51e4ccb3
+2026-07-15T03:29:40.492+08:00  INFO 71320 --- [ragent-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path '/api/ragent'
+2026-07-15T03:29:40.503+08:00  INFO 71320 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : Started RagentApplication in 5.399 seconds (process running for 5.7)
+2026-07-15T03:29:57.230+08:00  INFO 71320 --- [ragent-service] [nio-9090-exec-1] o.a.c.c.C.[.[localhost].[/api/ragent]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-15T03:29:57.230+08:00  INFO 71320 --- [ragent-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-07-15T03:29:57.232+08:00  INFO 71320 --- [ragent-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-07-15T03:29:57.423+08:00  INFO 71320 --- [ragent-service] [nio-9090-exec-2] n.a.r.r.c.r.QueryTermMappingCacheManager : 术语映射已保存到 Redis 缓存，共 0 条规则
+2026-07-15T03:29:57.423+08:00  INFO 71320 --- [ragent-service] [nio-9090-exec-2] c.n.a.r.r.c.r.QueryTermMappingService    : 术语映射规则从数据库加载完成，共 0 条规则
+2026-07-15T03:29:57.426+08:00  INFO 71320 --- [ragent-service] [sify_executor_0] c.n.a.r.r.c.i.IntentTreeCacheManager     : 意图树缓存不存在，需要从数据库加载
+2026-07-15T03:29:58.947+08:00  WARN 71320 --- [ragent-service] [sify_executor_0] c.n.a.r.r.c.i.DefaultIntentClassifier    : LLM 返回了未知的意图节点 ID: tech-dubbo-issue, 已跳过
+2026-07-15T03:29:58.958+08:00  INFO 71320 --- [ragent-service] [sify_executor_0] c.n.a.r.r.c.i.DefaultIntentClassifier    : 当前问题：What is the status of dubbo-admin issue #1178？
+意图识别树如下所示：[
+]
+
+2026-07-15T03:29:58.964+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.c.VectorGlobalSearchChannel : 未识别出任何意图，启用全局检索
+2026-07-15T03:29:58.964+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 启用的检索通道：[VectorGlobalSearch]
+2026-07-15T03:29:58.964+08:00  INFO 71320 --- [ragent-service] [eval_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 执行检索通道：VectorGlobalSearch
+2026-07-15T03:29:58.964+08:00  INFO 71320 --- [ragent-service] [eval_executor_0] .n.a.r.r.c.r.c.VectorGlobalSearchChannel : 执行向量全局检索，问题：What is the status of dubbo-admin issue #1178？
+2026-07-15T03:29:59.289+08:00  INFO 71320 --- [ragent-service] [eval_executor_0] .n.a.r.r.c.r.c.VectorGlobalSearchChannel : 向量全局检索完成，检索到 100 个 Chunk，耗时 325ms
+2026-07-15T03:29:59.290+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 通道 VectorGlobalSearch 完成 ✓ - 检索到 100 个 Chunk，耗时：325ms
+2026-07-15T03:29:59.290+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 多通道检索统计 - 总通道数: 1, 有结果: 1, 无结果: 0, Chunk 总数: 100
+2026-07-15T03:29:59.291+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Deduplication 完成 - 输入: 100 个 Chunk, 输出: 100 个 Chunk, 变化: 0
+2026-07-15T03:29:59.292+08:00  INFO 71320 --- [ragent-service] [text_executor_0] r.d.r.DubboFieldedRetrievalPostProcessor : Dubbo fielded retrieval completed - input=100, kept=68, dropped=32
+2026-07-15T03:29:59.292+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 DubboFieldedRetrieval 完成 - 输入: 100 个 Chunk, 输出: 68 个 Chunk, 变化: -32
+2026-07-15T03:29:59.292+08:00  INFO 71320 --- [ragent-service] [text_executor_0] c.n.a.r.r.c.r.p.FusionPostProcessor      : RRF 融合完成 - 通道数: 1, k: 60, 融合后: 68 个, 截断上限: 50, 送入 Rerank: 50 个
+2026-07-15T03:29:59.292+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Fusion 完成 - 输入: 68 个 Chunk, 输出: 50 个 Chunk, 变化: -18
+2026-07-15T03:29:59.292+08:00  INFO 71320 --- [ragent-service] [text_executor_0] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器链执行完成 - 初始: 100 个 Chunk, 最终: 50 个 Chunk

@@ -1,0 +1,13 @@
+{
+  "expected_in_results": true,
+  "expected_ragent_chunk_ids": [
+    "2077112175016550400",
+    "2077112216007483392"
+  ],
+  "first_is_expected": true,
+  "first_retrieved_chunk_id": "2077112216007483392",
+  "latency_ms": 1884,
+  "raw_id": "github:apache/dubbo-admin:issue:1178",
+  "retrieved_count": 50,
+  "status": "success"
+}

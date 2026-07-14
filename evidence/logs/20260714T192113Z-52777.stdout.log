@@ -1,0 +1,6 @@
+build.sh
+fixtures
+smoke-api.sh
+smoke-rag.sh
+start-backend.sh
+up.sh

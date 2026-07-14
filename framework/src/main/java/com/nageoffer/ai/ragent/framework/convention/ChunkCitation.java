@@ -56,7 +56,7 @@ public class ChunkCitation {
                 .rawId(firstString(safe, "raw_id", "rawId"))
                 .sourceType(firstString(safe, "source_type", "sourceType"))
                 .repository(firstString(safe, "repository"))
-                .number(firstString(safe, "number"))
+                .number(numberString(firstValue(safe, "number")))
                 .versions(stringList(firstValue(safe, "version", "versions", "normalized_versions")))
                 .title(firstString(safe, "title"))
                 .url(firstString(safe, "url"))
@@ -78,6 +78,13 @@ public class ChunkCitation {
 
     private static String valueOr(String value, String fallback) {
         return value == null || value.isBlank() ? fallback : value;
+    }
+
+    private static String numberString(Object value) {
+        if (value instanceof Number number && number.doubleValue() == Math.rint(number.doubleValue())) {
+            return String.valueOf(number.longValue());
+        }
+        return value == null ? null : String.valueOf(value);
     }
 
     private static Object firstValue(Map<String, Object> values, String... keys) {

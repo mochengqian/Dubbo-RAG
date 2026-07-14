@@ -1,0 +1,1 @@
+79037 56:27 java -jar /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar --spring.profiles.active=local

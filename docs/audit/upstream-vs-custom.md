@@ -25,7 +25,7 @@ Only code and evidence added after the frozen baseline may be described as this 
 | No Dubbo metadata schema | `RetrievedChunk` has id/text/score only | repository/version/config/error/issue/PR/release/source metadata | Implemented and covered by focused tests; commit SHA is this change's Git history entry |
 | Metadata dropped at retrieval boundary | PG/Milvus/ES retrievers return id/text/score only | persist and restore structured metadata through retrieval | Implemented for PG, Milvus and ES; runtime query validation follows after restart |
 | No Dubbo query parser | generic term mapping + LLM rewrite only | deterministic repository/version/config/class/error/number/state parser | Implemented with 8 parser tests |
-| No field filters/boosts | PG vector collection filter and ES collection filter only | exact-field matching, conflict-safe filters and boosts | Not implemented yet |
+| No field filters/boosts | PG vector collection filter and ES collection filter only | exact-field matching, conflict-safe filters and boosts | Implemented in the main postprocessor chain; 19 focused tests and real issue-query smoke pass |
 | No structured citations | context formatter concatenates text | used chunk IDs, source URLs and citation payload | Not implemented yet |
 | Refusal only on empty context | `handleEmptyRetrieval` | explicit evidence gate with source/score/support/conflict/out-of-scope reasons | Not implemented yet |
 | No frozen evaluation corpus | no evaluation dataset files | AI-built, cross-verified candidate set; frozen tune/test manifest and hash | Not implemented yet |

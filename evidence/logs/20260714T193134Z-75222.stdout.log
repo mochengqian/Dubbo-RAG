@@ -1,0 +1,637 @@
+{
+    "collection": "dubbo_corpus_4af9251a0997_meta_v1",
+    "document_id": "2077112167726850048",
+    "input": "datasets/processed/chunks.jsonl",
+    "input_sha256": "4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf",
+    "is_full_import": false,
+    "knowledge_base_id": "2077112167114481664",
+    "mappings": [
+        {
+            "corpus_chunk_id": "dubbo-000862aecbb9a6060f9a210b",
+            "ragent_chunk_id": "2077112168335024128",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/swagger/swagger.json",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/swagger/swagger.json"
+        },
+        {
+            "corpus_chunk_id": "dubbo-3b9ed31bf40e9c3f29388614",
+            "ragent_chunk_id": "2077112174085414912",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-011be80fa7732065bd688571",
+            "ragent_chunk_id": "2077112175016550400",
+            "raw_id": "github:apache/dubbo-admin:issue:1178",
+            "url": "https://github.com/apache/dubbo-admin/issues/1178"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00b34af0d58badcc61dab08f",
+            "ragent_chunk_id": "2077112176337756160",
+            "raw_id": "github:apache/dubbo-admin:pull_request:1454",
+            "url": "https://github.com/apache/dubbo-admin/pull/1454"
+        },
+        {
+            "corpus_chunk_id": "dubbo-440289f2a261efd285b0a44b",
+            "ragent_chunk_id": "2077112176937541632",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/swagger/README.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/swagger/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-048ae584b75ee19fdc8c7567",
+            "ragent_chunk_id": "2077112177407303680",
+            "raw_id": "github:apache/dubbo-admin:release:0.1",
+            "url": "https://github.com/apache/dubbo-admin/releases/tag/0.1"
+        },
+        {
+            "corpus_chunk_id": "dubbo-041529b96d7b6aebaad61eda",
+            "ragent_chunk_id": "2077112178120335360",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-001eef8da2b365a7210b9a70",
+            "ragent_chunk_id": "2077112178925641728",
+            "raw_id": "github:apache/dubbo-go:issue:2",
+            "url": "https://github.com/apache/dubbo-go/issues/2"
+        },
+        {
+            "corpus_chunk_id": "dubbo-01b3361fbf28ca5e79c59670",
+            "ragent_chunk_id": "2077112179684810752",
+            "raw_id": "github:apache/dubbo-go:pull_request:3325",
+            "url": "https://github.com/apache/dubbo-go/pull/3325"
+        },
+        {
+            "corpus_chunk_id": "dubbo-07277ae092b3e4becc3cfc17",
+            "ragent_chunk_id": "2077112180330733568",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README_CN.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README_CN.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-011bc0d2448cb27938924c11",
+            "ragent_chunk_id": "2077112181102485504",
+            "raw_id": "github:apache/dubbo-go:release:v3.0.0-rc3",
+            "url": "https://github.com/apache/dubbo-go/releases/tag/v3.0.0-rc3"
+        },
+        {
+            "corpus_chunk_id": "dubbo-006092a79c768118410c37de",
+            "ragent_chunk_id": "2077112181815517184",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0130407132a4eac75be0ba9b",
+            "ragent_chunk_id": "2077112182499188736",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:configs/admin_config.yaml",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/configs/admin_config.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-004fdd786cc37ec44650bc6e",
+            "ragent_chunk_id": "2077112183157694464",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/user/filter/grpcproxy.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/user/filter/grpcproxy.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0102969312d34e08d8b204c0",
+            "ragent_chunk_id": "2077112183954612224",
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:956",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/956"
+        },
+        {
+            "corpus_chunk_id": "dubbo-003cdb3d751cea2ebe682e59",
+            "ragent_chunk_id": "2077112184701198336",
+            "raw_id": "github:apache/dubbo-go-pixiu:pull_request:962",
+            "url": "https://github.com/apache/dubbo-go-pixiu/pull/962"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0563644db82d9320ec58403d",
+            "ragent_chunk_id": "2077112185338732544",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/sample/README.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/sample/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00b2de52b90e098433fc726f",
+            "ragent_chunk_id": "2077112185787523072",
+            "raw_id": "github:apache/dubbo-go-pixiu:release:v1.0.0-rc4",
+            "url": "https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.0.0-rc4"
+        },
+        {
+            "corpus_chunk_id": "dubbo-012f320d655eb397e85a1517",
+            "ragent_chunk_id": "2077112186487971840",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:CHANGELOG_CN.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/CHANGELOG_CN.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00df125ef49d271779644896",
+            "ragent_chunk_id": "2077112187020648448",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/golang-sdk/tutorial/deployment/deploy.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/golang-sdk/tutorial/deployment/deploy.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-6085f0c0a8edff58d634ab53",
+            "ragent_chunk_id": "2077112188241190912",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:README.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-002504530125abfada64e92f",
+            "ragent_chunk_id": "2077112188929056768",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-488830ce848c4e158c3ee948",
+            "ragent_chunk_id": "2077112189486899200",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0129877aa05fe30967eb21d2",
+            "ragent_chunk_id": "2077112190090878976",
+            "raw_id": "github:apache/dubbo-admin:issue:1341",
+            "url": "https://github.com/apache/dubbo-admin/issues/1341"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00e1b3e5e972d29e8dbe660e",
+            "ragent_chunk_id": "2077112190774550528",
+            "raw_id": "github:apache/dubbo-admin:pull_request:1488",
+            "url": "https://github.com/apache/dubbo-admin/pull/1488"
+        },
+        {
+            "corpus_chunk_id": "dubbo-517363089b037edaf3431bab",
+            "ragent_chunk_id": "2077112191240118272",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:README.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-04c7c0f63548e657f93e6105",
+            "ragent_chunk_id": "2077112191768600576",
+            "raw_id": "github:apache/dubbo-admin:release:0.7.0-pre",
+            "url": "https://github.com/apache/dubbo-admin/releases/tag/0.7.0-pre"
+        },
+        {
+            "corpus_chunk_id": "dubbo-189a4af797f8f6b659055cdd",
+            "ragent_chunk_id": "2077112192456466432",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0021e18e9751229ccf08e3d7",
+            "ragent_chunk_id": "2077112193198858240",
+            "raw_id": "github:apache/dubbo-go:issue:3354",
+            "url": "https://github.com/apache/dubbo-go/issues/3354"
+        },
+        {
+            "corpus_chunk_id": "dubbo-03494b48e39de1151f454ef0",
+            "ragent_chunk_id": "2077112193769283584",
+            "raw_id": "github:apache/dubbo-go:pull_request:3483",
+            "url": "https://github.com/apache/dubbo-go/pull/3483"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0b7804c7b0244a8e81f08693",
+            "ragent_chunk_id": "2077112194448760832",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-027f77e9342d33522a97f84e",
+            "ragent_chunk_id": "2077112195027574784",
+            "raw_id": "github:apache/dubbo-go:release:v1.5.5",
+            "url": "https://github.com/apache/dubbo-go/releases/tag/v1.5.5"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0653354b2e7e354339c07bde",
+            "ragent_chunk_id": "2077112195665108992",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-07f51968ff153c8e5caf7cd2",
+            "ragent_chunk_id": "2077112196109705216",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:configs/conf.yaml",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/configs/conf.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-005dab7dd762e44512c5cc93",
+            "ragent_chunk_id": "2077112196680130560",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/ai/registry.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/ai/registry.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-013f35aec074c43fdf604a34",
+            "ragent_chunk_id": "2077112197305081856",
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:940",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/940"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00a1cc8ad0ad0967481359c8",
+            "ragent_chunk_id": "2077112197867118592",
+            "raw_id": "github:apache/dubbo-go-pixiu:pull_request:982",
+            "url": "https://github.com/apache/dubbo-go-pixiu/pull/982"
+        },
+        {
+            "corpus_chunk_id": "dubbo-2189d8cef341de40ecc2961e",
+            "ragent_chunk_id": "2077112198508847104",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-068fda0637f98a5746449a41",
+            "ragent_chunk_id": "2077112199150575616",
+            "raw_id": "github:apache/dubbo-go-pixiu:release:v1.1.0",
+            "url": "https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.1.0"
+        },
+        {
+            "corpus_chunk_id": "dubbo-10d92ef0ef75fa028e5b72d7",
+            "ragent_chunk_id": "2077112199712612352",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00e39a83aea700c4ac36e072",
+            "ragent_chunk_id": "2077112200417255424",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/properties.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-f9658c82a09fa9a205dda6ea",
+            "ragent_chunk_id": "2077112201205784576",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:README.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-004dc3064563442e7d6738eb",
+            "ragent_chunk_id": "2077112201960759296",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/kubernetesControlPlane-prometheusRule.yaml",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/kubernetesControlPlane-prometheusRule.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-b26dc5eb8c66f8a5754181aa",
+            "ragent_chunk_id": "2077112202447298560",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0256aac6d4c0a8cad4a0f1ee",
+            "ragent_chunk_id": "2077112203021918208",
+            "raw_id": "github:apache/dubbo-admin:issue:1430",
+            "url": "https://github.com/apache/dubbo-admin/issues/1430"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0143ae42180a1a49794f6a3f",
+            "ragent_chunk_id": "2077112203638480896",
+            "raw_id": "github:apache/dubbo-admin:pull_request:1450",
+            "url": "https://github.com/apache/dubbo-admin/pull/1450"
+        },
+        {
+            "corpus_chunk_id": "dubbo-ffb6031380773fecca213934",
+            "ragent_chunk_id": "2077112204619948032",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:README.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-3826b9a5fc6298c8822ecb49",
+            "ragent_chunk_id": "2077112205274259456",
+            "raw_id": "github:apache/dubbo-admin:release:0.4.0",
+            "url": "https://github.com/apache/dubbo-admin/releases/tag/0.4.0"
+        },
+        {
+            "corpus_chunk_id": "dubbo-690d40cc8dc4d3e8e76f9283",
+            "ragent_chunk_id": "2077112205811130368",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00eb90c17be9b970f7356f4d",
+            "ragent_chunk_id": "2077112206482219008",
+            "raw_id": "github:apache/dubbo-go:issue:3249",
+            "url": "https://github.com/apache/dubbo-go/issues/3249"
+        },
+        {
+            "corpus_chunk_id": "dubbo-04d48251bdf8e2a73de0370f",
+            "ragent_chunk_id": "2077112207144919040",
+            "raw_id": "github:apache/dubbo-go:pull_request:2721",
+            "url": "https://github.com/apache/dubbo-go/pull/2721"
+        },
+        {
+            "corpus_chunk_id": "dubbo-246298f63481b30878ecee73",
+            "ragent_chunk_id": "2077112207782453248",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0cfcf8d6d152433a4d57023d",
+            "ragent_chunk_id": "2077112208239632384",
+            "raw_id": "github:apache/dubbo-go:release:v1.5.0",
+            "url": "https://github.com/apache/dubbo-go/releases/tag/v1.5.0"
+        },
+        {
+            "corpus_chunk_id": "dubbo-085de8454f32b19ce58aeef7",
+            "ragent_chunk_id": "2077112208914915328",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-085d327b388fbceb62246083",
+            "ragent_chunk_id": "2077112209669890048",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docker-compose.yml",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docker-compose.yml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-01057e857c6e7aed43a32fa7",
+            "ragent_chunk_id": "2077112210458419200",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/user/filter/metric.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/user/filter/metric.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-027fb7489dd71215fec26bc8",
+            "ragent_chunk_id": "2077112211175645184",
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:998",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/998"
+        },
+        {
+            "corpus_chunk_id": "dubbo-018951ee1b26ab991acf3f14",
+            "ragent_chunk_id": "2077112211754459136",
+            "raw_id": "github:apache/dubbo-go-pixiu:pull_request:953",
+            "url": "https://github.com/apache/dubbo-go-pixiu/pull/953"
+        },
+        {
+            "corpus_chunk_id": "dubbo-29200971e4c52e1f09ec7505",
+            "ragent_chunk_id": "2077112212572348416",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/developer/README.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/developer/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-06cffcebcf789df7abfc37c0",
+            "ragent_chunk_id": "2077112213071470592",
+            "raw_id": "github:apache/dubbo-go-pixiu:release:v1.0.0-rc3",
+            "url": "https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.0.0-rc3"
+        },
+        {
+            "corpus_chunk_id": "dubbo-135c1dfd2bdfeb0995da1ccb",
+            "ragent_chunk_id": "2077112213545426944",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:CHANGELOG_CN.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/CHANGELOG_CN.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00e4e308486a745bf761e466",
+            "ragent_chunk_id": "2077112214317178880",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/spring/spring-boot.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/spring/spring-boot.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0082cee5ede9bdb944f73c2e",
+            "ragent_chunk_id": "2077112215038599168",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-d23dde64ed19ab4abea93acc",
+            "ragent_chunk_id": "2077112215479001088",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-026be90245dfcfa9fa639ddb",
+            "ragent_chunk_id": "2077112216007483392",
+            "raw_id": "github:apache/dubbo-admin:issue:1178",
+            "url": "https://github.com/apache/dubbo-admin/issues/1178"
+        },
+        {
+            "corpus_chunk_id": "dubbo-01f2bb9637e9330204a49d75",
+            "ragent_chunk_id": "2077112216741486592",
+            "raw_id": "github:apache/dubbo-admin:pull_request:1487",
+            "url": "https://github.com/apache/dubbo-admin/pull/1487"
+        },
+        {
+            "corpus_chunk_id": "dubbo-5eab58c7ca93c24a145b93ad",
+            "ragent_chunk_id": "2077112217211248640",
+            "raw_id": "github:apache/dubbo-admin:release:0.6.0",
+            "url": "https://github.com/apache/dubbo-admin/releases/tag/0.6.0"
+        },
+        {
+            "corpus_chunk_id": "dubbo-bfebc29e234ab61cd4c75e47",
+            "ragent_chunk_id": "2077112217693593600",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0281e87330589e8f4e017d2c",
+            "ragent_chunk_id": "2077112218154967040",
+            "raw_id": "github:apache/dubbo-go:issue:3248",
+            "url": "https://github.com/apache/dubbo-go/issues/3248"
+        },
+        {
+            "corpus_chunk_id": "dubbo-050999dc5a47986ffadc293e",
+            "ragent_chunk_id": "2077112218654089216",
+            "raw_id": "github:apache/dubbo-go:pull_request:3413",
+            "url": "https://github.com/apache/dubbo-go/pull/3413"
+        },
+        {
+            "corpus_chunk_id": "dubbo-29fd281e930bd3504e15cb7c",
+            "ragent_chunk_id": "2077112219291623424",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-10842dd3cb81cd40f207849b",
+            "ragent_chunk_id": "2077112219706859520",
+            "raw_id": "github:apache/dubbo-go:release:v3.0.0-rc3",
+            "url": "https://github.com/apache/dubbo-go/releases/tag/v3.0.0-rc3"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0c2ee0cbf32679d643fa2b22",
+            "ragent_chunk_id": "2077112220256313344",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-1206f0103ba82157843ae61f",
+            "ragent_chunk_id": "2077112220919013376",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:configs/conf.yaml",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/configs/conf.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-010ddb4757f477aa30267eac",
+            "ragent_chunk_id": "2077112221569130496",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/sample/http/http-http.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/sample/http/http-http.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-03636240117efa1895b8d45a",
+            "ragent_chunk_id": "2077112222101807104",
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:952",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/952"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0199cad2a4fda4a342429b4f",
+            "ragent_chunk_id": "2077112222663843840",
+            "raw_id": "github:apache/dubbo-go-pixiu:pull_request:953",
+            "url": "https://github.com/apache/dubbo-go-pixiu/pull/953"
+        },
+        {
+            "corpus_chunk_id": "dubbo-321a1f1706cfc2091b930556",
+            "ragent_chunk_id": "2077112223221686272",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-09e41afbcd8ee3bedfa8b39a",
+            "ragent_chunk_id": "2077112223762751488",
+            "raw_id": "github:apache/dubbo-go-pixiu:release:v1.1.0",
+            "url": "https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.1.0"
+        },
+        {
+            "corpus_chunk_id": "dubbo-14a965b8c7467ec97a9286f7",
+            "ragent_chunk_id": "2077112224421257216",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:CHANGELOG_CN.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/CHANGELOG_CN.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-00f2ec298a8e889f4deb5d9e",
+            "ragent_chunk_id": "2077112225230757888",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0152c5388c523dd30e506922",
+            "ragent_chunk_id": "2077112225813766144",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0probeCustomResourceDefinition.yaml",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0probeCustomResourceDefinition.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-04b67ff93ed582844af21246",
+            "ragent_chunk_id": "2077112226589712384",
+            "raw_id": "github:apache/dubbo-admin:issue:1181",
+            "url": "https://github.com/apache/dubbo-admin/issues/1181"
+        },
+        {
+            "corpus_chunk_id": "dubbo-01f9843070a5685b7276aa13",
+            "ragent_chunk_id": "2077112227101417472",
+            "raw_id": "github:apache/dubbo-admin:pull_request:1469",
+            "url": "https://github.com/apache/dubbo-admin/pull/1469"
+        },
+        {
+            "corpus_chunk_id": "dubbo-6f7345310025e3763bf84fde",
+            "ragent_chunk_id": "2077112227701202944",
+            "raw_id": "github:apache/dubbo-admin:release:0.7.0-pre",
+            "url": "https://github.com/apache/dubbo-admin/releases/tag/0.7.0-pre"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0330470a6cea100ac5016736",
+            "ragent_chunk_id": "2077112228372291584",
+            "raw_id": "github:apache/dubbo-go:issue:2218",
+            "url": "https://github.com/apache/dubbo-go/issues/2218"
+        },
+        {
+            "corpus_chunk_id": "dubbo-054a876333cee1c3889e627c",
+            "ragent_chunk_id": "2077112229072740352",
+            "raw_id": "github:apache/dubbo-go:pull_request:3446",
+            "url": "https://github.com/apache/dubbo-go/pull/3446"
+        },
+        {
+            "corpus_chunk_id": "dubbo-2bf9b0fdce450497a52acb31",
+            "ragent_chunk_id": "2077112229768994816",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-14b17493d1252283eb634860",
+            "ragent_chunk_id": "2077112230389751808",
+            "raw_id": "github:apache/dubbo-go:release:v1.5.7-rc1",
+            "url": "https://github.com/apache/dubbo-go/releases/tag/v1.5.7-rc1"
+        },
+        {
+            "corpus_chunk_id": "dubbo-0c8371b928631b0d4515309d",
+            "ragent_chunk_id": "2077112231195058176",
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:CHANGELOG.md",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/CHANGELOG.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-1e4ebf798ea0152d80b537d2",
+            "ragent_chunk_id": "2077112231966810112",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:configs/admin_docker_config.yaml",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/configs/admin_docker_config.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-011aad0d42bc769c89cb4477",
+            "ragent_chunk_id": "2077112232705007616",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/ai/mcp/mcp_CN.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/ai/mcp/mcp_CN.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-047b4aacc605607868864539",
+            "ragent_chunk_id": "2077112233539674112",
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:821",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/821"
+        },
+        {
+            "corpus_chunk_id": "dubbo-02359b295c02a064a2bf4ad1",
+            "ragent_chunk_id": "2077112234097516544",
+            "raw_id": "github:apache/dubbo-go-pixiu:pull_request:979",
+            "url": "https://github.com/apache/dubbo-go-pixiu/pull/979"
+        },
+        {
+            "corpus_chunk_id": "dubbo-33ccb0e337810d7ca8f3be5a",
+            "ragent_chunk_id": "2077112234579861504",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-129ec5f9cf2d18eb845d56e1",
+            "ragent_chunk_id": "2077112235242561536",
+            "raw_id": "github:apache/dubbo-go-pixiu:release:v1.0.0-rc3",
+            "url": "https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.0.0-rc3"
+        },
+        {
+            "corpus_chunk_id": "dubbo-16a8e3bcbc5940f913b4dceb",
+            "ragent_chunk_id": "2077112235913650176",
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:CHANGELOG_CN.md",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/CHANGELOG_CN.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-013fb4799d164483c4fec6e1",
+            "ragent_chunk_id": "2077112236567961600",
+            "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/golang-sdk/versions.md",
+            "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/golang-sdk/versions.md"
+        },
+        {
+            "corpus_chunk_id": "dubbo-019a6797a54960ae1f936116",
+            "ragent_chunk_id": "2077112237218078720",
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/nodeExporter-prometheusRule.yaml",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/nodeExporter-prometheusRule.yaml"
+        },
+        {
+            "corpus_chunk_id": "dubbo-065dba837b4109abac4b3c91",
+            "ragent_chunk_id": "2077112237872390144",
+            "raw_id": "github:apache/dubbo-admin:issue:1329",
+            "url": "https://github.com/apache/dubbo-admin/issues/1329"
+        }
+    ],
+    "metadata_fields": [
+        "chunk_id",
+        "raw_id",
+        "source_type",
+        "repository",
+        "number",
+        "version",
+        "title",
+        "url",
+        "collected_at",
+        "state",
+        "release_tag",
+        "config_keys",
+        "class_names",
+        "exception_names",
+        "closing_issue_numbers",
+        "referenced_numbers",
+        "related_release_tags",
+        "upstream_commit_or_version"
+    ],
+    "requested_limit": 100,
+    "schema_version": 2,
+    "selected_chunks": 100,
+    "selection": "deterministic round-robin by repository and source_type, then chunk_id",
+    "status": "success",
+    "total_available_chunks": 4668,
+    "truncation_reason": "bounded phase-3 API import smoke; full corpus remains frozen for experiment indexing"
+}

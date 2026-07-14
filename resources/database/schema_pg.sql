@@ -210,6 +210,7 @@ CREATE TABLE t_knowledge_chunk (
     content_hash VARCHAR(64),
     char_count   INTEGER,
     token_count  INTEGER,
+    metadata_json TEXT,
     enabled      SMALLINT    NOT NULL DEFAULT 1,
     created_by   VARCHAR(20) NOT NULL,
     updated_by   VARCHAR(20),
@@ -574,6 +575,7 @@ COMMENT ON COLUMN t_knowledge_chunk.content IS '分块内容';
 COMMENT ON COLUMN t_knowledge_chunk.content_hash IS '内容哈希';
 COMMENT ON COLUMN t_knowledge_chunk.char_count IS '字符数';
 COMMENT ON COLUMN t_knowledge_chunk.token_count IS 'Token数';
+COMMENT ON COLUMN t_knowledge_chunk.metadata_json IS '来源元数据JSON';
 COMMENT ON COLUMN t_knowledge_chunk.enabled IS '是否启用';
 COMMENT ON COLUMN t_knowledge_chunk.created_by IS '创建人';
 COMMENT ON COLUMN t_knowledge_chunk.updated_by IS '修改人';

@@ -34,7 +34,7 @@ class ChunkCitationTest {
                 "raw_id", "issue:apache/dubbo-admin:42",
                 "source_type", "issue",
                 "repository", "apache/dubbo-admin",
-                "number", 42,
+                "number", 42.0,
                 "version", List.of("0.6.0", "0.6.1"),
                 "url", "https://github.com/apache/dubbo-admin/issues/42"));
 

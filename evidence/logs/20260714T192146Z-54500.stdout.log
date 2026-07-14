@@ -1,0 +1,91 @@
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void deleteByDocId(String docId) {
+        if (docId == null) {
+            return;
+        }
+        chunkMapper.delete(new LambdaQueryWrapper<KnowledgeChunkDO>().eq(KnowledgeChunkDO::getDocId, docId));
+    }
+
+    // ==================== 私有方法 ====================
+
+    /**
+     * 启用 chunk 前必须保证所属文档为启用状态
+     */
+    private void validateDocumentEnabledForChunkEnable(KnowledgeDocumentDO documentDO, boolean enableChunk) {
+        if (!enableChunk) {
+            return;
+        }
+        if (!Integer.valueOf(1).equals(documentDO.getEnabled())) {
+            throw new ClientException("文档未启用，无法启用Chunk，请先启用文档");
+        }
+    }
+
+    /**
+     * 将单个 chunk 同步到向量库
+     */
+    private void syncChunkToVector(String collectionName, String docId, KnowledgeChunkDO chunkDO, String embeddingModel) {
+        List<Float> embedding = embedContent(chunkDO.getContent(), embeddingModel);
+        float[] vector = toArray(embedding);
+
+        VectorChunk chunk = VectorChunk.builder()
+                .index(chunkDO.getChunkIndex())
+                .content(chunkDO.getContent())
+                .chunkId(String.valueOf(chunkDO.getId()))
+                .embedding(vector)
+                .build();
+        vectorStoreService.indexDocumentChunks(collectionName, docId, List.of(chunk));
+
+        log.debug("同步 Chunk 到向量库成功, collectionName={}, docId={}, chunkId={}", collectionName, docId, chunkDO.getId());
+    }
+
+    /**
+     * 从向量库删除单个 chunk
+     */
+    private void deleteChunkFromVector(String collectionName, String chunkId) {
+        vectorStoreService.deleteChunkById(collectionName, chunkId);
+        log.debug("从向量库删除 Chunk, collectionName={}, chunkId={}", collectionName, chunkId);
+    }
+
+    /**
+     * List<Float> 转 float[]
+     */
+    private static float[] toArray(List<Float> list) {
+        float[] arr = new float[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            arr[i] = list.get(i);
+        }
+        return arr;
+    }
+
+    private void attachEmbeddings(List<VectorChunk> chunks, String embeddingModel) {
+        if (CollUtil.isEmpty(chunks)) {
+            return;
+        }
+        List<String> texts = chunks.stream().map(VectorChunk::getContent).toList();
+        List<List<Float>> vectors = embedBatch(texts, embeddingModel);
+        if (vectors == null || vectors.size() != chunks.size()) {
+            throw new ServiceException("向量结果数量不匹配");
+        }
+        for (int i = 0; i < chunks.size(); i++) {
+            chunks.get(i).setEmbedding(toArray(vectors.get(i)));
+        }
+    }
+
+    private List<Float> embedContent(String content, String embeddingModel) {
+        return StrUtil.isBlank(embeddingModel)
+                ? embeddingService.embed(content)
+                : embeddingService.embed(content, embeddingModel);
+    }
+
+    private List<List<Float>> embedBatch(List<String> texts, String embeddingModel) {
+        return StrUtil.isBlank(embeddingModel)
+                ? embeddingService.embedBatch(texts)
+                : embeddingService.embedBatch(texts, embeddingModel);
+    }
+
+    private Integer resolveTokenCount(String content) {
+        if (!StringUtils.hasText(content)) {

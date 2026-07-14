@@ -17,6 +17,13 @@ import uuid
 from typing import Any
 
 
+METADATA_FIELDS = (
+    "chunk_id", "raw_id", "source_type", "repository", "number", "version", "title", "url",
+    "collected_at", "state", "release_tag", "config_keys", "class_names", "exception_names",
+    "closing_issue_numbers", "referenced_numbers", "related_release_tags", "upstream_commit_or_version",
+)
+
+
 def read_jsonl(path: pathlib.Path) -> list[dict[str, Any]]:
     with path.open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
@@ -99,9 +106,9 @@ def main() -> int:
     records = read_jsonl(input_path)
     selected = stratified(records, min(args.limit, len(records)))
     dataset_sha = sha256(input_path)
-    collection = f"dubbo_corpus_{dataset_sha[:12]}"
+    collection = f"dubbo_corpus_{dataset_sha[:12]}_meta_v1"
     manifest: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "input": str(input_path),
         "input_sha256": dataset_sha,
         "total_available_chunks": len(records),
@@ -111,6 +118,7 @@ def main() -> int:
         "is_full_import": len(selected) == len(records),
         "truncation_reason": None if len(selected) == len(records) else "bounded phase-3 API import smoke; full corpus remains frozen for experiment indexing",
         "collection": collection,
+        "metadata_fields": list(METADATA_FIELDS),
         "status": "running",
         "mappings": [],
     }
@@ -139,8 +147,9 @@ def main() -> int:
         document_id = str(document["data"]["id"])
         mappings = []
         for index, chunk in enumerate(selected):
+            metadata = {field: chunk.get(field) for field in METADATA_FIELDS}
             response = request_json(f"{args.base_url}/knowledge-base/docs/{document_id}/chunks", "POST", {
-                "content": chunk["content"], "index": index,
+                "content": chunk["content"], "index": index, "metadata": metadata,
             }, token)
             mappings.append({
                 "corpus_chunk_id": chunk["chunk_id"],

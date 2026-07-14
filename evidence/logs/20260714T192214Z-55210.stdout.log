@@ -1,0 +1,3 @@
+160:        syncChunkToVector(collectionName, docId, chunkDO, embeddingModel);
+391:            syncChunkToVector(collectionName, docId, chunkDO, embeddingModel);
+549:    private void syncChunkToVector(String collectionName, String docId, KnowledgeChunkDO chunkDO, String embeddingModel) {

@@ -1,0 +1,51 @@
+    )
+    public void enableChunk(String docId, String chunkId, boolean enabled) {
+        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+        Assert.notNull(documentDO, () -> new ClientException("文档不存在"));
+        if (DocumentStatus.RUNNING.getCode().equals(documentDO.getStatus())) {
+            throw new ClientException("文档正在分块处理中，暂不支持修改 Chunk 状态");
+        }
+        validateDocumentEnabledForChunkEnable(documentDO, enabled);
+
+        KnowledgeChunkDO chunkDO = chunkMapper.selectById(chunkId);
+        Assert.notNull(chunkDO, () -> new ClientException("Chunk 不存在"));
+        Assert.isTrue(chunkDO.getDocId().equals(docId), () -> new ClientException("Chunk 不属于该文档"));
+        KnowledgeChunkDO before = BeanUtil.copyProperties(chunkDO, KnowledgeChunkDO.class);
+
+        // 如果状态没变，直接返回
+        int enabledValue = enabled ? 1 : 0;
+        if (chunkDO.getEnabled().equals(enabledValue)) {
+            bizChangeLogContext.skip();
+            return;
+        }
+
+        chunkDO.setEnabled(enabledValue);
+        chunkDO.setUpdatedBy(UserContext.getUsername());
+        chunkMapper.updateById(chunkDO);
+
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(documentDO.getKbId());
+        String collectionName = kbDO.getCollectionName();
+        log.info("{}Chunk 成功, kbId={}, docId={}, chunkId={}", enabled ? "启用" : "禁用", documentDO.getKbId(), docId, chunkId);
+
+        if (enabled) {
+            String embeddingModel = kbDO.getEmbeddingModel();
+            syncChunkToVector(collectionName, docId, chunkDO, embeddingModel);
+        } else {
+            deleteChunkFromVector(collectionName, chunkId);
+        }
+        bizChangeLogContext.put(chunkId, before, chunkMapper.selectById(chunkId));
+    }
+
+    @Override
+    @LogRecord(
+            success = "批量{{#enabled ? '启用' : '禁用'}} Chunk：{{#docId}}",
+            fail = "批量修改 Chunk 启用状态失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_CHUNK,
+            subType = "{{#enabled ? 'ENABLE' : 'DISABLE'}}",
+            bizNo = "{{#docId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )
+    public void batchToggleEnabled(String docId, KnowledgeChunkBatchRequest requestParam, boolean enabled) {
+        if (requestParam == null || CollUtil.isEmpty(requestParam.getChunkIds())) {
+            throw new ClientException("请指定需要操作的 Chunk，全量启用/禁用请使用文档启用接口");
