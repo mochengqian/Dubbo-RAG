@@ -1,0 +1,13 @@
+resources/docker/milvus-stack-2.6.6.compose.yaml
+resources/docker/rocketmq-stack-5.2.0.compose.yaml
+resources/docker/rocketmq-stack-amd-5.2.0.compose.yaml
+resources/docker/lightweight/milvus-stack-2.5.8.compose.yaml
+resources/docker/lightweight/milvus-stack-2.6.6.compose.yaml
+resources/database/schema_pg.sql
+resources/database/upgrade_v1.0_to_v1.1.sql
+resources/database/upgrade_v1.2_to_v1.3.sql
+resources/database/upgrade_v1.1_to_v1.2.sql
+resources/database/init_data_pg.sql
+resources/database/upgrade_v1.3_to_v1.4.sql
+resources/database/backups/schema_table.sql
+resources/database/backups/init_data.sql

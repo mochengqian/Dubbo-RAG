@@ -1,0 +1,1 @@
+{"chat": "qwen3-local-4b", "embedding": "qwen3-embedding-local-4b", "rerank": "rerank-noop", "dimension": 1536}

@@ -1,0 +1,10 @@
+ Container dubbo-rag-local-minio-1 Recreate 
+ Container dubbo-rag-local-redis-1 Recreate 
+ Container dubbo-rag-local-postgres-1 Recreate 
+ Container dubbo-rag-local-minio-1 Recreated 
+ Container dubbo-rag-local-postgres-1 Recreated 
+ Container dubbo-rag-local-redis-1 Recreated 
+ Container dubbo-rag-local-minio-1 Starting 
+ Container dubbo-rag-local-redis-1 Starting 
+ Container dubbo-rag-local-postgres-1 Starting 
+

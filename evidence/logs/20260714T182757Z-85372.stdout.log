@@ -1,0 +1,175 @@
+diff --git a/.gitignore b/.gitignore
+index 533f1b5..59a2f67 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -42,6 +42,8 @@ node_modules/
+ dist/
+ .vite/
+ .env.local
++infra/.env
++infra/.env.local
+ 
+ ### Tmp Out ###
+ .output/
+diff --git a/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java b/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java
+index ae8414e..39153eb 100644
+--- a/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java
++++ b/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java
+@@ -28,6 +28,7 @@ import lombok.extern.slf4j.Slf4j;
+ import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
+ import org.apache.rocketmq.spring.core.RocketMQListener;
+ import org.springframework.beans.factory.ObjectProvider;
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+ import org.springframework.stereotype.Component;
+ 
+ /**
+@@ -39,6 +40,7 @@ import org.springframework.stereotype.Component;
+ @Slf4j
+ @Component
+ @RequiredArgsConstructor
++@ConditionalOnProperty(name = "rag.async.enabled", havingValue = "true", matchIfMissing = true)
+ @RocketMQMessageListener(
+         topic = "knowledge-base-cleanup_topic${unique-name:}",
+         consumerGroup = "knowledge-base-cleanup_cg${unique-name:}"
+diff --git a/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java b/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java
+index 75af1e5..6fede1f 100644
+--- a/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java
++++ b/bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java
+@@ -26,6 +26,7 @@ import lombok.RequiredArgsConstructor;
+ import lombok.extern.slf4j.Slf4j;
+ import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
+ import org.apache.rocketmq.spring.core.RocketMQListener;
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+ import org.springframework.stereotype.Component;
+ 
+ /**
+@@ -35,6 +36,7 @@ import org.springframework.stereotype.Component;
+ @Slf4j
+ @Component
+ @RequiredArgsConstructor
++@ConditionalOnProperty(name = "rag.async.enabled", havingValue = "true", matchIfMissing = true)
+ @RocketMQMessageListener(
+         topic = "knowledge-document-chunk_topic${unique-name:}",
+         consumerGroup = "knowledge-document-chunk_cg${unique-name:}"
+diff --git a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java
+index 313e176..e668d27 100644
+--- a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java
++++ b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java
+@@ -24,6 +24,7 @@ import lombok.RequiredArgsConstructor;
+ import lombok.extern.slf4j.Slf4j;
+ import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
+ import org.apache.rocketmq.spring.core.RocketMQListener;
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+ import org.springframework.stereotype.Component;
+ 
+ /**
+@@ -32,6 +33,7 @@ import org.springframework.stereotype.Component;
+ @Slf4j
+ @Component
+ @RequiredArgsConstructor
++@ConditionalOnProperty(name = "rag.async.enabled", havingValue = "true", matchIfMissing = true)
+ @RocketMQMessageListener(
+         topic = "message-feedback_topic${unique-name:}",
+         consumerGroup = "message-feedback_cg${unique-name:}"
+diff --git a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java
+index 06abffc..ff3a3ec 100644
+--- a/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java
++++ b/bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java
+@@ -44,6 +44,10 @@ import static com.nageoffer.ai.ragent.rag.constant.RAGConstant.CONVERSATION_TITL
+ @RequiredArgsConstructor
+ public class ConversationTitleGenerator {
+ 
++    private static final int DEFAULT_TITLE_MAX_LENGTH = 30;
++    private static final int DATABASE_TITLE_MAX_LENGTH = 128;
++    private static final String DEFAULT_TITLE = "新对话";
++
+     private final MemoryProperties memoryProperties;
+     private final PromptTemplateLoader promptTemplateLoader;
+     private final LLMService llmService;
+@@ -52,7 +56,7 @@ public class ConversationTitleGenerator {
+     public String generate(String question) {
+         int maxLen = memoryProperties.getTitleMaxLength();
+         if (maxLen <= 0) {
+-            maxLen = 30;
++            maxLen = DEFAULT_TITLE_MAX_LENGTH;
+         }
+         String prompt = promptTemplateLoader.render(
+                 CONVERSATION_TITLE_PROMPT_PATH,
+@@ -69,10 +73,25 @@ public class ConversationTitleGenerator {
+                     .topP(0.3D)
+                     .thinking(false)
+                     .build();
+-            return llmService.chat(request);
++            return normalizeTitle(llmService.chat(request), maxLen);
+         } catch (Exception ex) {
+             log.warn("生成会话标题失败", ex);
+-            return "新对话";
++            return DEFAULT_TITLE;
++        }
++    }
++
++    static String normalizeTitle(String generatedTitle, int configuredMaxLength) {
++        if (generatedTitle == null || generatedTitle.isBlank()) {
++            return DEFAULT_TITLE;
++        }
++        int maxLength = configuredMaxLength > 0 ? configuredMaxLength : DEFAULT_TITLE_MAX_LENGTH;
++        maxLength = Math.min(maxLength, DATABASE_TITLE_MAX_LENGTH);
++
++        String normalized = generatedTitle.strip();
++        int codePointCount = normalized.codePointCount(0, normalized.length());
++        if (codePointCount <= maxLength) {
++            return normalized;
+         }
++        return normalized.substring(0, normalized.offsetByCodePoints(0, maxLength));
+     }
+ }
+diff --git a/framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java b/framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java
+index 622dbde..ee760cc 100644
+--- a/framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java
++++ b/framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java
+@@ -23,6 +23,7 @@ import org.apache.rocketmq.spring.annotation.RocketMQTransactionListener;
+ import org.apache.rocketmq.spring.core.RocketMQLocalTransactionListener;
+ import org.apache.rocketmq.spring.core.RocketMQLocalTransactionState;
+ import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+ import org.springframework.messaging.Message;
+ import org.springframework.transaction.PlatformTransactionManager;
+ import org.springframework.transaction.support.TransactionTemplate;
+@@ -35,6 +36,7 @@ import java.util.function.Consumer;
+  * 通用的 RocketMQ 事务消息监听器
+  */
+ @Slf4j
++@ConditionalOnProperty(name = "rag.async.enabled", havingValue = "true", matchIfMissing = true)
+ @RocketMQTransactionListener
+ public class DelegatingTransactionListener implements RocketMQLocalTransactionListener {
+ 
+diff --git a/pom.xml b/pom.xml
+index db6cd9d..03b2e44 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -14,6 +14,9 @@
+ 
+     <properties>
+         <java.version>17</java.version>
++        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++        <maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
++        <maven.surefire.plugin.version>3.5.4</maven.surefire.plugin.version>
+         <spring-boot.version>3.5.7</spring-boot.version>
+         <milvus-sdk.version>2.6.6</milvus-sdk.version>
+         <tika.version>3.2.3</tika.version>
+@@ -232,6 +235,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-compiler-plugin</artifactId>
++                <version>${maven.compiler.plugin.version}</version>
+                 <configuration>
+                     <source>${java.version}</source>
+                     <target>${java.version}</target>
+@@ -255,6 +259,7 @@
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-surefire-plugin</artifactId>
++                <version>${maven.surefire.plugin.version}</version>
+                 <configuration>
+                     <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                 </configuration>

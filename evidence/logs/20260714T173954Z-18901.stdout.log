@@ -1,0 +1,11 @@
+bootstrap/src/main/resources/application.yaml:269:  token-name: Authorization
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/config/SaTokenConfig.java:20:import cn.dev33.satoken.interceptor.SaInterceptor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/config/SaTokenConfig.java:21:import cn.dev33.satoken.stp.StpUtil;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/UserController.java:20:import cn.dev33.satoken.stp.StpUtil;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/service/impl/AuthServiceImpl.java:20:import cn.dev33.satoken.stp.StpUtil;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/config/SaTokenStpInterfaceImpl.java:20:import cn.dev33.satoken.stp.StpInterface;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/config/SaTokenStpInterfaceImpl.java:31: * Sa-Token 权限认证接口实现类
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/config/SaTokenStpInterfaceImpl.java:32: * 用于实现 Sa-Token 框架的权限和角色验证逻辑
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/config/UserContextInterceptor.java:20:import cn.dev33.satoken.stp.StpUtil;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/controller/BizChangeLogController.java:20:import cn.dev33.satoken.stp.StpUtil;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:20:import cn.dev33.satoken.stp.StpUtil;

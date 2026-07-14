@@ -1,0 +1,17 @@
+ M .gitignore
+ M bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java
+ M bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java
+ M bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java
+ M bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java
+ M docs/audit/runtime-audit.md
+ M evidence/commands/execution.log
+ M framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java
+ M pom.xml
+?? bootstrap/src/main/resources/application-local.yaml
+?? bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/service/
+?? docs/decisions/
+?? findings.md
+?? infra/
+?? progress.md
+?? scripts/dubbo/runtime/
+?? task_plan.md

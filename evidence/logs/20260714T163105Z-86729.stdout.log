@@ -1,0 +1,17 @@
+HOMEBREW_BREW_GIT_REMOTE set: using https://mirrors.ustc.edu.cn/brew.git as the Homebrew/brew Git remote.
+==> Would install 1 formula:
+openjdk@17
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/manifests/17.0.19
+==> Would install 2 dependencies for openjdk@17:
+json-c
+webp
+==> Would upgrade 8 dependencies for openjdk@17:
+giflib
+fontconfig
+glib
+graphite2
+icu4c@78
+harfbuzz
+jpeg-turbo
+libtiff
+==> Fetching downloads for: openjdk@17

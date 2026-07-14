@@ -1,0 +1,4 @@
+35:        <spotless-maven-plugin.version>2.22.1</spotless-maven-plugin.version>
+264:                <groupId>com.diffplug.spotless</groupId>
+265:                <artifactId>spotless-maven-plugin</artifactId>
+266:                <version>${spotless-maven-plugin.version}</version>

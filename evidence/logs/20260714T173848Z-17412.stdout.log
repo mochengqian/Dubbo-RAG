@@ -1,0 +1,6 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGSettingsController.java:64:    @GetMapping("/rag/settings")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/UserController.java:55:    @GetMapping("/user/me")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/UserController.java:69:    @GetMapping("/users")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/UserController.java:78:    @PostMapping("/users")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/AuthController.java:43:    @PostMapping("/auth/login")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/AuthController.java:51:    @PostMapping("/auth/logout")

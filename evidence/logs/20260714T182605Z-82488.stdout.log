@@ -1,0 +1,18 @@
+      trace_id       |        node_name        |        method_name        | status  | duration_ms 
+---------------------+-------------------------+---------------------------+---------+-------------
+ 2077097118966747136 | user-first-packet       |                           | SUCCESS |        9782
+ 2077097118966747136 | conversation-title-gen  | generate                  | SUCCESS |         747
+ 2077097118966747136 | llm-chat-routing        | chat                      | SUCCESS |         744
+ 2077097118966747136 | ollama-chat             | chat                      | SUCCESS |         738
+ 2077097118966747136 | query-rewrite-and-split | rewriteWithSplit          | SUCCESS |          16
+ 2077097118966747136 | intent-resolve          | resolve                   | SUCCESS |        2852
+ 2077097118966747136 | llm-chat-routing        | chat                      | SUCCESS |        2836
+ 2077097118966747136 | ollama-chat             | chat                      | SUCCESS |        2827
+ 2077097118966747136 | guidance-detect         | detectAmbiguity           | SUCCESS |           2
+ 2077097118966747136 | retrieval-engine        | retrieve                  | SUCCESS |         140
+ 2077097118966747136 | multi-channel-retrieval | retrieveKnowledgeChannels | SUCCESS |         134
+ 2077097118966747136 | llm-stream-routing      | streamChat                | SUCCESS |        6001
+ 2077097118966747136 | ollama-stream-chat      |                           | SUCCESS |        7323
+ 2077097118966747136 | llm-first-packet        | awaitFirstPacket          | SUCCESS |        5992
+(14 rows)
+

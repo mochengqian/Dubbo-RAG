@@ -1104,3 +1104,1569 @@ COMMAND=python3 -m json.tool evidence/code-capabilities.json
 STDOUT=evidence/logs/20260714T161830Z-71768.stdout.log
 STDERR=evidence/logs/20260714T161830Z-71768.stderr.log
 ---
+START_UTC=2026-07-14T16:18:30Z
+END_UTC=2026-07-14T16:18:31Z
+EXIT_CODE=0
+GIT_SHA=2c9c4734f3d452f754eb8121cff688baa578cbef
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add docs/audit evidence scripts/dubbo/audit scripts/dubbo/evidence
+STDOUT=evidence/logs/20260714T161830Z-71792.stdout.log
+STDERR=evidence/logs/20260714T161830Z-71792.stderr.log
+---
+START_UTC=2026-07-14T16:18:31Z
+END_UTC=2026-07-14T16:18:31Z
+EXIT_CODE=2
+GIT_SHA=2c9c4734f3d452f754eb8121cff688baa578cbef
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff --cached --check
+STDOUT=evidence/logs/20260714T161831Z-71818.stdout.log
+STDERR=evidence/logs/20260714T161831Z-71818.stderr.log
+---
+START_UTC=2026-07-14T16:19:03Z
+END_UTC=2026-07-14T16:19:03Z
+EXIT_CODE=0
+GIT_SHA=2c9c4734f3d452f754eb8121cff688baa578cbef
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add docs/audit evidence/code-capabilities.json
+STDOUT=evidence/logs/20260714T161903Z-72475.stdout.log
+STDERR=evidence/logs/20260714T161903Z-72475.stderr.log
+---
+START_UTC=2026-07-14T16:19:03Z
+END_UTC=2026-07-14T16:19:03Z
+EXIT_CODE=0
+GIT_SHA=2c9c4734f3d452f754eb8121cff688baa578cbef
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff --cached --check -- docs/audit evidence/code-capabilities.json evidence/upstream-baseline.json scripts/dubbo
+STDOUT=evidence/logs/20260714T161903Z-72499.stdout.log
+STDERR=evidence/logs/20260714T161903Z-72499.stderr.log
+---
+START_UTC=2026-07-14T16:19:03Z
+END_UTC=2026-07-14T16:19:03Z
+EXIT_CODE=0
+GIT_SHA=2c9c4734f3d452f754eb8121cff688baa578cbef
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git config user.name
+STDOUT=evidence/logs/20260714T161903Z-72523.stdout.log
+STDERR=evidence/logs/20260714T161903Z-72523.stderr.log
+---
+START_UTC=2026-07-14T16:19:03Z
+END_UTC=2026-07-14T16:19:03Z
+EXIT_CODE=0
+GIT_SHA=2c9c4734f3d452f754eb8121cff688baa578cbef
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git config user.email
+STDOUT=evidence/logs/20260714T161903Z-72547.stdout.log
+STDERR=evidence/logs/20260714T161903Z-72547.stderr.log
+---
+START_UTC=2026-07-14T16:19:11Z
+END_UTC=2026-07-14T16:19:11Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m docs:\ add\ repository\ and\ runtime\ audit
+STDOUT=evidence/logs/20260714T161911Z-72930.stdout.log
+STDERR=evidence/logs/20260714T161911Z-72930.stderr.log
+---
+START_UTC=2026-07-14T16:19:44Z
+END_UTC=2026-07-14T16:23:07Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk PATH=/opt/homebrew/opt/openjdk/bin:/opt/homebrew/bin:/usr/bin:/bin mvn -DskipTests -Dspotless.apply.skip=true package
+STDOUT=evidence/logs/20260714T161944Z-73652.stdout.log
+STDERR=evidence/logs/20260714T161944Z-73652.stderr.log
+---
+START_UTC=2026-07-14T16:23:20Z
+END_UTC=2026-07-14T16:23:20Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n spotless\|skip pom.xml
+STDOUT=evidence/logs/20260714T162320Z-76020.stdout.log
+STDERR=evidence/logs/20260714T162320Z-76020.stderr.log
+---
+START_UTC=2026-07-14T16:23:20Z
+END_UTC=2026-07-14T16:23:20Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git status --short
+STDOUT=evidence/logs/20260714T162320Z-76014.stdout.log
+STDERR=evidence/logs/20260714T162320Z-76014.stderr.log
+---
+START_UTC=2026-07-14T16:23:20Z
+END_UTC=2026-07-14T16:24:58Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=brew services list
+STDOUT=evidence/logs/20260714T162320Z-76015.stdout.log
+STDERR=evidence/logs/20260714T162320Z-76015.stderr.log
+---
+START_UTC=2026-07-14T16:25:15Z
+END_UTC=2026-07-14T16:25:15Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 220\,290p pom.xml
+STDOUT=evidence/logs/20260714T162515Z-79337.stdout.log
+STDERR=evidence/logs/20260714T162515Z-79337.stderr.log
+---
+START_UTC=2026-07-14T16:26:00Z
+END_UTC=2026-07-14T16:26:00Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ls -ld /Applications/Docker.app
+STDOUT=evidence/logs/20260714T162600Z-80047.stdout.log
+STDERR=evidence/logs/20260714T162600Z-80047.stderr.log
+---
+START_UTC=2026-07-14T16:26:00Z
+END_UTC=2026-07-14T16:26:00Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n spring:\|datasource\|redis\|rocketmq\|s3\|vector\|llm\|embedding\|mcp bootstrap/src/main/resources --glob \*.yml --glob \*.yaml
+STDOUT=evidence/logs/20260714T162600Z-80042.stdout.log
+STDERR=evidence/logs/20260714T162600Z-80042.stderr.log
+---
+START_UTC=2026-07-14T16:26:00Z
+END_UTC=2026-07-14T16:26:00Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n @PostConstruct\|InitializingBean\|CommandLineRunner\|ApplicationRunner bootstrap infra-ai framework --glob \*.java
+STDOUT=evidence/logs/20260714T162600Z-80044.stdout.log
+STDERR=evidence/logs/20260714T162600Z-80044.stderr.log
+---
+START_UTC=2026-07-14T16:26:00Z
+END_UTC=2026-07-14T16:26:00Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker info
+STDOUT=evidence/logs/20260714T162600Z-80041.stdout.log
+STDERR=evidence/logs/20260714T162600Z-80041.stderr.log
+---
+START_UTC=2026-07-14T16:26:08Z
+END_UTC=2026-07-14T16:26:08Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=open -a Docker
+STDOUT=evidence/logs/20260714T162608Z-80700.stdout.log
+STDERR=evidence/logs/20260714T162608Z-80700.stderr.log
+---
+START_UTC=2026-07-14T16:26:17Z
+END_UTC=2026-07-14T16:26:17Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker info --format \{\{json\ .ServerVersion\}\}
+STDOUT=evidence/logs/20260714T162617Z-81265.stdout.log
+STDERR=evidence/logs/20260714T162617Z-81265.stderr.log
+---
+START_UTC=2026-07-14T16:23:20Z
+END_UTC=2026-07-14T16:26:39Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=brew list --versions postgresql@16 postgresql@17 redis ollama
+STDOUT=evidence/logs/20260714T162320Z-76017.stdout.log
+STDERR=evidence/logs/20260714T162320Z-76017.stderr.log
+---
+START_UTC=2026-07-14T16:26:57Z
+END_UTC=2026-07-14T16:26:57Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,260p bootstrap/src/main/resources/application.yaml
+STDOUT=evidence/logs/20260714T162657Z-82069.stdout.log
+STDERR=evidence/logs/20260714T162657Z-82069.stderr.log
+---
+START_UTC=2026-07-14T16:26:57Z
+END_UTC=2026-07-14T16:26:57Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg --files -g \*compose\* -g \*.sql -g Dockerfile\*
+STDOUT=evidence/logs/20260714T162657Z-82067.stdout.log
+STDERR=evidence/logs/20260714T162657Z-82067.stderr.log
+---
+START_UTC=2026-07-14T16:26:57Z
+END_UTC=2026-07-14T16:26:57Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n storage.type\|vector.type\|keyword.type\|enabled bootstrap/src/main/java --glob \*.java
+STDOUT=evidence/logs/20260714T162657Z-82066.stdout.log
+STDERR=evidence/logs/20260714T162657Z-82066.stderr.log
+---
+START_UTC=2026-07-14T16:27:13Z
+END_UTC=2026-07-14T16:27:13Z
+START_UTC=2026-07-14T16:27:13Z
+START_UTC=2026-07-14T16:27:13Z
+EXIT_CODE=0
+END_UTC=2026-07-14T16:27:13Z
+END_UTC=2026-07-14T16:27:13Z
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+EXIT_CODE=0
+EXIT_CODE=0
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+COMMAND=sed -n 1\,120p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,120p resources/database/init_data_pg.sql
+COMMAND=sed -n 1\,120p resources/database/schema_pg.sql
+STDOUT=evidence/logs/20260714T162713Z-82511.stdout.log
+STDOUT=evidence/logs/20260714T162713Z-82518.stdout.log
+STDOUT=evidence/logs/20260714T162713Z-82513.stdout.log
+STDERR=evidence/logs/20260714T162713Z-82511.stderr.log
+---
+STDERR=evidence/logs/20260714T162713Z-82518.stderr.log
+STDERR=evidence/logs/20260714T162713Z-82513.stderr.log
+---
+---
+START_UTC=2026-07-14T16:27:13Z
+END_UTC=2026-07-14T16:27:13Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,130p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java
+STDOUT=evidence/logs/20260714T162713Z-82510.stdout.log
+STDERR=evidence/logs/20260714T162713Z-82510.stderr.log
+---
+START_UTC=2026-07-14T16:27:13Z
+END_UTC=2026-07-14T16:27:13Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,140p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageInitializer.java
+STDOUT=evidence/logs/20260714T162713Z-82527.stdout.log
+STDERR=evidence/logs/20260714T162713Z-82527.stderr.log
+---
+START_UTC=2026-07-14T16:27:28Z
+END_UTC=2026-07-14T16:27:28Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n \^\\.env\|infra\|datasets\|experiments\|evidence .gitignore
+STDOUT=evidence/logs/20260714T162728Z-83005.stdout.log
+STDERR=evidence/logs/20260714T162728Z-83005.stderr.log
+---
+START_UTC=2026-07-14T16:27:37Z
+END_UTC=2026-07-14T16:27:37Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=mkdir -p infra docs/decisions
+STDOUT=evidence/logs/20260714T162737Z-83272.stdout.log
+STDERR=evidence/logs/20260714T162737Z-83272.stderr.log
+---
+START_UTC=2026-07-14T16:27:59Z
+END_UTC=2026-07-14T16:27:59Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n VECTOR\\\(\|vector\\\( resources/database/schema_pg.sql
+STDOUT=evidence/logs/20260714T162759Z-83591.stdout.log
+STDERR=evidence/logs/20260714T162759Z-83591.stderr.log
+---
+START_UTC=2026-07-14T16:29:06Z
+END_UTC=2026-07-14T16:29:06Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml config --quiet
+STDOUT=evidence/logs/20260714T162906Z-84710.stdout.log
+STDERR=evidence/logs/20260714T162906Z-84710.stderr.log
+---
+START_UTC=2026-07-14T16:24:03Z
+END_UTC=2026-07-14T16:29:13Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk PATH=/opt/homebrew/opt/openjdk/bin:/opt/homebrew/bin:/usr/bin:/bin mvn -DskipTests -Dspotless.skip=true package
+STDOUT=evidence/logs/20260714T162403Z-77228.stdout.log
+STDERR=evidence/logs/20260714T162403Z-77228.stderr.log
+---
+START_UTC=2026-07-14T16:30:33Z
+END_UTC=2026-07-14T16:30:33Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=tail -n 40 evidence/commands/execution.log
+STDOUT=evidence/logs/20260714T163033Z-85684.stdout.log
+STDERR=evidence/logs/20260714T163033Z-85684.stderr.log
+---
+START_UTC=2026-07-14T16:30:42Z
+END_UTC=2026-07-14T16:30:42Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n -m 40 Lombok\|lombok\|annotation\|cannot\ find\ symbol\|COMPILATION\ ERROR evidence/logs/20260714T162403Z-77228.stdout.log evidence/logs/20260714T162403Z-77228.stderr.log
+STDOUT=evidence/logs/20260714T163042Z-85917.stdout.log
+STDERR=evidence/logs/20260714T163042Z-85917.stderr.log
+---
+START_UTC=2026-07-14T16:30:48Z
+END_UTC=2026-07-14T16:30:48Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n lombok\|java.version pom.xml framework/pom.xml
+STDOUT=evidence/logs/20260714T163048Z-86152.stdout.log
+STDERR=evidence/logs/20260714T163048Z-86152.stderr.log
+---
+START_UTC=2026-07-14T16:30:55Z
+END_UTC=2026-07-14T16:30:55Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,50p pom.xml
+STDOUT=evidence/logs/20260714T163055Z-86379.stdout.log
+STDERR=evidence/logs/20260714T163055Z-86379.stderr.log
+---
+START_UTC=2026-07-14T16:32:47Z
+END_UTC=2026-07-14T16:32:47Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,260p task_plan.md
+STDOUT=evidence/logs/20260714T163247Z-88268.stdout.log
+STDERR=evidence/logs/20260714T163247Z-88268.stderr.log
+---
+START_UTC=2026-07-14T16:33:03Z
+END_UTC=2026-07-14T16:33:03Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,280p findings.md
+STDOUT=evidence/logs/20260714T163303Z-88559.stdout.log
+STDERR=evidence/logs/20260714T163303Z-88559.stderr.log
+---
+START_UTC=2026-07-14T16:33:03Z
+END_UTC=2026-07-14T16:33:03Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,260p progress.md
+STDOUT=evidence/logs/20260714T163303Z-88560.stdout.log
+STDERR=evidence/logs/20260714T163303Z-88560.stderr.log
+---
+START_UTC=2026-07-14T16:31:05Z
+END_UTC=2026-07-14T16:55:56Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=brew install openjdk@17
+STDOUT=evidence/logs/20260714T163105Z-86729.stdout.log
+STDERR=evidence/logs/20260714T163105Z-86729.stderr.log
+---
+START_UTC=2026-07-14T17:24:31Z
+END_UTC=2026-07-14T17:24:32Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml ps --format json
+STDOUT=evidence/logs/20260714T172431Z-96149.stdout.log
+STDERR=evidence/logs/20260714T172431Z-96149.stderr.log
+---
+START_UTC=2026-07-14T17:24:40Z
+END_UTC=2026-07-14T17:24:40Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker ps -a --format \{\{.Names\}\}\ \{\{.State\}\}\ \{\{.Status\}\}
+STDOUT=evidence/logs/20260714T172440Z-96480.stdout.log
+STDERR=evidence/logs/20260714T172440Z-96480.stderr.log
+---
+START_UTC=2026-07-14T16:29:18Z
+END_UTC=2026-07-14T17:24:50Z
+EXIT_CODE=130
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d --wait
+STDOUT=evidence/logs/20260714T162918Z-85278.stdout.log
+STDERR=evidence/logs/20260714T162918Z-85278.stderr.log
+---
+START_UTC=2026-07-14T17:26:22Z
+END_UTC=2026-07-14T17:26:22Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker ps -a --format \{\{.Names\}\}\ \{\{.State\}\}\ \{\{.Status\}\}
+STDOUT=evidence/logs/20260714T172622Z-97817.stdout.log
+STDERR=evidence/logs/20260714T172622Z-97817.stderr.log
+---
+START_UTC=2026-07-14T17:25:09Z
+END_UTC=2026-07-14T17:26:32Z
+EXIT_CODE=130
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d --force-recreate
+STDOUT=evidence/logs/20260714T172509Z-97342.stdout.log
+STDERR=evidence/logs/20260714T172509Z-97342.stderr.log
+---
+START_UTC=2026-07-14T17:26:41Z
+END_UTC=2026-07-14T17:27:06Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker start dubbo-rag-local-postgres-1
+STDOUT=evidence/logs/20260714T172641Z-98275.stdout.log
+STDERR=evidence/logs/20260714T172641Z-98275.stderr.log
+---
+START_UTC=2026-07-14T17:27:14Z
+END_UTC=2026-07-14T17:27:30Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker desktop restart
+STDOUT=evidence/logs/20260714T172714Z-98732.stdout.log
+STDERR=evidence/logs/20260714T172714Z-98732.stderr.log
+---
+START_UTC=2026-07-14T17:27:46Z
+END_UTC=2026-07-14T17:27:47Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c for\ i\ in\ 1\ 2\ 3\ 4\ 5\ 6\ 7\ 8\ 9\ 10\;\ do\ docker\ info\ --format\ \"\{\{.ServerVersion\}\}\"\ \&\&\ exit\ 0\;\ sleep\ 3\;\ done\;\ exit\ 1
+STDOUT=evidence/logs/20260714T172746Z-99463.stdout.log
+STDERR=evidence/logs/20260714T172746Z-99463.stderr.log
+---
+START_UTC=2026-07-14T17:28:33Z
+END_UTC=2026-07-14T17:28:33Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker ps -a --format \{\{.Names\}\}\ \{\{.State\}\}\ \{\{.Status\}\}
+STDOUT=evidence/logs/20260714T172833Z-242.stdout.log
+STDERR=evidence/logs/20260714T172833Z-242.stderr.log
+---
+START_UTC=2026-07-14T17:28:44Z
+END_UTC=2026-07-14T17:28:44Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+START_UTC=2026-07-14T17:28:44Z
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+END_UTC=2026-07-14T17:28:44Z
+COMMAND=lsof -nP -iTCP:5432 -sTCP:LISTEN
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=lsof -nP -iTCP:6379 -sTCP:LISTEN
+STDOUT=evidence/logs/20260714T172844Z-870.stdout.log
+STDOUT=evidence/logs/20260714T172844Z-871.stdout.log
+STDERR=evidence/logs/20260714T172844Z-870.stderr.log
+---
+STDERR=evidence/logs/20260714T172844Z-871.stderr.log
+---
+START_UTC=2026-07-14T17:27:54Z
+END_UTC=2026-07-14T17:28:53Z
+EXIT_CODE=130
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d
+STDOUT=evidence/logs/20260714T172754Z-99876.stdout.log
+STDERR=evidence/logs/20260714T172754Z-99876.stderr.log
+---
+START_UTC=2026-07-14T17:29:03Z
+END_UTC=2026-07-14T17:29:03Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker start dubbo-rag-local-redis-1
+STDOUT=evidence/logs/20260714T172903Z-1891.stdout.log
+STDERR=evidence/logs/20260714T172903Z-1891.stderr.log
+---
+START_UTC=2026-07-14T17:29:13Z
+END_UTC=2026-07-14T17:31:05Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker start dubbo-rag-local-postgres-1
+STDOUT=evidence/logs/20260714T172913Z-2321.stdout.log
+STDERR=evidence/logs/20260714T172913Z-2321.stderr.log
+---
+START_UTC=2026-07-14T17:22:11Z
+END_UTC=2026-07-14T17:32:22Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=brew install openjdk@17
+STDOUT=evidence/logs/20260714T172211Z-95513.stdout.log
+STDERR=evidence/logs/20260714T172211Z-95513.stderr.log
+---
+START_UTC=2026-07-14T17:31:12Z
+END_UTC=2026-07-14T17:32:27Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+START_UTC=2026-07-14T17:29:50Z
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+END_UTC=2026-07-14T17:32:27Z
+COMMAND=docker inspect --format \{\{json\ .State\}\} dubbo-rag-local-postgres-1
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker inspect --format \{\{json\ .State\}\} dubbo-rag-local-postgres-1
+STDOUT=evidence/logs/20260714T173112Z-3138.stdout.log
+STDERR=evidence/logs/20260714T173112Z-3138.stderr.log
+---
+STDOUT=evidence/logs/20260714T172950Z-2564.stdout.log
+STDERR=evidence/logs/20260714T172950Z-2564.stderr.log
+---
+START_UTC=2026-07-14T17:32:16Z
+END_UTC=2026-07-14T17:32:34Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker desktop restart
+STDOUT=evidence/logs/20260714T173216Z-3893.stdout.log
+STDERR=evidence/logs/20260714T173216Z-3893.stderr.log
+---
+START_UTC=2026-07-14T17:32:55Z
+END_UTC=2026-07-14T17:32:55Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c for\ i\ in\ 1\ 2\ 3\ 4\ 5\ 6\ 7\ 8\ 9\ 10\;\ do\ docker\ info\ --format\ \"\{\{.ServerVersion\}\}\"\ \&\&\ exit\ 0\;\ sleep\ 3\;\ done\;\ exit\ 1
+STDOUT=evidence/logs/20260714T173255Z-5216.stdout.log
+STDERR=evidence/logs/20260714T173255Z-5216.stderr.log
+---
+START_UTC=2026-07-14T17:33:01Z
+END_UTC=2026-07-14T17:33:01Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml build postgres
+STDOUT=evidence/logs/20260714T173301Z-5721.stdout.log
+STDERR=evidence/logs/20260714T173301Z-5721.stderr.log
+---
+START_UTC=2026-07-14T17:33:10Z
+END_UTC=2026-07-14T17:33:11Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d --force-recreate
+STDOUT=evidence/logs/20260714T173310Z-6188.stdout.log
+STDERR=evidence/logs/20260714T173310Z-6188.stderr.log
+---
+START_UTC=2026-07-14T17:33:23Z
+END_UTC=2026-07-14T17:33:23Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c for\ i\ in\ 1\ 2\ 3\ 4\ 5\ 6\ 7\ 8\ 9\ 10\ 11\ 12\;\ do\ states=\$\(docker\ inspect\ --format\ \"\{\{.Name\}\}=\{\{if\ .State.Health\}\}\{\{.State.Health.Status\}\}\{\{else\}\}\{\{.State.Status\}\}\{\{end\}\}\"\ dubbo-rag-local-postgres-1\ dubbo-rag-local-redis-1\ dubbo-rag-local-minio-1\)\;\ echo\ \"\$states\"\;\ echo\ \"\$states\"\ \|\ grep\ -q\ unhealthy\ \&\&\ exit\ 1\;\ count=\$\(echo\ \"\$states\"\ \|\ grep\ -c\ healthy\)\;\ \[\ \"\$count\"\ -eq\ 3\ \]\ \&\&\ exit\ 0\;\ sleep\ 5\;\ done\;\ exit\ 1
+STDOUT=evidence/logs/20260714T173323Z-6746.stdout.log
+STDERR=evidence/logs/20260714T173323Z-6746.stderr.log
+---
+START_UTC=2026-07-14T17:33:35Z
+END_UTC=2026-07-14T17:33:35Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -fsS http://127.0.0.1:9000/minio/health/live
+STDOUT=evidence/logs/20260714T173335Z-7243.stdout.log
+STDERR=evidence/logs/20260714T173335Z-7243.stderr.log
+---
+START_UTC=2026-07-14T17:33:35Z
+END_UTC=2026-07-14T17:33:35Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-redis-1 sh -c redis-cli\ --no-auth-warning\ -a\ \"\$RAG_REDIS_PASSWORD\"\ ping
+STDOUT=evidence/logs/20260714T173335Z-7248.stdout.log
+STDERR=evidence/logs/20260714T173335Z-7248.stderr.log
+---
+START_UTC=2026-07-14T17:33:35Z
+END_UTC=2026-07-14T17:33:35Z
+EXIT_CODE=0
+START_UTC=2026-07-14T17:33:35Z
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+END_UTC=2026-07-14T17:33:35Z
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+EXIT_CODE=0
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -Atc SELECT\ extversion\ FROM\ pg_extension\ WHERE\ extname=\'vector\'\;
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -Atc SELECT\ count\(\*\)\ FROM\ pg_tables\ WHERE\ schemaname=\'public\'\;
+STDOUT=evidence/logs/20260714T173335Z-7244.stdout.log
+STDOUT=evidence/logs/20260714T173335Z-7245.stdout.log
+STDERR=evidence/logs/20260714T173335Z-7244.stderr.log
+---
+STDERR=evidence/logs/20260714T173335Z-7245.stderr.log
+---
+START_UTC=2026-07-14T17:33:44Z
+END_UTC=2026-07-14T17:33:45Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin java -version
+STDOUT=evidence/logs/20260714T173344Z-8147.stdout.log
+STDERR=evidence/logs/20260714T173344Z-8147.stderr.log
+---
+START_UTC=2026-07-14T17:33:55Z
+END_UTC=2026-07-14T17:36:10Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin mvn -DskipTests package
+STDOUT=evidence/logs/20260714T173355Z-8496.stdout.log
+STDERR=evidence/logs/20260714T173355Z-8496.stderr.log
+---
+START_UTC=2026-07-14T17:36:16Z
+END_UTC=2026-07-14T17:36:16Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git status --short
+STDOUT=evidence/logs/20260714T173616Z-12430.stdout.log
+STDERR=evidence/logs/20260714T173616Z-12430.stderr.log
+---
+START_UTC=2026-07-14T17:36:27Z
+END_UTC=2026-07-14T17:36:45Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c set\ -a\;\ .\ infra/.env.local\;\ exec\ env\ JAVA_HOME=/opt/homebrew/opt/openjdk@17\ PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin\ java\ -jar\ bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar\ --spring.profiles.active=local
+STDOUT=evidence/logs/20260714T173627Z-12759.stdout.log
+STDERR=evidence/logs/20260714T173627Z-12759.stderr.log
+---
+START_UTC=2026-07-14T17:37:01Z
+END_UTC=2026-07-14T17:37:01Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n @RocketMQMessageListener\|@RocketMQTransactionListener bootstrap framework --glob \*.java
+STDOUT=evidence/logs/20260714T173701Z-13793.stdout.log
+STDERR=evidence/logs/20260714T173701Z-13793.stderr.log
+---
+START_UTC=2026-07-14T17:37:12Z
+END_UTC=2026-07-14T17:37:12Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+START_UTC=2026-07-14T17:37:12Z
+COMMAND=sed -n 18\,65p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java
+START_UTC=2026-07-14T17:37:12Z
+END_UTC=2026-07-14T17:37:12Z
+END_UTC=2026-07-14T17:37:12Z
+EXIT_CODE=0
+START_UTC=2026-07-14T17:37:12Z
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+STDOUT=evidence/logs/20260714T173712Z-14126.stdout.log
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+END_UTC=2026-07-14T17:37:12Z
+EXIT_CODE=0
+COMMAND=sed -n 18\,65p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+STDERR=evidence/logs/20260714T173712Z-14126.stderr.log
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+---
+EXIT_CODE=0
+COMMAND=sed -n 18\,60p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+STDOUT=evidence/logs/20260714T173712Z-14127.stdout.log
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 18\,58p framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java
+STDOUT=evidence/logs/20260714T173712Z-14132.stdout.log
+STDERR=evidence/logs/20260714T173712Z-14127.stderr.log
+---
+STDOUT=evidence/logs/20260714T173712Z-14129.stdout.log
+STDERR=evidence/logs/20260714T173712Z-14132.stderr.log
+---
+STDERR=evidence/logs/20260714T173712Z-14129.stderr.log
+---
+START_UTC=2026-07-14T17:37:49Z
+END_UTC=2026-07-14T17:37:56Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin mvn -DskipTests package
+STDOUT=evidence/logs/20260714T173749Z-14839.stdout.log
+STDERR=evidence/logs/20260714T173749Z-14839.stderr.log
+---
+START_UTC=2026-07-14T17:38:48Z
+END_UTC=2026-07-14T17:38:48Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n @\(Get\|Post\|Request\)Mapping bootstrap/src/main/java/com/nageoffer/ai/ragent/user bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGSettingsController.java --glob \*.java
+STDOUT=evidence/logs/20260714T173848Z-17412.stdout.log
+STDERR=evidence/logs/20260714T173848Z-17412.stderr.log
+---
+START_UTC=2026-07-14T17:39:00Z
+END_UTC=2026-07-14T17:39:00Z
+EXIT_CODE=0
+START_UTC=2026-07-14T17:39:00Z
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+END_UTC=2026-07-14T17:39:00Z
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+EXIT_CODE=1
+COMMAND=sed -n 30\,80p bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller/AuthController.java
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,130p bootstrap/src/main/java/com/nageoffer/ai/ragent/framework/config/WebMvcConfig.java
+STDOUT=evidence/logs/20260714T173900Z-17642.stdout.log
+STDOUT=evidence/logs/20260714T173900Z-17641.stdout.log
+STDERR=evidence/logs/20260714T173900Z-17642.stderr.log
+---
+STDERR=evidence/logs/20260714T173900Z-17641.stderr.log
+---
+START_UTC=2026-07-14T17:39:00Z
+END_UTC=2026-07-14T17:39:00Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n class\ Login\|record\ Login\|username\|password bootstrap/src/main/java/com/nageoffer/ai/ragent/user/controller --glob \*.java
+STDOUT=evidence/logs/20260714T173900Z-17643.stdout.log
+STDERR=evidence/logs/20260714T173900Z-17643.stderr.log
+---
+START_UTC=2026-07-14T17:39:15Z
+END_UTC=2026-07-14T17:39:15Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -sS -H Content-Type:\ application/json -d \{\"username\":\"admin\"\,\"password\":\"admin\"\} http://127.0.0.1:9090/api/ragent/auth/login
+STDOUT=evidence/logs/20260714T173915Z-18130.stdout.log
+STDERR=evidence/logs/20260714T173915Z-18130.stderr.log
+---
+START_UTC=2026-07-14T17:39:29Z
+END_UTC=2026-07-14T17:39:29Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=tail -n 12 evidence/commands/execution.log
+STDOUT=evidence/logs/20260714T173929Z-18469.stdout.log
+STDERR=evidence/logs/20260714T173929Z-18469.stderr.log
+---
+START_UTC=2026-07-14T17:39:54Z
+END_UTC=2026-07-14T17:39:54Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n token-name\|satoken\|Sa-Token bootstrap/src/main/resources bootstrap/src/main/java --glob \*.yaml --glob \*.java
+STDOUT=evidence/logs/20260714T173954Z-18901.stdout.log
+STDERR=evidence/logs/20260714T173954Z-18901.stderr.log
+---
+START_UTC=2026-07-14T17:40:08Z
+END_UTC=2026-07-14T17:40:08Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c token=\$\(curl\ -sS\ -H\ \"Content-Type:\ application/json\"\ -d\ \"\{\\\"username\\\":\\\"admin\\\"\,\\\"password\\\":\\\"admin\\\"\}\"\ http://127.0.0.1:9090/api/ragent/auth/login\ \|\ python3\ -c\ \"import\ json\,sys\;\ print\(json.load\(sys.stdin\)\[\\\"data\\\"\]\[\\\"token\\\"\]\)\"\)\;\ curl\ -sS\ -H\ \"Authorization:\ \$token\"\ http://127.0.0.1:9090/api/ragent/rag/settings
+STDOUT=evidence/logs/20260714T174008Z-19136.stdout.log
+STDERR=evidence/logs/20260714T174008Z-19136.stderr.log
+---
+START_UTC=2026-07-14T17:40:24Z
+END_UTC=2026-07-14T17:40:24Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 440\,500p resources/database/schema_pg.sql
+STDOUT=evidence/logs/20260714T174024Z-19548.stdout.log
+STDERR=evidence/logs/20260714T174024Z-19548.stderr.log
+---
+START_UTC=2026-07-14T17:43:04Z
+END_UTC=2026-07-14T17:43:04Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n dimensions\|dimension infra-ai/src/main/java --glob \*.java
+STDOUT=evidence/logs/20260714T174304Z-21312.stdout.log
+STDERR=evidence/logs/20260714T174304Z-21312.stderr.log
+---
+START_UTC=2026-07-14T17:40:59Z
+END_UTC=2026-07-14T17:43:27Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=brew install ollama
+STDOUT=evidence/logs/20260714T174059Z-19909.stdout.log
+STDERR=evidence/logs/20260714T174059Z-19909.stderr.log
+---
+START_UTC=2026-07-14T17:43:52Z
+END_UTC=2026-07-14T17:43:52Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=brew services start ollama
+STDOUT=evidence/logs/20260714T174352Z-22326.stdout.log
+STDERR=evidence/logs/20260714T174352Z-22326.stderr.log
+---
+START_UTC=2026-07-14T17:44:17Z
+END_UTC=2026-07-14T17:44:17Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -fsS http://127.0.0.1:11434/api/version
+STDOUT=evidence/logs/20260714T174417Z-22868.stdout.log
+STDERR=evidence/logs/20260714T174417Z-22868.stderr.log
+---
+START_UTC=2026-07-14T17:44:17Z
+END_UTC=2026-07-14T17:44:17Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama --version
+STDOUT=evidence/logs/20260714T174417Z-22867.stdout.log
+STDERR=evidence/logs/20260714T174417Z-22867.stderr.log
+---
+START_UTC=2026-07-14T17:45:22Z
+END_UTC=2026-07-14T17:45:22Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n @\(Get\|Post\|Put\|Delete\|Request\)Mapping bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller --glob \*.java
+STDOUT=evidence/logs/20260714T174522Z-25064.stdout.log
+STDERR=evidence/logs/20260714T174522Z-25064.stderr.log
+---
+START_UTC=2026-07-14T17:45:39Z
+START_UTC=2026-07-14T17:45:39Z
+END_UTC=2026-07-14T17:45:39Z
+START_UTC=2026-07-14T17:45:39Z
+EXIT_CODE=0
+END_UTC=2026-07-14T17:45:39Z
+END_UTC=2026-07-14T17:45:39Z
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+EXIT_CODE=0
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+EXIT_CODE=0
+COMMAND=sed -n 45\,95p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+COMMAND=sed -n 1\,130p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeChunkCreateRequest.java
+STDOUT=evidence/logs/20260714T174539Z-25461.stdout.log
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+STDOUT=evidence/logs/20260714T174539Z-25464.stdout.log
+COMMAND=sed -n 45\,105p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeBaseController.java
+STDERR=evidence/logs/20260714T174539Z-25461.stderr.log
+---
+STDERR=evidence/logs/20260714T174539Z-25464.stderr.log
+---
+STDOUT=evidence/logs/20260714T174539Z-25460.stdout.log
+STDERR=evidence/logs/20260714T174539Z-25460.stderr.log
+---
+START_UTC=2026-07-14T17:45:39Z
+END_UTC=2026-07-14T17:45:39Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 130\,250p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java
+STDOUT=evidence/logs/20260714T174539Z-25459.stdout.log
+STDERR=evidence/logs/20260714T174539Z-25459.stderr.log
+---
+START_UTC=2026-07-14T17:45:39Z
+END_UTC=2026-07-14T17:45:39Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,140p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeBaseCreateRequest.java
+STDOUT=evidence/logs/20260714T174539Z-25468.stdout.log
+STDERR=evidence/logs/20260714T174539Z-25468.stderr.log
+---
+START_UTC=2026-07-14T17:46:15Z
+END_UTC=2026-07-14T17:46:15Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=mkdir -p work/runtime-smoke
+STDOUT=evidence/logs/20260714T174615Z-26027.stdout.log
+STDERR=evidence/logs/20260714T174615Z-26027.stderr.log
+---
+START_UTC=2026-07-14T17:46:39Z
+END_UTC=2026-07-14T17:46:39Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 70\,115p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeDocumentController.java
+STDOUT=evidence/logs/20260714T174639Z-26626.stdout.log
+STDERR=evidence/logs/20260714T174639Z-26626.stderr.log
+---
+START_UTC=2026-07-14T17:46:51Z
+END_UTC=2026-07-14T17:46:51Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,180p bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeDocumentUploadRequest.java
+STDOUT=evidence/logs/20260714T174651Z-27013.stdout.log
+STDERR=evidence/logs/20260714T174651Z-27013.stderr.log
+---
+START_UTC=2026-07-14T17:47:58Z
+END_UTC=2026-07-14T17:47:58Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=mkdir -p scripts/dubbo/runtime
+STDOUT=evidence/logs/20260714T174758Z-27801.stdout.log
+STDERR=evidence/logs/20260714T174758Z-27801.stderr.log
+---
+START_UTC=2026-07-14T17:48:50Z
+END_UTC=2026-07-14T17:48:50Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=chmod +x scripts/dubbo/runtime/up.sh scripts/dubbo/runtime/build.sh scripts/dubbo/runtime/start-backend.sh scripts/dubbo/runtime/smoke-api.sh
+STDOUT=evidence/logs/20260714T174850Z-28831.stdout.log
+STDERR=evidence/logs/20260714T174850Z-28831.stderr.log
+---
+START_UTC=2026-07-14T17:48:59Z
+END_UTC=2026-07-14T17:49:00Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/smoke-api.sh
+STDOUT=evidence/logs/20260714T174859Z-29108.stdout.log
+STDERR=evidence/logs/20260714T174859Z-29108.stderr.log
+---
+START_UTC=2026-07-14T17:49:49Z
+END_UTC=2026-07-14T17:49:49Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -l @Test\|@SpringBootTest bootstrap/src/test --glob \*.java
+STDOUT=evidence/logs/20260714T174949Z-29724.stdout.log
+STDERR=evidence/logs/20260714T174949Z-29724.stderr.log
+---
+START_UTC=2026-07-14T17:50:00Z
+END_UTC=2026-07-14T17:50:08Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin mvn -pl bootstrap -am -Dtest=ChunkPackerTest\,DeduplicationPostProcessorTest\,ScheduleRefreshProcessorTest -Dsurefire.failIfNoSpecifiedTests=false test
+STDOUT=evidence/logs/20260714T175000Z-30097.stdout.log
+STDERR=evidence/logs/20260714T175000Z-30097.stderr.log
+---
+START_UTC=2026-07-14T17:50:57Z
+END_UTC=2026-07-14T17:50:57Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,260p docs/audit/runtime-audit.md
+STDOUT=evidence/logs/20260714T175057Z-31367.stdout.log
+STDERR=evidence/logs/20260714T175057Z-31367.stderr.log
+---
+START_UTC=2026-07-14T17:52:13Z
+END_UTC=2026-07-14T17:52:20Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/up.sh
+STDOUT=evidence/logs/20260714T175213Z-32189.stdout.log
+STDERR=evidence/logs/20260714T175213Z-32189.stderr.log
+---
+START_UTC=2026-07-14T17:52:29Z
+END_UTC=2026-07-14T17:53:03Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/build.sh
+STDOUT=evidence/logs/20260714T175229Z-32798.stdout.log
+STDERR=evidence/logs/20260714T175229Z-32798.stderr.log
+---
+START_UTC=2026-07-14T17:53:20Z
+END_UTC=2026-07-14T17:53:20Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg --files
+STDOUT=evidence/logs/20260714T175320Z-34932.stdout.log
+STDERR=evidence/logs/20260714T175320Z-34932.stderr.log
+---
+START_UTC=2026-07-14T17:53:29Z
+END_UTC=2026-07-14T17:53:29Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find bootstrap/target -name \*RagentApplication\* -print
+STDOUT=evidence/logs/20260714T175329Z-35420.stdout.log
+STDERR=evidence/logs/20260714T175329Z-35420.stderr.log
+---
+START_UTC=2026-07-14T17:54:05Z
+END_UTC=2026-07-14T17:54:13Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/build.sh
+STDOUT=evidence/logs/20260714T175405Z-36297.stdout.log
+STDERR=evidence/logs/20260714T175405Z-36297.stderr.log
+---
+START_UTC=2026-07-14T17:38:05Z
+END_UTC=2026-07-14T17:54:23Z
+EXIT_CODE=130
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c set\ -a\;\ .\ infra/.env.local\;\ exec\ env\ JAVA_HOME=/opt/homebrew/opt/openjdk@17\ PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin\ java\ -jar\ bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar\ --spring.profiles.active=local
+STDOUT=evidence/logs/20260714T173805Z-15967.stdout.log
+STDERR=evidence/logs/20260714T173805Z-15967.stderr.log
+---
+START_UTC=2026-07-14T17:55:37Z
+END_UTC=2026-07-14T17:55:38Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c scripts/dubbo/runtime/smoke-api.sh\ \|\ python3\ -c\ \"import\ json\,sys\;\ d=json.load\(sys.stdin\)\[\\\"data\\\"\]\;\ print\(json.dumps\(\{\\\"chat\\\":d\[\\\"ai\\\"\]\[\\\"chat\\\"\]\[\\\"defaultModel\\\"\]\,\\\"embedding\\\":d\[\\\"ai\\\"\]\[\\\"embedding\\\"\]\[\\\"defaultModel\\\"\]\,\\\"rerank\\\":d\[\\\"ai\\\"\]\[\\\"rerank\\\"\]\[\\\"defaultModel\\\"\]\,\\\"dimension\\\":d\[\\\"rag\\\"\]\[\\\"default\\\"\]\[\\\"dimension\\\"\]\}\,ensure_ascii=False\)\)\"
+STDOUT=evidence/logs/20260714T175537Z-40294.stdout.log
+STDERR=evidence/logs/20260714T175537Z-40294.stderr.log
+---
+START_UTC=2026-07-14T17:56:58Z
+END_UTC=2026-07-14T17:56:58Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=mkdir -p infra/init
+STDOUT=evidence/logs/20260714T175658Z-42177.stdout.log
+STDERR=evidence/logs/20260714T175658Z-42177.stderr.log
+---
+START_UTC=2026-07-14T17:54:48Z
+END_UTC=2026-07-14T17:57:32Z
+EXIT_CODE=130
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/start-backend.sh
+STDOUT=evidence/logs/20260714T175448Z-37858.stdout.log
+STDERR=evidence/logs/20260714T175448Z-37858.stderr.log
+---
+START_UTC=2026-07-14T17:57:47Z
+END_UTC=2026-07-14T17:57:48Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml down --volumes
+STDOUT=evidence/logs/20260714T175747Z-43216.stdout.log
+STDERR=evidence/logs/20260714T175747Z-43216.stderr.log
+---
+START_UTC=2026-07-14T17:57:59Z
+END_UTC=2026-07-14T17:58:05Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/up.sh
+STDOUT=evidence/logs/20260714T175759Z-43596.stdout.log
+STDERR=evidence/logs/20260714T175759Z-43596.stderr.log
+---
+START_UTC=2026-07-14T17:57:59Z
+END_UTC=2026-07-14T17:58:07Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/build.sh
+STDOUT=evidence/logs/20260714T175759Z-43595.stdout.log
+STDERR=evidence/logs/20260714T175759Z-43595.stderr.log
+---
+START_UTC=2026-07-14T17:58:28Z
+END_UTC=2026-07-14T17:58:28Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -Atc SELECT\ format_type\(a.atttypid\,a.atttypmod\)\ FROM\ pg_attribute\ a\ JOIN\ pg_class\ c\ ON\ c.oid=a.attrelid\ WHERE\ c.relname=\'t_knowledge_vector\'\ AND\ a.attname=\'embedding\'\;
+STDOUT=evidence/logs/20260714T175828Z-45304.stdout.log
+STDERR=evidence/logs/20260714T175828Z-45304.stderr.log
+---
+START_UTC=2026-07-14T18:02:13Z
+END_UTC=2026-07-14T18:02:13Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 55\,115p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java
+STDOUT=evidence/logs/20260714T180213Z-50710.stdout.log
+STDERR=evidence/logs/20260714T180213Z-50710.stderr.log
+---
+START_UTC=2026-07-14T18:02:27Z
+END_UTC=2026-07-14T18:02:27Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 25\,72p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java
+STDOUT=evidence/logs/20260714T180227Z-51083.stdout.log
+STDERR=evidence/logs/20260714T180227Z-51083.stderr.log
+---
+START_UTC=2026-07-14T17:44:33Z
+END_UTC=2026-07-14T18:05:10Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama pull qwen3:4b
+STDOUT=evidence/logs/20260714T174433Z-23222.stdout.log
+STDERR=evidence/logs/20260714T174433Z-23222.stderr.log
+---
+START_UTC=2026-07-14T18:00:52Z
+END_UTC=2026-07-14T18:06:03Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama pull qwen3-embedding:0.6b
+STDOUT=evidence/logs/20260714T180052Z-48163.stdout.log
+STDERR=evidence/logs/20260714T180052Z-48163.stderr.log
+---
+START_UTC=2026-07-14T18:06:16Z
+END_UTC=2026-07-14T18:06:16Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama list
+STDOUT=evidence/logs/20260714T180616Z-52611.stdout.log
+STDERR=evidence/logs/20260714T180616Z-52611.stderr.log
+---
+START_UTC=2026-07-14T18:06:28Z
+END_UTC=2026-07-14T18:06:29Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c curl\ -fsS\ -H\ \"Content-Type:\ application/json\"\ -d\ \"\{\\\"model\\\":\\\"qwen3-embedding:0.6b\\\"\,\\\"input\\\":\\\"dubbo.application.name\\\"\,\\\"dimensions\\\":1024\}\"\ http://127.0.0.1:11434/v1/embeddings\ \|\ python3\ -c\ \"import\ json\,sys\;\ d=json.load\(sys.stdin\)\;\ print\(len\(d\[\\\"data\\\"\]\[0\]\[\\\"embedding\\\"\]\)\)\"
+STDOUT=evidence/logs/20260714T180628Z-52946.stdout.log
+STDERR=evidence/logs/20260714T180628Z-52946.stderr.log
+---
+START_UTC=2026-07-14T18:06:41Z
+END_UTC=2026-07-14T18:06:44Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c curl\ -fsS\ -H\ \"Content-Type:\ application/json\"\ -d\ \"\{\\\"model\\\":\\\"qwen3:4b\\\"\,\\\"messages\\\":\[\{\\\"role\\\":\\\"user\\\"\,\\\"content\\\":\\\"Reply\ with\ exactly:\ OLLAMA_OK\\\"\}\]\,\\\"stream\\\":false\,\\\"max_tokens\\\":32\,\\\"temperature\\\":0\}\"\ http://127.0.0.1:11434/v1/chat/completions\ \|\ python3\ -c\ \"import\ json\,sys\;\ d=json.load\(sys.stdin\)\;\ print\(d\[\\\"model\\\"\]\)\;\ print\(d\[\\\"choices\\\"\]\[0\]\[\\\"message\\\"\]\[\\\"content\\\"\]\)\"
+STDOUT=evidence/logs/20260714T180641Z-53659.stdout.log
+STDERR=evidence/logs/20260714T180641Z-53659.stderr.log
+---
+START_UTC=2026-07-14T18:07:02Z
+END_UTC=2026-07-14T18:07:05Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c curl\ -fsS\ -H\ \"Content-Type:\ application/json\"\ -d\ \"\{\\\"model\\\":\\\"qwen3:4b\\\"\,\\\"messages\\\":\[\{\\\"role\\\":\\\"user\\\"\,\\\"content\\\":\\\"Reply\ with\ exactly:\ OLLAMA_OK\\\"\}\]\,\\\"stream\\\":false\,\\\"max_tokens\\\":128\,\\\"temperature\\\":0\,\\\"think\\\":false\}\"\ http://127.0.0.1:11434/v1/chat/completions\ \|\ python3\ -c\ \"import\ json\,sys\;\ d=json.load\(sys.stdin\)\;\ print\(d\[\\\"model\\\"\]\)\;\ print\(d\[\\\"choices\\\"\]\[0\]\[\\\"message\\\"\].get\(\\\"content\\\"\)\)\;\ print\(d\[\\\"choices\\\"\]\[0\]\[\\\"message\\\"\].get\(\\\"reasoning_content\\\"\,\\\"\\\"\)\)\"
+STDOUT=evidence/logs/20260714T180702Z-54273.stdout.log
+STDERR=evidence/logs/20260714T180702Z-54273.stderr.log
+---
+START_UTC=2026-07-14T18:07:14Z
+END_UTC=2026-07-14T18:07:20Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -fsS -H Content-Type:\ application/json -d \{\"model\":\"qwen3:4b\"\,\"messages\":\[\{\"role\":\"user\"\,\"content\":\"Reply\ with\ exactly\ OLLAMA_OK\"\}\]\,\"stream\":false\,\"max_tokens\":256\,\"temperature\":0\} http://127.0.0.1:11434/v1/chat/completions
+STDOUT=evidence/logs/20260714T180714Z-54989.stdout.log
+STDERR=evidence/logs/20260714T180714Z-54989.stderr.log
+---
+START_UTC=2026-07-14T18:07:30Z
+END_UTC=2026-07-14T18:07:30Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n max_tokens\|maxTokens\|temperature infra-ai/src/main/java bootstrap/src/main/resources --glob \*.java --glob \*.yaml
+STDOUT=evidence/logs/20260714T180730Z-55548.stdout.log
+STDERR=evidence/logs/20260714T180730Z-55548.stderr.log
+---
+START_UTC=2026-07-14T18:07:42Z
+END_UTC=2026-07-14T18:07:42Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n class\ ChatRequest\|record\ ChatRequest\|maxTokens infra-ai/src/main/java bootstrap/src/main/java --glob \*.java
+STDOUT=evidence/logs/20260714T180742Z-55879.stdout.log
+STDERR=evidence/logs/20260714T180742Z-55879.stderr.log
+---
+START_UTC=2026-07-14T18:07:51Z
+END_UTC=2026-07-14T18:07:51Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n getMaxTokens\|setMaxTokens\|maxTokens . --glob \*.java --glob \!\*\*/target/\*\*
+STDOUT=evidence/logs/20260714T180751Z-56214.stdout.log
+STDERR=evidence/logs/20260714T180751Z-56214.stderr.log
+---
+START_UTC=2026-07-14T18:08:34Z
+END_UTC=2026-07-14T18:08:35Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=chmod +x scripts/dubbo/runtime/smoke-rag.sh
+STDOUT=evidence/logs/20260714T180834Z-56780.stdout.log
+STDERR=evidence/logs/20260714T180834Z-56780.stderr.log
+---
+START_UTC=2026-07-14T18:11:17Z
+END_UTC=2026-07-14T18:11:17Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -Atc SELECT\ count\(\*\)\ FROM\ t_knowledge_vector\;
+STDOUT=evidence/logs/20260714T181117Z-57503.stdout.log
+STDERR=evidence/logs/20260714T181117Z-57503.stderr.log
+---
+START_UTC=2026-07-14T18:08:44Z
+END_UTC=2026-07-14T18:11:54Z
+EXIT_CODE=28
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/smoke-rag.sh
+STDOUT=evidence/logs/20260714T180844Z-57113.stdout.log
+STDERR=evidence/logs/20260714T180844Z-57113.stderr.log
+---
+START_UTC=2026-07-14T18:12:20Z
+END_UTC=2026-07-14T18:12:20Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -Atc SELECT\ tablename\ FROM\ pg_tables\ WHERE\ schemaname=\'public\'\ AND\ tablename\ LIKE\ \'%trace%\'\;
+STDOUT=evidence/logs/20260714T181220Z-58163.stdout.log
+STDERR=evidence/logs/20260714T181220Z-58163.stderr.log
+---
+START_UTC=2026-07-14T18:12:37Z
+END_UTC=2026-07-14T18:12:37Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama ps
+STDOUT=evidence/logs/20260714T181237Z-58577.stdout.log
+STDERR=evidence/logs/20260714T181237Z-58577.stderr.log
+---
+START_UTC=2026-07-14T18:12:37Z
+END_UTC=2026-07-14T18:12:37Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -c \\d\ t_rag_trace_run
+STDOUT=evidence/logs/20260714T181237Z-58578.stdout.log
+STDERR=evidence/logs/20260714T181237Z-58578.stderr.log
+---
+START_UTC=2026-07-14T18:12:37Z
+END_UTC=2026-07-14T18:12:37Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -c \\d\ t_rag_trace_node
+STDOUT=evidence/logs/20260714T181237Z-58576.stdout.log
+STDERR=evidence/logs/20260714T181237Z-58576.stderr.log
+---
+START_UTC=2026-07-14T18:12:49Z
+START_UTC=2026-07-14T18:12:49Z
+END_UTC=2026-07-14T18:12:49Z
+END_UTC=2026-07-14T18:12:49Z
+EXIT_CODE=0
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ trace_id\,node_name\,method_name\,status\,error_message\,duration_ms\ FROM\ t_rag_trace_node\ ORDER\ BY\ create_time\ DESC\ LIMIT\ 30\;
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ trace_id\,status\,error_message\,start_time\,end_time\,duration_ms\,task_id\,conversation_id\ FROM\ t_rag_trace_run\ ORDER\ BY\ create_time\ DESC\ LIMIT\ 3\;
+STDOUT=evidence/logs/20260714T181249Z-59275.stdout.log
+STDOUT=evidence/logs/20260714T181249Z-59276.stdout.log
+STDERR=evidence/logs/20260714T181249Z-59275.stderr.log
+STDERR=evidence/logs/20260714T181249Z-59276.stderr.log
+---
+---
+START_UTC=2026-07-14T18:13:20Z
+END_UTC=2026-07-14T18:13:22Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -fsS -H Content-Type:\ application/json -d \{\"model\":\"qwen3:4b\"\,\"messages\":\[\{\"role\":\"user\"\,\"content\":\"Reply\ with\ exactly\ OLLAMA_OK\ /no_think\"\}\]\,\"stream\":false\,\"max_tokens\":64\,\"temperature\":0\} http://127.0.0.1:11434/v1/chat/completions
+STDOUT=evidence/logs/20260714T181320Z-59978.stdout.log
+STDERR=evidence/logs/20260714T181320Z-59978.stderr.log
+---
+START_UTC=2026-07-14T18:15:42Z
+END_UTC=2026-07-14T18:15:42Z
+EXIT_CODE=2
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n conversation-title-gen\|titleMaxLength\|title-max-length\|generateTitle\|ConversationTitle bootstrap/src/main/java framework/src/main/java domain/src/main/java application/src/main/java
+STDOUT=evidence/logs/20260714T181542Z-68128.stdout.log
+STDERR=evidence/logs/20260714T181542Z-68128.stderr.log
+---
+START_UTC=2026-07-14T18:15:48Z
+END_UTC=2026-07-14T18:15:48Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,220p bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationServiceImpl.java bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MemoryProperties.java
+STDOUT=evidence/logs/20260714T181548Z-68648.stdout.log
+STDERR=evidence/logs/20260714T181548Z-68648.stderr.log
+---
+START_UTC=2026-07-14T18:15:53Z
+END_UTC=2026-07-14T18:15:53Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n ConversationTitleGenerator\|ConversationServiceImpl bootstrap/src/test
+STDOUT=evidence/logs/20260714T181553Z-69002.stdout.log
+STDERR=evidence/logs/20260714T181553Z-69002.stderr.log
+---
+START_UTC=2026-07-14T18:15:59Z
+END_UTC=2026-07-14T18:15:59Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,220p bootstrap/pom.xml
+STDOUT=evidence/logs/20260714T181559Z-69325.stdout.log
+STDERR=evidence/logs/20260714T181559Z-69325.stderr.log
+---
+START_UTC=2026-07-14T18:16:05Z
+END_UTC=2026-07-14T18:16:05Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find bootstrap/src/test -type f -maxdepth 8
+STDOUT=evidence/logs/20260714T181605Z-69684.stdout.log
+STDERR=evidence/logs/20260714T181605Z-69684.stderr.log
+---
+START_UTC=2026-07-14T18:16:58Z
+END_UTC=2026-07-14T18:16:58Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=/opt/homebrew/opt/openjdk@17/bin/java -version
+STDOUT=evidence/logs/20260714T181658Z-70704.stdout.log
+STDERR=evidence/logs/20260714T181658Z-70704.stderr.log
+---
+START_UTC=2026-07-14T18:17:05Z
+END_UTC=2026-07-14T18:17:11Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin mvn -pl bootstrap -am -Dtest=ConversationTitleGeneratorTest -Dsurefire.failIfNoSpecifiedTests=false test
+STDOUT=evidence/logs/20260714T181705Z-70855.stdout.log
+STDERR=evidence/logs/20260714T181705Z-70855.stderr.log
+---
+START_UTC=2026-07-14T18:17:18Z
+END_UTC=2026-07-14T18:17:18Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,260p task_plan.md progress.md findings.md
+STDOUT=evidence/logs/20260714T181718Z-71600.stdout.log
+STDERR=evidence/logs/20260714T181718Z-71600.stderr.log
+---
+START_UTC=2026-07-14T18:18:48Z
+END_UTC=2026-07-14T18:18:48Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,280p scripts/dubbo/runtime/smoke-rag.sh scripts/dubbo/runtime/start-backend.sh bootstrap/src/main/resources/application-local.yaml
+STDOUT=evidence/logs/20260714T181848Z-74378.stdout.log
+STDERR=evidence/logs/20260714T181848Z-74378.stderr.log
+---
+START_UTC=2026-07-14T18:18:55Z
+END_UTC=2026-07-14T18:18:55Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,220p work/runtime-smoke/dubbo-application-name.md
+STDOUT=evidence/logs/20260714T181855Z-74703.stdout.log
+STDERR=evidence/logs/20260714T181855Z-74703.stderr.log
+---
+START_UTC=2026-07-14T18:20:07Z
+END_UTC=2026-07-14T18:20:07Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git status --short
+STDOUT=evidence/logs/20260714T182007Z-75515.stdout.log
+STDERR=evidence/logs/20260714T182007Z-75515.stderr.log
+---
+START_UTC=2026-07-14T18:14:03Z
+END_UTC=2026-07-14T18:23:46Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama pull qwen3:4b-instruct
+STDOUT=evidence/logs/20260714T181403Z-60566.stdout.log
+STDERR=evidence/logs/20260714T181403Z-60566.stderr.log
+---
+START_UTC=2026-07-14T18:23:54Z
+END_UTC=2026-07-14T18:23:54Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=ollama list
+STDOUT=evidence/logs/20260714T182354Z-76925.stdout.log
+STDERR=evidence/logs/20260714T182354Z-76925.stderr.log
+---
+START_UTC=2026-07-14T18:24:03Z
+END_UTC=2026-07-14T18:24:04Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -fsS --max-time 120 http://127.0.0.1:11434/v1/chat/completions -H Content-Type:\ application/json --data \{\"model\":\"qwen3:4b-instruct\"\,\"messages\":\[\{\"role\":\"user\"\,\"content\":\"Reply\ with\ exactly\ OLLAMA_OK\"\}\]\,\"temperature\":0\,\"max_tokens\":64\}
+STDOUT=evidence/logs/20260714T182403Z-77258.stdout.log
+STDERR=evidence/logs/20260714T182403Z-77258.stderr.log
+---
+START_UTC=2026-07-14T18:24:22Z
+END_UTC=2026-07-14T18:24:22Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=kill -TERM 46273
+STDOUT=evidence/logs/20260714T182422Z-77830.stdout.log
+STDERR=evidence/logs/20260714T182422Z-77830.stderr.log
+---
+START_UTC=2026-07-14T17:58:37Z
+END_UTC=2026-07-14T18:24:24Z
+EXIT_CODE=143
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=scripts/dubbo/runtime/start-backend.sh
+STDOUT=evidence/logs/20260714T175837Z-46253.stdout.log
+STDERR=evidence/logs/20260714T175837Z-46253.stderr.log
+---
+START_UTC=2026-07-14T18:24:33Z
+END_UTC=2026-07-14T18:24:40Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash scripts/dubbo/runtime/build.sh
+STDOUT=evidence/logs/20260714T182433Z-78281.stdout.log
+STDERR=evidence/logs/20260714T182433Z-78281.stderr.log
+---
+START_UTC=2026-07-14T18:25:09Z
+END_UTC=2026-07-14T18:25:10Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash scripts/dubbo/runtime/smoke-api.sh
+STDOUT=evidence/logs/20260714T182509Z-79848.stdout.log
+STDERR=evidence/logs/20260714T182509Z-79848.stderr.log
+---
+START_UTC=2026-07-14T18:25:16Z
+END_UTC=2026-07-14T18:25:29Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash scripts/dubbo/runtime/smoke-rag.sh
+STDOUT=evidence/logs/20260714T182516Z-80403.stdout.log
+STDERR=evidence/logs/20260714T182516Z-80403.stderr.log
+---
+START_UTC=2026-07-14T18:25:52Z
+END_UTC=2026-07-14T18:25:52Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n t_rag_trace\|rag_trace evidence/commands/execution.log
+STDOUT=evidence/logs/20260714T182552Z-81778.stdout.log
+STDERR=evidence/logs/20260714T182552Z-81778.stderr.log
+---
+START_UTC=2026-07-14T18:25:58Z
+END_UTC=2026-07-14T18:25:59Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ trace_id\,status\,error_message\,start_time\,end_time\,duration_ms\,task_id\,conversation_id\ FROM\ t_rag_trace_run\ ORDER\ BY\ create_time\ DESC\ LIMIT\ 3\;
+STDOUT=evidence/logs/20260714T182558Z-82099.stdout.log
+STDERR=evidence/logs/20260714T182558Z-82099.stderr.log
+---
+START_UTC=2026-07-14T18:26:05Z
+END_UTC=2026-07-14T18:26:06Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ trace_id\,node_name\,method_name\,status\,duration_ms\ FROM\ t_rag_trace_node\ WHERE\ trace_id=\'2077097118966747136\'\ ORDER\ BY\ start_time\;
+STDOUT=evidence/logs/20260714T182605Z-82488.stdout.log
+STDERR=evidence/logs/20260714T182605Z-82488.stderr.log
+---
+START_UTC=2026-07-14T18:26:17Z
+END_UTC=2026-07-14T18:26:17Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ conversation_id\,title\,char_length\(title\)\ AS\ title_chars\ FROM\ t_conversation\ WHERE\ conversation_id=\'2077097118828335104\'\;\ SELECT\ id\,collection_name\,vector_dims\(embedding\)\ AS\ dimensions\ FROM\ t_knowledge_vector\ WHERE\ id=\'2077097111605743616\'\;
+STDOUT=evidence/logs/20260714T182617Z-82983.stdout.log
+STDERR=evidence/logs/20260714T182617Z-82983.stderr.log
+---
+START_UTC=2026-07-14T18:26:26Z
+END_UTC=2026-07-14T18:26:26Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,320p docs/audit/runtime-audit.md docs/decisions/0001-minimal-runtime.md infra/env.example infra/docker-compose.local.yml
+STDOUT=evidence/logs/20260714T182626Z-83473.stdout.log
+STDERR=evidence/logs/20260714T182626Z-83473.stderr.log
+---
+START_UTC=2026-07-14T18:27:32Z
+END_UTC=2026-07-14T18:27:32Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git check-ignore -v infra/.env.local
+STDOUT=evidence/logs/20260714T182732Z-84178.stdout.log
+STDERR=evidence/logs/20260714T182732Z-84178.stderr.log
+---
+START_UTC=2026-07-14T18:27:32Z
+END_UTC=2026-07-14T18:27:32Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff --check
+STDOUT=evidence/logs/20260714T182732Z-84177.stdout.log
+START_UTC=2026-07-14T18:27:32Z
+END_UTC=2026-07-14T18:27:32Z
+EXIT_CODE=0
+STDERR=evidence/logs/20260714T182732Z-84177.stderr.log
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+---
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff --stat
+STDOUT=evidence/logs/20260714T182732Z-84179.stdout.log
+STDERR=evidence/logs/20260714T182732Z-84179.stderr.log
+---
+START_UTC=2026-07-14T18:27:40Z
+END_UTC=2026-07-14T18:27:40Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=du -sh evidence/logs evidence/commands/execution.log
+STDOUT=evidence/logs/20260714T182740Z-84559.stdout.log
+STDERR=evidence/logs/20260714T182740Z-84559.stderr.log
+---
+START_UTC=2026-07-14T18:27:47Z
+END_UTC=2026-07-14T18:27:47Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sh -c git\ status\ --short\ \|\ rg\ -v\ \"evidence/logs/\"
+STDOUT=evidence/logs/20260714T182747Z-84983.stdout.log
+STDERR=evidence/logs/20260714T182747Z-84983.stderr.log
+---
+START_UTC=2026-07-14T18:27:57Z
+END_UTC=2026-07-14T18:27:57Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff -- bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java pom.xml .gitignore
+STDOUT=evidence/logs/20260714T182757Z-85372.stdout.log
+STDERR=evidence/logs/20260714T182757Z-85372.stderr.log
+---
+START_UTC=2026-07-14T18:28:07Z
+END_UTC=2026-07-14T18:28:10Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin mvn -pl bootstrap -am -Dtest=ConversationTitleGeneratorTest\,ChunkPackerTest\,DeduplicationPostProcessorTest\,ScheduleRefreshProcessorTest -Dsurefire.failIfNoSpecifiedTests=false test
+STDOUT=evidence/logs/20260714T182807Z-85707.stdout.log
+STDERR=evidence/logs/20260714T182807Z-85707.stderr.log
+---
+START_UTC=2026-07-14T18:28:26Z
+END_UTC=2026-07-14T18:28:26Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -n scripts/dubbo/runtime/up.sh scripts/dubbo/runtime/build.sh scripts/dubbo/runtime/start-backend.sh scripts/dubbo/runtime/smoke-api.sh scripts/dubbo/runtime/smoke-rag.sh
+STDOUT=evidence/logs/20260714T182826Z-86687.stdout.log
+STDERR=evidence/logs/20260714T182826Z-86687.stderr.log
+---
+START_UTC=2026-07-14T18:28:26Z
+END_UTC=2026-07-14T18:28:26Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml config -q
+STDOUT=evidence/logs/20260714T182826Z-86688.stdout.log
+STDERR=evidence/logs/20260714T182826Z-86688.stderr.log
+---
+START_UTC=2026-07-14T18:28:35Z
+END_UTC=2026-07-14T18:28:35Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,260p scripts/dubbo/evidence/run_logged.sh
+STDOUT=evidence/logs/20260714T182835Z-87061.stdout.log
+STDERR=evidence/logs/20260714T182835Z-87061.stderr.log
+---

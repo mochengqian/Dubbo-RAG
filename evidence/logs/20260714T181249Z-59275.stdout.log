@@ -1,0 +1,7 @@
+      trace_id       |       node_name        | method_name | status  | error_message | duration_ms 
+---------------------+------------------------+-------------+---------+---------------+-------------
+ 2077092992090374144 | ollama-chat            | chat        | SUCCESS |               |      219065
+ 2077092992090374144 | llm-chat-routing       | chat        | SUCCESS |               |      219079
+ 2077092992090374144 | conversation-title-gen | generate    | SUCCESS |               |      219083
+(3 rows)
+

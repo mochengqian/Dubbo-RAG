@@ -1,0 +1,12 @@
+STDOUT=evidence/logs/20260714T173900Z-17643.stdout.log
+STDERR=evidence/logs/20260714T173900Z-17643.stderr.log
+---
+START_UTC=2026-07-14T17:39:15Z
+END_UTC=2026-07-14T17:39:15Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -sS -H Content-Type:\ application/json -d \{\"username\":\"admin\"\,\"password\":\"admin\"\} http://127.0.0.1:9090/api/ragent/auth/login
+STDOUT=evidence/logs/20260714T173915Z-18130.stdout.log
+STDERR=evidence/logs/20260714T173915Z-18130.stderr.log
+---

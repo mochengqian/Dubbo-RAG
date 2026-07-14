@@ -1,0 +1,198 @@
+==> Would install 1 formula:
+openjdk@17
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/17/manifests/17.0.19
+Already downloaded: /Users/luan/Library/Caches/Homebrew/downloads/be46472d4683d95740d2fc9c478ee1cba4dde7b51c1638b382a7d2bf6ddba4de--openjdk@17-17.0.19.bottle_manifest.json
+==> Would install 2 dependencies for openjdk@17:
+json-c
+webp
+==> Would upgrade 8 dependencies for openjdk@17:
+giflib
+fontconfig
+glib
+graphite2
+icu4c@78
+harfbuzz
+jpeg-turbo
+libtiff
+==> Fetching downloads for: openjdk@17
+==> Installing dependencies for openjdk@17: giflib, json-c, icu4c@78, harfbuzz and webp
+==> Installing openjdk@17 dependency: giflib
+==> Pouring giflib--6.1.3.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/giflib/6.1.3: 19 files, 532.8KB
+==> Installing openjdk@17 dependency: json-c
+==> Pouring json-c--0.19.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/json-c/0.19: 34 files, 377.9KB
+==> Installing openjdk@17 dependency: icu4c@78
+==> Pouring icu4c@78--78.3.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/icu4c@78/78.3: 279 files, 87.7MB
+==> Installing openjdk@17 dependency: harfbuzz
+==> Installing dependencies for harfbuzz: fontconfig and graphite2
+==> Installing harfbuzz dependency: fontconfig
+==> Pouring fontconfig--2.18.2.arm64_tahoe.bottle.tar.gz
+==> Regenerating font cache, this may take a while
+==> /opt/homebrew/Cellar/fontconfig/2.18.2/bin/fc-cache --force --really-force -
+🍺  /opt/homebrew/Cellar/fontconfig/2.18.2: 102 files, 2MB
+==> Installing harfbuzz dependency: graphite2
+==> Pouring graphite2--1.3.15.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/graphite2/1.3.15: 19 files, 274.4KB
+==> Installing harfbuzz
+==> Pouring harfbuzz--14.2.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/harfbuzz/14.2.1: 94 files, 13MB
+==> Installing openjdk@17 dependency: webp
+==> Pouring webp--1.6.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/webp/1.6.0: 64 files, 2.6MB
+==> Installing openjdk@17
+==> Pouring openjdk@17--17.0.19.arm64_tahoe.bottle.tar.gz
+==> Caveats
+For the system Java wrappers to find this JDK, symlink it with
+  sudo ln -sfn /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-17.jdk
+
+openjdk@17 is keg-only, which means it was not symlinked into /opt/homebrew,
+because this is an alternate version of another formula.
+
+If you need to have openjdk@17 first in your PATH, run:
+  echo 'export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"' >> ~/.zshrc
+
+For compilers to find openjdk@17 you may need to set:
+  export CPPFLAGS="-I/opt/homebrew/opt/openjdk@17/include"
+
+The following openjdk@17 executables are shadowed by other linked Homebrew commands:
+  jdeprscan (shadowed by /opt/homebrew/opt/openjdk/bin/jdeprscan from openjdk)
+  jfr (shadowed by /opt/homebrew/opt/openjdk/bin/jfr from openjdk)
+  jmod (shadowed by /opt/homebrew/opt/openjdk/bin/jmod from openjdk)
+Running these by name will not invoke the version provided by this formula.
+Run `brew link openjdk@17` to switch the active version to this keg.
+Disable this behaviour by setting `HOMEBREW_NO_PATH_SHADOW_CHECK=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Summary
+🍺  /opt/homebrew/Cellar/openjdk@17/17.0.19: 636 files, 320.0MB
+==> Running `brew cleanup openjdk@17`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> `brew cleanup` has not been run in the last 30 days, running now...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+Removing: /Users/luan/Library/Caches/Homebrew/ada-url--3.4.3.arm64_tahoe.bottle.tar.gz... (344.4KB)
+Removing: /Users/luan/Library/Caches/Homebrew/brotli--1.2.0.arm64_tahoe.bottle.tar.gz... (793.5KB)
+Removing: /Users/luan/Library/Caches/Homebrew/c-ares--1.34.6.arm64_tahoe.bottle.tar.gz... (304.0KB)
+Removing: /opt/homebrew/Cellar/ca-certificates/2025-12-02... (4 files, 236.3KB)
+Removing: /Users/luan/Library/Caches/Homebrew/ca-certificates--2025-12-02.all.bottle.1.tar.gz... (131.8KB)
+Removing: /Users/luan/Library/Caches/Homebrew/cairo--1.18.4.arm64_tahoe.bottle.2.tar.gz... (1.6MB)
+Removing: /Users/luan/Library/Caches/Homebrew/fmt--12.1.0.arm64_tahoe.bottle.tar.gz... (282.9KB)
+Removing: /opt/homebrew/Cellar/fontconfig/2.17.1... (98 files, 1.6MB)
+Removing: /Users/luan/Library/Caches/Homebrew/fontconfig--2.17.1.arm64_tahoe.bottle.1.tar.gz... (400.1KB)
+Removing: /opt/homebrew/Cellar/freetype/2.14.2... (68 files, 2.7MB)
+Removing: /Users/luan/Library/Caches/Homebrew/freetype--2.14.2.arm64_tahoe.bottle.tar.gz... (994.4KB)
+Removing: /Users/luan/Library/Caches/Homebrew/gemini-cli_bottle_manifest--0.34.0... (0B)
+Removing: /Users/luan/Library/Caches/Homebrew/gettext--1.0.arm64_tahoe.bottle.tar.gz... (10.2MB)
+Removing: /opt/homebrew/Cellar/giflib/5.2.2... (20 files, 559.4KB)
+Removing: /Users/luan/Library/Caches/Homebrew/giflib_bottle_manifest--6.1.2... (0B)
+Removing: /Users/luan/Library/Caches/Homebrew/giflib--5.2.2.arm64_tahoe.bottle.tar.gz... (153.0KB)
+Removing: /Users/luan/Library/Caches/Homebrew/git--2.53.0.arm64_tahoe.bottle.1.tar.gz... (22.5MB)
+Removing: /Users/luan/Library/Caches/Homebrew/glib_bottle_manifest--2.88.0... (0B)
+Removing: /Users/luan/Library/Caches/Homebrew/glib--2.86.4.arm64_tahoe.bottle.tar.gz... (9.3MB)
+Removing: /Users/luan/Library/Caches/Homebrew/go--1.26.1.arm64_tahoe.bottle.tar.gz... (64.0MB)
+Removing: /opt/homebrew/Cellar/graphite2/1.3.14... (19 files, 277.4KB)
+Removing: /Users/luan/Library/Caches/Homebrew/graphite2--1.3.14.arm64_tahoe.bottle.2.tar.gz... (92.6KB)
+Removing: /opt/homebrew/Cellar/harfbuzz/13.1.0... (89 files, 12.8MB)
+Removing: /Users/luan/Library/Caches/Homebrew/harfbuzz_bottle_manifest--13.2.1... (0B)
+Removing: /Users/luan/Library/Caches/Homebrew/harfbuzz--13.1.0.arm64_tahoe.bottle.tar.gz... (3.5MB)
+Removing: /Users/luan/Library/Caches/Homebrew/hdrhistogram_c--0.11.9.arm64_tahoe.bottle.1.tar.gz... (43.6KB)
+Removing: /opt/homebrew/Cellar/icu4c@78/78.2... (279 files, 87.7MB)
+Removing: /Users/luan/Library/Caches/Homebrew/icu4c@78--78.2.arm64_tahoe.bottle.1.tar.gz... (31.8MB)
+Removing: /Users/luan/Library/Caches/Homebrew/jpeg-turbo--3.1.3.arm64_tahoe.bottle.tar.gz... (1MB)
+Removing: /Users/luan/Library/Caches/Homebrew/libiconv--1.19.arm64_tahoe.bottle.tar.gz... (1.6MB)
+Removing: /opt/homebrew/Cellar/libnghttp2/1.68.0... (14 files, 787.8KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libnghttp2--1.68.0.arm64_tahoe.bottle.tar.gz... (220.7KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libnghttp3--1.15.0.arm64_tahoe.bottle.tar.gz... (188.8KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libngtcp2--1.21.0.arm64_tahoe.bottle.tar.gz... (396.2KB)
+Removing: /opt/homebrew/Cellar/libpng/1.6.55... (28 files, 1.4MB)
+Removing: /Users/luan/Library/Caches/Homebrew/libpng--1.6.55.arm64_tahoe.bottle.tar.gz... (459.4KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libtiff--4.7.1_1.arm64_tahoe.bottle.tar.gz... (1.9MB)
+Removing: /Users/luan/Library/Caches/Homebrew/libunistring--1.4.2.arm64_tahoe.bottle.tar.gz... (1.9MB)
+Removing: /Users/luan/Library/Caches/Homebrew/libuv--1.52.1.arm64_tahoe.bottle.tar.gz... (375.7KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libx11--1.8.13.arm64_tahoe.bottle.tar.gz... (2.3MB)
+Removing: /Users/luan/Library/Caches/Homebrew/libxau--1.0.12.arm64_tahoe.bottle.tar.gz... (33.4KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libxcb--1.17.0.arm64_tahoe.bottle.1.tar.gz... (999.8KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libxdmcp--1.1.5.arm64_tahoe.bottle.tar.gz... (36.8KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libxext--1.3.7.arm64_tahoe.bottle.tar.gz... (109.6KB)
+Removing: /Users/luan/Library/Caches/Homebrew/libxrender--0.9.12.arm64_tahoe.bottle.tar.gz... (54.6KB)
+Removing: /opt/homebrew/Cellar/little-cms2/2.18... (23 files, 1.5MB)
+Removing: /Users/luan/Library/Caches/Homebrew/little-cms2--2.18.arm64_tahoe.bottle.tar.gz... (434.8KB)
+Removing: /Users/luan/Library/Caches/Homebrew/llhttp--9.3.1.arm64_tahoe.bottle.tar.gz... (36.7KB)
+Removing: /Users/luan/Library/Caches/Homebrew/lz4--1.10.0.arm64_tahoe.bottle.1.tar.gz... (279.7KB)
+Removing: /Users/luan/Library/Caches/Homebrew/lzo--2.10.arm64_tahoe.bottle.tar.gz... (149.6KB)
+Removing: /Users/luan/Library/Caches/Homebrew/node--25.8.1.arm64_tahoe.bottle.tar.gz... (18.4MB)
+Removing: /Users/luan/Library/Caches/Homebrew/openjdk--25.0.2.arm64_tahoe.bottle.1.tar.gz... (217.9MB)
+Removing: /Users/luan/Library/Caches/Homebrew/openssl@3--3.6.1.arm64_tahoe.bottle.tar.gz... (10.9MB)
+Removing: /Users/luan/Library/Caches/Homebrew/pcre2--10.47_1.arm64_tahoe.bottle.tar.gz... (2.4MB)
+Removing: /Users/luan/Library/Caches/Homebrew/pixman--0.46.4.arm64_tahoe.bottle.1.tar.gz... (416.2KB)
+Removing: /Users/luan/Library/Caches/Homebrew/readline--8.3.3.arm64_tahoe.bottle.tar.gz... (757.9KB)
+Removing: /Users/luan/Library/Caches/Homebrew/simdjson--4.3.0.arm64_tahoe.bottle.tar.gz... (1.4MB)
+Removing: /Users/luan/Library/Caches/Homebrew/sqlite--3.52.0.arm64_tahoe.bottle.tar.gz... (2.4MB)
+Removing: /Users/luan/Library/Caches/Homebrew/uvwasi--0.0.23.arm64_tahoe.bottle.1.tar.gz... (70.0KB)
+Removing: /Users/luan/Library/Caches/Homebrew/xorgproto--2025.1.arm64_tahoe.bottle.tar.gz... (720KB)
+Removing: /opt/homebrew/Cellar/xz/5.8.2... (96 files, 2.7MB)
+Removing: /Users/luan/Library/Caches/Homebrew/xz--5.8.2.arm64_tahoe.bottle.tar.gz... (764.3KB)
+Removing: /Users/luan/Library/Caches/Homebrew/zstd--1.5.7_1.arm64_tahoe.bottle.tar.gz... (793.6KB)
+Removing: /Users/luan/Library/Caches/Homebrew/portable-ruby-4.0.4.arm64_big_sur.bottle.tar.gz... (12.7MB)
+Removing: /Users/luan/Library/Caches/Homebrew/Cask/stable--1.111.0... (170MB)
+Removing: /Users/luan/Library/Caches/Homebrew/bootsnap/1e25deaf367a5760a2bf1057a9ea3ddd78525e68b3f286534ee22a2804d8f041... (652 files, 6MB)
+Removing: /Users/luan/Library/Caches/Homebrew/bootsnap/026cb6293d9a018e83a3b8bf53c0cd0f1044e7189647d7e8f920cfde504b2352... (1,019 files, 8.9MB)
+Removing: /Users/luan/Library/Logs/Homebrew/pinentry... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libidn2... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libksba... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/gpgme... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/little-cms2... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/gh... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libpng... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/nettle... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/freetype... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/openjpeg... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/glib... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/nss... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libassuan... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libgpg-error... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/xz... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libnghttp2... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libgcrypt... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/openssl@3... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/ca-certificates... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libtasn1... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libevent... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/gpgmepp... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/unbound... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/poppler... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/nspr... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/libusb... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/gnupg... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/p11-kit... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/jpeg-turbo... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/gnutls... (64B)
+Removing: /Users/luan/Library/Logs/Homebrew/npth... (64B)
+Removing: /opt/homebrew/var/homebrew/tmp/.cellar/libtiff... (492 files, 9.3MB)
+Removing: /opt/homebrew/var/homebrew/tmp/.cellar/glib... (505 files, 39.9MB)
+Removing: /opt/homebrew/var/homebrew/tmp/.cellar/jpeg-turbo... (46 files, 4.3MB)
+Pruned 0 symbolic links and 4 directories from /opt/homebrew
+==> Caveats
+==> openjdk@17
+For the system Java wrappers to find this JDK, symlink it with
+  sudo ln -sfn /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-17.jdk
+
+openjdk@17 is keg-only, which means it was not symlinked into /opt/homebrew,
+because this is an alternate version of another formula.
+
+If you need to have openjdk@17 first in your PATH, run:
+  echo 'export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"' >> ~/.zshrc
+
+For compilers to find openjdk@17 you may need to set:
+  export CPPFLAGS="-I/opt/homebrew/opt/openjdk@17/include"
+
+The following openjdk@17 executables are shadowed by other linked Homebrew commands:
+  jdeprscan (shadowed by /opt/homebrew/opt/openjdk/bin/jdeprscan from openjdk)
+  jfr (shadowed by /opt/homebrew/opt/openjdk/bin/jfr from openjdk)
+  jmod (shadowed by /opt/homebrew/opt/openjdk/bin/jmod from openjdk)
+Running these by name will not invoke the version provided by this formula.
+Run `brew link openjdk@17` to switch the active version to this keg.
+Disable this behaviour by setting `HOMEBREW_NO_PATH_SHADOW_CHECK=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).

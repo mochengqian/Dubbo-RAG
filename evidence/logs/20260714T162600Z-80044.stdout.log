@@ -1,0 +1,14 @@
+framework/src/main/java/com/nageoffer/ai/ragent/framework/distributedid/SnowflakeIdInitializer.java:47:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkTransactionChecker.java:50:    @PostConstruct
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java:53:    // @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupTransactionChecker.java:49:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/config/SemaphoreInitializer.java:38:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:60:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:64:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:100:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkingStrategyFactory.java:66:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:62:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:56:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:52:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageInitializer.java:55:    @PostConstruct
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/VectorSpaceInitializer.java:54:    @PostConstruct

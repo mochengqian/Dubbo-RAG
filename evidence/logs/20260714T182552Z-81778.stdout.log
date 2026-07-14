@@ -1,0 +1,4 @@
+2327:COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -c \\d\ t_rag_trace_run
+2336:COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -c \\d\ t_rag_trace_node
+2350:COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ trace_id\,node_name\,method_name\,status\,error_message\,duration_ms\ FROM\ t_rag_trace_node\ ORDER\ BY\ create_time\ DESC\ LIMIT\ 30\;
+2351:COMMAND=docker exec dubbo-rag-local-postgres-1 psql -U postgres -d ragent -P pager=off -c SELECT\ trace_id\,status\,error_message\,start_time\,end_time\,duration_ms\,task_id\,conversation_id\ FROM\ t_rag_trace_run\ ORDER\ BY\ create_time\ DESC\ LIMIT\ 3\;

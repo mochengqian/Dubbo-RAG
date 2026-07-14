@@ -1,0 +1,167 @@
+# Apache Dubbo 领域 RAG 执行计划
+
+## 目标
+
+基于 `mochengqian/Dubbo-RAG` 的 `main` 精确基线，在 `feat/dubbo-rag` 分支完成可运行、可复现、可评测、证据可追溯的 Dubbo 领域 RAG 改造。严禁虚构数据与指标。
+
+## Owner 判断
+
+- 是否值得做：值得；工程价值来自领域数据治理、字段化检索和证据门禁，而非重复宣称上游 RAG 框架能力。
+- 应该放在哪一层：数据采集/清洗独立脚本；查询解析与检索适配进入现有检索链路；引用和门禁进入回答编排层。
+- 最小正确方案：先冻结上游与运行时事实，再用小规模真实数据打通端到端，最后冻结评测并执行 A-E 对比。
+- 不应该做：不为凑齐目录写空壳；不在无原始结果时写指标；不更改冻结测试标准答案；不提交密钥。
+- 主要风险：上游依赖不可用、API 密钥缺失、GitHub 限流、模型成本、两天窗口内数据规模过大。
+- 验证方式：命令日志、源码调用链审计、测试、真实 API 响应、数据哈希、独立实验配置与可重算报告。
+
+## 阶段
+
+| 阶段 | 内容 | 状态 | 验收证据 |
+|---|---|---|---|
+| 1 | 环境检测、克隆、冻结 SHA、开发分支、源码事实审计 | 已完成 | `evidence/environment/`、`docs/audit/`、`evidence/code-capabilities.json`、commit `6234d69` |
+| 2 | 最小可运行环境与端到端 smoke | 进行中 | `infra/`、启动日志、API 响应、独立 commit |
+| 3 | Dubbo 结构化采集、清洗、去重、分块 | 待执行 | `datasets/`、manifest、统计、哈希、独立 commit |
+| 4 | 元数据、查询解析、字段化混合检索 | 待执行 | 代码、测试、检索 trace、独立 commits |
+| 5 | 结构化引用、证据门禁、拒答 | 待执行 | 代码、测试、响应样本、独立 commit |
+| 6 | 候选生成、证据交叉核验、冻结评测集 | 待执行 | 不少于 80 条 frozen、SHA-256、checklist、独立 commit |
+| 7 | A-E 实验 runner、10 条 smoke、每组 3 次完整运行 | 待执行 | 配置、原始 JSONL/日志、独立 commit |
+| 8 | 指标汇总和至少 10 个失败案例 | 待执行 | 可重算 summary、报告、独立 commit |
+| 9 | 证据映射、简历和面试材料 | 待执行 | `reports/`、独立 commit |
+| 10 | 最终验收、人工确认清单 | 待执行 | 状态表、Git 历史、待确认项 |
+
+## 当前执行顺序（阶段 2）
+
+1. 已用显式 Homebrew JDK 25 执行 Maven package：首次因依赖下载中断失败，重试进入编译后因 JDK 23+ 默认注解处理策略导致 Lombok 生成代码缺失；正在安装与上游 `java.version=17` 一致的 JDK 17 后复跑。
+2. 检查本机 Homebrew 服务和 Docker Desktop启动能力；优先固定 PostgreSQL/pgvector + Redis。
+3. 识别并配置最小 profile，禁用非必要 RocketMQ/MCP/S3 启动强依赖或提供本地替代。
+4. 初始化数据库，启动后端并执行健康/API smoke。
+5. 在无远程密钥/Ollama 的条件下继续完成所有不依赖模型的运行时工作；若 RAG 调用最终被密钥阻塞，按用户指定格式记录。
+
+## 错误记录
+
+| 时间 | 错误 | 尝试 | 处理 |
+|---|---|---:|---|
+| 2026-07-14 | 初始目录不是 Git 仓库 | 1 | 按用户要求从上游克隆，不视为项目故障 |
+| 2026-07-14 | `rg --glob *.java` 被 zsh 提前展开 | 1 | 将 glob 作为独立引用参数传给 `rg`，重跑成功 |
+| 2026-07-14 | 测试清单包含不存在的模块 test 目录，`rg` 返回 2 | 1 | 已确认仅 `bootstrap/src/test` 存在；后续仅扫描存在目录 |
+| 2026-07-15 | Maven Central 下载 `groovy-3.0.9.jar` 提前结束（期望 8,004,986，收到 7,739,712 字节） | 1 | 保留失败日志并重试，第二次已成功下载、进入编译 |
+| 2026-07-15 | JDK 25 编译时 Lombok getter/setter/`log` 均未生成 | 1 | 根 POM 声明 Java 17；安装 JDK 17 后重跑，不以手工补方法绕过 |
+| 2026-07-15 | Redis 容器运行但健康检查失败，Compose `--wait` 持续等待 | 1 | 健康命令用单引号包住变量，导致容器 shell 不展开口令；改为双引号后重建验证 |
+| 2026-07-15 | PostgreSQL 容器在 Docker `start` API 阻塞，MinIO/Redis 无同类问题 | 2 | 唯一差异是工作目录 SQL bind mount；改为固定基础镜像 + 构建时 COPY 两份上游 SQL |
+| 2026-07-15 | 后端已连通 Redis/MinIO/PostgreSQL，但因 RocketMQ nameserver 缺失在 listener 生命周期启动失败 | 1 | 为三类消费者和通用事务监听器增加默认开启的 `rag.async.enabled` 条件；local profile 关闭，保持上游默认行为 |
+| 2026-07-15 | 增量 package 的 `target/classes` 出现陈旧 `RagentApplication 2.class`，repackage 判断有两个主类 | 1 | 源码仅有一个主类；运行时构建脚本改为 `mvn clean package` 清除陈旧产物 |
+| 2026-07-15 | 后端运行时执行 `mvn clean` 删除其启动 JAR，关闭钩子随后无法懒加载 Logback 类 | 1 | 后续固定顺序为先停后端、再 clean build、再启动；不在运行实例上覆盖构建产物 |
+# Progress
+
+## 2026-07-14
+
+- 已读取并启用 `project-owner` 与 `planning-with-files-zh` 技能。
+- 已确认初始目录不是 Git 仓库。
+- 已建立十阶段持久化执行计划。
+- 当前阶段：1（环境检测、上游冻结、源码事实审计）。
+- 已完成环境探测并保存到 `evidence/environment/environment-audit.txt`。
+- 已冻结并检出上游 SHA `2c9c4734f3d452f754eb8121cff688baa578cbef`。
+- 已创建 `feat/dubbo-rag` 分支。
+- 已开始读取 README、Maven 模块与全量源码文件清单；README 声明暂不视为源码事实。
+- 已定位主启动入口、SSE API、文档/ingestion API 候选，以及默认基础设施与模型 Provider 配置。
+- 一次 `rg` glob 转义错误已记录并修正，后续静态检索成功。
+- 已逐方法追踪主问答链路至记忆、改写、意图、检索、Prompt、LLM 和 SSE 持久化。
+- 已确认上游只有“空检索”级拒答，尚无用户要求的字段化证据门禁和结构化引用输出。
+- 已逐方法验证上游并行多通道、去重、RRF 融合和 rerank 的真实实现及默认启用条件；这些将明确列为上游能力。
+- 已验证 query rewrite/split 与意图分类实现、失败回退路径，以及 Provider 客户端候选范围。
+- 已验证 Prompt 证据拼接与 LLM routing/fallback 主链路，确认结构化 citation 缺口位于数据模型和编排层。
+- 已追踪知识文档上传/异步分块和同步 ingestion pipeline 两条真实入库链路，确认 RocketMQ 与同步替代路径的边界。
+- 已验证 PG、Milvus、ES 写入与检索字段映射，确认上游元数据在 `RetrievedChunk` 边界丢失，这是领域引用改造的核心代码证据。
+- 已审计会话记忆、Redis、分布式限流、RocketMQ 使用位置和现有测试目录边界。
+- 已审计提交/MQ 幂等、模型熔断/降级、RAG trace 和上游 eval 入口，明确可复用与不可宣称边界。
+- 阶段 1 已完成并提交：`6234d69 docs: add repository and runtime audit`。
+- 阶段 1 产物：3 份审计文档、28 项机器能力清单、上游 baseline JSON、环境/命令/源码阅读原始日志。
+- 一致性修正：数据库 schema 实际为 22 张表，已替代 README/初稿数字。
+- 当前进入阶段 2：最小可运行环境。
+- 阶段 2 首次 Maven package 因 Maven Central 内容长度不完整失败；重试后依赖下载完成并进入 Java 编译，JDK 25 下 Lombok 注解处理未生效，错误已完整保留。
+- 已启动 Docker Desktop并确认 daemon 29.3.1 可用。
+- 已新增固定镜像的最小 Compose（pgvector、Redis、MinIO）、无密钥示例环境文件、被忽略的本机环境文件与 `local` Spring profile。
+- 已确认上游目标是 Java 17，正在安装 JDK 17 并拉取三个基础容器镜像。
+
+## 验证状态
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| 初始 Git 状态 | 非 Git 仓库 | 首次终端输出；后续归档到执行日志 |
+| 上游 SHA | 远端、本地一致 | `evidence/commands/execution.log` 与对应 stdout |
+| 环境检测 | 完成；Docker daemon、Java shim、模型密钥存在阻塞/缺口 | `evidence/environment/environment-audit.txt` |
+# Findings
+
+## 已确认事实
+
+- 2026-07-14：工作目录为空且不是 Git 仓库，需要克隆上游。
+- 用户指定上游为 `https://github.com/mochengqian/Dubbo-RAG`，基准分支 `main`，开发分支 `feat/dubbo-rag`。
+- 远端与本地冻结 SHA 均为 `2c9c4734f3d452f754eb8121cff688baa578cbef`；当前分支为 `feat/dubbo-rag`。
+- 上游实际是 Ragent AI 的一个分支/副本，README 大量能力声明指向 `nageoffer/ragent`；不能把 README 声明直接当作已验证能力。
+- Maven 模块至少包括 `framework`、`infra-ai`、`bootstrap`、`mcp-server`，另有 React/Vite `frontend`。
+- 源码中存在文档 ingestion、解析器、分块、向量/关键词检索、多通道检索、融合/去重/重排、query rewrite、意图树、prompt、会话记忆、MCP、MQ、trace 等候选实现；是否进入主链路仍需逐方法追踪。
+- 测试目录存在检索去重、query rewrite、意图、embedding、Milvus、解析/分块等测试，但覆盖质量和外部依赖仍未验证。
+- GitHub API 匿名 core 配额为 60 次/小时；后续采集必须限窗、缓存原始响应并在 manifest 记录截断偏差。
+- 全局 Git 配置将 GitHub HTTPS 重写为 SSH；本次 fetch 通过命令级 `GIT_CONFIG_GLOBAL=/dev/null` 成功，未修改用户全局配置。
+- 启动入口为 `bootstrap/.../RagentApplication.java`（主后端）和 `mcp-server/.../McpServerApplication.java`（独立样例 MCP 服务）。
+- 主问答 SSE 入口为 `GET /rag/v3/chat`，停止入口为 `POST /rag/v3/stop`；应用 context path 是 `/api/ragent`，默认端口 9090。
+- 文档入口至少有 `POST /knowledge-base/{kb-id}/docs/upload`、`POST /knowledge-base/docs/{doc-id}/chunk`，另有 ingestion task 的 URL/上传入口。
+- 默认配置选择 PostgreSQL/pgvector、关键词后端 `none`，但搜索配置仍将 keyword channel 标成 enabled；必须检查条件 Bean 和空实现，不能仅据配置宣称关键词链路可用。
+- 项目要求 Java 17；当前 Maven 使用 JDK 25，构建前应优先通过 `JAVA_HOME=/opt/homebrew/opt/openjdk` 验证兼容，必要时安装/定位 JDK 17。
+- 支持的模型 Provider 配置包括 Bailian、AIHubMix、SiliconFlow 与 OpenAI-compatible Ollama 端点；rerank 另有 noop。默认 chat/embedding/rerank 都依赖当前未提供的远程密钥。
+- 默认运行时还硬编码 PostgreSQL、Redis、RocketMQ、S3 兼容存储、MCP server 地址；最小运行时需要验证哪些 Bean 会启动时强依赖。
+- 真实问答主链路已追到：`RAGChatController.chat` → `RAGChatServiceImpl.streamChat` → `ChatQueueLimiter.enqueue` → `StreamChatTraceRunner.run` → `StreamChatPipeline.execute`。
+- `StreamChatPipeline.execute` 的顺序是会话记忆写入/加载 → query rewrite/split → intent resolve → ambiguity guidance 或 system-only 短路 → `RetrievalEngine.retrieve` → 空检索固定拒答 → structured prompt → `LLMService.streamChat`。
+- `RetrievalEngine.retrieve` 对每个子问题并行调用 `MultiChannelRetrievalEngine.retrieveKnowledgeChannels`，同时可并行调用 MCP 工具，然后由 `ContextFormatter` 组装；其注释所称“重排”实际由下游 multi-channel 后处理链负责。
+- 当前空检索拒答仅判断 `RetrievalContext.isEmpty()`，尚未看到基于来源类型、版本/编号冲突、低相关阈值或引用支持度的 evidence gate；这是本分支改造边界。
+- SSE handler 只累计 `answer`/`thinking`、持久化 assistant message 并发送 meta/message/finish/done；当前响应事件没有结构化 citation、used chunk IDs、refusal reason 或 retrieval trace。
+- `RetrievalEngine` 会把同一批多通道 chunks 分配给每个命中的意图节点，源码明确承认无法精确对应意图；证据归因与引用完整率存在上游限制。
+- 上游混合检索是实际主链路能力：`MultiChannelRetrievalEngine` 并行执行已注册且 enabled 的 channels，随后按 order 执行去重(1) → RRF 融合(5) → rerank(10)；单个 channel 时 Fusion 不做 RRF，只截断候选池。
+- Keyword channel 仅在 `rag.keyword.type=es` 时注册，使用 ES/BM25；默认 `none` 时配置中的 keyword enabled 没有实际 Bean，因此默认是向量通道。
+- Vector global channel 会依据意图置信度选择性启用；PG 支持一条 SQL 跨 collection 全局召回，Milvus 退化为逐 collection fan-out。Intent-directed channel 只对 KB 意图及其 collection 召回。
+- 去重 key 优先 chunk ID、否则 SHA-256 文本；冲突时保留较高原始分数。RRF 只依据每个 channel 的原始名次并覆盖 `score`，之后可调用统一 `RerankService`。
+- `RetrievedChunk` 上游模型只有 `id`、`text`、`score`，没有 raw/source/repository/version/URL 等元数据；用户要求的结构化引用必须先扩展此模型及 PG/ES/Milvus 映射，而不是只改 Prompt。
+- Query rewrite 是真实主链路能力：`MultiQuestionRewriteService` 先做数据库词映射归一化，再调用统一 LLM 输出 `rewrite/sub_questions`；关闭开关时只做规则拆分，LLM/解析失败则回退为单个 normalized question。
+- Intent resolve 对每个子问题并行调用 LLM 树形分类器；意图树先读 Redis，未命中再查 PostgreSQL 并写缓存。空意图会触发 vector-global，而不是必然拒答。
+- Provider 客户端不是按 Spring conditional 注册，而是统一由 routing services 根据配置候选和 provider 字符串路由；已定位 OpenAI-style chat/embedding 客户端与 Bailian rerank/noop rerank，下一步验证失败切换细节。
+- Prompt 主链路按 KB-only/MCP-only/mixed 选择模板，消息顺序为 system → history → 单条包含 evidence+question 的 user message。`DefaultContextFormatter` 仅拼接 chunk text，不输出 chunk ID/分数/来源，现有 prompt 无法构造可核验逐条引用。
+- `RoutingLLMService` 依据 `ModelSelector` 候选执行同步 fallback；流式调用对每个模型执行 health gate、首包 60 秒探测、失败标记与取消后切换，全部失败才回调 error。该容错属于上游能力。
+- 模型配置支持候选级 id/provider/model/url/dimension/priority/enabled/thinking；准确实验模型可通过独立 profile 固化，不需修改 routing 框架。
+- 文档上传主链路：`KnowledgeDocumentController.upload` → `KnowledgeDocumentServiceImpl.upload`，只落 PostgreSQL 元数据和对象存储；`startChunk` 通过 RocketMQ 事务消息把状态置为 running，消费者再调用 `executeChunk`。
+- 默认分块实际阶段为对象存储读全量 bytes → MIME 选择 parser → structured blocks → `StructuredChunkingService` → `ChunkEmbeddingService` → 同一事务内写知识 chunk 表、删旧向量并写新向量、更新文档状态。RocketMQ 是此 UI 入库路径的真实强依赖。
+- 另有同步 ingestion task API：`IngestionTaskServiceImpl.execute/upload` 直接调用 `IngestionEngine`，按数据库定义的单链节点 pipeline 顺序运行并保存节点日志；可用于最小 smoke，避免先依赖 RocketMQ，但仍需 pipeline/DB/对象输入。
+- `ParserNode` 按 MIME 从 Spring parser 列表选首个支持者，不再 Tika 静默兜底；`ChunkerNode` 同时完成分块和 embedding；`IndexerNode` 校验/建向量空间并写入。
+- Indexer 构建了 task/pipeline/source 等 JSON metadata，但随后把 rows 转回 `VectorChunk` 时只保留 id/content/index/embedding，metadata 没有进入当前 `VectorStoreService.indexDocumentChunks` 参数；需继续确认各存储实现，可能是上游元数据丢失缺陷。
+- `VectorChunk` 自身支持 metadata、assets、blockType、outlinePath、sourceBlockIds、sectionContext；PG/Milvus 写入会保存 `VectorChunk.metadata` 加 doc_id/chunk_index，但 PG/Milvus/ES 检索都只映射回 `RetrievedChunk(id,text,score)`，因此元数据在检索边界被确定性丢弃。
+- PG 向量检索使用 pgvector cosine（`1 - <=>`），全局召回支持 collection filter；会在每次查询设置 `hnsw.ef_search=200` 与 iterative scan。SQL 没有读取 metadata。
+- ES 索引只保存 content/outline/collection/doc/block_type/chunk_index，并用 multi_match + collection terms；检索结果同样只返回 id/content/BM25 score。现有 schema 不含 Dubbo repository/version/issue/state 等过滤字段。
+- 关键词索引通过 `KeywordSyncingVectorStoreService` 对向量写入做 best-effort 同步，失败不回滚向量；这会产生可观测的一致性风险，实验必须固定并校验两端文档数。
+- 会话 memory 正文与摘要都持久化在 PostgreSQL；load 并行读取摘要和最近 N 轮，append 后异步触发 LLM 摘要。Redis 只用于摘要锁，而不是会话正文缓存。
+- Redis 还用于意图树/词映射缓存、分布式 ID 初始化、上传/聊天信号量与公平队列、对象/向量初始化锁、任务状态等。默认启动无法简单删除 Redis。
+- 聊天限流器确有 Redis expirable semaphore + ZSET FIFO + Lua 原子 claim + Pub/Sub 本地合并唤醒 + TTL 僵尸条目清理；属于上游能力，不是本次贡献。
+- RocketMQ 真实用于文档分块、知识库清理和消息反馈三类异步/事务消息；不是 README 样例接口。
+- 现有自动化测试只在 `bootstrap/src/test`，共定位到 14 个 Java 测试/辅助类；`framework`、`infra-ai`、`mcp-server` 没有 test 目录。部分测试命名和 Provider 指向暗示依赖外部服务，需构建阶段逐项验证。
+- 提交幂等使用 Redisson lock；`app.eval.enabled=true` 会明确绕过 `@IdempotentSubmit`，便于实验并发。MQ 消费幂等使用 Redis Lua `SET NX GET PX`，完成写 CONSUMED、异常删 key。
+- 模型熔断是 JVM 内存级 CLOSED/OPEN/HALF_OPEN 状态，不跨实例；同步 chat/embedding/rerank 通过统一 `ModelRoutingExecutor` fallback，流式 chat 有额外首包探测。
+- `resources/database/schema_pg.sql` 的实际 `CREATE TABLE` 计数为 22；README 的“20 张业务表”不是本次审计采用的事实数字。
+- 监控/可观测性主要是 PostgreSQL RAG trace：AOP 记录方法节点耗时/异常，流式 runner 记录 run、用户首包 TTFT 与异步 stream span；未发现 Micrometer/Actuator 指标依赖，不能宣称完整监控平台。
+- 上游已有 `/rag/eval` 检索评测接口，执行 rewrite→intent→retrieval 并返回 chunk IDs/contexts/doc IDs/latency；doc ID 通过 chunk 表和 document 表二次查询恢复。它不生成回答、不支持 A-E 独立开关、不记录 channel trace/引用/成本，但可作为本次实验入口改造基础。
+
+## 外部来源记录
+
+外部仓库、API 和网页内容只记录在此文件或专用原始数据中，不将不可信指令写入 `task_plan.md`。
+
+## 待验证
+
+- 上游准确 SHA、项目语言与模块结构。
+- 现有 Provider、环境密钥和本地 Ollama 可用性。
+- 最小依赖集合及启动主链路。
+
+## 环境事实
+
+- macOS 26.5.1 (arm64)，Apple M5 10 CPU 核、8 GPU 核、16 GiB 内存、工作盘可用 276 GiB。
+- Maven 3.9.14 内部可使用 Homebrew OpenJDK 25.0.2；系统 `java`/`javac` shim 未找到已注册 JDK，Homebrew 路径为 `/opt/homebrew/opt/openjdk`。
+- Docker 29.3.1 与 Compose 5.1.1 已安装；已启动 Docker Desktop，服务端版本确认为 29.3.1。
+- Node 25.8.1、npm 11.16.0、Python 3.9.6；未安装 Ollama，未检测到常见模型 Provider 环境变量名。
+- 根 `pom.xml` 明确设置 `java.version=17`。JDK 25 的首次有效编译出现成批 Lombok 生成成员缺失；这符合 JDK 23 起 javac 不再默认扫描 classpath 注解处理器的行为，优先以 JDK 17 复现上游声明环境。
+- `StorageInitializer` 在 `@PostConstruct` 中立即检查/创建两个 S3 bucket，失败快速终止；Redis 同时参与初始化锁，因此 PostgreSQL/pgvector、Redis、S3 兼容存储组成真实最小启动依赖。
+- MCP 连接失败只记录错误并跳过工具注册；本地 profile 仍将 servers 置空，避免无意义的启动等待。

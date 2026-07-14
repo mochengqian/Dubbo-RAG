@@ -1,0 +1,46 @@
+            Map.entry("markdown", "text/markdown"),
+            Map.entry("md", "text/markdown"),
+            Map.entry("txt", "text/plain"),
+            Map.entry("csv", "text/csv;charset=utf-8"),
+            Map.entry("xls", "application/vnd.ms-excel"),
+            Map.entry("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+            Map.entry("png", "image/png"),
+            Map.entry("jpg", "image/jpeg"),
+            Map.entry("jpeg", "image/jpeg"),
+            Map.entry("svg", "image/svg+xml")
+    );
+
+    /**
+     * 上传文档：入库记录 + 文件落盘，返回文档ID
+     */
+    @PostMapping(value = "/knowledge-base/{kb-id}/docs/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Result<KnowledgeDocumentVO> upload(@PathVariable("kb-id") String kbId,
+                                              @RequestPart(value = "file", required = false) MultipartFile file,
+                                              @ModelAttribute KnowledgeDocumentUploadRequest requestParam) {
+        return Results.success(documentService.upload(kbId, requestParam, file));
+    }
+
+    /**
+     * 开始分块：抽取文本 -> 分块 -> 嵌入并写入向量库
+     */
+    @PostMapping("/knowledge-base/docs/{doc-id}/chunk")
+    public Result<Void> startChunk(@PathVariable(value = "doc-id") String docId) {
+        documentService.startChunk(docId);
+        return Results.success();
+    }
+
+    /**
+     * 删除文档：逻辑删除。可选同时删除向量库中该文档的所有 chunk
+     */
+    @DeleteMapping("/knowledge-base/docs/{doc-id}")
+    public Result<Void> delete(@PathVariable(value = "doc-id") String docId) {
+        documentService.delete(docId);
+        return Results.success();
+    }
+
+    /**
+     * 查询文档详情
+     */
+    @GetMapping("/knowledge-base/docs/{docId}")
+    public Result<KnowledgeDocumentVO> get(@PathVariable String docId) {
+        return Results.success(documentService.get(docId));

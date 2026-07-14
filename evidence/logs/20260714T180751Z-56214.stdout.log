@@ -1,0 +1,4 @@
+./infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:247:        if (request.getMaxTokens() != null) {
+./infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:248:            body.addProperty("max_tokens", request.getMaxTokens());
+./framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/ChatRequest.java:42: *     .maxTokens(512)
+./framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/ChatRequest.java:100:    private Integer maxTokens;

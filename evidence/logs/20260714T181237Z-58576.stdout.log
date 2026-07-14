@@ -1,0 +1,25 @@
+                                    Table "public.t_rag_trace_node"
+     Column     |              Type              | Collation | Nullable |           Default            
+----------------+--------------------------------+-----------+----------+------------------------------
+ id             | character varying(20)          |           | not null | 
+ trace_id       | character varying(20)          |           | not null | 
+ node_id        | character varying(20)          |           | not null | 
+ parent_node_id | character varying(20)          |           |          | 
+ depth          | integer                        |           |          | 0
+ node_type      | character varying(16)          |           |          | 
+ node_name      | character varying(128)         |           |          | 
+ class_name     | character varying(256)         |           |          | 
+ method_name    | character varying(128)         |           |          | 
+ status         | character varying(16)          |           | not null | 'RUNNING'::character varying
+ error_message  | character varying(1000)        |           |          | 
+ start_time     | timestamp(3) without time zone |           |          | 
+ end_time       | timestamp(3) without time zone |           |          | 
+ duration_ms    | bigint                         |           |          | 
+ extra_data     | text                           |           |          | 
+ create_time    | timestamp without time zone    |           |          | CURRENT_TIMESTAMP
+ update_time    | timestamp without time zone    |           |          | CURRENT_TIMESTAMP
+ deleted        | smallint                       |           |          | 0
+Indexes:
+    "t_rag_trace_node_pkey" PRIMARY KEY, btree (id)
+    "uk_run_node" UNIQUE CONSTRAINT, btree (trace_id, node_id)
+

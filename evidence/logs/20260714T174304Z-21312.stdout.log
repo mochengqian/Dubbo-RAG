@@ -1,0 +1,4 @@
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/config/AIModelProperties.java:126:        private Integer dimension;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/AbstractOpenAIStyleEmbeddingClient.java:130:        body.addProperty("dimensions", target.candidate().getDimension());
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/EmbeddingService.java:35: * - 实现类需保证向量维度一致（dimension() 固定）
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/EmbeddingService.java:93:    default int dimension() {

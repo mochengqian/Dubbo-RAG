@@ -1,0 +1,40 @@
+COMMAND=rg -n \^\\.env\|infra\|datasets\|experiments\|evidence .gitignore
+STDOUT=evidence/logs/20260714T162728Z-83005.stdout.log
+STDERR=evidence/logs/20260714T162728Z-83005.stderr.log
+---
+START_UTC=2026-07-14T16:27:37Z
+END_UTC=2026-07-14T16:27:37Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=mkdir -p infra docs/decisions
+STDOUT=evidence/logs/20260714T162737Z-83272.stdout.log
+STDERR=evidence/logs/20260714T162737Z-83272.stderr.log
+---
+START_UTC=2026-07-14T16:27:59Z
+END_UTC=2026-07-14T16:27:59Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n VECTOR\\\(\|vector\\\( resources/database/schema_pg.sql
+STDOUT=evidence/logs/20260714T162759Z-83591.stdout.log
+STDERR=evidence/logs/20260714T162759Z-83591.stderr.log
+---
+START_UTC=2026-07-14T16:29:06Z
+END_UTC=2026-07-14T16:29:06Z
+EXIT_CODE=0
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml config --quiet
+STDOUT=evidence/logs/20260714T162906Z-84710.stdout.log
+STDERR=evidence/logs/20260714T162906Z-84710.stderr.log
+---
+START_UTC=2026-07-14T16:24:03Z
+END_UTC=2026-07-14T16:29:13Z
+EXIT_CODE=1
+GIT_SHA=6234d69458994b33ba16a5e70a7536bc387deb3c
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk PATH=/opt/homebrew/opt/openjdk/bin:/opt/homebrew/bin:/usr/bin:/bin mvn -DskipTests -Dspotless.skip=true package
+STDOUT=evidence/logs/20260714T162403Z-77228.stdout.log
+STDERR=evidence/logs/20260714T162403Z-77228.stderr.log
+---

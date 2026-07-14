@@ -1,0 +1,16 @@
+bootstrap/src/main/resources/application.yaml:6:spring:
+bootstrap/src/main/resources/application.yaml:15:  datasource:
+bootstrap/src/main/resources/application.yaml:30:    redis:
+bootstrap/src/main/resources/application.yaml:35:rocketmq:
+bootstrap/src/main/resources/application.yaml:46:    type: s3  # 可选 s3（rustfs / minio）/ oss（阿里云）
+bootstrap/src/main/resources/application.yaml:49:    s3:
+bootstrap/src/main/resources/application.yaml:63:  vector:
+bootstrap/src/main/resources/application.yaml:115:  mcp:
+bootstrap/src/main/resources/application.yaml:122:      vector-global:
+bootstrap/src/main/resources/application.yaml:161:        embedding: /v1/embeddings
+bootstrap/src/main/resources/application.yaml:173:        embedding: /v1/embeddings
+bootstrap/src/main/resources/application.yaml:179:        embedding: /v1/embeddings
+bootstrap/src/main/resources/application.yaml:215:  embedding:
+bootstrap/src/main/resources/application.yaml:225:        model: qwen3-embedding:8b-fp16
+bootstrap/src/main/resources/application.yaml:228:      - id: text-embedding-3-large
+bootstrap/src/main/resources/application.yaml:230:        model: text-embedding-3-large
