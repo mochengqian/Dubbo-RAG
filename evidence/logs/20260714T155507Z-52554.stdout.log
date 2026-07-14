@@ -1,0 +1,3 @@
+  PID ELAPSED  %CPU %MEM STAT WCHAN  COMMAND
+49602   02:31   0.0  0.0 S    -      git fetch --no-tags origin main
+49728   02:28   0.0  0.1 S    -      /opt/homebrew/opt/git/libexec/git-core/git index-pack --stdin --fix-thin --keep=fetch-pack 49602 on 192.168.0.101 --pack_header=2,12926

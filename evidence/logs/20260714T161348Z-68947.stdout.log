@@ -1,0 +1,55 @@
+resources/database/init_data_pg.sql:3:INSERT INTO t_user (id, username, password, role, avatar, create_time, update_time, deleted)
+resources/database/schema_pg.sql:5:CREATE EXTENSION IF NOT EXISTS vector;
+resources/database/schema_pg.sql:11:CREATE TABLE t_user (
+resources/database/schema_pg.sql:32:CREATE TABLE t_conversation (
+resources/database/schema_pg.sql:43:CREATE INDEX idx_user_time ON t_conversation (user_id, last_time);
+resources/database/schema_pg.sql:54:CREATE TABLE t_conversation_summary (
+resources/database/schema_pg.sql:64:CREATE INDEX idx_conv_user ON t_conversation_summary (conversation_id, user_id);
+resources/database/schema_pg.sql:67:CREATE TABLE t_message (
+resources/database/schema_pg.sql:79:CREATE INDEX idx_conversation_user_time ON t_message (conversation_id, user_id, create_time);
+resources/database/schema_pg.sql:80:CREATE INDEX idx_conversation_summary ON t_message (conversation_id, user_id, create_time);
+resources/database/schema_pg.sql:83:CREATE TABLE t_message_feedback (
+resources/database/schema_pg.sql:96:CREATE INDEX idx_conversation_id ON t_message_feedback (conversation_id);
+resources/database/schema_pg.sql:97:CREATE INDEX idx_user_id ON t_message_feedback (user_id);
+resources/database/schema_pg.sql:100:CREATE TABLE t_sample_question (
+resources/database/schema_pg.sql:109:CREATE INDEX idx_sample_question_deleted ON t_sample_question (deleted);
+resources/database/schema_pg.sql:116:CREATE TABLE t_biz_change_log (
+resources/database/schema_pg.sql:136:CREATE INDEX idx_biz_change_log_biz ON t_biz_change_log (biz_type, biz_id);
+resources/database/schema_pg.sql:137:CREATE INDEX idx_biz_change_log_time ON t_biz_change_log (create_time);
+resources/database/schema_pg.sql:138:CREATE INDEX idx_biz_change_log_operator ON t_biz_change_log (operator_id);
+resources/database/schema_pg.sql:162:CREATE TABLE t_knowledge_base (
+resources/database/schema_pg.sql:174:CREATE INDEX idx_kb_name ON t_knowledge_base (name);
+resources/database/schema_pg.sql:177:CREATE TABLE t_knowledge_document (
+resources/database/schema_pg.sql:201:CREATE INDEX idx_kb_id ON t_knowledge_document (kb_id);
+resources/database/schema_pg.sql:204:CREATE TABLE t_knowledge_chunk (
+resources/database/schema_pg.sql:220:CREATE INDEX idx_doc_id ON t_knowledge_chunk (doc_id);
+resources/database/schema_pg.sql:223:CREATE TABLE t_knowledge_document_chunk_log (
+resources/database/schema_pg.sql:242:CREATE INDEX idx_doc_id_log ON t_knowledge_document_chunk_log (doc_id);
+resources/database/schema_pg.sql:245:CREATE TABLE t_knowledge_document_schedule (
+resources/database/schema_pg.sql:265:CREATE INDEX idx_next_run ON t_knowledge_document_schedule (next_run_time);
+resources/database/schema_pg.sql:266:CREATE INDEX idx_lock_until ON t_knowledge_document_schedule (lock_until);
+resources/database/schema_pg.sql:269:CREATE TABLE t_knowledge_document_schedule_exec (
+resources/database/schema_pg.sql:286:CREATE INDEX idx_schedule_time ON t_knowledge_document_schedule_exec (schedule_id, start_time);
+resources/database/schema_pg.sql:287:CREATE INDEX idx_doc_id_exec ON t_knowledge_document_schedule_exec (doc_id);
+resources/database/schema_pg.sql:294:CREATE TABLE t_intent_node (
+resources/database/schema_pg.sql:320:CREATE TABLE t_query_term_mapping (
+resources/database/schema_pg.sql:335:CREATE INDEX idx_domain ON t_query_term_mapping (domain);
+resources/database/schema_pg.sql:336:CREATE INDEX idx_source ON t_query_term_mapping (source_term);
+resources/database/schema_pg.sql:339:CREATE TABLE t_rag_trace_run (
+resources/database/schema_pg.sql:358:CREATE INDEX idx_task_id ON t_rag_trace_run (task_id);
+resources/database/schema_pg.sql:359:CREATE INDEX idx_user_id_trace ON t_rag_trace_run (user_id);
+resources/database/schema_pg.sql:362:CREATE TABLE t_rag_trace_node (
+resources/database/schema_pg.sql:389:CREATE TABLE t_ingestion_pipeline (
+resources/database/schema_pg.sql:402:CREATE TABLE t_ingestion_pipeline_node (
+resources/database/schema_pg.sql:417:CREATE INDEX idx_ingestion_pipeline_node_pipeline ON t_ingestion_pipeline_node (pipeline_id);
+resources/database/schema_pg.sql:420:CREATE TABLE t_ingestion_task (
+resources/database/schema_pg.sql:439:CREATE INDEX idx_ingestion_task_pipeline ON t_ingestion_task (pipeline_id);
+resources/database/schema_pg.sql:440:CREATE INDEX idx_ingestion_task_status ON t_ingestion_task (status);
+resources/database/schema_pg.sql:443:CREATE TABLE t_ingestion_task_node (
+resources/database/schema_pg.sql:459:CREATE INDEX idx_ingestion_task_node_task ON t_ingestion_task_node (task_id);
+resources/database/schema_pg.sql:460:CREATE INDEX idx_ingestion_task_node_pipeline ON t_ingestion_task_node (pipeline_id);
+resources/database/schema_pg.sql:461:CREATE INDEX idx_ingestion_task_node_status ON t_ingestion_task_node (status);
+resources/database/schema_pg.sql:468:CREATE TABLE t_knowledge_vector (
+resources/database/schema_pg.sql:476:CREATE INDEX idx_kv_collection_name ON t_knowledge_vector (collection_name);
+resources/database/schema_pg.sql:477:CREATE INDEX idx_kv_metadata ON t_knowledge_vector USING gin(metadata);
+resources/database/schema_pg.sql:478:CREATE INDEX idx_kv_embedding ON t_knowledge_vector USING hnsw (embedding vector_cosine_ops);

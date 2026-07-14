@@ -1,0 +1,9 @@
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:23:import com.nageoffer.ai.ragent.rag.core.rewrite.QueryRewriteService;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:38:public class QueryRewriteTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:41:    private final QueryRewriteService defaultQueryRewriteService;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:84:    @ParameterizedTest(name = "QueryRewrite 用例 {index}：{0}")
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:91:    public void testQueryRewrite(String question) {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:99:        defaultQueryRewriteService.rewrite("阿里使用的是钉钉么？");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:40:class DeduplicationPostProcessorTest {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:67:        List<RetrievedChunk> out = new DeduplicationPostProcessor()
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:80:            List<RetrievedChunk> out = new DeduplicationPostProcessor()

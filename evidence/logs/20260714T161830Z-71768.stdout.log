@@ -1,0 +1,642 @@
+{
+    "schema_version": "1.0",
+    "upstream_commit": "2c9c4734f3d452f754eb8121cff688baa578cbef",
+    "audit_date": "2026-07-14",
+    "method": "source implementation and caller tracing; README claims are not accepted as proof",
+    "capabilities": [
+        {
+            "id": "application-entry",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/RagentApplication.java",
+            "class": "RagentApplication",
+            "methods": [
+                "main"
+            ],
+            "callers": [
+                "JVM/Spring Boot launcher"
+            ],
+            "callees": [
+                "SpringApplication.run"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "bootstrap/src/test/java/com/nageoffer/ai/ragent/RagentCoreApplicationTests.java (context-only integration test)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "http-sse-api",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java",
+            "class": "RAGChatController",
+            "methods": [
+                "chat",
+                "stop"
+            ],
+            "callers": [
+                "GET /rag/v3/chat",
+                "POST /rag/v3/stop"
+            ],
+            "callees": [
+                "RAGChatService.streamChat",
+                "RAGChatService.stopTask"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "chat-orchestration",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java",
+            "class": "StreamChatPipeline",
+            "methods": [
+                "execute",
+                "loadMemory",
+                "rewriteQuery",
+                "resolveIntents",
+                "retrieve",
+                "streamRagResponse"
+            ],
+            "callers": [
+                "RAGChatServiceImpl.streamChat"
+            ],
+            "callees": [
+                "ConversationMemoryService",
+                "QueryRewriteService",
+                "IntentResolver",
+                "RetrievalEngine",
+                "RAGPromptService",
+                "LLMService"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "document-upload",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java",
+            "class": "KnowledgeDocumentServiceImpl",
+            "methods": [
+                "upload",
+                "startChunk",
+                "executeChunk",
+                "runChunkProcess",
+                "runPipelineProcess"
+            ],
+            "callers": [
+                "KnowledgeDocumentController.upload",
+                "KnowledgeDocumentController.startChunk",
+                "KnowledgeDocumentChunkConsumer.onMessage"
+            ],
+            "callees": [
+                "FileStorageService",
+                "DocumentParserSelector",
+                "MessageQueueProducer",
+                "IngestionEngine",
+                "VectorStoreService"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "MinerUPdfUploadFlowTest (external-service integration style)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "ingestion-api",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IngestionTaskServiceImpl.java",
+            "class": "IngestionTaskServiceImpl",
+            "methods": [
+                "execute",
+                "upload",
+                "executeInternal"
+            ],
+            "callers": [
+                "IngestionTaskController"
+            ],
+            "callees": [
+                "IngestionPipelineService.getDefinition",
+                "IngestionEngine.execute"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "document-parser",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ParserNode.java",
+            "class": "ParserNode",
+            "methods": [
+                "execute"
+            ],
+            "callers": [
+                "IngestionEngine.executeNode"
+            ],
+            "callees": [
+                "MimeTypeDetector.detect",
+                "DocumentParserSelector.selectByMimeType",
+                "DocumentParser.parseStructured"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "implementations": [
+                "MarkdownDocumentParser",
+                "CsvDocumentParser",
+                "ExcelDocumentParser",
+                "ImageDocumentParser",
+                "MinerUDocumentParser",
+                "TikaDocumentParser"
+            ],
+            "tests": [
+                "MinerUPdfUploadFlowTest"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "chunker",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/ChunkerNode.java",
+            "class": "ChunkerNode",
+            "methods": [
+                "execute"
+            ],
+            "callers": [
+                "IngestionEngine.executeNode"
+            ],
+            "callees": [
+                "StructuredChunkingService.chunk",
+                "ChunkEmbeddingService.embed"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "ChunkPackerTest (block packing only)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "embedding",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java",
+            "class": "ChunkEmbeddingService",
+            "methods": [
+                "embed"
+            ],
+            "callers": [
+                "ChunkerNode.execute",
+                "KnowledgeDocumentServiceImpl.runChunkProcess"
+            ],
+            "callees": [
+                "EmbeddingService.embedBatch"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "SiliconFlowEmbeddingServiceTests (live provider integration style)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "vector-store",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java",
+            "class": "PgVectorStoreService",
+            "methods": [
+                "indexDocumentChunks",
+                "deleteDocumentVectors",
+                "updateChunk"
+            ],
+            "callers": [
+                "KnowledgeDocumentServiceImpl",
+                "IndexerNode",
+                "KnowledgeChunkServiceImpl"
+            ],
+            "callees": [
+                "JdbcTemplate"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "alternatives": [
+                "MilvusVectorStoreService"
+            ],
+            "tests": [
+                "MilvusCollectionTests (Milvus live integration style)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "keyword-retrieval",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java",
+            "class": "EsKeywordRetrieverService",
+            "methods": [
+                "search"
+            ],
+            "callers": [
+                "KeywordSearchChannel.search"
+            ],
+            "callees": [
+                "ElasticsearchClient.search"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "activation": "only when rag.keyword.type=es; default is none",
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "hybrid-retrieval",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java",
+            "class": "MultiChannelRetrievalEngine",
+            "methods": [
+                "retrieveKnowledgeChannels",
+                "executeSearchChannels",
+                "executePostProcessors"
+            ],
+            "callers": [
+                "RetrievalEngine.retrieveAndRerank"
+            ],
+            "callees": [
+                "SearchChannel.search",
+                "SearchResultPostProcessor.process"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "fusion",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java",
+            "class": "FusionPostProcessor",
+            "methods": [
+                "process",
+                "fuseByRrf"
+            ],
+            "callers": [
+                "MultiChannelRetrievalEngine.executePostProcessors"
+            ],
+            "callees": [
+                "RRF rank accumulation"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "deduplication",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java",
+            "class": "DeduplicationPostProcessor",
+            "methods": [
+                "process"
+            ],
+            "callers": [
+                "MultiChannelRetrievalEngine.executePostProcessors"
+            ],
+            "callees": [
+                "SHA-256 key generation"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "DeduplicationPostProcessorTest"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "rerank",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java",
+            "class": "RerankPostProcessor",
+            "methods": [
+                "process"
+            ],
+            "callers": [
+                "MultiChannelRetrievalEngine.executePostProcessors"
+            ],
+            "callees": [
+                "RerankService.rerank"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "query-rewrite",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/MultiQuestionRewriteService.java",
+            "class": "MultiQuestionRewriteService",
+            "methods": [
+                "rewriteWithSplit",
+                "callLLMRewriteAndSplit",
+                "ruleBasedSplit"
+            ],
+            "callers": [
+                "StreamChatPipeline.rewriteQuery",
+                "EvalController.chat"
+            ],
+            "callees": [
+                "QueryTermMappingService.normalize",
+                "LLMService.chat"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "QueryRewriteTests",
+                "MultiQuestionRewriteServiceTests (Spring/live-model style)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "intent-recognition",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/DefaultIntentClassifier.java",
+            "class": "DefaultIntentClassifier",
+            "methods": [
+                "classifyTargets",
+                "loadIntentTreeData"
+            ],
+            "callers": [
+                "IntentResolver.resolve"
+            ],
+            "callees": [
+                "IntentTreeCacheManager",
+                "IntentNodeMapper",
+                "LLMService.chat"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "IntentTreeServiceTests",
+                "SimpleIntentClassifierTests",
+                "VectorTreeIntentClassifierTests (integration style)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "prompt-building",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java",
+            "class": "RAGPromptService",
+            "methods": [
+                "buildStructuredMessages",
+                "buildSystemPrompt"
+            ],
+            "callers": [
+                "StreamChatPipeline.streamLLMResponse"
+            ],
+            "callees": [
+                "PromptTemplateLoader",
+                "DefaultContextFormatter output"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "llm-call-and-fallback",
+            "file": "infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/RoutingLLMService.java",
+            "class": "RoutingLLMService",
+            "methods": [
+                "chat",
+                "streamChat"
+            ],
+            "callers": [
+                "StreamChatPipeline",
+                "query rewrite",
+                "intent classifier",
+                "memory summary"
+            ],
+            "callees": [
+                "ModelSelector",
+                "ModelRoutingExecutor",
+                "ChatClient",
+                "ModelHealthStore"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "conversation-memory",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java",
+            "class": "DefaultConversationMemoryService",
+            "methods": [
+                "load",
+                "append"
+            ],
+            "callers": [
+                "StreamChatPipeline",
+                "StreamChatEventHandler"
+            ],
+            "callees": [
+                "JdbcConversationMemoryStore",
+                "JdbcConversationMemorySummaryService"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "ConversationMessageServiceTests (database integration style)"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "redis-usage",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java",
+            "class": "FairDistributedRateLimiter",
+            "methods": [
+                "start",
+                "acquire",
+                "claimIfReady"
+            ],
+            "callers": [
+                "ChatQueueLimiter"
+            ],
+            "callees": [
+                "Redisson semaphore",
+                "ZSET",
+                "Lua",
+                "Pub/Sub"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "other_uses": [
+                "intent/tree caches",
+                "query mapping cache",
+                "idempotency",
+                "initialization locks",
+                "summary lock"
+            ],
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "database-usage",
+            "file": "resources/database/schema_pg.sql",
+            "class": "PostgreSQL schema",
+            "methods": [
+                "22 CREATE TABLE statements",
+                "pgvector extension",
+                "HNSW index"
+            ],
+            "callers": [
+                "MyBatis mappers",
+                "JdbcTemplate stores",
+                "trace",
+                "memory",
+                "ingestion"
+            ],
+            "callees": [
+                "PostgreSQL"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [
+                "multiple SpringBootTest classes require database"
+            ],
+            "origin": "upstream"
+        },
+        {
+            "id": "rocketmq",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java",
+            "class": "KnowledgeDocumentChunkConsumer",
+            "methods": [
+                "onMessage"
+            ],
+            "callers": [
+                "RocketMQ listener container"
+            ],
+            "callees": [
+                "KnowledgeDocumentService.executeChunk"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "other_uses": [
+                "knowledge base cleanup",
+                "message feedback"
+            ],
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "mcp-tools",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java",
+            "class": "McpClientAutoConfiguration",
+            "methods": [
+                "registerRemoteTools"
+            ],
+            "callers": [
+                "Spring initialization"
+            ],
+            "callees": [
+                "McpClient",
+                "DefaultMcpToolRegistry"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "main_path": "RetrievalEngine.executeMcpTools",
+            "sample_server": "mcp-server contains weather/ticket/sales demo tools",
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "rate-limit-and-queue",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java",
+            "class": "ChatQueueLimiter",
+            "methods": [
+                "enqueue"
+            ],
+            "callers": [
+                "RAGChatServiceImpl.streamChat"
+            ],
+            "callees": [
+                "FairDistributedRateLimiter.acquire"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "idempotency",
+            "file": "framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentSubmitAspect.java",
+            "class": "IdempotentSubmitAspect",
+            "methods": [
+                "idempotentSubmit"
+            ],
+            "callers": [
+                "Spring AOP on annotated controllers"
+            ],
+            "callees": [
+                "Redisson RLock"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "mq_variant": "IdempotentConsumeAspect uses Redis Lua state",
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "circuit-breaker-and-degradation",
+            "file": "infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/model/ModelHealthStore.java",
+            "class": "ModelHealthStore",
+            "methods": [
+                "allowCall",
+                "markSuccess",
+                "markFailure"
+            ],
+            "callers": [
+                "ModelRoutingExecutor",
+                "RoutingLLMService.streamChat"
+            ],
+            "callees": [
+                "in-JVM CLOSED/OPEN/HALF_OPEN state"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "limitation": "not distributed; retrieval channel failures degrade to empty and postprocessor failures are skipped",
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "monitoring-trace",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java",
+            "class": "RagTraceAspect",
+            "methods": [
+                "aroundNode"
+            ],
+            "callers": [
+                "Spring AOP on @RagTraceNode"
+            ],
+            "callees": [
+                "RagTraceRecordService"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "limitation": "PostgreSQL trace only; no Micrometer/Actuator/Prometheus dependency found",
+            "tests": [],
+            "origin": "upstream"
+        },
+        {
+            "id": "existing-evaluation",
+            "file": "bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java",
+            "class": "EvalController",
+            "methods": [
+                "chat",
+                "buildResponse"
+            ],
+            "callers": [
+                "GET /rag/eval when app.eval.enabled=true"
+            ],
+            "callees": [
+                "QueryRewriteService",
+                "IntentResolver",
+                "RetrievalEngine",
+                "knowledge mappers"
+            ],
+            "real_main_path": true,
+            "interface_or_sample_only": false,
+            "limitation": "retrieval-only response; no frozen dataset, A-E switches, answer metrics, raw run persistence, or report recomputation",
+            "tests": [],
+            "origin": "upstream"
+        }
+    ]
+}
