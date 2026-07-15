@@ -9231,3 +9231,57 @@ COMMAND=bash -lc matches=\$\(rg\ -l\ \"\(github_pat_\[A-Za-z0-9_\]\{20\,\}\|ghp_
 STDOUT=evidence/logs/20260715T073150Z-65347.stdout.log
 STDERR=evidence/logs/20260715T073150Z-65347.stderr.log
 ---
+START_UTC=2026-07-15T07:32:21Z
+END_UTC=2026-07-15T07:32:21Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add evidence/final-validation.json evidence/hashes/final-artifacts-sha256.json evidence/commands/execution.log evidence/logs
+STDOUT=evidence/logs/20260715T073221Z-66290.stdout.log
+STDERR=evidence/logs/20260715T073221Z-66290.stderr.log
+---
+START_UTC=2026-07-15T07:32:21Z
+END_UTC=2026-07-15T07:32:21Z
+EXIT_CODE=0
+GIT_SHA=7526b148759750e863f3972616f6ba838f8ba097
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m chore:\ add\ final\ validation\ evidence
+STDOUT=evidence/logs/20260715T073221Z-66281.stdout.log
+STDERR=evidence/logs/20260715T073221Z-66281.stderr.log
+---
+START_UTC=2026-07-15T07:32:48Z
+END_UTC=2026-07-15T07:32:48Z
+EXIT_CODE=0
+GIT_SHA=7526b148759750e863f3972616f6ba838f8ba097
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc mkdir\ -p\ outputs\ \&\&\ cp\ reports/experiment-report.md\ reports/failure-cases.md\ reports/evidence-map.md\ reports/resume.md\ reports/interview.md\ reports/status.md\ evidence/final-validation.json\ experiments/summaries/metrics.csv\ experiments/summaries/judge-review-checklist.csv\ datasets/evaluation/v3/frozen/review-checklist.csv\ outputs/
+STDOUT=evidence/logs/20260715T073248Z-67045.stdout.log
+STDERR=evidence/logs/20260715T073248Z-67045.stderr.log
+---
+START_UTC=2026-07-15T07:33:04Z
+END_UTC=2026-07-15T07:33:04Z
+EXIT_CODE=0
+GIT_SHA=7526b148759750e863f3972616f6ba838f8ba097
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc cp\ datasets/evaluation/v3/frozen/review-checklist.csv\ outputs/dataset-review-checklist.csv\ \&\&\ cp\ experiments/summaries/judge-review-checklist.csv\ outputs/judge-review-checklist.csv\ \&\&\ rm\ -f\ outputs/review-checklist.csv\ \&\&\ find\ outputs\ -maxdepth\ 1\ -type\ f\ -print\ \|\ sort
+STDOUT=evidence/logs/20260715T073304Z-67554.stdout.log
+STDERR=evidence/logs/20260715T073304Z-67554.stderr.log
+---
+START_UTC=2026-07-15T07:33:20Z
+END_UTC=2026-07-15T07:33:20Z
+EXIT_CODE=0
+GIT_SHA=7526b148759750e863f3972616f6ba838f8ba097
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc cmp\ reports/experiment-report.md\ outputs/experiment-report.md\ \&\&\ cmp\ reports/failure-cases.md\ outputs/failure-cases.md\ \&\&\ cmp\ reports/evidence-map.md\ outputs/evidence-map.md\ \&\&\ cmp\ reports/resume.md\ outputs/resume.md\ \&\&\ cmp\ reports/interview.md\ outputs/interview.md\ \&\&\ cmp\ reports/status.md\ outputs/status.md\ \&\&\ cmp\ evidence/final-validation.json\ outputs/final-validation.json\ \&\&\ cmp\ experiments/summaries/metrics.csv\ outputs/metrics.csv\ \&\&\ cmp\ datasets/evaluation/v3/frozen/review-checklist.csv\ outputs/dataset-review-checklist.csv\ \&\&\ cmp\ experiments/summaries/judge-review-checklist.csv\ outputs/judge-review-checklist.csv\ \&\&\ echo\ outputs-verified
+STDOUT=evidence/logs/20260715T073320Z-68084.stdout.log
+STDERR=evidence/logs/20260715T073320Z-68084.stderr.log
+---
+START_UTC=2026-07-15T07:33:31Z
+END_UTC=2026-07-15T07:33:31Z
+EXIT_CODE=0
+GIT_SHA=7526b148759750e863f3972616f6ba838f8ba097
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc git\ status\ --short\;\ git\ log\ --oneline\ --decorate\ -14\;\ echo\ HEAD=\$\(git\ rev-parse\ HEAD\)\;\ echo\ ORIGIN_MAIN=\$\(git\ rev-parse\ origin/main\)
+STDOUT=evidence/logs/20260715T073331Z-68586.stdout.log
+STDERR=evidence/logs/20260715T073331Z-68586.stderr.log
+---

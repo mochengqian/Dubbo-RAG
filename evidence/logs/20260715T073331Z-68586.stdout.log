@@ -1,0 +1,31 @@
+ M evidence/commands/execution.log
+?? evidence/logs/20260715T073221Z-66281.stderr.log
+?? evidence/logs/20260715T073221Z-66281.stdout.log
+?? evidence/logs/20260715T073248Z-67045.stderr.log
+?? evidence/logs/20260715T073248Z-67045.stdout.log
+?? evidence/logs/20260715T073304Z-67554.stderr.log
+?? evidence/logs/20260715T073304Z-67554.stdout.log
+?? evidence/logs/20260715T073320Z-68084.stderr.log
+?? evidence/logs/20260715T073320Z-68084.stdout.log
+?? evidence/logs/20260715T073331Z-68586.stderr.log
+?? evidence/logs/20260715T073331Z-68586.stdout.log
+?? findings.md
+?? outputs/
+?? progress.md
+?? task_plan.md
+7526b14 (HEAD -> feat/dubbo-rag) chore: add final validation evidence
+22aca65 docs: add evidence-backed resume and interview guide
+c55fa15 docs: add experiment and failure analysis reports
+703f530 fix: correct evaluation denominator metadata
+da5dfe4 test: add raw A-E experiment results
+fdfe8ee fix: recover exact field candidates before truncation
+8c075d6 test: add reproducible rag experiment runner
+6d5013e test: add frozen dubbo evaluation dataset
+4b28227 feat: add citation and evidence gate
+c4fa21c feat: add dubbo retrieval adaptation
+74a89a2 feat: add dubbo metadata and query parser
+4136c20 feat: add dubbo corpus collection pipeline
+fb696ce chore: add reproducible local runtime
+6234d69 docs: add repository and runtime audit
+HEAD=7526b148759750e863f3972616f6ba838f8ba097
+ORIGIN_MAIN=2c9c4734f3d452f754eb8121cff688baa578cbef
