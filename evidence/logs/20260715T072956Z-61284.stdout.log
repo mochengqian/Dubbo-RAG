@@ -1,0 +1,5 @@
+evidence/hashes/corpus-sha256.json
+evidence/hashes/phase5-citation-evidence-gate.sha256
+evidence/hashes/phase4-fielded-retrieval.sha256
+evidence/hashes/evaluation-v3.sha256
+evidence/environment/environment-audit.txt

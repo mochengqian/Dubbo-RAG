@@ -1,0 +1,10 @@
+[feat/dubbo-rag 22aca65] docs: add evidence-backed resume and interview guide
+ 9 files changed, 515 insertions(+)
+ create mode 100644 evidence/logs/20260715T072752Z-55767.stderr.log
+ create mode 100644 evidence/logs/20260715T072752Z-55767.stdout.log
+ create mode 100644 evidence/logs/20260715T072759Z-56274.stderr.log
+ create mode 100644 evidence/logs/20260715T072759Z-56274.stdout.log
+ create mode 100644 reports/evidence-map.md
+ create mode 100644 reports/interview.md
+ create mode 100644 reports/resume.md
+ create mode 100644 reports/status.md

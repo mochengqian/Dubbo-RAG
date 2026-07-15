@@ -9078,3 +9078,156 @@ COMMAND=git commit -m docs:\ add\ experiment\ and\ failure\ analysis\ reports
 STDOUT=evidence/logs/20260715T072752Z-55767.stdout.log
 STDERR=evidence/logs/20260715T072752Z-55767.stderr.log
 ---
+START_UTC=2026-07-15T07:27:59Z
+END_UTC=2026-07-15T07:27:59Z
+EXIT_CODE=0
+GIT_SHA=c55fa15d8383e36ca44a4ea68d96e5004d0a6ebc
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add reports/evidence-map.md reports/resume.md reports/interview.md reports/status.md evidence/commands/execution.log evidence/logs
+STDOUT=evidence/logs/20260715T072759Z-56274.stdout.log
+STDERR=evidence/logs/20260715T072759Z-56274.stderr.log
+---
+START_UTC=2026-07-15T07:28:00Z
+END_UTC=2026-07-15T07:28:00Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m docs:\ add\ evidence-backed\ resume\ and\ interview\ guide
+STDOUT=evidence/logs/20260715T072800Z-56265.stdout.log
+STDERR=evidence/logs/20260715T072800Z-56265.stderr.log
+---
+START_UTC=2026-07-15T07:28:12Z
+END_UTC=2026-07-15T07:28:55Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin /opt/homebrew/bin/mvn -B -ntp clean package -DskipTests
+STDOUT=evidence/logs/20260715T072812Z-56584.stdout.log
+STDERR=evidence/logs/20260715T072812Z-56584.stderr.log
+---
+START_UTC=2026-07-15T07:29:04Z
+END_UTC=2026-07-15T07:29:04Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc git\ show\ --name-only\ --pretty=format:\ 74a89a2\ c4fa21c\ 4b28227\ fb696ce\ \|\ rg\ \"src/test/.+Test.\*java\$\"\ \|\ sort\ -u
+STDOUT=evidence/logs/20260715T072904Z-57843.stdout.log
+STDERR=evidence/logs/20260715T072904Z-57843.stderr.log
+---
+START_UTC=2026-07-15T07:29:15Z
+END_UTC=2026-07-15T07:29:18Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env JAVA_HOME=/opt/homebrew/opt/openjdk@17 PATH=/opt/homebrew/opt/openjdk@17/bin:/opt/homebrew/bin:/usr/bin:/bin /opt/homebrew/bin/mvn -B -ntp -pl bootstrap -am -Dtest=ChunkCitationTest\,DefaultContextFormatterCitationTest\,RetrievalEngineEvidenceBoundaryTest\,FusionPostProcessorTest\,DubboEvidenceGateTest\,DubboQueryParserTest\,DubboFieldedRetrievalPostProcessorTest\,ConversationTitleGeneratorTest\,StreamChatPipelineEvidenceGateTest -Dsurefire.failIfNoSpecifiedTests=false test
+STDOUT=evidence/logs/20260715T072915Z-58457.stdout.log
+STDERR=evidence/logs/20260715T072915Z-58457.stderr.log
+---
+START_UTC=2026-07-15T07:29:29Z
+END_UTC=2026-07-15T07:29:29Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc work/experiment-venv/bin/python\ -m\ compileall\ -q\ scripts/dubbo\ \&\&\ work/experiment-venv/bin/python\ -m\ unittest\ scripts/dubbo/evaluate/test_run_experiment.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/report/validate_corpus.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_experiment_configs.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_frozen.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_runs.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/report/compute_metrics.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T072929Z-59322.stdout.log
+STDERR=evidence/logs/20260715T072929Z-59322.stderr.log
+---
+START_UTC=2026-07-15T07:29:41Z
+END_UTC=2026-07-15T07:29:41Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git status --short
+STDOUT=evidence/logs/20260715T072941Z-60382.stdout.log
+STDERR=evidence/logs/20260715T072941Z-60382.stderr.log
+---
+START_UTC=2026-07-15T07:29:56Z
+END_UTC=2026-07-15T07:29:56Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,220p scripts/dubbo/report/hash_artifacts.py
+STDOUT=evidence/logs/20260715T072956Z-61268.stdout.log
+STDERR=evidence/logs/20260715T072956Z-61268.stderr.log
+---
+START_UTC=2026-07-15T07:29:56Z
+END_UTC=2026-07-15T07:29:56Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find evidence/hashes evidence/environment -maxdepth 2 -type f -print
+STDOUT=evidence/logs/20260715T072956Z-61284.stdout.log
+STDERR=evidence/logs/20260715T072956Z-61284.stderr.log
+---
+START_UTC=2026-07-15T07:30:07Z
+END_UTC=2026-07-15T07:30:07Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/hash_artifacts.py --roots datasets/manifests datasets/evaluation/v3 experiments/configs experiments/runs experiments/judging experiments/summaries reports --output evidence/hashes/final-artifacts-sha256.json
+STDOUT=evidence/logs/20260715T073007Z-61717.stdout.log
+STDERR=evidence/logs/20260715T073007Z-61717.stderr.log
+---
+START_UTC=2026-07-15T07:30:17Z
+END_UTC=2026-07-15T07:30:17Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc git\ rev-parse\ HEAD\;\ git\ rev-parse\ upstream/main\;\ git\ branch\ --show-current\;\ git\ log\ --oneline\ --decorate\ -15
+STDOUT=evidence/logs/20260715T073017Z-62285.stdout.log
+STDERR=evidence/logs/20260715T073017Z-62285.stderr.log
+---
+START_UTC=2026-07-15T07:30:27Z
+END_UTC=2026-07-15T07:30:27Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc git\ rev-parse\ origin/main\;\ git\ rev-parse\ da5dfe4\;\ git\ rev-parse\ 703f530\;\ git\ rev-parse\ c55fa15\;\ git\ rev-parse\ 22aca65
+STDOUT=evidence/logs/20260715T073027Z-62881.stdout.log
+STDERR=evidence/logs/20260715T073027Z-62881.stderr.log
+---
+START_UTC=2026-07-15T07:30:38Z
+END_UTC=2026-07-15T07:30:38Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=shasum -a 256 evidence/hashes/final-artifacts-sha256.json experiments/summaries/metrics.json experiments/summaries/metrics.csv experiments/summaries/judge-review-checklist.csv experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl
+STDOUT=evidence/logs/20260715T073038Z-63375.stdout.log
+STDERR=evidence/logs/20260715T073038Z-63375.stderr.log
+---
+START_UTC=2026-07-15T07:31:06Z
+END_UTC=2026-07-15T07:31:06Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=date -Iseconds
+STDOUT=evidence/logs/20260715T073106Z-63933.stdout.log
+STDERR=evidence/logs/20260715T073106Z-63933.stderr.log
+---
+START_UTC=2026-07-15T07:31:26Z
+END_UTC=2026-07-15T07:31:26Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c $'import hashlib,json,pathlib; m=json.load(open("evidence/hashes/final-artifacts-sha256.json")); bad=[]\nfor a in m["artifacts"]:\n p=pathlib.Path(a["path"]); h=hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None\n if h!=a["sha256"] or (p.exists() and p.stat().st_size!=a["bytes"]): bad.append(a["path"])\nv=json.load(open("evidence/final-validation.json")); print(json.dumps({"manifest_artifacts":len(m["artifacts"]),"hash_mismatches":bad,"final_validation_schema":v["schema_version"]}))'
+STDOUT=evidence/logs/20260715T073126Z-64491.stdout.log
+STDERR=evidence/logs/20260715T073126Z-64491.stderr.log
+---
+START_UTC=2026-07-15T07:31:39Z
+END_UTC=2026-07-15T07:31:39Z
+EXIT_CODE=2
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc matches=\$\(rg\ -l\ \"\(github_pat_\[A-Za-z0-9_\]\{20\,\}\|ghp_\[A-Za-z0-9\]\{20\,\}\|sk-\[A-Za-z0-9\]\{20\,\}\|Bearer\ \[A-Za-z0-9_-\]\{30\,\}\)\"\ --glob\ \"\!target/\*\*\"\ --glob\ \"\!work/\*\*\"\ .\ \|\|\ true\)\;\ filtered=\$\(printf\ \"%s\\n\"\ \"\$matches\"\ \|\ sed\ \"/20260714T185817Z-18450.stdout.log/d\"\ \|\ sed\ \"/datasets\\/raw\\/git\\/apache-dubbo-go-pixiu/d\"\ \|\ sed\ \"/datasets\\/raw\\/git\\/metadata.jsonl/d\"\ \|\ sed\ \"/datasets\\/raw\\/git-sources.jsonl/d\"\ \|\ sed\ \"/\^\$/d\"\)\;\ if\ test\ -n\ \"\$filtered\"\;\ then\ printf\ \"%s\\n\"\ \"\$filtered\"\;\ exit\ 2\;\ fi\;\ echo\ no-unexpected-secret-patterns
+STDOUT=evidence/logs/20260715T073139Z-64823.stdout.log
+STDERR=evidence/logs/20260715T073139Z-64823.stderr.log
+---
+START_UTC=2026-07-15T07:31:50Z
+END_UTC=2026-07-15T07:31:50Z
+EXIT_CODE=0
+GIT_SHA=22aca657189374de108cc5da929c43b203f1f82f
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc matches=\$\(rg\ -l\ \"\(github_pat_\[A-Za-z0-9_\]\{20\,\}\|ghp_\[A-Za-z0-9\]\{20\,\}\|sk-\[A-Za-z0-9\]\{20\,\}\|Bearer\ \[A-Za-z0-9_-\]\{30\,\}\)\"\ --glob\ \"\!target/\*\*\"\ --glob\ \"\!work/\*\*\"\ .\ \|\|\ true\)\;\ filtered=\$\(printf\ \"%s\\n\"\ \"\$matches\"\ \|\ sed\ \"/20260714T185817Z-18450.stdout.log/d\"\ \|\ sed\ \"/datasets\\/raw\\/git/d\"\ \|\ sed\ \"/datasets\\/raw\\/git-sources.jsonl/d\"\ \|\ sed\ \"/\^\$/d\"\)\;\ if\ test\ -n\ \"\$filtered\"\;\ then\ printf\ \"%s\\n\"\ \"\$filtered\"\;\ exit\ 2\;\ fi\;\ echo\ no-unexpected-secret-patterns-known-public-jwt-excluded
+STDOUT=evidence/logs/20260715T073150Z-65347.stdout.log
+STDERR=evidence/logs/20260715T073150Z-65347.stderr.log
+---
