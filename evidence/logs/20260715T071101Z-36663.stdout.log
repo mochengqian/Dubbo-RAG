@@ -1,0 +1,1 @@
+scheme	recall_at_1	recall_at_3	mrr	issue_pr_hit_rate	correct_refusal_rate	false_refusal_rate	citation_accuracy	citation_completeness	faithfulness	answer_relevance	factual_error_rate	record_latency_ms_mean

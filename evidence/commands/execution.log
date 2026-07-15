@@ -7134,3 +7134,1812 @@ COMMAND=git diff --check
 STDOUT=evidence/logs/20260715T024521Z-35443.stdout.log
 STDERR=evidence/logs/20260715T024521Z-35443.stderr.log
 ---
+START_UTC=2026-07-15T02:45:21Z
+END_UTC=2026-07-15T02:45:21Z
+EXIT_CODE=0
+GIT_SHA=8c075d6373440bc8a72e066488ff1ef9898b2c2a
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add scripts/dubbo/evaluate/run_experiment.py scripts/dubbo/evaluate/test_run_experiment.py experiments/README.md experiments/runs/smoke-A-r1 experiments/runs/smoke-B-r1 experiments/runs/smoke-C-r1 experiments/runs/smoke-D-r1 experiments/runs/smoke-E-r1 experiments/runs/dev-C-fieldfix-001 evidence/commands/execution.log evidence/logs
+STDOUT=evidence/logs/20260715T024521Z-35469.stdout.log
+STDERR=evidence/logs/20260715T024521Z-35469.stderr.log
+---
+START_UTC=2026-07-15T02:45:21Z
+END_UTC=2026-07-15T02:45:21Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m fix:\ recover\ exact\ field\ candidates\ before\ truncation
+STDOUT=evidence/logs/20260715T024521Z-35434.stdout.log
+STDERR=evidence/logs/20260715T024521Z-35434.stderr.log
+---
+START_UTC=2026-07-15T02:45:33Z
+END_UTC=2026-07-15T02:46:54Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id smoke-C-r2 --limit 10
+STDOUT=evidence/logs/20260715T024533Z-36584.stdout.log
+STDERR=evidence/logs/20260715T024533Z-36584.stderr.log
+---
+START_UTC=2026-07-15T02:47:04Z
+END_UTC=2026-07-15T02:47:04Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/smoke-C-r2/results.jsonl
+STDOUT=evidence/logs/20260715T024704Z-37737.stdout.log
+STDERR=evidence/logs/20260715T024704Z-37737.stderr.log
+---
+START_UTC=2026-07-15T02:47:19Z
+END_UTC=2026-07-15T02:49:09Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/D-hybrid-rerank.json --run-id smoke-D-r2 --limit 10
+STDOUT=evidence/logs/20260715T024719Z-37986.stdout.log
+STDERR=evidence/logs/20260715T024719Z-37986.stderr.log
+---
+START_UTC=2026-07-15T02:49:18Z
+END_UTC=2026-07-15T02:50:52Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/E-evidence-gate.json --run-id smoke-E-r2 --limit 10
+STDOUT=evidence/logs/20260715T024918Z-39022.stdout.log
+STDERR=evidence/logs/20260715T024918Z-39022.stderr.log
+---
+START_UTC=2026-07-15T02:51:04Z
+END_UTC=2026-07-15T02:51:04Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,pathlib\,collections\;\ names=\[\"smoke-A-r1\"\,\"smoke-B-r1\"\,\"smoke-C-r2\"\,\"smoke-D-r2\"\,\"smoke-E-r2\"\]\;\ data=\{n:\[json.loads\(x\)\ for\ x\ in\ \(pathlib.Path\(\"experiments/runs\"\)/n/\"results.jsonl\"\).read_text\(\).splitlines\(\)\]\ for\ n\ in\ names\}\;\ ids=\[\[r\[\"sample\"\]\[\"id\"\]\ for\ r\ in\ rs\]\ for\ rs\ in\ data.values\(\)\]\;\ print\(\"same_ids\"\,all\(x==ids\[0\]\ for\ x\ in\ ids\)\)\;\ \[\(print\(n\,\{\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"answerable_empty\":sum\(not\ r\[\"sample\"\]\[\"allow_refusal\"\]\ and\ not\ r\[\"retrieved\"\]\ for\ r\ in\ rs\)\,\"gold_top1\":sum\(bool\(r\[\"sample\"\]\[\"golden_document_ids\"\]\)\ and\ r\[\"retrieved\"\]\ and\ r\[\"retrieved\"\]\[0\]\[\"raw_id\"\]\ in\ set\(r\[\"sample\"\]\[\"golden_document_ids\"\]\)\ for\ r\ in\ rs\)\,\"exact_refusals\":sum\(r\[\"answer\"\]==\"INSUFFICIENT_EVIDENCE\"\ for\ r\ in\ rs\)\,\"citation_valid\":collections.Counter\(\(r.get\(\"evidence\"\)\ or\ \{\}\).get\(\"citation_constraint_passed\"\)\ for\ r\ in\ rs\)\}\)\)\ for\ n\,rs\ in\ data.items\(\)\]
+STDOUT=evidence/logs/20260715T025104Z-40492.stdout.log
+STDERR=evidence/logs/20260715T025104Z-40492.stderr.log
+---
+START_UTC=2026-07-15T02:52:46Z
+END_UTC=2026-07-15T02:52:46Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r1/results.jsonl
+STDOUT=evidence/logs/20260715T025246Z-41610.stdout.log
+STDERR=evidence/logs/20260715T025246Z-41610.stderr.log
+---
+START_UTC=2026-07-15T02:54:14Z
+END_UTC=2026-07-15T02:54:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r1/results.jsonl
+STDOUT=evidence/logs/20260715T025414Z-42264.stdout.log
+STDERR=evidence/logs/20260715T025414Z-42264.stderr.log
+---
+START_UTC=2026-07-15T02:55:48Z
+END_UTC=2026-07-15T02:55:48Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r1/results.jsonl
+STDOUT=evidence/logs/20260715T025548Z-42953.stdout.log
+STDERR=evidence/logs/20260715T025548Z-42953.stderr.log
+---
+START_UTC=2026-07-15T02:57:27Z
+END_UTC=2026-07-15T02:57:27Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r1/results.jsonl
+STDOUT=evidence/logs/20260715T025727Z-43616.stdout.log
+STDERR=evidence/logs/20260715T025727Z-43616.stderr.log
+---
+START_UTC=2026-07-15T02:51:17Z
+END_UTC=2026-07-15T02:57:50Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/A-vector.json --run-id test-A-r1
+STDOUT=evidence/logs/20260715T025117Z-40903.stdout.log
+STDERR=evidence/logs/20260715T025117Z-40903.stderr.log
+---
+START_UTC=2026-07-15T02:58:20Z
+END_UTC=2026-07-15T03:03:08Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/B-keyword.json --run-id test-B-r1
+STDOUT=evidence/logs/20260715T025820Z-44445.stdout.log
+STDERR=evidence/logs/20260715T025820Z-44445.stderr.log
+---
+START_UTC=2026-07-15T03:05:12Z
+END_UTC=2026-07-15T03:05:12Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r1/results.jsonl
+STDOUT=evidence/logs/20260715T030512Z-47584.stdout.log
+STDERR=evidence/logs/20260715T030512Z-47584.stderr.log
+---
+START_UTC=2026-07-15T03:06:39Z
+END_UTC=2026-07-15T03:06:39Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r1/results.jsonl
+STDOUT=evidence/logs/20260715T030639Z-48076.stdout.log
+STDERR=evidence/logs/20260715T030639Z-48076.stderr.log
+---
+START_UTC=2026-07-15T03:08:10Z
+END_UTC=2026-07-15T03:08:10Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r1/results.jsonl
+STDOUT=evidence/logs/20260715T030810Z-48665.stdout.log
+STDERR=evidence/logs/20260715T030810Z-48665.stderr.log
+---
+START_UTC=2026-07-15T03:09:37Z
+END_UTC=2026-07-15T03:09:37Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r1/results.jsonl
+STDOUT=evidence/logs/20260715T030937Z-49235.stdout.log
+STDERR=evidence/logs/20260715T030937Z-49235.stderr.log
+---
+START_UTC=2026-07-15T03:11:02Z
+END_UTC=2026-07-15T03:11:02Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r1/results.jsonl
+STDOUT=evidence/logs/20260715T031102Z-49720.stdout.log
+STDERR=evidence/logs/20260715T031102Z-49720.stderr.log
+---
+START_UTC=2026-07-15T03:03:36Z
+END_UTC=2026-07-15T03:13:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id test-C-r1
+STDOUT=evidence/logs/20260715T030336Z-46812.stdout.log
+STDERR=evidence/logs/20260715T030336Z-46812.stderr.log
+---
+START_UTC=2026-07-15T03:15:16Z
+END_UTC=2026-07-15T03:15:16Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T031516Z-51647.stdout.log
+STDERR=evidence/logs/20260715T031516Z-51647.stderr.log
+---
+START_UTC=2026-07-15T03:16:48Z
+END_UTC=2026-07-15T03:16:48Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T031648Z-52422.stdout.log
+STDERR=evidence/logs/20260715T031648Z-52422.stderr.log
+---
+START_UTC=2026-07-15T03:18:12Z
+END_UTC=2026-07-15T03:18:12Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T031812Z-53227.stdout.log
+STDERR=evidence/logs/20260715T031812Z-53227.stderr.log
+---
+START_UTC=2026-07-15T03:19:44Z
+END_UTC=2026-07-15T03:19:44Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T031944Z-53872.stdout.log
+STDERR=evidence/logs/20260715T031944Z-53872.stderr.log
+---
+START_UTC=2026-07-15T03:21:51Z
+END_UTC=2026-07-15T03:21:51Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T032151Z-54574.stdout.log
+STDERR=evidence/logs/20260715T032151Z-54574.stderr.log
+---
+START_UTC=2026-07-15T03:23:20Z
+END_UTC=2026-07-15T03:23:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T032320Z-55357.stdout.log
+STDERR=evidence/logs/20260715T032320Z-55357.stderr.log
+---
+START_UTC=2026-07-15T03:24:50Z
+END_UTC=2026-07-15T03:24:50Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r1/results.jsonl
+STDOUT=evidence/logs/20260715T032450Z-56011.stdout.log
+STDERR=evidence/logs/20260715T032450Z-56011.stderr.log
+---
+START_UTC=2026-07-15T03:13:43Z
+END_UTC=2026-07-15T03:26:55Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/D-hybrid-rerank.json --run-id test-D-r1
+STDOUT=evidence/logs/20260715T031343Z-50816.stdout.log
+STDERR=evidence/logs/20260715T031343Z-50816.stderr.log
+---
+START_UTC=2026-07-15T03:28:42Z
+END_UTC=2026-07-15T03:28:42Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r1/results.jsonl
+STDOUT=evidence/logs/20260715T032842Z-58197.stdout.log
+STDERR=evidence/logs/20260715T032842Z-58197.stderr.log
+---
+START_UTC=2026-07-15T03:30:13Z
+END_UTC=2026-07-15T03:30:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r1/results.jsonl
+STDOUT=evidence/logs/20260715T033013Z-58854.stdout.log
+STDERR=evidence/logs/20260715T033013Z-58854.stderr.log
+---
+START_UTC=2026-07-15T03:37:18Z
+END_UTC=2026-07-15T03:37:18Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r1/results.jsonl
+STDOUT=evidence/logs/20260715T033718Z-60561.stdout.log
+STDERR=evidence/logs/20260715T033718Z-60561.stderr.log
+---
+START_UTC=2026-07-15T03:38:31Z
+END_UTC=2026-07-15T03:38:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r1/results.jsonl
+STDOUT=evidence/logs/20260715T033831Z-61249.stdout.log
+STDERR=evidence/logs/20260715T033831Z-61249.stderr.log
+---
+START_UTC=2026-07-15T03:38:31Z
+END_UTC=2026-07-15T03:38:32Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ print\(json.load\(open\(\"experiments/runs/test-E-r1/manifest.json\"\)\)\[\"status\"\]\)
+STDOUT=evidence/logs/20260715T033831Z-61240.stdout.log
+STDERR=evidence/logs/20260715T033831Z-61240.stderr.log
+---
+START_UTC=2026-07-15T03:27:08Z
+END_UTC=2026-07-15T03:38:55Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/E-evidence-gate.json --run-id test-E-r1
+STDOUT=evidence/logs/20260715T032708Z-57388.stdout.log
+STDERR=evidence/logs/20260715T032708Z-57388.stderr.log
+---
+START_UTC=2026-07-15T03:39:21Z
+END_UTC=2026-07-15T03:45:47Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/A-vector.json --run-id test-A-r2
+STDOUT=evidence/logs/20260715T033921Z-62323.stdout.log
+STDERR=evidence/logs/20260715T033921Z-62323.stderr.log
+---
+START_UTC=2026-07-15T03:46:23Z
+END_UTC=2026-07-15T03:46:23Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r2/results.jsonl
+STDOUT=evidence/logs/20260715T034623Z-64922.stdout.log
+STDERR=evidence/logs/20260715T034623Z-64922.stderr.log
+---
+START_UTC=2026-07-15T03:49:14Z
+END_UTC=2026-07-15T03:49:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-B-r2/results.jsonl
+STDOUT=evidence/logs/20260715T034914Z-66389.stdout.log
+STDERR=evidence/logs/20260715T034914Z-66389.stderr.log
+---
+START_UTC=2026-07-15T03:50:46Z
+END_UTC=2026-07-15T03:50:46Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-B-r2/results.jsonl
+STDOUT=evidence/logs/20260715T035046Z-67196.stdout.log
+STDERR=evidence/logs/20260715T035046Z-67196.stderr.log
+---
+START_UTC=2026-07-15T03:47:00Z
+END_UTC=2026-07-15T03:50:50Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/B-keyword.json --run-id test-B-r2
+STDOUT=evidence/logs/20260715T034700Z-65201.stdout.log
+STDERR=evidence/logs/20260715T034700Z-65201.stderr.log
+---
+START_UTC=2026-07-15T03:53:20Z
+END_UTC=2026-07-15T03:53:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r2/results.jsonl
+STDOUT=evidence/logs/20260715T035320Z-68778.stdout.log
+STDERR=evidence/logs/20260715T035320Z-68778.stderr.log
+---
+START_UTC=2026-07-15T03:55:06Z
+END_UTC=2026-07-15T03:55:06Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r2/results.jsonl
+STDOUT=evidence/logs/20260715T035506Z-69453.stdout.log
+STDERR=evidence/logs/20260715T035506Z-69453.stderr.log
+---
+START_UTC=2026-07-15T03:56:44Z
+END_UTC=2026-07-15T03:56:44Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r2/results.jsonl
+STDOUT=evidence/logs/20260715T035644Z-70067.stdout.log
+STDERR=evidence/logs/20260715T035644Z-70067.stderr.log
+---
+START_UTC=2026-07-15T03:58:11Z
+END_UTC=2026-07-15T03:58:11Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r2/results.jsonl
+STDOUT=evidence/logs/20260715T035811Z-70505.stdout.log
+STDERR=evidence/logs/20260715T035811Z-70505.stderr.log
+---
+START_UTC=2026-07-15T03:51:10Z
+END_UTC=2026-07-15T03:59:18Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id test-C-r2
+STDOUT=evidence/logs/20260715T035110Z-67952.stdout.log
+STDERR=evidence/logs/20260715T035110Z-67952.stderr.log
+---
+START_UTC=2026-07-15T04:01:12Z
+END_UTC=2026-07-15T04:01:12Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r2/results.jsonl
+STDOUT=evidence/logs/20260715T040112Z-72149.stdout.log
+STDERR=evidence/logs/20260715T040112Z-72149.stderr.log
+---
+START_UTC=2026-07-15T04:03:01Z
+END_UTC=2026-07-15T04:03:01Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r2/results.jsonl
+STDOUT=evidence/logs/20260715T040301Z-72723.stdout.log
+STDERR=evidence/logs/20260715T040301Z-72723.stderr.log
+---
+START_UTC=2026-07-15T04:04:46Z
+END_UTC=2026-07-15T04:04:46Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r2/results.jsonl
+STDOUT=evidence/logs/20260715T040446Z-73359.stdout.log
+STDERR=evidence/logs/20260715T040446Z-73359.stderr.log
+---
+START_UTC=2026-07-15T04:06:42Z
+END_UTC=2026-07-15T04:06:42Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r2/results.jsonl
+STDOUT=evidence/logs/20260715T040642Z-73947.stdout.log
+STDERR=evidence/logs/20260715T040642Z-73947.stderr.log
+---
+START_UTC=2026-07-15T04:08:25Z
+END_UTC=2026-07-15T04:08:25Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r2/results.jsonl
+STDOUT=evidence/logs/20260715T040825Z-74700.stdout.log
+STDERR=evidence/logs/20260715T040825Z-74700.stderr.log
+---
+START_UTC=2026-07-15T03:59:33Z
+END_UTC=2026-07-15T04:10:46Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/D-hybrid-rerank.json --run-id test-D-r2
+STDOUT=evidence/logs/20260715T035933Z-71355.stdout.log
+STDERR=evidence/logs/20260715T035933Z-71355.stderr.log
+---
+START_UTC=2026-07-15T04:34:33Z
+END_UTC=2026-07-15T04:34:33Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r2/results.jsonl
+STDOUT=evidence/logs/20260715T043433Z-77550.stdout.log
+STDERR=evidence/logs/20260715T043433Z-77550.stderr.log
+---
+START_UTC=2026-07-15T04:36:31Z
+END_UTC=2026-07-15T04:36:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r2/results.jsonl
+STDOUT=evidence/logs/20260715T043631Z-78591.stdout.log
+STDERR=evidence/logs/20260715T043631Z-78591.stderr.log
+---
+START_UTC=2026-07-15T04:37:52Z
+END_UTC=2026-07-15T04:37:52Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r2/results.jsonl
+STDOUT=evidence/logs/20260715T043752Z-79198.stdout.log
+STDERR=evidence/logs/20260715T043752Z-79198.stderr.log
+---
+START_UTC=2026-07-15T04:39:13Z
+END_UTC=2026-07-15T04:39:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r2/results.jsonl
+STDOUT=evidence/logs/20260715T043913Z-79883.stdout.log
+STDERR=evidence/logs/20260715T043913Z-79883.stderr.log
+---
+START_UTC=2026-07-15T04:41:17Z
+END_UTC=2026-07-15T04:41:17Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r2/results.jsonl
+STDOUT=evidence/logs/20260715T044117Z-80615.stdout.log
+STDERR=evidence/logs/20260715T044117Z-80615.stderr.log
+---
+START_UTC=2026-07-15T04:42:40Z
+END_UTC=2026-07-15T04:42:40Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r2/results.jsonl
+STDOUT=evidence/logs/20260715T044240Z-81131.stdout.log
+STDERR=evidence/logs/20260715T044240Z-81131.stderr.log
+---
+START_UTC=2026-07-15T04:44:15Z
+END_UTC=2026-07-15T04:44:15Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r2/results.jsonl
+STDOUT=evidence/logs/20260715T044415Z-81742.stdout.log
+STDERR=evidence/logs/20260715T044415Z-81742.stderr.log
+---
+START_UTC=2026-07-15T04:35:05Z
+END_UTC=2026-07-15T04:44:22Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/E-evidence-gate.json --run-id test-E-r2
+STDOUT=evidence/logs/20260715T043505Z-77937.stdout.log
+STDERR=evidence/logs/20260715T043505Z-77937.stderr.log
+---
+START_UTC=2026-07-15T04:46:11Z
+END_UTC=2026-07-15T04:46:11Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r3/results.jsonl
+STDOUT=evidence/logs/20260715T044611Z-82838.stdout.log
+STDERR=evidence/logs/20260715T044611Z-82838.stderr.log
+---
+START_UTC=2026-07-15T04:47:31Z
+END_UTC=2026-07-15T04:47:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r3/results.jsonl
+STDOUT=evidence/logs/20260715T044731Z-83292.stdout.log
+STDERR=evidence/logs/20260715T044731Z-83292.stderr.log
+---
+START_UTC=2026-07-15T04:48:55Z
+END_UTC=2026-07-15T04:48:55Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r3/results.jsonl
+STDOUT=evidence/logs/20260715T044855Z-83738.stdout.log
+STDERR=evidence/logs/20260715T044855Z-83738.stderr.log
+---
+START_UTC=2026-07-15T04:50:13Z
+END_UTC=2026-07-15T04:50:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-A-r3/results.jsonl
+STDOUT=evidence/logs/20260715T045013Z-84137.stdout.log
+STDERR=evidence/logs/20260715T045013Z-84137.stderr.log
+---
+START_UTC=2026-07-15T04:44:39Z
+END_UTC=2026-07-15T04:50:50Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/A-vector.json --run-id test-A-r3
+STDOUT=evidence/logs/20260715T044439Z-82307.stdout.log
+STDERR=evidence/logs/20260715T044439Z-82307.stderr.log
+---
+START_UTC=2026-07-15T04:52:33Z
+END_UTC=2026-07-15T04:52:33Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-B-r3/results.jsonl
+STDOUT=evidence/logs/20260715T045233Z-85287.stdout.log
+STDERR=evidence/logs/20260715T045233Z-85287.stderr.log
+---
+START_UTC=2026-07-15T04:54:10Z
+END_UTC=2026-07-15T04:54:10Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-B-r3/results.jsonl
+STDOUT=evidence/logs/20260715T045410Z-85773.stdout.log
+STDERR=evidence/logs/20260715T045410Z-85773.stderr.log
+---
+START_UTC=2026-07-15T04:51:02Z
+END_UTC=2026-07-15T04:55:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/B-keyword.json --run-id test-B-r3
+STDOUT=evidence/logs/20260715T045102Z-84926.stdout.log
+STDERR=evidence/logs/20260715T045102Z-84926.stderr.log
+---
+START_UTC=2026-07-15T04:55:37Z
+END_UTC=2026-07-15T04:55:37Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-B-r3/results.jsonl
+STDOUT=evidence/logs/20260715T045537Z-86446.stdout.log
+STDERR=evidence/logs/20260715T045537Z-86446.stderr.log
+---
+START_UTC=2026-07-15T04:58:42Z
+END_UTC=2026-07-15T04:58:42Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r3/results.jsonl
+STDOUT=evidence/logs/20260715T045842Z-87224.stdout.log
+STDERR=evidence/logs/20260715T045842Z-87224.stderr.log
+---
+START_UTC=2026-07-15T05:00:13Z
+END_UTC=2026-07-15T05:00:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r3/results.jsonl
+STDOUT=evidence/logs/20260715T050013Z-87645.stdout.log
+STDERR=evidence/logs/20260715T050013Z-87645.stderr.log
+---
+START_UTC=2026-07-15T05:01:34Z
+END_UTC=2026-07-15T05:01:34Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r3/results.jsonl
+STDOUT=evidence/logs/20260715T050134Z-88003.stdout.log
+STDERR=evidence/logs/20260715T050134Z-88003.stderr.log
+---
+START_UTC=2026-07-15T05:03:04Z
+END_UTC=2026-07-15T05:03:04Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r3/results.jsonl
+STDOUT=evidence/logs/20260715T050304Z-88400.stdout.log
+STDERR=evidence/logs/20260715T050304Z-88400.stderr.log
+---
+START_UTC=2026-07-15T05:04:34Z
+END_UTC=2026-07-15T05:04:34Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-C-r3/results.jsonl
+STDOUT=evidence/logs/20260715T050434Z-88800.stdout.log
+STDERR=evidence/logs/20260715T050434Z-88800.stderr.log
+---
+START_UTC=2026-07-15T04:56:18Z
+END_UTC=2026-07-15T05:05:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id test-C-r3
+STDOUT=evidence/logs/20260715T045618Z-86831.stdout.log
+STDERR=evidence/logs/20260715T045618Z-86831.stderr.log
+---
+START_UTC=2026-07-15T05:07:27Z
+END_UTC=2026-07-15T05:07:27Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r3/results.jsonl
+STDOUT=evidence/logs/20260715T050727Z-90176.stdout.log
+STDERR=evidence/logs/20260715T050727Z-90176.stderr.log
+---
+START_UTC=2026-07-15T05:08:50Z
+END_UTC=2026-07-15T05:08:50Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r3/results.jsonl
+STDOUT=evidence/logs/20260715T050850Z-90641.stdout.log
+STDERR=evidence/logs/20260715T050850Z-90641.stderr.log
+---
+START_UTC=2026-07-15T05:10:23Z
+END_UTC=2026-07-15T05:10:23Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r3/results.jsonl
+STDOUT=evidence/logs/20260715T051023Z-91130.stdout.log
+STDERR=evidence/logs/20260715T051023Z-91130.stderr.log
+---
+START_UTC=2026-07-15T05:11:55Z
+END_UTC=2026-07-15T05:11:55Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r3/results.jsonl
+STDOUT=evidence/logs/20260715T051155Z-91768.stdout.log
+STDERR=evidence/logs/20260715T051155Z-91768.stderr.log
+---
+START_UTC=2026-07-15T05:13:29Z
+END_UTC=2026-07-15T05:13:29Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r3/results.jsonl
+STDOUT=evidence/logs/20260715T051329Z-92353.stdout.log
+STDERR=evidence/logs/20260715T051329Z-92353.stderr.log
+---
+START_UTC=2026-07-15T05:15:00Z
+END_UTC=2026-07-15T05:15:00Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-D-r3/results.jsonl
+STDOUT=evidence/logs/20260715T051500Z-92934.stdout.log
+STDERR=evidence/logs/20260715T051500Z-92934.stderr.log
+---
+START_UTC=2026-07-15T05:05:27Z
+END_UTC=2026-07-15T05:17:56Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/D-hybrid-rerank.json --run-id test-D-r3
+STDOUT=evidence/logs/20260715T050527Z-89429.stdout.log
+STDERR=evidence/logs/20260715T050527Z-89429.stderr.log
+---
+START_UTC=2026-07-15T05:20:17Z
+END_UTC=2026-07-15T05:20:17Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T052017Z-94784.stdout.log
+STDERR=evidence/logs/20260715T052017Z-94784.stderr.log
+---
+START_UTC=2026-07-15T05:21:40Z
+END_UTC=2026-07-15T05:21:40Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T052140Z-95269.stdout.log
+STDERR=evidence/logs/20260715T052140Z-95269.stderr.log
+---
+START_UTC=2026-07-15T05:23:49Z
+END_UTC=2026-07-15T05:23:49Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T052349Z-95910.stdout.log
+STDERR=evidence/logs/20260715T052349Z-95910.stderr.log
+---
+START_UTC=2026-07-15T05:25:19Z
+END_UTC=2026-07-15T05:25:19Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T052519Z-96639.stdout.log
+STDERR=evidence/logs/20260715T052519Z-96639.stderr.log
+---
+START_UTC=2026-07-15T05:26:57Z
+END_UTC=2026-07-15T05:26:57Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T052657Z-97259.stdout.log
+STDERR=evidence/logs/20260715T052657Z-97259.stderr.log
+---
+START_UTC=2026-07-15T05:28:22Z
+END_UTC=2026-07-15T05:28:22Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T052822Z-97828.stdout.log
+STDERR=evidence/logs/20260715T052822Z-97828.stderr.log
+---
+START_UTC=2026-07-15T05:18:41Z
+END_UTC=2026-07-15T05:30:05Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/E-evidence-gate.json --run-id test-E-r3
+STDOUT=evidence/logs/20260715T051841Z-94081.stdout.log
+STDERR=evidence/logs/20260715T051841Z-94081.stderr.log
+---
+START_UTC=2026-07-15T05:30:06Z
+END_UTC=2026-07-15T05:30:06Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/runs/test-E-r3/results.jsonl
+STDOUT=evidence/logs/20260715T053006Z-98469.stdout.log
+STDERR=evidence/logs/20260715T053006Z-98469.stderr.log
+---
+START_UTC=2026-07-15T05:31:31Z
+END_UTC=2026-07-15T05:31:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=chmod +x scripts/dubbo/evaluate/validate_runs.py
+STDOUT=evidence/logs/20260715T053131Z-99107.stdout.log
+STDERR=evidence/logs/20260715T053131Z-99107.stderr.log
+---
+START_UTC=2026-07-15T05:31:31Z
+END_UTC=2026-07-15T05:31:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/evaluate/validate_runs.py
+STDOUT=evidence/logs/20260715T053131Z-99123.stdout.log
+STDERR=evidence/logs/20260715T053131Z-99123.stderr.log
+---
+START_UTC=2026-07-15T05:31:31Z
+END_UTC=2026-07-15T05:31:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/validate_runs.py
+STDOUT=evidence/logs/20260715T053131Z-99098.stdout.log
+STDERR=evidence/logs/20260715T053131Z-99098.stderr.log
+---
+START_UTC=2026-07-15T05:32:00Z
+END_UTC=2026-07-15T05:32:04Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=curl -fsS http://127.0.0.1:11436/api/chat -H Content-Type:\ application/json -d \{\"model\":\"qwen3:4b\"\,\"messages\":\[\{\"role\":\"user\"\,\"content\":\"Return\ only\ this\ JSON\ object\ with\ no\ markdown:\ \{\\\"faithful\\\":\ true\,\ \\\"score\\\":\ 1\}\"\}\]\,\"stream\":false\,\"think\":false\,\"keep_alive\":\"24h\"\,\"format\":\"json\"\,\"options\":\{\"temperature\":0\,\"seed\":42\,\"num_predict\":64\,\"num_ctx\":4096\}\} -o work/judge-probe.json
+STDOUT=evidence/logs/20260715T053200Z-99523.stdout.log
+STDERR=evidence/logs/20260715T053200Z-99523.stderr.log
+---
+START_UTC=2026-07-15T05:32:04Z
+END_UTC=2026-07-15T05:32:04Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ x=json.load\(open\(\"work/judge-probe.json\"\)\)\;\ print\(json.dumps\(\{\"model\":x.get\(\"model\"\)\,\"content\":x.get\(\"message\"\,\{\}\).get\(\"content\"\)\,\"thinking\":x.get\(\"message\"\,\{\}\).get\(\"thinking\"\)\,\"prompt_eval_count\":x.get\(\"prompt_eval_count\"\)\,\"eval_count\":x.get\(\"eval_count\"\)\,\"done_reason\":x.get\(\"done_reason\"\)\}\,ensure_ascii=False\)\)
+STDOUT=evidence/logs/20260715T053204Z-99514.stdout.log
+STDERR=evidence/logs/20260715T053204Z-99514.stderr.log
+---
+START_UTC=2026-07-15T05:32:22Z
+END_UTC=2026-07-15T05:32:22Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c $'import json,pathlib; root=pathlib.Path("experiments/runs"); diffs=[]; fields=("answer","pre_constraint_answer","answer_citations","retrieved","evidence");\nfor s in "ABCDE":\n rs=[[json.loads(x) for x in (root/f"test-{s}-r{i}"/"results.jsonl").read_text().splitlines()] for i in (1,2,3)]\n for j in range(72):\n  for f in fields:\n   if rs[0][j].get(f)!=rs[1][j].get(f) or rs[0][j].get(f)!=rs[2][j].get(f): diffs.append((s,j,f))\nprint({"compared":1080,"semantic_differences":len(diffs),"examples":diffs[:10]})'
+STDOUT=evidence/logs/20260715T053222Z-246.stdout.log
+STDERR=evidence/logs/20260715T053222Z-246.stderr.log
+---
+START_UTC=2026-07-15T05:34:13Z
+END_UTC=2026-07-15T05:34:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=chmod +x scripts/dubbo/evaluate/judge_answers.py
+STDOUT=evidence/logs/20260715T053413Z-1625.stdout.log
+STDERR=evidence/logs/20260715T053413Z-1625.stderr.log
+---
+START_UTC=2026-07-15T05:34:13Z
+END_UTC=2026-07-15T05:34:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/evaluate/judge_answers.py
+STDOUT=evidence/logs/20260715T053413Z-1641.stdout.log
+STDERR=evidence/logs/20260715T053413Z-1641.stderr.log
+---
+START_UTC=2026-07-15T05:35:35Z
+END_UTC=2026-07-15T05:35:35Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/judging/qwen3-4b-test-v1/results.jsonl
+STDOUT=evidence/logs/20260715T053535Z-2046.stdout.log
+STDERR=evidence/logs/20260715T053535Z-2046.stderr.log
+---
+START_UTC=2026-07-15T05:35:51Z
+END_UTC=2026-07-15T05:35:51Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"last\":rs\[-1\]\[\"sample_id\"\]\}\)
+STDOUT=evidence/logs/20260715T053551Z-2454.stdout.log
+STDERR=evidence/logs/20260715T053551Z-2454.stderr.log
+---
+START_UTC=2026-07-15T05:36:19Z
+END_UTC=2026-07-15T05:36:19Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"datasets/evaluation/v3/frozen/test.jsonl\"\)\]\;\ print\(\[\(r\[\"id\"\]\,r\[\"expected_issue_or_pr\"\]\,r\[\"expected_repository\"\]\)\ for\ r\ in\ rs\ if\ r\[\"question_type\"\]==\"issue_pr_tracking\"\]\[:5\]\)
+STDOUT=evidence/logs/20260715T053619Z-3073.stdout.log
+STDERR=evidence/logs/20260715T053619Z-3073.stderr.log
+---
+START_UTC=2026-07-15T05:37:56Z
+END_UTC=2026-07-15T05:37:57Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/report/compute_metrics.py
+STDOUT=evidence/logs/20260715T053756Z-3860.stdout.log
+STDERR=evidence/logs/20260715T053756Z-3860.stderr.log
+---
+START_UTC=2026-07-15T05:37:57Z
+END_UTC=2026-07-15T05:37:57Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"last_scheme\":rs\[-1\]\[\"scheme\"\]\,\"last_id\":rs\[-1\]\[\"sample_id\"\]\}\)
+STDOUT=evidence/logs/20260715T053757Z-3851.stdout.log
+STDERR=evidence/logs/20260715T053757Z-3851.stderr.log
+---
+START_UTC=2026-07-15T05:38:44Z
+END_UTC=2026-07-15T05:38:44Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/report/compute_metrics.py
+STDOUT=evidence/logs/20260715T053844Z-4708.stdout.log
+STDERR=evidence/logs/20260715T053844Z-4708.stderr.log
+---
+START_UTC=2026-07-15T05:38:44Z
+END_UTC=2026-07-15T05:38:44Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":sorted\(set\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T053844Z-4699.stdout.log
+STDERR=evidence/logs/20260715T053844Z-4699.stderr.log
+---
+START_UTC=2026-07-15T05:40:19Z
+END_UTC=2026-07-15T05:40:19Z
+EXIT_CODE=1
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T054019Z-5565.stdout.log
+STDERR=evidence/logs/20260715T054019Z-5565.stderr.log
+---
+START_UTC=2026-07-15T05:40:31Z
+END_UTC=2026-07-15T05:40:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=nl -ba scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T054031Z-5992.stdout.log
+STDERR=evidence/logs/20260715T054031Z-5992.stderr.log
+---
+START_UTC=2026-07-15T05:41:08Z
+END_UTC=2026-07-15T05:41:08Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T054108Z-6530.stdout.log
+STDERR=evidence/logs/20260715T054108Z-6530.stderr.log
+---
+START_UTC=2026-07-15T05:41:08Z
+END_UTC=2026-07-15T05:41:08Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"last\":\(rs\[-1\]\[\"scheme\"\]\,rs\[-1\]\[\"sample_id\"\]\)\}\)
+STDOUT=evidence/logs/20260715T054108Z-6521.stdout.log
+STDERR=evidence/logs/20260715T054108Z-6521.stderr.log
+---
+START_UTC=2026-07-15T05:41:41Z
+END_UTC=2026-07-15T05:41:41Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T054141Z-7178.stdout.log
+STDERR=evidence/logs/20260715T054141Z-7178.stderr.log
+---
+START_UTC=2026-07-15T05:45:14Z
+END_UTC=2026-07-15T05:45:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T054514Z-8021.stdout.log
+STDERR=evidence/logs/20260715T054514Z-8021.stderr.log
+---
+START_UTC=2026-07-15T05:45:14Z
+END_UTC=2026-07-15T05:45:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ importlib.util\,json\;\ p=\"scripts/dubbo/report/generate_reports.py\"\;\ s=importlib.util.spec_from_file_location\(\"g\"\,p\)\;\ m=importlib.util.module_from_spec\(s\)\;\ s.loader.exec_module\(m\)\;\ print\(\{\"interview_items\":len\(m.INTERVIEW_ITEMS\)\}\)\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"judge_rows\":len\(rs\)\,\"judge_failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\}\)
+STDOUT=evidence/logs/20260715T054514Z-8012.stdout.log
+STDERR=evidence/logs/20260715T054514Z-8012.stderr.log
+---
+START_UTC=2026-07-15T05:45:37Z
+END_UTC=2026-07-15T05:45:37Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(json.dumps\(\[\{k:r.get\(k\)\ for\ k\ in\ \(\"sequence\"\,\"scheme\"\,\"sample_id\"\,\"status\"\,\"error\"\)\}\ for\ r\ in\ rs\ if\ r\[\"status\"\]\!=\"success\"\]\,ensure_ascii=False\,indent=2\)\)
+STDOUT=evidence/logs/20260715T054537Z-8634.stdout.log
+STDERR=evidence/logs/20260715T054537Z-8634.stderr.log
+---
+START_UTC=2026-07-15T05:47:00Z
+END_UTC=2026-07-15T05:47:00Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/evaluate/retry_failed_judgments.py scripts/dubbo/evaluate/merge_judgments.py scripts/dubbo/report/compute_metrics.py scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T054700Z-9405.stdout.log
+STDERR=evidence/logs/20260715T054700Z-9405.stderr.log
+---
+START_UTC=2026-07-15T05:47:00Z
+END_UTC=2026-07-15T05:47:00Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T054700Z-9396.stdout.log
+STDERR=evidence/logs/20260715T054700Z-9396.stderr.log
+---
+START_UTC=2026-07-15T05:48:32Z
+END_UTC=2026-07-15T05:48:32Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T054832Z-10014.stdout.log
+STDERR=evidence/logs/20260715T054832Z-10014.stderr.log
+---
+START_UTC=2026-07-15T05:50:14Z
+END_UTC=2026-07-15T05:50:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T055014Z-10800.stdout.log
+STDERR=evidence/logs/20260715T055014Z-10800.stderr.log
+---
+START_UTC=2026-07-15T05:51:46Z
+END_UTC=2026-07-15T05:51:46Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T055146Z-11348.stdout.log
+STDERR=evidence/logs/20260715T055146Z-11348.stderr.log
+---
+START_UTC=2026-07-15T05:53:36Z
+END_UTC=2026-07-15T05:53:36Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T055336Z-11910.stdout.log
+STDERR=evidence/logs/20260715T055336Z-11910.stderr.log
+---
+START_UTC=2026-07-15T05:55:33Z
+END_UTC=2026-07-15T05:55:33Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T055533Z-12466.stdout.log
+STDERR=evidence/logs/20260715T055533Z-12466.stderr.log
+---
+START_UTC=2026-07-15T05:57:16Z
+END_UTC=2026-07-15T05:57:16Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T055716Z-13031.stdout.log
+STDERR=evidence/logs/20260715T055716Z-13031.stderr.log
+---
+START_UTC=2026-07-15T05:58:50Z
+END_UTC=2026-07-15T05:58:50Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T055850Z-13573.stdout.log
+STDERR=evidence/logs/20260715T055850Z-13573.stderr.log
+---
+START_UTC=2026-07-15T06:00:52Z
+END_UTC=2026-07-15T06:00:52Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T060052Z-14131.stdout.log
+STDERR=evidence/logs/20260715T060052Z-14131.stderr.log
+---
+START_UTC=2026-07-15T06:02:27Z
+END_UTC=2026-07-15T06:02:27Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T060227Z-14686.stdout.log
+STDERR=evidence/logs/20260715T060227Z-14686.stderr.log
+---
+START_UTC=2026-07-15T06:04:17Z
+END_UTC=2026-07-15T06:04:17Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T060417Z-15251.stdout.log
+STDERR=evidence/logs/20260715T060417Z-15251.stderr.log
+---
+START_UTC=2026-07-15T06:06:05Z
+END_UTC=2026-07-15T06:06:05Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T060605Z-15848.stdout.log
+STDERR=evidence/logs/20260715T060605Z-15848.stderr.log
+---
+START_UTC=2026-07-15T06:07:38Z
+END_UTC=2026-07-15T06:07:38Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T060738Z-16387.stdout.log
+STDERR=evidence/logs/20260715T060738Z-16387.stderr.log
+---
+START_UTC=2026-07-15T06:09:49Z
+END_UTC=2026-07-15T06:09:49Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T060949Z-16952.stdout.log
+STDERR=evidence/logs/20260715T060949Z-16952.stderr.log
+---
+START_UTC=2026-07-15T06:12:29Z
+END_UTC=2026-07-15T06:12:29Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T061229Z-17542.stdout.log
+STDERR=evidence/logs/20260715T061229Z-17542.stderr.log
+---
+START_UTC=2026-07-15T06:14:02Z
+END_UTC=2026-07-15T06:14:02Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T061402Z-18312.stdout.log
+STDERR=evidence/logs/20260715T061402Z-18312.stderr.log
+---
+START_UTC=2026-07-15T06:15:55Z
+END_UTC=2026-07-15T06:15:55Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T061555Z-18787.stdout.log
+STDERR=evidence/logs/20260715T061555Z-18787.stderr.log
+---
+START_UTC=2026-07-15T06:17:36Z
+END_UTC=2026-07-15T06:17:36Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T061736Z-19334.stdout.log
+STDERR=evidence/logs/20260715T061736Z-19334.stderr.log
+---
+START_UTC=2026-07-15T06:19:18Z
+END_UTC=2026-07-15T06:19:18Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T061918Z-19927.stdout.log
+STDERR=evidence/logs/20260715T061918Z-19927.stderr.log
+---
+START_UTC=2026-07-15T06:21:13Z
+END_UTC=2026-07-15T06:21:13Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T062113Z-20409.stdout.log
+STDERR=evidence/logs/20260715T062113Z-20409.stderr.log
+---
+START_UTC=2026-07-15T06:22:49Z
+END_UTC=2026-07-15T06:22:49Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T062249Z-20960.stdout.log
+STDERR=evidence/logs/20260715T062249Z-20960.stderr.log
+---
+START_UTC=2026-07-15T06:24:30Z
+END_UTC=2026-07-15T06:24:30Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"scheme_counts\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T062430Z-21532.stdout.log
+STDERR=evidence/logs/20260715T062430Z-21532.stderr.log
+---
+START_UTC=2026-07-15T05:34:13Z
+END_UTC=2026-07-15T06:26:38Z
+EXIT_CODE=2
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/judge_answers.py
+STDOUT=evidence/logs/20260715T053413Z-1616.stdout.log
+STDERR=evidence/logs/20260715T053413Z-1616.stderr.log
+---
+START_UTC=2026-07-15T06:26:57Z
+END_UTC=2026-07-15T06:26:57Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=chmod +x scripts/dubbo/evaluate/retry_failed_judgments.py scripts/dubbo/evaluate/merge_judgments.py
+STDOUT=evidence/logs/20260715T062657Z-22500.stdout.log
+STDERR=evidence/logs/20260715T062657Z-22500.stderr.log
+---
+START_UTC=2026-07-15T06:28:41Z
+END_UTC=2026-07-15T06:28:41Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=wc -l experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl
+STDOUT=evidence/logs/20260715T062841Z-22992.stdout.log
+STDERR=evidence/logs/20260715T062841Z-22992.stderr.log
+---
+START_UTC=2026-07-15T06:28:41Z
+END_UTC=2026-07-15T06:28:41Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\}\)
+STDOUT=evidence/logs/20260715T062841Z-22983.stdout.log
+STDERR=evidence/logs/20260715T062841Z-22983.stderr.log
+---
+START_UTC=2026-07-15T06:28:57Z
+END_UTC=2026-07-15T06:28:57Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\"\)\]\;\ print\(json.dumps\(\[\{\"id\":r\[\"sample_id\"\]\,\"status\":r\[\"status\"\]\,\"error\":r.get\(\"error\"\)\,\"content\":\(\(r.get\(\"raw_response\"\)\ or\ \{\}\).get\(\"message\"\)\ or\ \{\}\).get\(\"content\"\)\}\ for\ r\ in\ rs\]\,ensure_ascii=False\,indent=2\)\)
+STDOUT=evidence/logs/20260715T062857Z-23527.stdout.log
+STDERR=evidence/logs/20260715T062857Z-23527.stderr.log
+---
+START_UTC=2026-07-15T06:30:29Z
+END_UTC=2026-07-15T06:30:29Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n $'judge ä¸\216|å\233\236ç\255\224æ\230¯ qwen3|distinct|ç\213¬ç«\213æ\234¬å\234°|qwen3:4b' scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T063029Z-24545.stdout.log
+STDERR=evidence/logs/20260715T063029Z-24545.stderr.log
+---
+START_UTC=2026-07-15T06:31:04Z
+END_UTC=2026-07-15T06:31:04Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/evaluate/judge_answers.py scripts/dubbo/report/compute_metrics.py scripts/dubbo/report/analyze_failures.py scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T063104Z-25084.stdout.log
+STDERR=evidence/logs/20260715T063104Z-25084.stderr.log
+---
+START_UTC=2026-07-15T06:32:57Z
+END_UTC=2026-07-15T06:32:57Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"last\":\(rs\[-1\]\[\"scheme\"\]\,rs\[-1\]\[\"sample_id\"\]\)\}\)
+STDOUT=evidence/logs/20260715T063257Z-25569.stdout.log
+STDERR=evidence/logs/20260715T063257Z-25569.stderr.log
+---
+START_UTC=2026-07-15T06:33:15Z
+END_UTC=2026-07-15T06:33:15Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(json.dumps\(\[\{\"id\":r\[\"sample_id\"\]\,\"score\":r\[\"score\"\]\}\ for\ r\ in\ rs\[:3\]\]\,ensure_ascii=False\,indent=2\)\)
+STDOUT=evidence/logs/20260715T063315Z-26063.stdout.log
+STDERR=evidence/logs/20260715T063315Z-26063.stderr.log
+---
+START_UTC=2026-07-15T06:34:54Z
+END_UTC=2026-07-15T06:34:54Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T063454Z-26679.stdout.log
+STDERR=evidence/logs/20260715T063454Z-26679.stderr.log
+---
+START_UTC=2026-07-15T06:36:31Z
+END_UTC=2026-07-15T06:36:31Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T063631Z-27181.stdout.log
+STDERR=evidence/logs/20260715T063631Z-27181.stderr.log
+---
+START_UTC=2026-07-15T06:38:23Z
+END_UTC=2026-07-15T06:38:23Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T063823Z-27650.stdout.log
+STDERR=evidence/logs/20260715T063823Z-27650.stderr.log
+---
+START_UTC=2026-07-15T06:39:52Z
+END_UTC=2026-07-15T06:39:52Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T063952Z-28123.stdout.log
+STDERR=evidence/logs/20260715T063952Z-28123.stderr.log
+---
+START_UTC=2026-07-15T06:41:41Z
+END_UTC=2026-07-15T06:41:41Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T064141Z-28608.stdout.log
+STDERR=evidence/logs/20260715T064141Z-28608.stderr.log
+---
+START_UTC=2026-07-15T06:43:49Z
+END_UTC=2026-07-15T06:43:49Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T064349Z-29084.stdout.log
+STDERR=evidence/logs/20260715T064349Z-29084.stderr.log
+---
+START_UTC=2026-07-15T06:46:15Z
+END_UTC=2026-07-15T06:46:15Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T064615Z-29583.stdout.log
+STDERR=evidence/logs/20260715T064615Z-29583.stderr.log
+---
+START_UTC=2026-07-15T06:48:20Z
+END_UTC=2026-07-15T06:48:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T064820Z-30133.stdout.log
+STDERR=evidence/logs/20260715T064820Z-30133.stderr.log
+---
+START_UTC=2026-07-15T06:50:17Z
+END_UTC=2026-07-15T06:50:17Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T065017Z-30609.stdout.log
+STDERR=evidence/logs/20260715T065017Z-30609.stderr.log
+---
+START_UTC=2026-07-15T06:52:19Z
+END_UTC=2026-07-15T06:52:19Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T065219Z-31346.stdout.log
+STDERR=evidence/logs/20260715T065219Z-31346.stderr.log
+---
+START_UTC=2026-07-15T06:54:12Z
+END_UTC=2026-07-15T06:54:12Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T065412Z-31917.stdout.log
+STDERR=evidence/logs/20260715T065412Z-31917.stderr.log
+---
+START_UTC=2026-07-15T06:55:43Z
+END_UTC=2026-07-15T06:55:43Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T065543Z-32453.stdout.log
+STDERR=evidence/logs/20260715T065543Z-32453.stderr.log
+---
+START_UTC=2026-07-15T06:57:20Z
+END_UTC=2026-07-15T06:57:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T065720Z-32999.stdout.log
+STDERR=evidence/logs/20260715T065720Z-32999.stderr.log
+---
+START_UTC=2026-07-15T06:58:59Z
+END_UTC=2026-07-15T06:58:59Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T065859Z-33626.stdout.log
+STDERR=evidence/logs/20260715T065859Z-33626.stderr.log
+---
+START_UTC=2026-07-15T07:00:51Z
+END_UTC=2026-07-15T07:00:51Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,collections\;\ rs=\[json.loads\(x\)\ for\ x\ in\ open\(\"experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\"\)\]\;\ print\(\{\"rows\":len\(rs\)\,\"failed\":sum\(r\[\"status\"\]\!=\"success\"\ for\ r\ in\ rs\)\,\"schemes\":dict\(collections.Counter\(r\[\"scheme\"\]\ for\ r\ in\ rs\)\)\}\)
+STDOUT=evidence/logs/20260715T070051Z-34197.stdout.log
+STDERR=evidence/logs/20260715T070051Z-34197.stderr.log
+---
+START_UTC=2026-07-15T06:31:04Z
+END_UTC=2026-07-15T07:01:07Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/evaluate/judge_answers.py --config experiments/configs/judge-qwen3-4b-instruct-fallback.json --output-dir experiments/judging/qwen3-4b-instruct-fallback-v2
+STDOUT=evidence/logs/20260715T063104Z-25075.stdout.log
+STDERR=evidence/logs/20260715T063104Z-25075.stderr.log
+---
+START_UTC=2026-07-15T07:10:20Z
+END_UTC=2026-07-15T07:10:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc wc\ -l\ experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl\ \&\&\ if\ test\ -f\ experiments/judging/qwen3-4b-instruct-fallback-v2/manifest.json\;\ then\ jq\ \"\{status\,total\,successful\,failed\,sha256\}\"\ experiments/judging/qwen3-4b-instruct-fallback-v2/manifest.json\;\ else\ echo\ manifest-missing\;\ fi
+STDOUT=evidence/logs/20260715T071020Z-35652.stdout.log
+STDERR=evidence/logs/20260715T071020Z-35652.stderr.log
+---
+START_UTC=2026-07-15T07:10:42Z
+END_UTC=2026-07-15T07:10:42Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=jq . experiments/judging/qwen3-4b-instruct-fallback-v2/manifest.json
+STDOUT=evidence/logs/20260715T071042Z-36061.stdout.log
+STDERR=evidence/logs/20260715T071042Z-36061.stderr.log
+---
+START_UTC=2026-07-15T07:10:51Z
+END_UTC=2026-07-15T07:10:52Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/compute_metrics.py
+STDOUT=evidence/logs/20260715T071051Z-36311.stdout.log
+STDERR=evidence/logs/20260715T071051Z-36311.stderr.log
+---
+START_UTC=2026-07-15T07:11:01Z
+END_UTC=2026-07-15T07:11:01Z
+EXIT_CODE=1
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ d=json.load\(open\(\"experiments/summaries/metrics.json\"\)\)\;\ ks=\[\"recall_at_1\"\,\"recall_at_3\"\,\"mrr\"\,\"issue_pr_hit_rate\"\,\"correct_refusal_rate\"\,\"false_refusal_rate\"\,\"citation_accuracy\"\,\"citation_completeness\"\,\"faithfulness\"\,\"answer_relevance\"\,\"factual_error_rate\"\,\"record_latency_ms_mean\"\]\;\ print\(\"scheme\\t\"+\"\\t\".join\(ks\)\)\;\ \[print\(s+\"\\t\"+\"\\t\".join\(str\(round\(d\[\"schemes\"\]\[s\]\[k\]\[\"mean\"\]\,4\)\)\ for\ k\ in\ ks\)\)\ for\ s\ in\ \"ABCDE\"\]
+STDOUT=evidence/logs/20260715T071101Z-36663.stdout.log
+STDERR=evidence/logs/20260715T071101Z-36663.stderr.log
+---
+START_UTC=2026-07-15T07:11:09Z
+END_UTC=2026-07-15T07:11:09Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=jq keys experiments/summaries/metrics.json
+STDOUT=evidence/logs/20260715T071109Z-37151.stdout.log
+STDERR=evidence/logs/20260715T071109Z-37151.stderr.log
+---
+START_UTC=2026-07-15T07:11:17Z
+END_UTC=2026-07-15T07:11:17Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=jq .scheme_summary.A experiments/summaries/metrics.json
+STDOUT=evidence/logs/20260715T071117Z-37398.stdout.log
+STDERR=evidence/logs/20260715T071117Z-37398.stderr.log
+---
+START_UTC=2026-07-15T07:11:28Z
+END_UTC=2026-07-15T07:11:28Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\;\ d=json.load\(open\(\"experiments/summaries/metrics.json\"\)\)\;\ ks=\[\"retrieval_recall_at_1\"\,\"retrieval_recall_at_3\"\,\"retrieval_mrr\"\,\"correct_issue_pr_hit_rate\"\,\"correct_refusal_rate\"\,\"false_refusal_rate\"\,\"citation_accuracy_strict_golden\"\,\"citation_completeness_strict_golden\"\,\"answer_faithfulness\"\,\"answer_relevance\"\,\"factual_error_rate\"\,\"record_total_latency_ms.average\"\]\;\ print\(\"scheme\\t\"+\"\\t\".join\(ks\)\)\;\ \[print\(s+\"\\t\"+\"\\t\".join\(str\(round\(d\[\"scheme_summary\"\]\[s\]\[k\]\[\"mean\"\]\,4\)\)\ for\ k\ in\ ks\)\)\ for\ s\ in\ \"ABCDE\"\]
+STDOUT=evidence/logs/20260715T071128Z-37633.stdout.log
+STDERR=evidence/logs/20260715T071128Z-37633.stderr.log
+---
+START_UTC=2026-07-15T07:11:38Z
+END_UTC=2026-07-15T07:11:38Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=shasum -a 256 experiments/summaries/metrics.json experiments/summaries/metrics.csv experiments/summaries/judge-review-checklist.csv
+STDOUT=evidence/logs/20260715T071138Z-38020.stdout.log
+STDERR=evidence/logs/20260715T071138Z-38020.stderr.log
+---
+START_UTC=2026-07-15T07:11:48Z
+END_UTC=2026-07-15T07:11:48Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/compute_metrics.py
+STDOUT=evidence/logs/20260715T071148Z-38276.stdout.log
+STDERR=evidence/logs/20260715T071148Z-38276.stderr.log
+---
+START_UTC=2026-07-15T07:11:48Z
+END_UTC=2026-07-15T07:11:48Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=shasum -a 256 experiments/summaries/metrics.json experiments/summaries/metrics.csv experiments/summaries/judge-review-checklist.csv
+STDOUT=evidence/logs/20260715T071148Z-38267.stdout.log
+STDERR=evidence/logs/20260715T071148Z-38267.stderr.log
+---
+START_UTC=2026-07-15T07:11:59Z
+END_UTC=2026-07-15T07:11:59Z
+EXIT_CODE=1
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T071159Z-38634.stdout.log
+STDERR=evidence/logs/20260715T071159Z-38634.stderr.log
+---
+START_UTC=2026-07-15T07:12:08Z
+END_UTC=2026-07-15T07:12:08Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,240p scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T071208Z-38866.stdout.log
+STDERR=evidence/logs/20260715T071208Z-38866.stderr.log
+---
+START_UTC=2026-07-15T07:12:26Z
+END_UTC=2026-07-15T07:12:26Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c $'import json, pathlib, collections\nfor s in "ABCDE":\n rows=[json.loads(x) for x in pathlib.Path(f"experiments/runs/test-{s}-r1/results.jsonl").read_text().splitlines()]\n ans=[r for r in rows if r["sample"]["allow_refusal"]]\n answered=[r for r in ans if r["answer"].strip() != "INSUFFICIENT_EVIDENCE"]\n false=[r for r in rows if not r["sample"]["allow_refusal"] and r["answer"].strip()=="INSUFFICIENT_EVIDENCE"]\n print(s, "unans",len(ans),"answered_unans",len(answered),"false_refusal",len(false), "types",collections.Counter(r["sample"]["question_type"] for r in false))'
+STDOUT=evidence/logs/20260715T071226Z-39123.stdout.log
+STDERR=evidence/logs/20260715T071226Z-39123.stderr.log
+---
+START_UTC=2026-07-15T07:12:56Z
+END_UTC=2026-07-15T07:12:56Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -m py_compile scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T071256Z-39615.stdout.log
+STDERR=evidence/logs/20260715T071256Z-39615.stderr.log
+---
+START_UTC=2026-07-15T07:12:56Z
+END_UTC=2026-07-15T07:12:56Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T071256Z-39606.stdout.log
+STDERR=evidence/logs/20260715T071256Z-39606.stderr.log
+---
+START_UTC=2026-07-15T07:13:07Z
+END_UTC=2026-07-15T07:13:07Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc wc\ -l\ experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\;\ shasum\ -a\ 256\ experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\;\ wc\ -c\ experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\;\ work/experiment-venv/bin/python\ -c\ \"import\ json\,pathlib\,collections\;\ p=pathlib.Path\(\\\"experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\\\"\)\;\ r=\[json.loads\(x\)\ for\ x\ in\ p.read_text\(\).splitlines\(\)\ if\ x.strip\(\)\]\;\ print\(collections.Counter\(x\[\\\"status\\\"\]\ for\ x\ in\ r\)\)\"
+STDOUT=evidence/logs/20260715T071307Z-39952.stdout.log
+STDERR=evidence/logs/20260715T071307Z-39952.stderr.log
+---
+START_UTC=2026-07-15T07:13:14Z
+END_UTC=2026-07-15T07:13:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c import\ json\,pathlib\;\ r=\[json.loads\(x\)\ for\ x\ in\ pathlib.Path\(\"experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl\"\).read_text\(\).splitlines\(\)\]\;\ print\(r\[0\].keys\(\)\)\;\ print\(r\[0\].get\(\"judged_at\"\)\,\ r\[-1\].get\(\"judged_at\"\)\)
+STDOUT=evidence/logs/20260715T071314Z-40342.stdout.log
+STDERR=evidence/logs/20260715T071314Z-40342.stderr.log
+---
+START_UTC=2026-07-15T07:13:55Z
+END_UTC=2026-07-15T07:13:55Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git status --short
+STDOUT=evidence/logs/20260715T071355Z-40990.stdout.log
+STDERR=evidence/logs/20260715T071355Z-40990.stderr.log
+---
+START_UTC=2026-07-15T07:14:10Z
+END_UTC=2026-07-15T07:14:10Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=du -sh experiments/runs experiments/judging experiments/summaries evidence/logs evidence/commands/execution.log
+STDOUT=evidence/logs/20260715T071410Z-41476.stdout.log
+STDERR=evidence/logs/20260715T071410Z-41476.stderr.log
+---
+START_UTC=2026-07-15T07:14:18Z
+END_UTC=2026-07-15T07:14:18Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find reports -maxdepth 1 -type f -print
+STDOUT=evidence/logs/20260715T071418Z-41724.stdout.log
+STDERR=evidence/logs/20260715T071418Z-41724.stderr.log
+---
+START_UTC=2026-07-15T07:14:25Z
+END_UTC=2026-07-15T07:14:25Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc find\ scripts/dubbo\ -type\ f\ -name\ \"\*.py\"\ -print\ \|\ sort\;\ find\ src\ -type\ f\ -path\ \"\*test\*\"\ \|\ head\ -50
+STDOUT=evidence/logs/20260715T071425Z-41949.stdout.log
+STDERR=evidence/logs/20260715T071425Z-41949.stderr.log
+---
+START_UTC=2026-07-15T07:14:35Z
+END_UTC=2026-07-15T07:14:36Z
+EXIT_CODE=1
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc work/experiment-venv/bin/python\ -m\ compileall\ -q\ scripts/dubbo\ \&\&\ work/experiment-venv/bin/python\ -m\ unittest\ scripts/dubbo/evaluate/test_run_experiment.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_experiment_configs.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_frozen.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_runs.py
+STDOUT=evidence/logs/20260715T071435Z-42344.stdout.log
+STDERR=evidence/logs/20260715T071435Z-42344.stderr.log
+---
+START_UTC=2026-07-15T07:14:44Z
+END_UTC=2026-07-15T07:14:44Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,170p scripts/dubbo/evaluate/validate_frozen.py
+STDOUT=evidence/logs/20260715T071444Z-42971.stdout.log
+STDERR=evidence/logs/20260715T071444Z-42971.stderr.log
+---
+START_UTC=2026-07-15T07:14:44Z
+END_UTC=2026-07-15T07:14:44Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find datasets/manifests datasets/evaluation -maxdepth 3 -type f -print
+STDOUT=evidence/logs/20260715T071444Z-42987.stdout.log
+STDERR=evidence/logs/20260715T071444Z-42987.stderr.log
+---
+START_UTC=2026-07-15T07:14:59Z
+END_UTC=2026-07-15T07:14:59Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_frozen.py\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/evaluate/validate_runs.py
+STDOUT=evidence/logs/20260715T071459Z-43533.stdout.log
+STDERR=evidence/logs/20260715T071459Z-43533.stderr.log
+---
+START_UTC=2026-07-15T07:15:12Z
+END_UTC=2026-07-15T07:15:12Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python -c $'import csv,json,math,pathlib\nm=json.load(open("experiments/summaries/metrics.json")); f=json.load(open("experiments/summaries/failure-cases.json")); j=[json.loads(x) for x in pathlib.Path("experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl").read_text().splitlines()]; c=list(csv.DictReader(open("experiments/summaries/judge-review-checklist.csv"))); bad=[]\ndef walk(x,p=""):\n  if isinstance(x,dict):\n    for k,v in x.items(): walk(v,p+"/"+k)\n  elif isinstance(x,list):\n    for i,v in enumerate(x): walk(v,p+f"/{i}")\n  elif isinstance(x,float) and not math.isfinite(x): bad.append(p)\nwalk(m)\nprint(json.dumps({"judge_rows":len(j),"judge_failures":sum(r["status"]!="success" for r in j),"per_run_metrics":len(m["per_run"]),"review_rows":len(c),"review_fraction":len(c)/len(j),"failure_cases":f["case_count"],"failure_types":len(set(x["error_type"] for x in f["cases"])),"nonfinite_metrics":bad},ensure_ascii=False))'
+STDOUT=evidence/logs/20260715T071512Z-44058.stdout.log
+STDERR=evidence/logs/20260715T071512Z-44058.stderr.log
+---
+START_UTC=2026-07-15T07:15:29Z
+END_UTC=2026-07-15T07:15:29Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=tail -80 progress.md
+STDOUT=evidence/logs/20260715T071529Z-44342.stdout.log
+STDERR=evidence/logs/20260715T071529Z-44342.stderr.log
+---
+START_UTC=2026-07-15T07:15:29Z
+END_UTC=2026-07-15T07:15:29Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=tail -80 findings.md
+STDOUT=evidence/logs/20260715T071529Z-44358.stdout.log
+STDERR=evidence/logs/20260715T071529Z-44358.stderr.log
+---
+START_UTC=2026-07-15T07:15:29Z
+END_UTC=2026-07-15T07:15:29Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,160p task_plan.md
+STDOUT=evidence/logs/20260715T071529Z-44333.stdout.log
+STDERR=evidence/logs/20260715T071529Z-44333.stderr.log
+---
+START_UTC=2026-07-15T07:16:20Z
+END_UTC=2026-07-15T07:16:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=tail -12 progress.md
+STDOUT=evidence/logs/20260715T071620Z-44871.stdout.log
+STDERR=evidence/logs/20260715T071620Z-44871.stderr.log
+---
+START_UTC=2026-07-15T07:16:20Z
+END_UTC=2026-07-15T07:16:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=tail -12 findings.md
+STDOUT=evidence/logs/20260715T071620Z-44862.stdout.log
+STDERR=evidence/logs/20260715T071620Z-44862.stderr.log
+---
+START_UTC=2026-07-15T07:17:01Z
+END_UTC=2026-07-15T07:17:01Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff --stat
+STDOUT=evidence/logs/20260715T071701Z-45754.stdout.log
+STDERR=evidence/logs/20260715T071701Z-45754.stderr.log
+---
+START_UTC=2026-07-15T07:17:01Z
+END_UTC=2026-07-15T07:17:01Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git diff -- scripts/dubbo/evaluate/validate_frozen.py scripts/dubbo/report/analyze_failures.py
+STDOUT=evidence/logs/20260715T071701Z-45745.stdout.log
+STDERR=evidence/logs/20260715T071701Z-45745.stderr.log
+---
+START_UTC=2026-07-15T07:17:12Z
+END_UTC=2026-07-15T07:17:12Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc for\ p\ in\ 9090\ 11434\ 11435\ 11436\;\ do\ echo\ PORT:\$p\;\ lsof\ -nP\ -iTCP:\$p\ -sTCP:LISTEN\ \|\|\ true\;\ done
+STDOUT=evidence/logs/20260715T071712Z-46088.stdout.log
+STDERR=evidence/logs/20260715T071712Z-46088.stderr.log
+---
+START_UTC=2026-07-15T07:17:26Z
+END_UTC=2026-07-15T07:17:26Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=kill 31053 22524 10733 15807
+STDOUT=evidence/logs/20260715T071726Z-46743.stdout.log
+STDERR=evidence/logs/20260715T071726Z-46743.stderr.log
+---
+START_UTC=2026-07-15T02:26:57Z
+END_UTC=2026-07-15T07:17:26Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=/opt/homebrew/Cellar/ollama/0.32.0/libexec/lib/ollama/llama-server --model /Users/luan/.ollama/models/blobs/sha256-22c9979ce4fbcdc5acdc310c6641c32797eff1aa980b8f7a2db8a8ea23429a48 --host 127.0.0.1 --port 11435 --reranking --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 8
+STDOUT=evidence/logs/20260715T022657Z-10718.stdout.log
+STDERR=evidence/logs/20260715T022657Z-10718.stderr.log
+---
+START_UTC=2026-07-15T02:29:48Z
+END_UTC=2026-07-15T07:17:26Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=env OLLAMA_HOST=127.0.0.1:11436 OLLAMA_MAX_LOADED_MODELS=2 OLLAMA_KEEP_ALIVE=24h /opt/homebrew/bin/ollama serve
+STDOUT=evidence/logs/20260715T022948Z-15792.stdout.log
+STDERR=evidence/logs/20260715T022948Z-15792.stderr.log
+---
+START_UTC=2026-07-14T20:04:13Z
+END_UTC=2026-07-15T07:17:30Z
+EXIT_CODE=143
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash scripts/dubbo/runtime/start-backend.sh
+STDOUT=evidence/logs/20260714T200413Z-31038.stdout.log
+STDERR=evidence/logs/20260714T200413Z-31038.stderr.log
+---
+START_UTC=2026-07-15T07:17:33Z
+END_UTC=2026-07-15T07:17:33Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc for\ p\ in\ 9090\ 11434\ 11435\ 11436\;\ do\ if\ lsof\ -nP\ -iTCP:\$p\ -sTCP:LISTEN\ \>/dev/null\;\ then\ echo\ \"\$p\ still-listening\"\;\ else\ echo\ \"\$p\ stopped\"\;\ fi\;\ done
+STDOUT=evidence/logs/20260715T071733Z-47201.stdout.log
+STDERR=evidence/logs/20260715T071733Z-47201.stderr.log
+---
+START_UTC=2026-07-15T07:17:42Z
+END_UTC=2026-07-15T07:17:42Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=lsof -nP -iTCP:11434 -sTCP:LISTEN
+STDOUT=evidence/logs/20260715T071742Z-47692.stdout.log
+STDERR=evidence/logs/20260715T071742Z-47692.stderr.log
+---
+START_UTC=2026-07-15T07:18:02Z
+END_UTC=2026-07-15T07:18:02Z
+EXIT_CODE=2
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc if\ rg\ -l\ \"\(github_pat_\[A-Za-z0-9_\]\{20\,\}\|ghp_\[A-Za-z0-9\]\{20\,\}\|sk-\[A-Za-z0-9\]\{20\,\}\|Bearer\ \[A-Za-z0-9_-\]\{30\,\}\)\"\ experiments\ evidence\;\ then\ exit\ 2\;\ else\ echo\ no-secret-patterns\;\ fi
+STDOUT=evidence/logs/20260715T071802Z-48114.stdout.log
+STDERR=evidence/logs/20260715T071802Z-48114.stderr.log
+---
+START_UTC=2026-07-15T07:18:20Z
+END_UTC=2026-07-15T07:18:20Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc git\ ls-files\ --error-unmatch\ evidence/logs/20260714T185817Z-18450.stdout.log\ \>/dev/null\ 2\>\&1\ \&\&\ echo\ tracked\ \|\|\ echo\ untracked\;\ work/experiment-venv/bin/python\ -c\ \"import\ re\,pathlib\;\ p=pathlib.Path\(\\\"evidence/logs/20260714T185817Z-18450.stdout.log\\\"\)\;\ patterns=\[r\\\"github_pat_\[A-Za-z0-9_\]\{20\,\}\\\"\,r\\\"ghp_\[A-Za-z0-9\]\{20\,\}\\\"\,r\\\"sk-\[A-Za-z0-9\]\{20\,\}\\\"\,r\\\"Bearer\ \[A-Za-z0-9_-\]\{30\,\}\\\"\]\;\ t=p.read_text\(errors=\\\"replace\\\"\)\;\ print\(\[\(i+1\,len\(m.group\(\)\)\,m.group\(\)\[:10\]\)\ for\ i\,line\ in\ enumerate\(t.splitlines\(\)\)\ for\ pat\ in\ patterns\ for\ m\ in\ re.finditer\(pat\,line\)\]\)\"
+STDOUT=evidence/logs/20260715T071820Z-48636.stdout.log
+STDERR=evidence/logs/20260715T071820Z-48636.stderr.log
+---
+START_UTC=2026-07-15T07:19:56Z
+END_UTC=2026-07-15T07:19:56Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc matches=\$\(rg\ -l\ \"\(github_pat_\[A-Za-z0-9_\]\{20\,\}\|ghp_\[A-Za-z0-9\]\{20\,\}\|sk-\[A-Za-z0-9\]\{20\,\}\|Bearer\ \[A-Za-z0-9_-\]\{30\,\}\)\"\ experiments\ evidence\ \|\|\ true\)\;\ printf\ \"%s\\n\"\ \"\$matches\"\ \|\ sed\ \"/20260714T185817Z-18450.stdout.log/d\"\ \|\ sed\ \"/\^\$/d\"\;\ test\ -z\ \"\$\(printf\ \"%s\\n\"\ \"\$matches\"\ \|\ sed\ \"/20260714T185817Z-18450.stdout.log/d\"\ \|\ sed\ \"/\^\$/d\"\)\"\ \&\&\ echo\ no-new-secret-patterns
+STDOUT=evidence/logs/20260715T071956Z-49245.stdout.log
+STDERR=evidence/logs/20260715T071956Z-49245.stderr.log
+---

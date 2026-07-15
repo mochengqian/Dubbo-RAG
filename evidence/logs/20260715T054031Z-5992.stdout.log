@@ -1,0 +1,147 @@
+     1	#!/usr/bin/env python3
+     2	"""Select diverse, evidence-backed failure cases from raw runs without deleting hard rows."""
+     3	
+     4	from __future__ import annotations
+     5	
+     6	import json
+     7	import pathlib
+     8	
+     9	
+    10	RUN_ROOT = pathlib.Path("experiments/runs")
+    11	JUDGE_PATH = pathlib.Path("experiments/judging/qwen3-4b-test-v1/results.jsonl")
+    12	OUTPUT_JSON = pathlib.Path("experiments/summaries/failure-cases.json")
+    13	OUTPUT_MD = pathlib.Path("reports/failure-cases.md")
+    14	
+    15	
+    16	def read_jsonl(path: pathlib.Path) -> list[dict]:
+    17	    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    18	
+    19	
+    20	def golden_rank(row: dict) -> int | None:
+    21	    raw_ids = set(row["sample"].get("golden_document_ids") or [])
+    22	    chunk_ids = set(row["sample"].get("golden_chunk_ids") or [])
+    23	    return next((hit["rank"] for hit in row["retrieved"] if hit["raw_id"] in raw_ids or hit["chunk_id"] in chunk_ids), None)
+    24	
+    25	
+    26	def snapshot(row: dict) -> dict:
+    27	    return {
+    28	        "sample_id": row["sample"]["id"],
+    29	        "question": row["sample"]["question"],
+    30	        "question_type": row["sample"]["question_type"],
+    31	        "retrieved_top3": [
+    32	            {key: hit.get(key) for key in ("rank", "chunk_id", "raw_id", "repository", "source_type", "number", "version", "url", "vector_score", "keyword_score", "rrf_score", "rerank_score")}
+    33	            for hit in row["retrieved"][:3]
+    34	        ],
+    35	        "answer": row["answer"],
+    36	        "golden_document_ids": row["sample"].get("golden_document_ids") or [],
+    37	        "golden_urls": row["sample"].get("golden_urls") or [],
+    38	        "golden_points": row["sample"].get("golden_points") or [],
+    39	        "golden_rank": golden_rank(row),
+    40	        "refusal_reason": (row.get("evidence") or {}).get("refusal_reason"),
+    41	    }
+    42	
+    43	
+    44	def main() -> int:
+    45	    runs = {scheme: read_jsonl(RUN_ROOT / f"test-{scheme}-r1" / "results.jsonl") for scheme in "ABCDE"}
+    46	    by_id = {scheme: {row["sample"]["id"]: row for row in rows} for scheme, rows in runs.items()}
+    47	    judges = {(row["scheme"], row["sample_id"]): row for row in read_jsonl(JUDGE_PATH) if row["status"] == "success"}
+    48	    cases = []
+    49	    used: set[tuple[str, str]] = set()
+    50	
+    51	    def add(error_type: str, scheme: str, row: dict, root_cause: str, current_limit: str, *, fixed: bool = False, fix_commit: str | None = None, before=None, after=None, side_effect: str = "Not measured") -> None:
+    52	        key = (scheme, row["sample"]["id"])
+    53	        if key in used:
+    54	            return
+    55	        used.add(key)
+    56	        judge = judges.get(key)
+    57	        cases.append({
+    58	            "case_id": f"failure-{len(cases)+1:02d}", "error_type": error_type, "scheme": scheme,
+    59	            **snapshot(row), "judge": judge.get("score") if judge else None,
+    60	            "root_cause": root_cause, "fixed": fixed, "fix_commit": fix_commit,
+    61	            "before": before, "after": after, "side_effect": side_effect, "current_limit": current_limit,
+    62	            "raw_result_path": f"experiments/runs/test-{scheme}-r1/results.jsonl",
+    63	        })
+    64	
+    65	    old = {row["sample"]["id"]: row for row in read_jsonl(RUN_ROOT / "smoke-C-r1/results.jsonl")}
+    66	    new = {row["sample"]["id"]: row for row in read_jsonl(RUN_ROOT / "smoke-C-r2/results.jsonl")}
+    67	    fixed_id = "dubbo-eval-fault-008"
+    68	    add(
+    69	        "field_filter_too_strict", "C", new[fixed_id],
+    70	        "Exact repository/Issue filtering was applied only after global Top-50 truncation, so the exact record was absent from the filtered pool.",
+    71	        "The fix changes candidate ordering but does not prove all metadata filters are optimal.", fixed=True, fix_commit="fdfe8ee",
+    72	        before=snapshot(old[fixed_id]), after=snapshot(new[fixed_id]),
+    73	        side_effect="Field-first retrieval scans all 4,668 scored chunks and exact Issue queries can return fewer than Top-10 candidates.",
+    74	    )
+    75	
+    76	    row = next(row for row in runs["E"] if row["sample"]["allow_refusal"] and not row["retrieved"])
+    77	    add("data_missing", "E", row, "The deliberately nonexistent Issue has no frozen corpus record, so retrieval returns no evidence.", "Correct behavior for this test; the public corpus window is intentionally truncated and cannot cover all historical items.")
+    78	
+    79	    row = next(row for row in runs["B"] if not row["sample"]["allow_refusal"] and golden_rank(row) is None)
+    80	    add("keyword_miss", "B", row, "BM25 terms favored lexically similar chunks but did not retrieve the frozen golden document in Top-10.", "Keyword tokenization uses English identifiers plus CJK characters/bigrams and has no learned synonym expansion.")
+    81	
+    82	    row = next(row for row in runs["A"] if not row["sample"]["allow_refusal"] and (golden_rank(row) is None or golden_rank(row) > 3))
+    83	    add("vector_misrecall", "A", row, "Vector-only semantic similarity ranked non-golden material above the frozen source.", "The benchmark has one bounded golden source; other relevant chunks are treated as non-golden by strict metrics.")
+    84	
+    85	    rerank_candidates = []
+    86	    for c_row in runs["C"]:
+    87	        d_row = by_id["D"][c_row["sample"]["id"]]
+    88	        c_rank, d_rank = golden_rank(c_row), golden_rank(d_row)
+    89	        if c_rank is not None and (d_rank is None or d_rank > c_rank):
+    90	            rerank_candidates.append((d_rank or 999, c_rank, d_row))
+    91	    row = sorted(rerank_candidates, reverse=True, key=lambda item: (item[0] - item[1], item[0]))[0][2]
+    92	    add("rerank_error", "D", row, "The reranker moved the frozen golden document lower than its hybrid RRF rank.", "Reranker scores are model judgments over truncated chunks; no scheme-specific reranker tuning was allowed.")
+    93	
+    94	    row = next(row for row in runs["E"] if (row.get("evidence") or {}).get("citation_constraint_passed") is False)
+    95	    add("citation_not_supported", "E", row, "The generated answer lacked a citation or emitted a chunk ID outside the supplied allow-list; post-validation converted it to refusal.", "Post-validation prevents unsupported output but increases false refusals when the generator omits an otherwise available citation.")
+    96	
+    97	    row = next(row for row in runs["D"] if judges[("D", row["sample"]["id"])]["score"]["factual_error"])
+    98	    add("generation_factual_error", "D", row, "The independent qwen3:4b judge marked a factual error against frozen golden points and supplied evidence.", "Automatic judgment is pending user review and must not be described as human adjudication.")
+    99	
+   100	    row = next(row for row in runs["E"] if not row["sample"]["allow_refusal"] and row["answer"].strip() == "INSUFFICIENT_EVIDENCE")
+   101	    add("false_refusal", "E", row, "Evidence gate or citation post-validation rejected an answerable case despite a frozen golden source.", "The deterministic gate is conservative; improving recall can raise hallucination exposure.")
+   102	
+   103	    row = next(row for row in runs["D"] if row["sample"]["allow_refusal"] and row["answer"].strip() != "INSUFFICIENT_EVIDENCE")
+   104	    add("should_refuse_but_answered", "D", row, "D has no evidence gate, so the generator answered an unanswerable question from low-related retrieved chunks.", "D intentionally omits E's gate and is retained as the controlled comparison.")
+   105	
+   106	    row = next(row for row in runs["E"] if row["sample"]["question_type"] == "version_compatibility" and (golden_rank(row) is None or row["answer"].strip() == "INSUFFICIENT_EVIDENCE")
+   107	    add("version_conflict_or_miss", "E", row, "Version normalization/filtering or downstream evidence validation did not yield a supported final answer.", "Version statements are limited to ten curated frozen source-bound candidates; broader compatibility claims remain out of scope.")
+   108	
+   109	    row = next(row for row in runs["E"] if row["sample"]["question_type"] == "cross_repository_relationship" and (golden_rank(row) is None or row["answer"].strip() == "INSUFFICIENT_EVIDENCE") and ("E", row["sample"]["id"]) not in used)
+   110	    add("cross_repository_conflict_or_miss", "E", row, "Cross-repository filtering/retrieval did not produce a complete supported relationship answer.", "Repository field constraints prevent number collisions but can reduce recall when relationship evidence is distributed across repositories.")
+   111	
+   112	    if len(cases) < 10:
+   113	        raise RuntimeError(f"only selected {len(cases)} diverse failure cases")
+   114	    OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+   115	    OUTPUT_JSON.write_text(json.dumps({"schema_version": 1, "case_count": len(cases), "cases": cases}, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+   116	
+   117	    lines = [
+   118	        "# Failure cases", "",
+   119	        "These cases are selected from immutable raw runs. Automatic judge findings are pending user review; unresolved cases are intentionally retained.", "",
+   120	    ]
+   121	    for case in cases:
+   122	        lines.extend([
+   123	            f"## {case['case_id']} — {case['error_type']}", "",
+   124	            f"- Question: {case['question']}",
+   125	            f"- Scheme / sample: `{case['scheme']}` / `{case['sample_id']}`",
+   126	            f"- Golden rank: `{case['golden_rank']}`",
+   127	            f"- Error type: `{case['error_type']}`",
+   128	            f"- Root cause: {case['root_cause']}",
+   129	            f"- Fixed: `{str(case['fixed']).lower()}`; commit: `{case['fix_commit'] or 'none'}`",
+   130	            f"- Side effect: {case['side_effect']}",
+   131	            f"- Current limitation: {case['current_limit']}",
+   132	            f"- Raw result: `{case['raw_result_path']}`",
+   133	            f"- Correct public evidence: {', '.join(case['golden_urls']) if case['golden_urls'] else '(no answer expected)' }",
+   134	            "", "Retrieved Top-3:", "", "```json",
+   135	            json.dumps(case["retrieved_top3"], ensure_ascii=False, indent=2), "```", "",
+   136	            "Model answer:", "", "```text", case["answer"][:1200], "```", "",
+   137	        ])
+   138	        if case["before"] is not None:
+   139	            lines.extend(["Before / after fix:", "", "```json", json.dumps({"before": case["before"], "after": case["after"]}, ensure_ascii=False, indent=2)[:5000], "```", ""])
+   140	    OUTPUT_MD.parent.mkdir(parents=True, exist_ok=True)
+   141	    OUTPUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+   142	    print(json.dumps({"status": "success", "case_count": len(cases), "types": [case["error_type"] for case in cases]}, ensure_ascii=False))
+   143	    return 0
+   144	
+   145	
+   146	if __name__ == "__main__":
+   147	    raise SystemExit(main())

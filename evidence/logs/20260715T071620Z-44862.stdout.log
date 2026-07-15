@@ -1,0 +1,12 @@
+- canonical v3 冻结规模为 103，tune/test 为 31/72；manifest SHA-256 为 `1fc819e72d006fdac6428c134bb28e2d4ff83444b5f7736b32e69f0ceb9d7701`。
+- v3 的 6 条 disputed 是严格 absence-term 全库搜索的常见词碰撞，原始候选和原因均保留；不存在为凑数量改写其标准答案的行为。
+- review checklist 共 61 条，尚未获得用户确认。因此可以报告“AI 构建并独立交叉核验的候选评测集”，不能报告“人工评测集”。
+
+## 阶段 7 新事实
+
+- 全量 4,668-chunk 索引构建实际调用本地 `qwen3-embedding:0.6b`，shape 为 4,668 × 1,024，索引 SHA-256 `d974cbc345f73308389a1e253e138abac418f1cd0e385a99a9dcdab44449f37b`。
+- Ollama 的 reranker chat 适配不能替代真实 rerank endpoint：`sam860/qwen3-reranker:0.6b-Q8_0` 对相关/无关内容输出近常量无意义结果，已排除。
+- Ollama 0.32.0 附带的 llama.cpp `--reranking` 可加载 GGUF；AuditAid 版本在功能探针上对配置原句、相邻配置和无关面包文本分别输出有序分数，但单次探针不得写成效果指标。
+- llama.cpp embeddings/rerank 模式下 `n_batch` 会受 `n_ubatch` 限制；两者都必须增至 2,048，否则本语料存在 540-token 文档触发 HTTP 500。
+- 单 Ollama 进程在 Embedding/Answer 交替请求下会发生模型驱逐。实验采用 11434 Embedding、11436 Answer 两个进程隔离，模型本身及 A–E 控制变量不变。
+- 字段检索必须在通道候选截断前执行。首轮 smoke 的 C/D/E 对 4 条真实 Issue 产生空结果；全语料 field-first 修复后这些 golden raw ID 均回到 rank 1，设计的不存在 Issue 仍为空。

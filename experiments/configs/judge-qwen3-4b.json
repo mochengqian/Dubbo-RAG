@@ -1,0 +1,14 @@
+{
+  "provider": "ollama-native",
+  "endpoint": "http://127.0.0.1:11436/api/chat",
+  "model": "qwen3:4b",
+  "artifact": "359d7dd4bcda",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 220,
+  "context_tokens": 4096,
+  "timeout_seconds": 180,
+  "think": false,
+  "format": "json",
+  "note": "Distinct from answer model qwen3:4b-instruct; local execution has zero billed API cost."
+}

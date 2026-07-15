@@ -1,0 +1,2080 @@
+{
+  "definitions": {
+    "citation_accuracy_strict_golden": "cited chunk belongs to frozen golden document/chunk; other plausible evidence is counted non-golden",
+    "citation_completeness_strict_golden": "non-refused answer cites every frozen golden document",
+    "cost": "local models; billed API cost is 0 USD; electricity not estimated",
+    "judge_mapping": "one semantic judgment per scheme/sample mapped to three semantically identical repetitions",
+    "retrieval_denominator": "54 answerable fixed-test questions; 18 allow_refusal questions excluded from Recall/MRR",
+    "standard_deviation": "population standard deviation over three runs",
+    "top3_irrelevant_document_ratio": "strict missing-or-non-golden slots divided by 3 * 54"
+  },
+  "judge_model": "qwen3:4b-instruct artifact 0edcdef34593 (same as answer model; fallback limitation)",
+  "manual_review": {
+    "reserved_count": 180,
+    "reserved_ratio": 0.5,
+    "selection": "all hard and allow_refusal outputs, then SHA-256 stable sample until at least 20%",
+    "status": "pending user review",
+    "unique_judgment_count": 360
+  },
+  "per_run": [
+    {
+      "metrics": {
+        "answer_faithfulness": 0.430556,
+        "answer_relevance": 0.430556,
+        "answer_total_latency_ms": {
+          "average": 5165.342444,
+          "p50": 3936.9105,
+          "p95": 11901.0435
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.37931,
+        "citation_completeness_strict_golden": 0.333333,
+        "citation_count": 29,
+        "citation_support_judge": 0.416667,
+        "citation_validity_rate": 0.793103,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.0,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.569444,
+        "false_refusal_rate": 0.704918,
+        "input_tokens_total": 90789,
+        "output_tokens_total": 2293,
+        "record_total_latency_ms": {
+          "average": 5438.958389,
+          "p50": 4244.266,
+          "p95": 12485.2661
+        },
+        "refusal_count": 54,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 267.978708,
+          "p50": 224.9,
+          "p95": 554.5107
+        },
+        "retrieval_mrr": 0.227114,
+        "retrieval_recall_at_1": 0.131148,
+        "retrieval_recall_at_3": 0.262295,
+        "rule_judge_relevance_disagreement_rate": 0.222222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 3417.995083,
+          "model_call_count": 72,
+          "p50": 3362.317,
+          "p95": 4581.62105
+        },
+        "top3_irrelevant_document_ratio": 0.885246,
+        "unanswerable_count": 11
+      },
+      "repetition": 1,
+      "run_id": "test-A-r1",
+      "scheme": "A"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.430556,
+        "answer_relevance": 0.430556,
+        "answer_total_latency_ms": {
+          "average": 5124.430486,
+          "p50": 3822.1005,
+          "p95": 11580.66345
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.37931,
+        "citation_completeness_strict_golden": 0.333333,
+        "citation_count": 29,
+        "citation_support_judge": 0.416667,
+        "citation_validity_rate": 0.793103,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.0,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.569444,
+        "false_refusal_rate": 0.704918,
+        "input_tokens_total": 90789,
+        "output_tokens_total": 2293,
+        "record_total_latency_ms": {
+          "average": 5345.494278,
+          "p50": 4025.2765,
+          "p95": 11803.72175
+        },
+        "refusal_count": 54,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 217.890972,
+          "p50": 201.1425,
+          "p95": 286.9411
+        },
+        "retrieval_mrr": 0.227114,
+        "retrieval_recall_at_1": 0.131148,
+        "retrieval_recall_at_3": 0.262295,
+        "rule_judge_relevance_disagreement_rate": 0.222222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 3427.618847,
+          "model_call_count": 72,
+          "p50": 3319.306,
+          "p95": 4610.66345
+        },
+        "top3_irrelevant_document_ratio": 0.885246,
+        "unanswerable_count": 11
+      },
+      "repetition": 2,
+      "run_id": "test-A-r2",
+      "scheme": "A"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.430556,
+        "answer_relevance": 0.430556,
+        "answer_total_latency_ms": {
+          "average": 4912.297972,
+          "p50": 3614.0035,
+          "p95": 10915.31835
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.37931,
+        "citation_completeness_strict_golden": 0.333333,
+        "citation_count": 29,
+        "citation_support_judge": 0.416667,
+        "citation_validity_rate": 0.793103,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.0,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.569444,
+        "false_refusal_rate": 0.704918,
+        "input_tokens_total": 90789,
+        "output_tokens_total": 2293,
+        "record_total_latency_ms": {
+          "average": 5136.641236,
+          "p50": 3836.1895,
+          "p95": 11206.27425
+        },
+        "refusal_count": 54,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 221.4925,
+          "p50": 207.6955,
+          "p95": 303.40715
+        },
+        "retrieval_mrr": 0.227114,
+        "retrieval_recall_at_1": 0.131148,
+        "retrieval_recall_at_3": 0.262295,
+        "rule_judge_relevance_disagreement_rate": 0.222222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 3289.609875,
+          "model_call_count": 72,
+          "p50": 3255.9635,
+          "p95": 4424.83525
+        },
+        "top3_irrelevant_document_ratio": 0.885246,
+        "unanswerable_count": 11
+      },
+      "repetition": 3,
+      "run_id": "test-A-r3",
+      "scheme": "A"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.347222,
+        "answer_relevance": 0.347222,
+        "answer_total_latency_ms": {
+          "average": 3926.977847,
+          "p50": 3276.5545,
+          "p95": 8047.66485
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.5625,
+        "citation_completeness_strict_golden": 0.5,
+        "citation_count": 16,
+        "citation_support_judge": 0.347222,
+        "citation_validity_rate": 0.875,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.0,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.652778,
+        "false_refusal_rate": 0.836066,
+        "input_tokens_total": 79270,
+        "output_tokens_total": 1315,
+        "record_total_latency_ms": {
+          "average": 3978.177347,
+          "p50": 3306.938,
+          "p95": 8150.2773
+        },
+        "refusal_count": 62,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 49.013722,
+          "p50": 40.311,
+          "p95": 104.7949
+        },
+        "retrieval_mrr": 0.119952,
+        "retrieval_recall_at_1": 0.065574,
+        "retrieval_recall_at_3": 0.131148,
+        "rule_judge_relevance_disagreement_rate": 0.194444,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 3002.426292,
+          "model_call_count": 72,
+          "p50": 2881.2145,
+          "p95": 4071.5859
+        },
+        "top3_irrelevant_document_ratio": 0.95082,
+        "unanswerable_count": 11
+      },
+      "repetition": 1,
+      "run_id": "test-B-r1",
+      "scheme": "B"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.347222,
+        "answer_relevance": 0.347222,
+        "answer_total_latency_ms": {
+          "average": 3141.362111,
+          "p50": 3070.0055,
+          "p95": 4529.78325
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.5625,
+        "citation_completeness_strict_golden": 0.5,
+        "citation_count": 16,
+        "citation_support_judge": 0.347222,
+        "citation_validity_rate": 0.875,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.0,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.652778,
+        "false_refusal_rate": 0.836066,
+        "input_tokens_total": 79270,
+        "output_tokens_total": 1315,
+        "record_total_latency_ms": {
+          "average": 3183.872139,
+          "p50": 3123.6075,
+          "p95": 4562.49195
+        },
+        "refusal_count": 62,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 40.033986,
+          "p50": 28.8575,
+          "p95": 98.9958
+        },
+        "retrieval_mrr": 0.119952,
+        "retrieval_recall_at_1": 0.065574,
+        "retrieval_recall_at_3": 0.131148,
+        "rule_judge_relevance_disagreement_rate": 0.194444,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2464.719736,
+          "model_call_count": 72,
+          "p50": 2697.409,
+          "p95": 3748.1322
+        },
+        "top3_irrelevant_document_ratio": 0.95082,
+        "unanswerable_count": 11
+      },
+      "repetition": 2,
+      "run_id": "test-B-r2",
+      "scheme": "B"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.347222,
+        "answer_relevance": 0.347222,
+        "answer_total_latency_ms": {
+          "average": 3677.280625,
+          "p50": 3218.7925,
+          "p95": 7336.15645
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.5625,
+        "citation_completeness_strict_golden": 0.5,
+        "citation_count": 16,
+        "citation_support_judge": 0.347222,
+        "citation_validity_rate": 0.875,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.0,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.652778,
+        "false_refusal_rate": 0.836066,
+        "input_tokens_total": 79270,
+        "output_tokens_total": 1315,
+        "record_total_latency_ms": {
+          "average": 3714.813167,
+          "p50": 3260.6065,
+          "p95": 7378.7166
+        },
+        "refusal_count": 62,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 35.898514,
+          "p50": 30.0105,
+          "p95": 63.41345
+        },
+        "retrieval_mrr": 0.119952,
+        "retrieval_recall_at_1": 0.065574,
+        "retrieval_recall_at_3": 0.131148,
+        "rule_judge_relevance_disagreement_rate": 0.194444,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2806.888931,
+          "model_call_count": 72,
+          "p50": 2789.3555,
+          "p95": 3738.98975
+        },
+        "top3_irrelevant_document_ratio": 0.95082,
+        "unanswerable_count": 11
+      },
+      "repetition": 3,
+      "run_id": "test-B-r3",
+      "scheme": "B"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.722222,
+        "answer_relevance": 0.652778,
+        "answer_total_latency_ms": {
+          "average": 7691.897681,
+          "p50": 7636.8195,
+          "p95": 13571.24875
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.803279,
+        "citation_completeness_strict_golden": 0.826923,
+        "citation_count": 122,
+        "citation_support_judge": 0.645833,
+        "citation_validity_rate": 0.901639,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.361111,
+        "false_refusal_rate": 0.147541,
+        "input_tokens_total": 74625,
+        "output_tokens_total": 6470,
+        "record_total_latency_ms": {
+          "average": 8007.436278,
+          "p50": 7910.3215,
+          "p95": 13910.6856
+        },
+        "refusal_count": 20,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 314.058931,
+          "p50": 282.1605,
+          "p95": 475.8313
+        },
+        "retrieval_mrr": 0.827251,
+        "retrieval_recall_at_1": 0.737705,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.347222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2799.910444,
+          "model_call_count": 72,
+          "p50": 2884.6205,
+          "p95": 4310.42925
+        },
+        "top3_irrelevant_document_ratio": 0.355191,
+        "unanswerable_count": 11
+      },
+      "repetition": 1,
+      "run_id": "test-C-r1",
+      "scheme": "C"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.722222,
+        "answer_relevance": 0.652778,
+        "answer_total_latency_ms": {
+          "average": 6475.770083,
+          "p50": 6428.8465,
+          "p95": 11253.6865
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.803279,
+        "citation_completeness_strict_golden": 0.826923,
+        "citation_count": 122,
+        "citation_support_judge": 0.645833,
+        "citation_validity_rate": 0.901639,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.361111,
+        "false_refusal_rate": 0.147541,
+        "input_tokens_total": 74625,
+        "output_tokens_total": 6470,
+        "record_total_latency_ms": {
+          "average": 6761.421639,
+          "p50": 6823.672,
+          "p95": 11518.4449
+        },
+        "refusal_count": 20,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 284.903083,
+          "p50": 255.3255,
+          "p95": 415.9477
+        },
+        "retrieval_mrr": 0.827251,
+        "retrieval_recall_at_1": 0.737705,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.347222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2589.068597,
+          "model_call_count": 72,
+          "p50": 2670.834,
+          "p95": 4094.54455
+        },
+        "top3_irrelevant_document_ratio": 0.355191,
+        "unanswerable_count": 11
+      },
+      "repetition": 2,
+      "run_id": "test-C-r2",
+      "scheme": "C"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.722222,
+        "answer_relevance": 0.652778,
+        "answer_total_latency_ms": {
+          "average": 7108.181764,
+          "p50": 6760.605,
+          "p95": 12360.78885
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.803279,
+        "citation_completeness_strict_golden": 0.826923,
+        "citation_count": 122,
+        "citation_support_judge": 0.645833,
+        "citation_validity_rate": 0.901639,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.361111,
+        "false_refusal_rate": 0.147541,
+        "input_tokens_total": 74625,
+        "output_tokens_total": 6470,
+        "record_total_latency_ms": {
+          "average": 7405.3435,
+          "p50": 7171.3335,
+          "p95": 12653.17825
+        },
+        "refusal_count": 20,
+        "rerank_latency_ms": {
+          "average": null,
+          "measured_count": 0,
+          "p50": null,
+          "p95": null
+        },
+        "retrieval_latency_ms": {
+          "average": 296.252778,
+          "p50": 277.7105,
+          "p95": 404.9116
+        },
+        "retrieval_mrr": 0.827251,
+        "retrieval_recall_at_1": 0.737705,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.347222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2610.948083,
+          "model_call_count": 72,
+          "p50": 2772.62,
+          "p95": 3825.1089
+        },
+        "top3_irrelevant_document_ratio": 0.355191,
+        "unanswerable_count": 11
+      },
+      "repetition": 3,
+      "run_id": "test-C-r3",
+      "scheme": "C"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.756944,
+        "answer_relevance": 0.743056,
+        "answer_total_latency_ms": {
+          "average": 8383.008972,
+          "p50": 8000.0955,
+          "p95": 13827.39405
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.744186,
+        "citation_completeness_strict_golden": 0.767857,
+        "citation_count": 129,
+        "citation_support_judge": 0.715278,
+        "citation_validity_rate": 0.899225,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.277778,
+        "false_refusal_rate": 0.081967,
+        "input_tokens_total": 78896,
+        "output_tokens_total": 6957,
+        "record_total_latency_ms": {
+          "average": 10981.872958,
+          "p50": 10180.6625,
+          "p95": 17986.325
+        },
+        "refusal_count": 16,
+        "rerank_latency_ms": {
+          "average": 2323.455721,
+          "measured_count": 68,
+          "p50": 3115.29,
+          "p95": 4236.23765
+        },
+        "retrieval_latency_ms": {
+          "average": 2592.415306,
+          "p50": 2393.7335,
+          "p95": 4993.33595
+        },
+        "retrieval_mrr": 0.867213,
+        "retrieval_recall_at_1": 0.786885,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.291667,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 3015.232375,
+          "model_call_count": 72,
+          "p50": 3055.25,
+          "p95": 4976.2617
+        },
+        "top3_irrelevant_document_ratio": 0.415301,
+        "unanswerable_count": 11
+      },
+      "repetition": 1,
+      "run_id": "test-D-r1",
+      "scheme": "D"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.756944,
+        "answer_relevance": 0.743056,
+        "answer_total_latency_ms": {
+          "average": 6874.367139,
+          "p50": 6619.4265,
+          "p95": 11170.71415
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.744186,
+        "citation_completeness_strict_golden": 0.767857,
+        "citation_count": 129,
+        "citation_support_judge": 0.715278,
+        "citation_validity_rate": 0.899225,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.277778,
+        "false_refusal_rate": 0.081967,
+        "input_tokens_total": 78896,
+        "output_tokens_total": 6957,
+        "record_total_latency_ms": {
+          "average": 9345.953097,
+          "p50": 8898.304,
+          "p95": 15212.82485
+        },
+        "refusal_count": 16,
+        "rerank_latency_ms": {
+          "average": 2324.992632,
+          "measured_count": 68,
+          "p50": 3244.392,
+          "p95": 4112.58405
+        },
+        "retrieval_latency_ms": {
+          "average": 2470.025889,
+          "p50": 2423.426,
+          "p95": 4374.86725
+        },
+        "retrieval_mrr": 0.867213,
+        "retrieval_recall_at_1": 0.786885,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.291667,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2681.411889,
+          "model_call_count": 72,
+          "p50": 2788.97,
+          "p95": 4211.00525
+        },
+        "top3_irrelevant_document_ratio": 0.415301,
+        "unanswerable_count": 11
+      },
+      "repetition": 2,
+      "run_id": "test-D-r2",
+      "scheme": "D"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.756944,
+        "answer_relevance": 0.743056,
+        "answer_total_latency_ms": {
+          "average": 7851.149,
+          "p50": 7700.002,
+          "p95": 12815.93225
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.744186,
+        "citation_completeness_strict_golden": 0.767857,
+        "citation_count": 129,
+        "citation_support_judge": 0.715278,
+        "citation_validity_rate": 0.899225,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.277778,
+        "false_refusal_rate": 0.081967,
+        "input_tokens_total": 78896,
+        "output_tokens_total": 6957,
+        "record_total_latency_ms": {
+          "average": 10394.524,
+          "p50": 9854.618,
+          "p95": 16847.61175
+        },
+        "refusal_count": 16,
+        "rerank_latency_ms": {
+          "average": 2339.349794,
+          "measured_count": 68,
+          "p50": 3355.3175,
+          "p95": 4019.31705
+        },
+        "retrieval_latency_ms": {
+          "average": 2541.048653,
+          "p50": 2263.254,
+          "p95": 4393.06135
+        },
+        "retrieval_mrr": 0.867213,
+        "retrieval_recall_at_1": 0.786885,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.291667,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2889.13625,
+          "model_call_count": 72,
+          "p50": 2840.814,
+          "p95": 4538.68955
+        },
+        "top3_irrelevant_document_ratio": 0.415301,
+        "unanswerable_count": 11
+      },
+      "repetition": 3,
+      "run_id": "test-D-r3",
+      "scheme": "D"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.784722,
+        "answer_relevance": 0.784722,
+        "answer_total_latency_ms": {
+          "average": 9084.374759,
+          "p50": 10093.927,
+          "p95": 13189.28105
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.835052,
+        "citation_completeness_strict_golden": 0.790698,
+        "citation_count": 97,
+        "citation_support_judge": 0.777778,
+        "citation_validity_rate": 1.0,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.222222,
+        "false_refusal_rate": 0.295082,
+        "input_tokens_total": 64624,
+        "output_tokens_total": 6454,
+        "record_total_latency_ms": {
+          "average": 9799.0305,
+          "p50": 9358.328,
+          "p95": 17298.08775
+        },
+        "refusal_count": 29,
+        "rerank_latency_ms": {
+          "average": 2241.664176,
+          "measured_count": 68,
+          "p50": 3032.2165,
+          "p95": 4059.8164
+        },
+        "retrieval_latency_ms": {
+          "average": 2477.129194,
+          "p50": 2185.242,
+          "p95": 4634.0833
+        },
+        "retrieval_mrr": 0.867213,
+        "retrieval_recall_at_1": 0.786885,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.347222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 3016.886172,
+          "model_call_count": 58,
+          "p50": 2891.77,
+          "p95": 4813.99535
+        },
+        "top3_irrelevant_document_ratio": 0.415301,
+        "unanswerable_count": 11
+      },
+      "repetition": 1,
+      "run_id": "test-E-r1",
+      "scheme": "E"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.784722,
+        "answer_relevance": 0.784722,
+        "answer_total_latency_ms": {
+          "average": 7119.355017,
+          "p50": 5829.972,
+          "p95": 11927.71815
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.835052,
+        "citation_completeness_strict_golden": 0.790698,
+        "citation_count": 97,
+        "citation_support_judge": 0.777778,
+        "citation_validity_rate": 1.0,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.222222,
+        "false_refusal_rate": 0.295082,
+        "input_tokens_total": 64624,
+        "output_tokens_total": 6454,
+        "record_total_latency_ms": {
+          "average": 7728.839403,
+          "p50": 7144.1465,
+          "p95": 14037.5335
+        },
+        "refusal_count": 29,
+        "rerank_latency_ms": {
+          "average": 1764.79525,
+          "measured_count": 68,
+          "p50": 1737.221,
+          "p95": 3785.6737
+        },
+        "retrieval_latency_ms": {
+          "average": 1991.562819,
+          "p50": 1955.291,
+          "p95": 4292.28965
+        },
+        "retrieval_mrr": 0.867213,
+        "retrieval_recall_at_1": 0.786885,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.347222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2548.49919,
+          "model_call_count": 58,
+          "p50": 2354.144,
+          "p95": 4676.1241
+        },
+        "top3_irrelevant_document_ratio": 0.415301,
+        "unanswerable_count": 11
+      },
+      "repetition": 2,
+      "run_id": "test-E-r2",
+      "scheme": "E"
+    },
+    {
+      "metrics": {
+        "answer_faithfulness": 0.784722,
+        "answer_relevance": 0.784722,
+        "answer_total_latency_ms": {
+          "average": 8668.136828,
+          "p50": 9451.9995,
+          "p95": 12592.6669
+        },
+        "answerable_count": 61,
+        "billed_cost_usd": 0.0,
+        "citation_accuracy_strict_golden": 0.835052,
+        "citation_completeness_strict_golden": 0.790698,
+        "citation_count": 97,
+        "citation_support_judge": 0.777778,
+        "citation_validity_rate": 1.0,
+        "correct_issue_pr_denominator": 18,
+        "correct_issue_pr_hit_rate": 0.611111,
+        "correct_refusal_rate": 1.0,
+        "factual_error_rate": 0.222222,
+        "false_refusal_rate": 0.295082,
+        "input_tokens_total": 64624,
+        "output_tokens_total": 6454,
+        "record_total_latency_ms": {
+          "average": 9488.993153,
+          "p50": 8846.1905,
+          "p95": 16424.52105
+        },
+        "refusal_count": 29,
+        "rerank_latency_ms": {
+          "average": 2284.936015,
+          "measured_count": 68,
+          "p50": 3277.4195,
+          "p95": 3993.93075
+        },
+        "retrieval_latency_ms": {
+          "average": 2503.113306,
+          "p50": 2321.276,
+          "p95": 4459.791
+        },
+        "retrieval_mrr": 0.867213,
+        "retrieval_recall_at_1": 0.786885,
+        "retrieval_recall_at_3": 0.901639,
+        "rule_judge_relevance_disagreement_rate": 0.347222,
+        "sample_count": 72,
+        "time_to_first_token_ms": {
+          "average": 2982.189603,
+          "model_call_count": 58,
+          "p50": 2825.5945,
+          "p95": 4850.2358
+        },
+        "top3_irrelevant_document_ratio": 0.415301,
+        "unanswerable_count": 11
+      },
+      "repetition": 3,
+      "run_id": "test-E-r3",
+      "scheme": "E"
+    }
+  ],
+  "schema_version": 1,
+  "scheme_summary": {
+    "A": {
+      "answer_faithfulness": {
+        "max": 0.430556,
+        "mean": 0.430556,
+        "min": 0.430556,
+        "standard_deviation": 0.0
+      },
+      "answer_relevance": {
+        "max": 0.430556,
+        "mean": 0.430556,
+        "min": 0.430556,
+        "standard_deviation": 0.0
+      },
+      "answer_total_latency_ms.average": {
+        "max": 5165.342444,
+        "mean": 5067.356967,
+        "min": 4912.297972,
+        "standard_deviation": 110.908118
+      },
+      "answer_total_latency_ms.p50": {
+        "max": 3936.9105,
+        "mean": 3791.004833,
+        "min": 3614.0035,
+        "standard_deviation": 133.647392
+      },
+      "answer_total_latency_ms.p95": {
+        "max": 11901.0435,
+        "mean": 11465.6751,
+        "min": 10915.31835,
+        "standard_deviation": 410.552683
+      },
+      "answerable_count": {
+        "max": 61.0,
+        "mean": 61.0,
+        "min": 61.0,
+        "standard_deviation": 0.0
+      },
+      "billed_cost_usd": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "citation_accuracy_strict_golden": {
+        "max": 0.37931,
+        "mean": 0.37931,
+        "min": 0.37931,
+        "standard_deviation": 0.0
+      },
+      "citation_completeness_strict_golden": {
+        "max": 0.333333,
+        "mean": 0.333333,
+        "min": 0.333333,
+        "standard_deviation": 0.0
+      },
+      "citation_count": {
+        "max": 29.0,
+        "mean": 29.0,
+        "min": 29.0,
+        "standard_deviation": 0.0
+      },
+      "citation_support_judge": {
+        "max": 0.416667,
+        "mean": 0.416667,
+        "min": 0.416667,
+        "standard_deviation": 0.0
+      },
+      "citation_validity_rate": {
+        "max": 0.793103,
+        "mean": 0.793103,
+        "min": 0.793103,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_denominator": {
+        "max": 18.0,
+        "mean": 18.0,
+        "min": 18.0,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_hit_rate": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "correct_refusal_rate": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "standard_deviation": 0.0
+      },
+      "factual_error_rate": {
+        "max": 0.569444,
+        "mean": 0.569444,
+        "min": 0.569444,
+        "standard_deviation": 0.0
+      },
+      "false_refusal_rate": {
+        "max": 0.704918,
+        "mean": 0.704918,
+        "min": 0.704918,
+        "standard_deviation": 0.0
+      },
+      "input_tokens_total": {
+        "max": 90789.0,
+        "mean": 90789.0,
+        "min": 90789.0,
+        "standard_deviation": 0.0
+      },
+      "output_tokens_total": {
+        "max": 2293.0,
+        "mean": 2293.0,
+        "min": 2293.0,
+        "standard_deviation": 0.0
+      },
+      "record_total_latency_ms.average": {
+        "max": 5438.958389,
+        "mean": 5307.031301,
+        "min": 5136.641236,
+        "standard_deviation": 126.381607
+      },
+      "record_total_latency_ms.p50": {
+        "max": 4244.266,
+        "mean": 4035.244,
+        "min": 3836.1895,
+        "standard_deviation": 166.745556
+      },
+      "record_total_latency_ms.p95": {
+        "max": 12485.2661,
+        "mean": 11831.754033,
+        "min": 11206.27425,
+        "standard_deviation": 522.522341
+      },
+      "refusal_count": {
+        "max": 54.0,
+        "mean": 54.0,
+        "min": 54.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.measured_count": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "retrieval_latency_ms.average": {
+        "max": 267.978708,
+        "mean": 235.787393,
+        "min": 217.890972,
+        "standard_deviation": 22.810134
+      },
+      "retrieval_latency_ms.p50": {
+        "max": 224.9,
+        "mean": 211.246,
+        "min": 201.1425,
+        "standard_deviation": 10.018624
+      },
+      "retrieval_latency_ms.p95": {
+        "max": 554.5107,
+        "mean": 381.61965,
+        "min": 286.9411,
+        "standard_deviation": 122.437111
+      },
+      "retrieval_mrr": {
+        "max": 0.227114,
+        "mean": 0.227114,
+        "min": 0.227114,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_1": {
+        "max": 0.131148,
+        "mean": 0.131148,
+        "min": 0.131148,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_3": {
+        "max": 0.262295,
+        "mean": 0.262295,
+        "min": 0.262295,
+        "standard_deviation": 0.0
+      },
+      "rule_judge_relevance_disagreement_rate": {
+        "max": 0.222222,
+        "mean": 0.222222,
+        "min": 0.222222,
+        "standard_deviation": 0.0
+      },
+      "sample_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.average": {
+        "max": 3427.618847,
+        "mean": 3378.407935,
+        "min": 3289.609875,
+        "standard_deviation": 62.91251
+      },
+      "time_to_first_token_ms.model_call_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.p50": {
+        "max": 3362.317,
+        "mean": 3312.528833,
+        "min": 3255.9635,
+        "standard_deviation": 43.682294
+      },
+      "time_to_first_token_ms.p95": {
+        "max": 4610.66345,
+        "mean": 4539.039917,
+        "min": 4424.83525,
+        "standard_deviation": 81.620646
+      },
+      "top3_irrelevant_document_ratio": {
+        "max": 0.885246,
+        "mean": 0.885246,
+        "min": 0.885246,
+        "standard_deviation": 0.0
+      },
+      "unanswerable_count": {
+        "max": 11.0,
+        "mean": 11.0,
+        "min": 11.0,
+        "standard_deviation": 0.0
+      }
+    },
+    "B": {
+      "answer_faithfulness": {
+        "max": 0.347222,
+        "mean": 0.347222,
+        "min": 0.347222,
+        "standard_deviation": 0.0
+      },
+      "answer_relevance": {
+        "max": 0.347222,
+        "mean": 0.347222,
+        "min": 0.347222,
+        "standard_deviation": 0.0
+      },
+      "answer_total_latency_ms.average": {
+        "max": 3926.977847,
+        "mean": 3581.873528,
+        "min": 3141.362111,
+        "standard_deviation": 327.744725
+      },
+      "answer_total_latency_ms.p50": {
+        "max": 3276.5545,
+        "mean": 3188.450833,
+        "min": 3070.0055,
+        "standard_deviation": 87.009903
+      },
+      "answer_total_latency_ms.p95": {
+        "max": 8047.66485,
+        "mean": 6637.868183,
+        "min": 4529.78325,
+        "standard_deviation": 1518.678727
+      },
+      "answerable_count": {
+        "max": 61.0,
+        "mean": 61.0,
+        "min": 61.0,
+        "standard_deviation": 0.0
+      },
+      "billed_cost_usd": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "citation_accuracy_strict_golden": {
+        "max": 0.5625,
+        "mean": 0.5625,
+        "min": 0.5625,
+        "standard_deviation": 0.0
+      },
+      "citation_completeness_strict_golden": {
+        "max": 0.5,
+        "mean": 0.5,
+        "min": 0.5,
+        "standard_deviation": 0.0
+      },
+      "citation_count": {
+        "max": 16.0,
+        "mean": 16.0,
+        "min": 16.0,
+        "standard_deviation": 0.0
+      },
+      "citation_support_judge": {
+        "max": 0.347222,
+        "mean": 0.347222,
+        "min": 0.347222,
+        "standard_deviation": 0.0
+      },
+      "citation_validity_rate": {
+        "max": 0.875,
+        "mean": 0.875,
+        "min": 0.875,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_denominator": {
+        "max": 18.0,
+        "mean": 18.0,
+        "min": 18.0,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_hit_rate": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "correct_refusal_rate": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "standard_deviation": 0.0
+      },
+      "factual_error_rate": {
+        "max": 0.652778,
+        "mean": 0.652778,
+        "min": 0.652778,
+        "standard_deviation": 0.0
+      },
+      "false_refusal_rate": {
+        "max": 0.836066,
+        "mean": 0.836066,
+        "min": 0.836066,
+        "standard_deviation": 0.0
+      },
+      "input_tokens_total": {
+        "max": 79270.0,
+        "mean": 79270.0,
+        "min": 79270.0,
+        "standard_deviation": 0.0
+      },
+      "output_tokens_total": {
+        "max": 1315.0,
+        "mean": 1315.0,
+        "min": 1315.0,
+        "standard_deviation": 0.0
+      },
+      "record_total_latency_ms.average": {
+        "max": 3978.177347,
+        "mean": 3625.620884,
+        "min": 3183.872139,
+        "standard_deviation": 330.349954
+      },
+      "record_total_latency_ms.p50": {
+        "max": 3306.938,
+        "mean": 3230.384,
+        "min": 3123.6075,
+        "standard_deviation": 77.835586
+      },
+      "record_total_latency_ms.p95": {
+        "max": 8150.2773,
+        "mean": 6697.16195,
+        "min": 4562.49195,
+        "standard_deviation": 1541.955141
+      },
+      "refusal_count": {
+        "max": 62.0,
+        "mean": 62.0,
+        "min": 62.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.measured_count": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "retrieval_latency_ms.average": {
+        "max": 49.013722,
+        "mean": 41.648741,
+        "min": 35.898514,
+        "standard_deviation": 5.474653
+      },
+      "retrieval_latency_ms.p50": {
+        "max": 40.311,
+        "mean": 33.059667,
+        "min": 28.8575,
+        "standard_deviation": 5.149028
+      },
+      "retrieval_latency_ms.p95": {
+        "max": 104.7949,
+        "mean": 89.06805,
+        "min": 63.41345,
+        "standard_deviation": 18.294376
+      },
+      "retrieval_mrr": {
+        "max": 0.119952,
+        "mean": 0.119952,
+        "min": 0.119952,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_1": {
+        "max": 0.065574,
+        "mean": 0.065574,
+        "min": 0.065574,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_3": {
+        "max": 0.131148,
+        "mean": 0.131148,
+        "min": 0.131148,
+        "standard_deviation": 0.0
+      },
+      "rule_judge_relevance_disagreement_rate": {
+        "max": 0.194444,
+        "mean": 0.194444,
+        "min": 0.194444,
+        "standard_deviation": 0.0
+      },
+      "sample_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.average": {
+        "max": 3002.426292,
+        "mean": 2758.011653,
+        "min": 2464.719736,
+        "standard_deviation": 222.221851
+      },
+      "time_to_first_token_ms.model_call_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.p50": {
+        "max": 2881.2145,
+        "mean": 2789.326333,
+        "min": 2697.409,
+        "standard_deviation": 75.038284
+      },
+      "time_to_first_token_ms.p95": {
+        "max": 4071.5859,
+        "mean": 3852.902617,
+        "min": 3738.98975,
+        "standard_deviation": 154.677471
+      },
+      "top3_irrelevant_document_ratio": {
+        "max": 0.95082,
+        "mean": 0.95082,
+        "min": 0.95082,
+        "standard_deviation": 0.0
+      },
+      "unanswerable_count": {
+        "max": 11.0,
+        "mean": 11.0,
+        "min": 11.0,
+        "standard_deviation": 0.0
+      }
+    },
+    "C": {
+      "answer_faithfulness": {
+        "max": 0.722222,
+        "mean": 0.722222,
+        "min": 0.722222,
+        "standard_deviation": 0.0
+      },
+      "answer_relevance": {
+        "max": 0.652778,
+        "mean": 0.652778,
+        "min": 0.652778,
+        "standard_deviation": 0.0
+      },
+      "answer_total_latency_ms.average": {
+        "max": 7691.897681,
+        "mean": 7091.949843,
+        "min": 6475.770083,
+        "standard_deviation": 496.614666
+      },
+      "answer_total_latency_ms.p50": {
+        "max": 7636.8195,
+        "mean": 6942.090333,
+        "min": 6428.8465,
+        "standard_deviation": 509.576548
+      },
+      "answer_total_latency_ms.p95": {
+        "max": 13571.24875,
+        "mean": 12395.241367,
+        "min": 11253.6865,
+        "standard_deviation": 946.454411
+      },
+      "answerable_count": {
+        "max": 61.0,
+        "mean": 61.0,
+        "min": 61.0,
+        "standard_deviation": 0.0
+      },
+      "billed_cost_usd": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "citation_accuracy_strict_golden": {
+        "max": 0.803279,
+        "mean": 0.803279,
+        "min": 0.803279,
+        "standard_deviation": 0.0
+      },
+      "citation_completeness_strict_golden": {
+        "max": 0.826923,
+        "mean": 0.826923,
+        "min": 0.826923,
+        "standard_deviation": 0.0
+      },
+      "citation_count": {
+        "max": 122.0,
+        "mean": 122.0,
+        "min": 122.0,
+        "standard_deviation": 0.0
+      },
+      "citation_support_judge": {
+        "max": 0.645833,
+        "mean": 0.645833,
+        "min": 0.645833,
+        "standard_deviation": 0.0
+      },
+      "citation_validity_rate": {
+        "max": 0.901639,
+        "mean": 0.901639,
+        "min": 0.901639,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_denominator": {
+        "max": 18.0,
+        "mean": 18.0,
+        "min": 18.0,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_hit_rate": {
+        "max": 0.611111,
+        "mean": 0.611111,
+        "min": 0.611111,
+        "standard_deviation": 0.0
+      },
+      "correct_refusal_rate": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "standard_deviation": 0.0
+      },
+      "factual_error_rate": {
+        "max": 0.361111,
+        "mean": 0.361111,
+        "min": 0.361111,
+        "standard_deviation": 0.0
+      },
+      "false_refusal_rate": {
+        "max": 0.147541,
+        "mean": 0.147541,
+        "min": 0.147541,
+        "standard_deviation": 0.0
+      },
+      "input_tokens_total": {
+        "max": 74625.0,
+        "mean": 74625.0,
+        "min": 74625.0,
+        "standard_deviation": 0.0
+      },
+      "output_tokens_total": {
+        "max": 6470.0,
+        "mean": 6470.0,
+        "min": 6470.0,
+        "standard_deviation": 0.0
+      },
+      "record_total_latency_ms.average": {
+        "max": 8007.436278,
+        "mean": 7391.400472,
+        "min": 6761.421639,
+        "standard_deviation": 508.778882
+      },
+      "record_total_latency_ms.p50": {
+        "max": 7910.3215,
+        "mean": 7301.775667,
+        "min": 6823.672,
+        "standard_deviation": 453.110107
+      },
+      "record_total_latency_ms.p95": {
+        "max": 13910.6856,
+        "mean": 12694.102917,
+        "min": 11518.4449,
+        "standard_deviation": 977.056809
+      },
+      "refusal_count": {
+        "max": 20.0,
+        "mean": 20.0,
+        "min": 20.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.measured_count": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "retrieval_latency_ms.average": {
+        "max": 314.058931,
+        "mean": 298.404931,
+        "min": 284.903083,
+        "standard_deviation": 11.999714
+      },
+      "retrieval_latency_ms.p50": {
+        "max": 282.1605,
+        "mean": 271.732167,
+        "min": 255.3255,
+        "standard_deviation": 11.742648
+      },
+      "retrieval_latency_ms.p95": {
+        "max": 475.8313,
+        "mean": 432.2302,
+        "min": 404.9116,
+        "standard_deviation": 31.1581
+      },
+      "retrieval_mrr": {
+        "max": 0.827251,
+        "mean": 0.827251,
+        "min": 0.827251,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_1": {
+        "max": 0.737705,
+        "mean": 0.737705,
+        "min": 0.737705,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_3": {
+        "max": 0.901639,
+        "mean": 0.901639,
+        "min": 0.901639,
+        "standard_deviation": 0.0
+      },
+      "rule_judge_relevance_disagreement_rate": {
+        "max": 0.347222,
+        "mean": 0.347222,
+        "min": 0.347222,
+        "standard_deviation": 0.0
+      },
+      "sample_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.average": {
+        "max": 2799.910444,
+        "mean": 2666.642375,
+        "min": 2589.068597,
+        "standard_deviation": 94.657142
+      },
+      "time_to_first_token_ms.model_call_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.p50": {
+        "max": 2884.6205,
+        "mean": 2776.024833,
+        "min": 2670.834,
+        "standard_deviation": 87.311174
+      },
+      "time_to_first_token_ms.p95": {
+        "max": 4310.42925,
+        "mean": 4076.694233,
+        "min": 3825.1089,
+        "standard_deviation": 198.532845
+      },
+      "top3_irrelevant_document_ratio": {
+        "max": 0.355191,
+        "mean": 0.355191,
+        "min": 0.355191,
+        "standard_deviation": 0.0
+      },
+      "unanswerable_count": {
+        "max": 11.0,
+        "mean": 11.0,
+        "min": 11.0,
+        "standard_deviation": 0.0
+      }
+    },
+    "D": {
+      "answer_faithfulness": {
+        "max": 0.756944,
+        "mean": 0.756944,
+        "min": 0.756944,
+        "standard_deviation": 0.0
+      },
+      "answer_relevance": {
+        "max": 0.743056,
+        "mean": 0.743056,
+        "min": 0.743056,
+        "standard_deviation": 0.0
+      },
+      "answer_total_latency_ms.average": {
+        "max": 8383.008972,
+        "mean": 7702.841704,
+        "min": 6874.367139,
+        "standard_deviation": 624.764668
+      },
+      "answer_total_latency_ms.p50": {
+        "max": 8000.0955,
+        "mean": 7439.841333,
+        "min": 6619.4265,
+        "standard_deviation": 592.916184
+      },
+      "answer_total_latency_ms.p95": {
+        "max": 13827.39405,
+        "mean": 12604.68015,
+        "min": 11170.71415,
+        "standard_deviation": 1094.823459
+      },
+      "answerable_count": {
+        "max": 61.0,
+        "mean": 61.0,
+        "min": 61.0,
+        "standard_deviation": 0.0
+      },
+      "billed_cost_usd": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "citation_accuracy_strict_golden": {
+        "max": 0.744186,
+        "mean": 0.744186,
+        "min": 0.744186,
+        "standard_deviation": 0.0
+      },
+      "citation_completeness_strict_golden": {
+        "max": 0.767857,
+        "mean": 0.767857,
+        "min": 0.767857,
+        "standard_deviation": 0.0
+      },
+      "citation_count": {
+        "max": 129.0,
+        "mean": 129.0,
+        "min": 129.0,
+        "standard_deviation": 0.0
+      },
+      "citation_support_judge": {
+        "max": 0.715278,
+        "mean": 0.715278,
+        "min": 0.715278,
+        "standard_deviation": 0.0
+      },
+      "citation_validity_rate": {
+        "max": 0.899225,
+        "mean": 0.899225,
+        "min": 0.899225,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_denominator": {
+        "max": 18.0,
+        "mean": 18.0,
+        "min": 18.0,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_hit_rate": {
+        "max": 0.611111,
+        "mean": 0.611111,
+        "min": 0.611111,
+        "standard_deviation": 0.0
+      },
+      "correct_refusal_rate": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "standard_deviation": 0.0
+      },
+      "factual_error_rate": {
+        "max": 0.277778,
+        "mean": 0.277778,
+        "min": 0.277778,
+        "standard_deviation": 0.0
+      },
+      "false_refusal_rate": {
+        "max": 0.081967,
+        "mean": 0.081967,
+        "min": 0.081967,
+        "standard_deviation": 0.0
+      },
+      "input_tokens_total": {
+        "max": 78896.0,
+        "mean": 78896.0,
+        "min": 78896.0,
+        "standard_deviation": 0.0
+      },
+      "output_tokens_total": {
+        "max": 6957.0,
+        "mean": 6957.0,
+        "min": 6957.0,
+        "standard_deviation": 0.0
+      },
+      "record_total_latency_ms.average": {
+        "max": 10981.872958,
+        "mean": 10240.783352,
+        "min": 9345.953097,
+        "standard_deviation": 676.651357
+      },
+      "record_total_latency_ms.p50": {
+        "max": 10180.6625,
+        "mean": 9644.528167,
+        "min": 8898.304,
+        "standard_deviation": 544.19
+      },
+      "record_total_latency_ms.p95": {
+        "max": 17986.325,
+        "mean": 16682.253867,
+        "min": 15212.82485,
+        "standard_deviation": 1138.297908
+      },
+      "refusal_count": {
+        "max": 16.0,
+        "mean": 16.0,
+        "min": 16.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.average": {
+        "max": 2339.349794,
+        "mean": 2329.266049,
+        "min": 2323.455721,
+        "standard_deviation": 7.157838
+      },
+      "rerank_latency_ms.measured_count": {
+        "max": 68.0,
+        "mean": 68.0,
+        "min": 68.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.p50": {
+        "max": 3355.3175,
+        "mean": 3238.333167,
+        "min": 3115.29,
+        "standard_deviation": 98.084427
+      },
+      "rerank_latency_ms.p95": {
+        "max": 4236.23765,
+        "mean": 4122.712917,
+        "min": 4019.31705,
+        "standard_deviation": 88.846617
+      },
+      "retrieval_latency_ms.average": {
+        "max": 2592.415306,
+        "mean": 2534.496616,
+        "min": 2470.025889,
+        "standard_deviation": 50.179606
+      },
+      "retrieval_latency_ms.p50": {
+        "max": 2423.426,
+        "mean": 2360.137833,
+        "min": 2263.254,
+        "standard_deviation": 69.571397
+      },
+      "retrieval_latency_ms.p95": {
+        "max": 4993.33595,
+        "mean": 4587.088183,
+        "min": 4374.86725,
+        "standard_deviation": 287.356564
+      },
+      "retrieval_mrr": {
+        "max": 0.867213,
+        "mean": 0.867213,
+        "min": 0.867213,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_1": {
+        "max": 0.786885,
+        "mean": 0.786885,
+        "min": 0.786885,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_3": {
+        "max": 0.901639,
+        "mean": 0.901639,
+        "min": 0.901639,
+        "standard_deviation": 0.0
+      },
+      "rule_judge_relevance_disagreement_rate": {
+        "max": 0.291667,
+        "mean": 0.291667,
+        "min": 0.291667,
+        "standard_deviation": 0.0
+      },
+      "sample_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.average": {
+        "max": 3015.232375,
+        "mean": 2861.926838,
+        "min": 2681.411889,
+        "standard_deviation": 137.633071
+      },
+      "time_to_first_token_ms.model_call_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.p50": {
+        "max": 3055.25,
+        "mean": 2895.011333,
+        "min": 2788.97,
+        "standard_deviation": 115.265701
+      },
+      "time_to_first_token_ms.p95": {
+        "max": 4976.2617,
+        "mean": 4575.318833,
+        "min": 4211.00525,
+        "standard_deviation": 313.486456
+      },
+      "top3_irrelevant_document_ratio": {
+        "max": 0.415301,
+        "mean": 0.415301,
+        "min": 0.415301,
+        "standard_deviation": 0.0
+      },
+      "unanswerable_count": {
+        "max": 11.0,
+        "mean": 11.0,
+        "min": 11.0,
+        "standard_deviation": 0.0
+      }
+    },
+    "E": {
+      "answer_faithfulness": {
+        "max": 0.784722,
+        "mean": 0.784722,
+        "min": 0.784722,
+        "standard_deviation": 0.0
+      },
+      "answer_relevance": {
+        "max": 0.784722,
+        "mean": 0.784722,
+        "min": 0.784722,
+        "standard_deviation": 0.0
+      },
+      "answer_total_latency_ms.average": {
+        "max": 9084.374759,
+        "mean": 8290.622201,
+        "min": 7119.355017,
+        "standard_deviation": 845.463824
+      },
+      "answer_total_latency_ms.p50": {
+        "max": 10093.927,
+        "mean": 8458.632833,
+        "min": 5829.972,
+        "standard_deviation": 1877.127426
+      },
+      "answer_total_latency_ms.p95": {
+        "max": 13189.28105,
+        "mean": 12569.8887,
+        "min": 11927.71815,
+        "standard_deviation": 515.282688
+      },
+      "answerable_count": {
+        "max": 61.0,
+        "mean": 61.0,
+        "min": 61.0,
+        "standard_deviation": 0.0
+      },
+      "billed_cost_usd": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "standard_deviation": 0.0
+      },
+      "citation_accuracy_strict_golden": {
+        "max": 0.835052,
+        "mean": 0.835052,
+        "min": 0.835052,
+        "standard_deviation": 0.0
+      },
+      "citation_completeness_strict_golden": {
+        "max": 0.790698,
+        "mean": 0.790698,
+        "min": 0.790698,
+        "standard_deviation": 0.0
+      },
+      "citation_count": {
+        "max": 97.0,
+        "mean": 97.0,
+        "min": 97.0,
+        "standard_deviation": 0.0
+      },
+      "citation_support_judge": {
+        "max": 0.777778,
+        "mean": 0.777778,
+        "min": 0.777778,
+        "standard_deviation": 0.0
+      },
+      "citation_validity_rate": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_denominator": {
+        "max": 18.0,
+        "mean": 18.0,
+        "min": 18.0,
+        "standard_deviation": 0.0
+      },
+      "correct_issue_pr_hit_rate": {
+        "max": 0.611111,
+        "mean": 0.611111,
+        "min": 0.611111,
+        "standard_deviation": 0.0
+      },
+      "correct_refusal_rate": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "standard_deviation": 0.0
+      },
+      "factual_error_rate": {
+        "max": 0.222222,
+        "mean": 0.222222,
+        "min": 0.222222,
+        "standard_deviation": 0.0
+      },
+      "false_refusal_rate": {
+        "max": 0.295082,
+        "mean": 0.295082,
+        "min": 0.295082,
+        "standard_deviation": 0.0
+      },
+      "input_tokens_total": {
+        "max": 64624.0,
+        "mean": 64624.0,
+        "min": 64624.0,
+        "standard_deviation": 0.0
+      },
+      "output_tokens_total": {
+        "max": 6454.0,
+        "mean": 6454.0,
+        "min": 6454.0,
+        "standard_deviation": 0.0
+      },
+      "record_total_latency_ms.average": {
+        "max": 9799.0305,
+        "mean": 9005.621019,
+        "min": 7728.839403,
+        "standard_deviation": 911.650247
+      },
+      "record_total_latency_ms.p50": {
+        "max": 9358.328,
+        "mean": 8449.555,
+        "min": 7144.1465,
+        "standard_deviation": 946.445885
+      },
+      "record_total_latency_ms.p95": {
+        "max": 17298.08775,
+        "mean": 15920.047433,
+        "min": 14037.5335,
+        "standard_deviation": 1378.084111
+      },
+      "refusal_count": {
+        "max": 29.0,
+        "mean": 29.0,
+        "min": 29.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.average": {
+        "max": 2284.936015,
+        "mean": 2097.131814,
+        "min": 1764.79525,
+        "standard_deviation": 235.6605
+      },
+      "rerank_latency_ms.measured_count": {
+        "max": 68.0,
+        "mean": 68.0,
+        "min": 68.0,
+        "standard_deviation": 0.0
+      },
+      "rerank_latency_ms.p50": {
+        "max": 3277.4195,
+        "mean": 2682.285667,
+        "min": 1737.221,
+        "standard_deviation": 675.717666
+      },
+      "rerank_latency_ms.p95": {
+        "max": 4059.8164,
+        "mean": 3946.473617,
+        "min": 3785.6737,
+        "standard_deviation": 116.840888
+      },
+      "retrieval_latency_ms.average": {
+        "max": 2503.113306,
+        "mean": 2323.935106,
+        "min": 1991.562819,
+        "standard_deviation": 235.261977
+      },
+      "retrieval_latency_ms.p50": {
+        "max": 2321.276,
+        "mean": 2153.936333,
+        "min": 1955.291,
+        "standard_deviation": 151.043677
+      },
+      "retrieval_latency_ms.p95": {
+        "max": 4634.0833,
+        "mean": 4462.05465,
+        "min": 4292.28965,
+        "standard_deviation": 139.545854
+      },
+      "retrieval_mrr": {
+        "max": 0.867213,
+        "mean": 0.867213,
+        "min": 0.867213,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_1": {
+        "max": 0.786885,
+        "mean": 0.786885,
+        "min": 0.786885,
+        "standard_deviation": 0.0
+      },
+      "retrieval_recall_at_3": {
+        "max": 0.901639,
+        "mean": 0.901639,
+        "min": 0.901639,
+        "standard_deviation": 0.0
+      },
+      "rule_judge_relevance_disagreement_rate": {
+        "max": 0.347222,
+        "mean": 0.347222,
+        "min": 0.347222,
+        "standard_deviation": 0.0
+      },
+      "sample_count": {
+        "max": 72.0,
+        "mean": 72.0,
+        "min": 72.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.average": {
+        "max": 3016.886172,
+        "mean": 2849.191655,
+        "min": 2548.49919,
+        "standard_deviation": 213.092987
+      },
+      "time_to_first_token_ms.model_call_count": {
+        "max": 58.0,
+        "mean": 58.0,
+        "min": 58.0,
+        "standard_deviation": 0.0
+      },
+      "time_to_first_token_ms.p50": {
+        "max": 2891.77,
+        "mean": 2690.502833,
+        "min": 2354.144,
+        "standard_deviation": 239.371048
+      },
+      "time_to_first_token_ms.p95": {
+        "max": 4850.2358,
+        "mean": 4780.118417,
+        "min": 4676.1241,
+        "standard_deviation": 75.008693
+      },
+      "top3_irrelevant_document_ratio": {
+        "max": 0.415301,
+        "mean": 0.415301,
+        "min": 0.415301,
+        "standard_deviation": 0.0
+      },
+      "unanswerable_count": {
+        "max": 11.0,
+        "mean": 11.0,
+        "min": 11.0,
+        "standard_deviation": 0.0
+      }
+    }
+  }
+}

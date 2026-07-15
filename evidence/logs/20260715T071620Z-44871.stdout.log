@@ -1,0 +1,12 @@
+## 2026-07-15 阶段 7：实验运行器与模型服务
+
+- 已完成 4,668 × 1,024 全量向量索引，SHA-256 为 `d974cbc345f73308389a1e253e138abac418f1cd0e385a99a9dcdab44449f37b`；构建耗时、usage token 和 corpus 哈希写入 manifest。
+- 无远程模型密钥；最终固定本地回答 `qwen3:4b-instruct`、Embedding `qwen3-embedding:0.6b`、Rerank `AuditAid/Qwen3_Reranker:0.6B_Q8`。
+- `sam860/qwen3-reranker` 的 chat/llama.cpp 探针给出近常量无效分数，Hugging Face 远端路径超时；失败日志均保留。
+- llama.cpp 首次 E 方案 run 因 512 physical batch 无法接受 540 token 输入失败；改为 batch/ubatch 2,048 后同一样本成功。
+- 新增不可覆盖的 A–E runner，保存每题完整检索、生成、引用、gate、token、原始模型事件和分阶段耗时；5 个聚焦单测与控制变量验证通过。
+- 将回答与 Embedding 分别固定到 11436/11434 两个 Ollama 进程，避免交替请求驱逐模型；开发观测的 answer load 从 3.70 秒降到 0.225 秒，不作为正式性能指标。
+- 下一步：提交 runner 后，以可映射的 Git SHA 执行 10 条 A–E smoke，再进行五方案各三次完整 72 条固定测试。
+- 首轮 A–E smoke 均为 10/10 执行成功，但结果校验发现 C/D/E 有 4 条可回答 Issue 查询被过滤成空：字段过滤发生在全局 Top-50 截断之后。
+- 已改为对全语料得分先执行字段过滤和 boost、再截断通道候选；`dev-C-fieldfix-001` 中四条精确记录均 rank 1，唯一空结果是设计的不存在 Issue。
+- 旧 smoke 不删除、不覆盖；提交修复后将以 `r2` 重跑 C/D/E，再决定是否进入全量。

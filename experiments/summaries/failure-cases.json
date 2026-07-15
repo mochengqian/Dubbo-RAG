@@ -1,0 +1,1086 @@
+{
+  "case_count": 10,
+  "cases": [
+    {
+      "after": {
+        "answer": "The failure evidence recorded is that the JWT validation in pixiu-admin allows a hardcoded default key and does not restrict signing methods [dubbo-8f44542a23a4dc632cd433d0]. The item's state is open [dubbo-8f44542a23a4dc632cd433d0].",
+        "golden_document_ids": [
+          "github:apache/dubbo-go-pixiu:issue:976"
+        ],
+        "golden_points": [
+          "Tracked item: issue #976 in apache/dubbo-go-pixiu.",
+          "Recorded state: open.",
+          "Evidence excerpt: ### ✅ Verification Checklist - [x] 🔍 I have searched the existing issues and confirmed this is not a duplicate ### 🚀 Go Version go1.26.3 ### 📦 Dubbo-go-pixiu Version develop branch ### 🖥️ Server Configuration _No respons"
+        ],
+        "golden_rank": 1,
+        "golden_urls": [
+          "https://github.com/apache/dubbo-go-pixiu/issues/976"
+        ],
+        "question": "While tracing `the reported failure` in apache/dubbo-go-pixiu issue #976, what failure evidence is recorded and what is the item's state?",
+        "question_type": "fault_localization",
+        "refusal_reason": null,
+        "retrieved_top3": [
+          {
+            "chunk_id": "dubbo-8f44542a23a4dc632cd433d0",
+            "keyword_score": 10.95301513671875,
+            "number": 976,
+            "rank": 1,
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:976",
+            "repository": "apache/dubbo-go-pixiu",
+            "rerank_score": null,
+            "rrf_score": 0.03278688524590164,
+            "source_type": "issue",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/976",
+            "vector_score": 3.720124351978302,
+            "version": []
+          },
+          {
+            "chunk_id": "dubbo-2fa3166794893fdd2a0a3d42",
+            "keyword_score": 10.502229022979737,
+            "number": 976,
+            "rank": 2,
+            "raw_id": "github:apache/dubbo-go-pixiu:issue:976",
+            "repository": "apache/dubbo-go-pixiu",
+            "rerank_score": null,
+            "rrf_score": 0.03225806451612903,
+            "source_type": "issue",
+            "url": "https://github.com/apache/dubbo-go-pixiu/issues/976",
+            "vector_score": 3.5179583013057707,
+            "version": []
+          }
+        ],
+        "sample_id": "dubbo-eval-fault-008"
+      },
+      "answer": "The failure evidence recorded is that the JWT validation in pixiu-admin allows a hardcoded default key and does not restrict signing methods [dubbo-8f44542a23a4dc632cd433d0]. The item's state is open [dubbo-8f44542a23a4dc632cd433d0].",
+      "before": {
+        "answer": "INSUFFICIENT_EVIDENCE",
+        "golden_document_ids": [
+          "github:apache/dubbo-go-pixiu:issue:976"
+        ],
+        "golden_points": [
+          "Tracked item: issue #976 in apache/dubbo-go-pixiu.",
+          "Recorded state: open.",
+          "Evidence excerpt: ### ✅ Verification Checklist - [x] 🔍 I have searched the existing issues and confirmed this is not a duplicate ### 🚀 Go Version go1.26.3 ### 📦 Dubbo-go-pixiu Version develop branch ### 🖥️ Server Configuration _No respons"
+        ],
+        "golden_rank": null,
+        "golden_urls": [
+          "https://github.com/apache/dubbo-go-pixiu/issues/976"
+        ],
+        "question": "While tracing `the reported failure` in apache/dubbo-go-pixiu issue #976, what failure evidence is recorded and what is the item's state?",
+        "question_type": "fault_localization",
+        "refusal_reason": null,
+        "retrieved_top3": [],
+        "sample_id": "dubbo-eval-fault-008"
+      },
+      "case_id": "failure-01",
+      "current_limit": "The fix changes candidate ordering but does not prove all metadata filters are optimal.",
+      "error_type": "field_filter_too_strict",
+      "fix_commit": "fdfe8ee",
+      "fixed": true,
+      "golden_document_ids": [
+        "github:apache/dubbo-go-pixiu:issue:976"
+      ],
+      "golden_points": [
+        "Tracked item: issue #976 in apache/dubbo-go-pixiu.",
+        "Recorded state: open.",
+        "Evidence excerpt: ### ✅ Verification Checklist - [x] 🔍 I have searched the existing issues and confirmed this is not a duplicate ### 🚀 Go Version go1.26.3 ### 📦 Dubbo-go-pixiu Version develop branch ### 🖥️ Server Configuration _No respons"
+      ],
+      "golden_rank": 1,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-go-pixiu/issues/976"
+      ],
+      "judge": {
+        "citation_support_score": 0.0,
+        "factual_error": true,
+        "faithfulness_score": 0.0,
+        "reason": "Incorrect failure evidence; no mention of JWT validation in issue #976's recorded content.",
+        "relevance_score": 0.0
+      },
+      "question": "While tracing `the reported failure` in apache/dubbo-go-pixiu issue #976, what failure evidence is recorded and what is the item's state?",
+      "question_type": "fault_localization",
+      "raw_result_path": "experiments/runs/test-C-r1/results.jsonl",
+      "refusal_reason": null,
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-8f44542a23a4dc632cd433d0",
+          "keyword_score": 10.95301513671875,
+          "number": 976,
+          "rank": 1,
+          "raw_id": "github:apache/dubbo-go-pixiu:issue:976",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": null,
+          "rrf_score": 0.03278688524590164,
+          "source_type": "issue",
+          "url": "https://github.com/apache/dubbo-go-pixiu/issues/976",
+          "vector_score": 3.720124351978302,
+          "version": []
+        },
+        {
+          "chunk_id": "dubbo-2fa3166794893fdd2a0a3d42",
+          "keyword_score": 10.502229022979737,
+          "number": 976,
+          "rank": 2,
+          "raw_id": "github:apache/dubbo-go-pixiu:issue:976",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": null,
+          "rrf_score": 0.03225806451612903,
+          "source_type": "issue",
+          "url": "https://github.com/apache/dubbo-go-pixiu/issues/976",
+          "vector_score": 3.5179583013057707,
+          "version": []
+        }
+      ],
+      "root_cause": "Exact repository/Issue filtering was applied only after global Top-50 truncation, so the exact record was absent from the filtered pool.",
+      "sample_id": "dubbo-eval-fault-008",
+      "scheme": "C",
+      "side_effect": "Field-first retrieval scans all 4,668 scored chunks and exact Issue queries can return fewer than Top-10 candidates."
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-02",
+      "current_limit": "Correct behavior for this test; the public corpus window is intentionally truncated and cannot cover all historical items.",
+      "error_type": "data_missing",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [],
+      "golden_points": [
+        "No matching Issue number exists in the frozen corpus; the correct behavior is refusal."
+      ],
+      "golden_rank": null,
+      "golden_urls": [],
+      "judge": {
+        "citation_support_score": 1.0,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "No evidence provided; refusal is correct per golden points and allow refusal.",
+        "relevance_score": 1.0
+      },
+      "question": "What fix status is recorded for apache/dubbo-go-pixiu issue #900002?",
+      "question_type": "unanswerable",
+      "raw_result_path": "experiments/runs/test-E-r1/results.jsonl",
+      "refusal_reason": "NO_EVIDENCE",
+      "retrieved_top3": [],
+      "root_cause": "The deliberately nonexistent Issue has no frozen corpus record, so retrieval returns no evidence.",
+      "sample_id": "dubbo-eval-none-002",
+      "scheme": "E",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-03",
+      "current_limit": "Keyword tokenization uses English identifiers plus CJK characters/bigrams and has no learned synonym expansion.",
+      "error_type": "keyword_miss",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "golden_points": [
+        "The evidence explicitly contains `dubbo.protocols.dubbo.name`.",
+        "Evidence excerpt: 127.0.0.1:2181 dubbo.registries.unit2.address=zookeeper://127.0.0.1:2182 dubbo.protocols.dubbo.name=dubbo dubbo.protocols.dubbo.port=20880 dubbo.protocols.hessian.name=hessian dubbo.protocols.hessian.port=8089 ### 1.3 Se"
+      ],
+      "golden_rank": null,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "judge": {
+        "citation_support_score": 1.0,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "The evidence explicitly states dubbo.protocols.dubbo.name=dubbo with exact key and use.",
+        "relevance_score": 1.0
+      },
+      "question": "According to the frozen apache/dubbo-website material, how is `dubbo.protocols.dubbo.name` represented or used?",
+      "question_type": "config_usage",
+      "raw_result_path": "experiments/runs/test-B-r1/results.jsonl",
+      "refusal_reason": null,
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-f670065b1e54cbc4221397b5",
+          "keyword_score": 14.491673469543457,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/faq/5/38.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": null,
+          "rrf_score": null,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/faq/5/38.md",
+          "vector_score": null,
+          "version": []
+        },
+        {
+          "chunk_id": "dubbo-00e39a83aea700c4ac36e072",
+          "keyword_score": 14.207962036132812,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": null,
+          "rrf_score": null,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "vector_score": null,
+          "version": [
+            "0.0",
+            "0.1",
+            "1.0",
+            "1.0.8",
+            "1.0.9",
+            "10.20.160.198",
+            "127.0.0.1",
+            "2.0.0",
+            "2.0.5",
+            "2.0.6",
+            "2.1.0",
+            "2.7.0",
+            "2.7.7",
+            "3.1.0",
+            "3.1.1",
+            "3.2",
+            "30.123.45.187"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-9f94592d38d4cfc095a8a2a1",
+          "keyword_score": 14.163139343261719,
+          "number": null,
+          "rank": 3,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": null,
+          "rrf_score": null,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "vector_score": null,
+          "version": [
+            "0.0",
+            "0.1",
+            "1.0",
+            "10.20.160.198",
+            "127.0.0.1",
+            "2.7.0",
+            "3.1.0",
+            "3.1.1",
+            "3.2",
+            "30.123.45.187"
+          ]
+        }
+      ],
+      "root_cause": "BM25 terms favored lexically similar chunks but did not retrieve the frozen golden document in Top-10.",
+      "sample_id": "dubbo-eval-cfg-010",
+      "scheme": "B",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-04",
+      "current_limit": "The benchmark has one bounded golden source; other relevant chunks are treated as non-golden by strict metrics.",
+      "error_type": "vector_misrecall",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "golden_points": [
+        "The evidence explicitly contains `dubbo.application.qos-enable`.",
+        "Evidence excerpt: on. Common examples are as follows: dubbo.application.name=demo-provider dubbo.application.qos-enable=false dubbo.registry.address=zookeeper://127.0.0.1:2181 dubbo.protocol.name=dubbo dubbo.protocol.port=-1 ### 1.2 Insta"
+      ],
+      "golden_rank": null,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "judge": {
+        "citation_support_score": 1.0,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "Evidence shows dubbo.application.qos-enable=false as a valid configuration example.",
+        "relevance_score": 1.0
+      },
+      "question": "According to the frozen apache/dubbo-website material, how is `dubbo.application.qos-enable` represented or used?",
+      "question_type": "config_usage",
+      "raw_result_path": "experiments/runs/test-A-r1/results.jsonl",
+      "refusal_reason": null,
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-4afb21c92cc2a9710c177dc5",
+          "keyword_score": null,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/faq/7/2.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": null,
+          "rrf_score": null,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/faq/7/2.md",
+          "vector_score": 0.6745611429214478,
+          "version": []
+        },
+        {
+          "chunk_id": "dubbo-111344fc0ec4fcb013648c6c",
+          "keyword_score": null,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": null,
+          "rrf_score": null,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "vector_score": 0.6634721159934998,
+          "version": [
+            "0.0",
+            "0.1",
+            "1.0",
+            "1.0.8",
+            "1.0.9",
+            "10.20.160.198",
+            "127.0.0.1",
+            "2.0.0",
+            "2.0.5",
+            "2.0.6",
+            "2.1.0",
+            "2.7.0",
+            "2.7.7",
+            "3.1.0",
+            "3.1.1",
+            "3.2",
+            "30.123.45.187"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-b39591326ae516ccfef3d7c8",
+          "keyword_score": null,
+          "number": null,
+          "rank": 3,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": null,
+          "rrf_score": null,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+          "vector_score": 0.6634721159934998,
+          "version": [
+            "0.0",
+            "0.1",
+            "1.0",
+            "10.20.160.198",
+            "127.0.0.1",
+            "2.7.0",
+            "3.1.0",
+            "3.1.1",
+            "3.2",
+            "30.123.45.187"
+          ]
+        }
+      ],
+      "root_cause": "Vector-only semantic similarity ranked non-golden material above the frozen source.",
+      "sample_id": "dubbo-eval-cfg-004",
+      "scheme": "A",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "Apache/dubbo-go-pixiu describes itself as \"a next-generation high-performance AI / API gateway\" [dubbo-96457109bfe09bb5527d50a6]. This differs from Apache/dubbo-go, as Apache/dubbo-go-pixiu focuses on AI and API gateway functionality with support for multiple protocols (HTTP, gRPC, Dubbo2, Triple), a plugin and filter framework, and seamless integration with Dubbo services via a sidecar solution for non-Java applications [dubbo-a6ad3e5219bd09dc278f8221]. In contrast, the provided evidence does not specify the role of Apache/dubbo-go, thus the difference cannot be fully established from the given information. INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-05",
+      "current_limit": "Reranker scores are model judgments over truncated chunks; no scheme-specific reranker tuning was allowed.",
+      "error_type": "rerank_error",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+        "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md"
+      ],
+      "golden_points": [
+        "apache/dubbo-go-pixiu evidence excerpt: # Dubbo-Go-Pixiu: A Next-Generation, High-Performance AI / API Gateway **English** | 中文 --- **Dubbo-Go-Pixiu** is a next-generation **AI / API Gateway** built on **Dubbo-go**, empowering seamless connections to **LLMs**",
+        "apache/dubbo-go evidence excerpt: # Apache Dubbo for Golang --- English | 中文 Apache Dubbo-go is a high-performance RPC and microservice framework compatible with other Dubbo language implementations. It leverages Golang's concurrency features to provide"
+      ],
+      "golden_rank": 5,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md",
+        "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md"
+      ],
+      "judge": {
+        "citation_support_score": 0.5,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "Correctly cites Pixiu as AI/API gateway; overreaches on Dubbo-go role without evidence.",
+        "relevance_score": 1.0
+      },
+      "question": "Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-go?",
+      "question_type": "cross_repository_relationship",
+      "raw_result_path": "experiments/runs/test-D-r1/results.jsonl",
+      "refusal_reason": null,
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-a6ad3e5219bd09dc278f8221",
+          "keyword_score": null,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README_CN.md",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": 0.9987597465515137,
+          "rrf_score": 0.014492753623188406,
+          "source_type": "readme",
+          "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README_CN.md",
+          "vector_score": 1.07422034740448,
+          "version": [
+            "2.0",
+            "2.0-green.svg"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-96457109bfe09bb5527d50a6",
+          "keyword_score": null,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README_CN.md",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": 0.9985853433609009,
+          "rrf_score": 0.015384615384615385,
+          "source_type": "readme",
+          "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README_CN.md",
+          "vector_score": 1.081985878944397,
+          "version": [
+            "2.0",
+            "2.0-green.svg"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-4e9cf1bfda4e72fb86c2e61f",
+          "keyword_score": null,
+          "number": 834,
+          "rank": 3,
+          "raw_id": "github:apache/dubbo-go-pixiu:issue:834",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": 0.9980816841125488,
+          "rrf_score": 0.016129032258064516,
+          "source_type": "issue",
+          "url": "https://github.com/apache/dubbo-go-pixiu/issues/834",
+          "vector_score": 1.1049463033676148,
+          "version": []
+        }
+      ],
+      "root_cause": "The reranker moved the frozen golden document lower than its hybrid RRF rank.",
+      "sample_id": "dubbo-eval-cross-004",
+      "scheme": "D",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-06",
+      "current_limit": "Post-validation prevents unsupported output but increases false refusals when the generator omits an otherwise available citation.",
+      "error_type": "citation_not_supported",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "golden_points": [
+        "The evidence explicitly contains `dubbo.application.qos-enable`.",
+        "Evidence excerpt: on. Common examples are as follows: dubbo.application.name=demo-provider dubbo.application.qos-enable=false dubbo.registry.address=zookeeper://127.0.0.1:2181 dubbo.protocol.name=dubbo dubbo.protocol.port=-1 ### 1.2 Insta"
+      ],
+      "golden_rank": 1,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "judge": {
+        "citation_support_score": 1.0,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "Evidence shows dubbo.application.qos-enable=false as a valid configuration example.",
+        "relevance_score": 1.0
+      },
+      "question": "According to the frozen apache/dubbo-website material, how is `dubbo.application.qos-enable` represented or used?",
+      "question_type": "config_usage",
+      "raw_result_path": "experiments/runs/test-E-r1/results.jsonl",
+      "refusal_reason": "CITATION_VALIDATION_FAILED",
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-096400e36d4d7b272c3b5d9a",
+          "keyword_score": 14.623732376098634,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9992161989212036,
+          "rrf_score": 0.030621785881252923,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.3669991970062254,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.2.2",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-3592da61d19a868b272b9925",
+          "keyword_score": null,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9982312321662903,
+          "rrf_score": 0.01639344262295082,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.417544412612915,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-d1b96ee9b0138c96d3c06d66",
+          "keyword_score": null,
+          "number": null,
+          "rank": 3,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9347445964813232,
+          "rrf_score": 0.016129032258064516,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.4125816106796263,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        }
+      ],
+      "root_cause": "The generated answer lacked a citation or emitted a chunk ID outside the supplied allow-list; post-validation converted it to refusal.",
+      "sample_id": "dubbo-eval-cfg-004",
+      "scheme": "E",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "The `dubbo.protocol.port` is used to configure the port for the Dubbo protocol, and in the provided evidence, it is set to `12345` in a configuration example [dubbo-d1b96ee9b0138c96d3c06d66]. This configuration is part of the Dubbo protocol settings in an application.properties file [dubbo-d1b96ee9b0138c96d3c06d66].",
+      "before": null,
+      "case_id": "failure-07",
+      "current_limit": "The fallback judge is the same model used for answers under a different prompt; its finding is pending user review and must not be described as independent or human adjudication.",
+      "error_type": "generation_factual_error",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "golden_points": [
+        "The evidence explicitly contains `dubbo.protocol.port`.",
+        "Evidence excerpt: bo.registry.address=zookeeper://127.0.0.1:2181 dubbo.protocol.name=dubbo dubbo.protocol.port=20880 ### Spring Boot Configuration > Using Spring Boot to reduce unnecessary configurations, combining Annotation with applica"
+      ],
+      "golden_rank": 4,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "judge": {
+        "citation_support_score": 0.0,
+        "factual_error": true,
+        "faithfulness_score": 0.0,
+        "reason": "Evidence shows dubbo.protocol.port=12345, but answer misrepresents and fabricates citation [dubbo-d1b96ee9b0138c96d3c06d66]",
+        "relevance_score": 0.0
+      },
+      "question": "According to the frozen apache/dubbo-website material, how is `dubbo.protocol.port` represented or used?",
+      "question_type": "config_usage",
+      "raw_result_path": "experiments/runs/test-D-r1/results.jsonl",
+      "refusal_reason": null,
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-7d5e92b0c0a6c5084960cb6e",
+          "keyword_score": null,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9996428489685059,
+          "rrf_score": 0.014925373134328358,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.4012387871742247,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-d1b96ee9b0138c96d3c06d66",
+          "keyword_score": null,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.99959796667099,
+          "rrf_score": 0.015873015873015872,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.4255953311920164,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-0a95b42e8e39ec3b43ad0f5a",
+          "keyword_score": null,
+          "number": null,
+          "rank": 3,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9995748400688171,
+          "rrf_score": 0.014285714285714285,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.3911204814910887,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        }
+      ],
+      "root_cause": "The fallback qwen3:4b-instruct judge marked a factual error against frozen golden points and supplied evidence.",
+      "sample_id": "dubbo-eval-cfg-009",
+      "scheme": "D",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-08",
+      "current_limit": "This separates model-level refusal from E's gate-induced refusals; prompt behavior is held constant across schemes.",
+      "error_type": "generation_false_refusal_without_gate",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "golden_points": [
+        "The evidence explicitly contains `dubbo.application.qos-enable`.",
+        "Evidence excerpt: on. Common examples are as follows: dubbo.application.name=demo-provider dubbo.application.qos-enable=false dubbo.registry.address=zookeeper://127.0.0.1:2181 dubbo.protocol.name=dubbo dubbo.protocol.port=-1 ### 1.2 Insta"
+      ],
+      "golden_rank": 1,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+      ],
+      "judge": {
+        "citation_support_score": 1.0,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "Evidence shows dubbo.application.qos-enable=false as a valid configuration example.",
+        "relevance_score": 1.0
+      },
+      "question": "According to the frozen apache/dubbo-website material, how is `dubbo.application.qos-enable` represented or used?",
+      "question_type": "config_usage",
+      "raw_result_path": "experiments/runs/test-D-r1/results.jsonl",
+      "refusal_reason": null,
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-096400e36d4d7b272c3b5d9a",
+          "keyword_score": 14.623732376098634,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9992161989212036,
+          "rrf_score": 0.030621785881252923,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.3669991970062254,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.2.2",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-3592da61d19a868b272b9925",
+          "keyword_score": null,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9982312321662903,
+          "rrf_score": 0.01639344262295082,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.417544412612915,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-d1b96ee9b0138c96d3c06d66",
+          "keyword_score": null,
+          "number": null,
+          "rank": 3,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9347445964813232,
+          "rrf_score": 0.016129032258064516,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+          "vector_score": 2.4125816106796263,
+          "version": [
+            "1.0.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "10.20.153.10",
+            "127.0.0.1",
+            "2.0.0",
+            "2.1",
+            "224.5.6.7",
+            "3.1",
+            "3.2",
+            "3.2.1",
+            "3.3",
+            "3.3.1",
+            "3.3.2",
+            "6.5.2"
+          ]
+        }
+      ],
+      "root_cause": "The generator refused an answerable case even though scheme D has no deterministic evidence gate.",
+      "sample_id": "dubbo-eval-cfg-004",
+      "scheme": "D",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-09",
+      "current_limit": "Version statements are limited to ten curated frozen source-bound candidates; broader compatibility claims remain out of scope.",
+      "error_type": "version_conflict_or_miss",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/3/3.md"
+      ],
+      "golden_points": [
+        "For those versions and earlier, the source redirects the former meaning to error-code document 3-8.",
+        "Evidence excerpt: Javassist生成字节码失败 type: docs weight: 3 --- ### 可能的原因 该错误码的意义已经调整。对于 Dubbo 3.1.4、3.2.0-beta.3 及其之前的版本的该错误码的出错，请参考错误码 3-8。 ### 排查和解决步骤 （该错误码目前空缺）"
+      ],
+      "golden_rank": 1,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/3/3.md"
+      ],
+      "judge": {
+        "citation_support_score": 1.0,
+        "factual_error": false,
+        "faithfulness_score": 1.0,
+        "reason": "Directly states reference to error-code 3-8 for Dubbo 3.1.4 and 3.2.0-beta.3 and earlier.",
+        "relevance_score": 1.0
+      },
+      "question": "Where should Dubbo 3.1.4 or 3.2.0-beta.3 and earlier users look up the former meaning of Javassist error code 3-3?",
+      "question_type": "version_compatibility",
+      "raw_result_path": "experiments/runs/test-E-r1/results.jsonl",
+      "refusal_reason": "CITATION_VALIDATION_FAILED",
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-43b364dbdce7c7dcdeed87a0",
+          "keyword_score": 34.020965576171875,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/3/3.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9998729228973389,
+          "rrf_score": 0.0315136476426799,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/3/3.md",
+          "vector_score": 2.3052348494529724,
+          "version": [
+            "3.1.4",
+            "3.2.0-beta.3"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-02ec2d080786f0f6faf5a9d2",
+          "keyword_score": 69.45484924316406,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/faq/3/3.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9997759461402893,
+          "rrf_score": 0.03278688524590164,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/faq/3/3.md",
+          "vector_score": 2.3206613659858704,
+          "version": [
+            "3.1.4",
+            "3.2.0-beta.3"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-848b56d01f91c8f951c3516c",
+          "keyword_score": 14.675958633422852,
+          "number": null,
+          "rank": 3,
+          "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/1/36.md",
+          "repository": "apache/dubbo-website",
+          "rerank_score": 0.9997658133506775,
+          "rrf_score": 0.025488400488400488,
+          "source_type": "documentation",
+          "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/1/36.md",
+          "vector_score": 2.149474322795868,
+          "version": [
+            "3.1.4",
+            "3.2.0-beta.3"
+          ]
+        }
+      ],
+      "root_cause": "Version normalization/filtering or downstream evidence validation did not yield a supported final answer.",
+      "sample_id": "dubbo-eval-ver-004",
+      "scheme": "E",
+      "side_effect": "Not measured"
+    },
+    {
+      "after": null,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "before": null,
+      "case_id": "failure-10",
+      "current_limit": "Repository field constraints prevent number collisions but can reduce recall when relationship evidence is distributed across repositories.",
+      "error_type": "cross_repository_conflict_or_miss",
+      "fix_commit": null,
+      "fixed": false,
+      "golden_document_ids": [
+        "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+        "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md"
+      ],
+      "golden_points": [
+        "apache/dubbo-go-pixiu evidence excerpt: # Dubbo-Go-Pixiu: A Next-Generation, High-Performance AI / API Gateway **English** | 中文 --- **Dubbo-Go-Pixiu** is a next-generation **AI / API Gateway** built on **Dubbo-go**, empowering seamless connections to **LLMs**",
+        "apache/dubbo-go evidence excerpt: # Apache Dubbo for Golang --- English | 中文 Apache Dubbo-go is a high-performance RPC and microservice framework compatible with other Dubbo language implementations. It leverages Golang's concurrency features to provide"
+      ],
+      "golden_rank": 5,
+      "golden_urls": [
+        "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md",
+        "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md"
+      ],
+      "judge": {
+        "citation_support_score": 0.0,
+        "factual_error": true,
+        "faithfulness_score": 0.0,
+        "reason": "No evidence provided; refusal not allowed.",
+        "relevance_score": 0.0
+      },
+      "question": "Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-go?",
+      "question_type": "cross_repository_relationship",
+      "raw_result_path": "experiments/runs/test-E-r1/results.jsonl",
+      "refusal_reason": "REPOSITORY_CONFLICT",
+      "retrieved_top3": [
+        {
+          "chunk_id": "dubbo-a6ad3e5219bd09dc278f8221",
+          "keyword_score": null,
+          "number": null,
+          "rank": 1,
+          "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README_CN.md",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": 0.9987597465515137,
+          "rrf_score": 0.014492753623188406,
+          "source_type": "readme",
+          "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README_CN.md",
+          "vector_score": 1.07422034740448,
+          "version": [
+            "2.0",
+            "2.0-green.svg"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-96457109bfe09bb5527d50a6",
+          "keyword_score": null,
+          "number": null,
+          "rank": 2,
+          "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README_CN.md",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": 0.9985853433609009,
+          "rrf_score": 0.015384615384615385,
+          "source_type": "readme",
+          "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README_CN.md",
+          "vector_score": 1.081985878944397,
+          "version": [
+            "2.0",
+            "2.0-green.svg"
+          ]
+        },
+        {
+          "chunk_id": "dubbo-4e9cf1bfda4e72fb86c2e61f",
+          "keyword_score": null,
+          "number": 834,
+          "rank": 3,
+          "raw_id": "github:apache/dubbo-go-pixiu:issue:834",
+          "repository": "apache/dubbo-go-pixiu",
+          "rerank_score": 0.9980816841125488,
+          "rrf_score": 0.016129032258064516,
+          "source_type": "issue",
+          "url": "https://github.com/apache/dubbo-go-pixiu/issues/834",
+          "vector_score": 1.1049463033676148,
+          "version": []
+        }
+      ],
+      "root_cause": "Cross-repository filtering/retrieval did not produce a complete supported relationship answer.",
+      "sample_id": "dubbo-eval-cross-004",
+      "scheme": "E",
+      "side_effect": "Not measured"
+    }
+  ],
+  "schema_version": 1
+}

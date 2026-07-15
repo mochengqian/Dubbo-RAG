@@ -1,0 +1,32 @@
+{
+  "billed_cost_usd": 0.0,
+  "completed_at": "2026-07-15T07:01:07Z",
+  "cost_note": "local Ollama; electricity not estimated",
+  "elapsed_ms": 1803107.771,
+  "failure_count": 0,
+  "judge_config": {
+    "artifact": "0edcdef34593",
+    "context_tokens": 4096,
+    "endpoint": "http://127.0.0.1:11436/api/chat",
+    "format": "json",
+    "max_tokens": 160,
+    "model": "qwen3:4b-instruct",
+    "note": "Fallback uses the same model as answer generation because distinct qwen3:4b judge v1 was unreliable; different grading prompt only.",
+    "provider": "ollama-native",
+    "seed": 42,
+    "temperature": 0.0,
+    "think": false,
+    "timeout_seconds": 180
+  },
+  "judge_config_sha256": "f3c0f08229c4956b8fdaa75c110bd7547cbd4806a0f70b743ac977fd83a1b002",
+  "judge_prompt_sha256": "970362bf075951daa3f526ae4d97753e278ccdafbd10c5c65013599756e23856",
+  "mapped_experiment_result_count": 1080,
+  "results": "experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl",
+  "results_bytes": 446227,
+  "results_sha256": "e83abcbdf6902e58f921ace71cf427cc91d889134aebf0d74fc5df92e18a8a71",
+  "schema_version": 1,
+  "semantic_mismatches": [],
+  "started_at": "2026-07-15T06:31:04Z",
+  "status": "success",
+  "unique_judgment_count": 360
+}

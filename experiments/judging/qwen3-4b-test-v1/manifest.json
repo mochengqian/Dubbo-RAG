@@ -1,0 +1,32 @@
+{
+  "billed_cost_usd": 0.0,
+  "completed_at": "2026-07-15T06:26:38Z",
+  "cost_note": "local Ollama; electricity not estimated",
+  "elapsed_ms": 3144964.295,
+  "failure_count": 24,
+  "judge_config": {
+    "artifact": "359d7dd4bcda",
+    "context_tokens": 4096,
+    "endpoint": "http://127.0.0.1:11436/api/chat",
+    "format": "json",
+    "max_tokens": 220,
+    "model": "qwen3:4b",
+    "note": "Distinct from answer model qwen3:4b-instruct; local execution has zero billed API cost.",
+    "provider": "ollama-native",
+    "seed": 42,
+    "temperature": 0.0,
+    "think": false,
+    "timeout_seconds": 180
+  },
+  "judge_config_sha256": "6a2d5951a8fdbc16273e49a27721f67215c82e92816ff252e11cc6bf1d17f9e9",
+  "judge_prompt_sha256": "08fc8244243f59dd2fdbf4789779e54482079554c10d3bceef3657bda632e588",
+  "mapped_experiment_result_count": 1080,
+  "results": "experiments/judging/qwen3-4b-test-v1/results.jsonl",
+  "results_bytes": 520821,
+  "results_sha256": "c84736c5cc24c9d71e9579ff82529c33b799fc9129caf58f848f2b9de866bdf5",
+  "schema_version": 1,
+  "semantic_mismatches": [],
+  "started_at": "2026-07-15T05:34:13Z",
+  "status": "completed_with_failures",
+  "unique_judgment_count": 360
+}

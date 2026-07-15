@@ -1,0 +1,6 @@
+same_ids True
+smoke-A-r1 {'failed': 0, 'answerable_empty': 0, 'gold_top1': 2, 'exact_refusals': 8, 'citation_valid': Counter({None: 10})}
+smoke-B-r1 {'failed': 0, 'answerable_empty': 0, 'gold_top1': 0, 'exact_refusals': 10, 'citation_valid': Counter({None: 10})}
+smoke-C-r2 {'failed': 0, 'answerable_empty': 0, 'gold_top1': 7, 'exact_refusals': 3, 'citation_valid': Counter({None: 10})}
+smoke-D-r2 {'failed': 0, 'answerable_empty': 0, 'gold_top1': 7, 'exact_refusals': 1, 'citation_valid': Counter({None: 10})}
+smoke-E-r2 {'failed': 0, 'answerable_empty': 0, 'gold_top1': 7, 'exact_refusals': 3, 'citation_valid': Counter({True: 7, None: 2, False: 1})}

@@ -1,0 +1,5 @@
+A unans 11 answered_unans 0 false_refusal 43 types Counter({'issue_pr_tracking': 18, 'fault_localization': 14, 'config_usage': 7, 'cross_repository_relationship': 3, 'version_compatibility': 1})
+B unans 11 answered_unans 0 false_refusal 51 types Counter({'issue_pr_tracking': 17, 'fault_localization': 12, 'config_usage': 11, 'cross_repository_relationship': 8, 'version_compatibility': 3})
+C unans 11 answered_unans 0 false_refusal 9 types Counter({'cross_repository_relationship': 5, 'config_usage': 2, 'fault_localization': 1, 'version_compatibility': 1})
+D unans 11 answered_unans 0 false_refusal 5 types Counter({'fault_localization': 2, 'config_usage': 1, 'cross_repository_relationship': 1, 'version_compatibility': 1})
+E unans 11 answered_unans 0 false_refusal 18 types Counter({'cross_repository_relationship': 5, 'fault_localization': 5, 'version_compatibility': 4, 'issue_pr_tracking': 3, 'config_usage': 1})

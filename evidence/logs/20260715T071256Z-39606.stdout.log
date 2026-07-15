@@ -1,0 +1,1 @@
+{"status": "success", "case_count": 10, "types": ["field_filter_too_strict", "data_missing", "keyword_miss", "vector_misrecall", "rerank_error", "citation_not_supported", "generation_factual_error", "generation_false_refusal_without_gate", "version_conflict_or_miss", "cross_repository_conflict_or_miss"]}

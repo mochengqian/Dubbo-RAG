@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/report/analyze_failures.py", line 147, in <module>
+    raise SystemExit(main())
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/report/analyze_failures.py", line 103, in main
+    row = next(row for row in runs["D"] if row["sample"]["allow_refusal"] and row["answer"].strip() != "INSUFFICIENT_EVIDENCE")
+StopIteration

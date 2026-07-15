@@ -1,0 +1,11 @@
+{
+  "failure_count": 5,
+  "note": "Retry was intentionally interrupted after the distinct qwen3:4b base judge continued producing invalid or semantically unreliable grading output. Partial rows and raw responses are retained as failure evidence.",
+  "result_count": 6,
+  "results": "experiments/judging/qwen3-4b-test-v1-retry1/results.jsonl",
+  "results_bytes": 13015,
+  "results_sha256": "b879c657b2ee739b9a916752669bda141eaf4fdcaee2d4037767effb19e4294c",
+  "schema_version": 1,
+  "status": "interrupted",
+  "success_count": 1
+}

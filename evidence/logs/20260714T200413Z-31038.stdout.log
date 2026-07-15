@@ -87,3 +87,8 @@
 2026-07-15T04:04:59.488+08:00  INFO 31053 --- [ragent-service] [text_executor_1] c.n.a.r.r.c.r.p.FusionPostProcessor      : RRF 融合完成 - 通道数: 1, k: 60, 融合后: 100 个, 截断上限: 50, 送入 Rerank: 50 个
 2026-07-15T04:04:59.488+08:00  INFO 31053 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器 Fusion 完成 - 输入: 100 个 Chunk, 输出: 50 个 Chunk, 变化: -50
 2026-07-15T04:04:59.488+08:00  INFO 31053 --- [ragent-service] [text_executor_1] .n.a.r.r.c.r.MultiChannelRetrievalEngine : 后置处理器链执行完成 - 初始: 100 个 Chunk, 最终: 50 个 Chunk
+2026-07-15T15:17:26.415+08:00  INFO 31053 --- [ragent-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-15T15:17:28.483+08:00  INFO 31053 --- [ragent-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-07-15T15:17:30.388+08:00  INFO 31053 --- [ragent-service] [ionShutdownHook] c.n.a.r.c.p.m.MinerUPollingExecutor      : MinerUPollingExecutor 优雅停机中，等待 active 任务最多 10s
+2026-07-15T15:17:30.406+08:00  INFO 31053 --- [ragent-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Shutdown initiated...
+2026-07-15T15:17:30.408+08:00  INFO 31053 --- [ragent-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Shutdown completed.

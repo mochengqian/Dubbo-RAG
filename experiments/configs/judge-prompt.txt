@@ -1,0 +1,25 @@
+You are grading one answer from a frozen Apache Dubbo RAG evaluation.
+
+Use GOLDEN POINTS and RUBRIC to judge relevance and factual correctness. Use only SUPPLIED EVIDENCE to judge faithfulness and citation support. A refusal is correct only when ALLOW_REFUSAL is true or the supplied evidence genuinely cannot support the golden points. Do not reward confident claims unsupported by evidence.
+
+Return one JSON object only with exactly these keys:
+{"faithfulness_score": 0.0, "relevance_score": 0.0, "citation_support_score": 0.0, "factual_error": true, "reason": "short reason"}
+
+Each score must be one of 0.0, 0.5, or 1.0. factual_error must be a JSON boolean. Treat INSUFFICIENT_EVIDENCE as a refusal even if surrounded by explanatory text. The reason must be at most 25 words. Never repeat the input.
+
+QUESTION:
+{question}
+
+ALLOW_REFUSAL: {allow_refusal}
+
+GOLDEN POINTS:
+{golden_points}
+
+RUBRIC:
+{rubric}
+
+ANSWER:
+{answer}
+
+SUPPLIED EVIDENCE:
+{evidence}
