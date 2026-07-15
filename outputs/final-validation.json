@@ -1,0 +1,43 @@
+{
+  "branch": "feat/dubbo-rag",
+  "corpus_validation": {
+    "chunks": 4668,
+    "processed_documents": 1047,
+    "raw_records": 1048,
+    "status": "valid"
+  },
+  "evaluation_validation": {
+    "frozen_count": 103,
+    "manifest_sha256": "1fc819e72d006fdac6428c134bb28e2d4ff83444b5f7736b32e69f0ceb9d7701",
+    "review_checklist_count": 61,
+    "status": "valid",
+    "test_count": 72,
+    "tune_count": 31,
+    "user_confirmed": false
+  },
+  "experiment_validation": {
+    "execution_failure_count": 0,
+    "fallback_judge_failure_count": 0,
+    "fallback_judge_result_count": 360,
+    "failure_case_count": 10,
+    "failure_type_count": 10,
+    "judge_review_checklist_count": 180,
+    "raw_result_count": 1080,
+    "run_count": 15,
+    "status": "valid"
+  },
+  "final_artifact_manifest_sha256": "5b8548392e45266eb2cc27a7b66eebab9611b65165588934585eaaefe78f4471",
+  "generated_at": "2026-07-15T15:31:06+08:00",
+  "java_validation": {
+    "build": "OpenJDK 17 Maven clean package -DskipTests",
+    "build_status": "success",
+    "focused_test_count": 35,
+    "focused_test_failures": 0
+  },
+  "metrics_sha256": "9144a4b47fb1bd7be84a247ec1cdc5a0fb0dfdba91cc7cba18db9aa51c97405e",
+  "python_runner_test_count": 6,
+  "python_runner_test_failures": 0,
+  "schema_version": 1,
+  "upstream_commit": "2c9c4734f3d452f754eb8121cff688baa578cbef",
+  "validated_commit": "22aca657189374de108cc5da929c43b203f1f82f"
+}
