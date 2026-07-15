@@ -1,0 +1,8 @@
+{"candidate_count": 104, "output": "datasets/evaluation/candidate/candidates.jsonl", "question_type_counts": {"config_usage": 24, "cross_repository_relationship": 12, "fault_localization": 3, "issue_pr_tracking": 24, "unanswerable": 24, "version_compatibility": 17}}
+     104 datasets/evaluation/candidate/candidates.jsonl
+types {'config_usage': 24, 'fault_localization': 3, 'version_compatibility': 17, 'issue_pr_tracking': 24, 'cross_repository_relationship': 12, 'unanswerable': 24}
+difficulty {'easy': 16, 'medium': 36, 'hard': 52}
+answerable 80 unanswerable 24
+missing_chunks []
+duplicate_questions 0
+pending 104

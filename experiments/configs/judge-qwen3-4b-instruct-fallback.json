@@ -1,0 +1,14 @@
+{
+  "provider": "ollama-native",
+  "endpoint": "http://127.0.0.1:11436/api/chat",
+  "model": "qwen3:4b-instruct",
+  "artifact": "0edcdef34593",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 160,
+  "context_tokens": 4096,
+  "timeout_seconds": 180,
+  "think": false,
+  "format": "json",
+  "note": "Fallback uses the same model as answer generation because distinct qwen3:4b judge v1 was unreliable; different grading prompt only."
+}

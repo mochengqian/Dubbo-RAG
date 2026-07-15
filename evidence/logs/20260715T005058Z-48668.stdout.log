@@ -1,0 +1,831 @@
+evidence/logs/20260714T193544Z-82664.stdout.log:60: new blank line at EOF.
+evidence/logs/20260714T194058Z-87065.stdout.log:25: new blank line at EOF.
+evidence/logs/20260714T194333Z-89905.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:57: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:59: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:62: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:65: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:68: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:73: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:86: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:95: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:98: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:112: trailing whitespace.
++org.opentest4j.AssertionFailedError: 
+evidence/logs/20260714T194333Z-89905.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:135: trailing whitespace.
++[ERROR] Failures: 
+evidence/logs/20260714T194333Z-89905.stdout.log:136: trailing whitespace.
++[ERROR]   DubboEvidenceGateTest.distinguishesOutOfScopeFromLowDubboRelevance:117 
+evidence/logs/20260714T194333Z-89905.stdout.log:139: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:144: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194333Z-89905.stdout.log:156: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T194333Z-89905.stdout.log:160: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T194333Z-89905.stdout.log:163: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T194333Z-89905.stdout.log:166: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T194358Z-91668.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:83: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:121: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:123: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:125: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194358Z-91668.stdout.log:128: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:83: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:123: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:125: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:127: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194626Z-96237.stdout.log:130: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194641Z-97172.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T194821Z-182.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T194821Z-182.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T194821Z-182.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T194821Z-182.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T195223Z-7813.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:83: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:125: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:127: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195223Z-7813.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195243Z-9268.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195303Z-10287.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T195303Z-10287.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T195303Z-10287.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T195303Z-10287.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T195656Z-17015.stdout.log:3: new blank line at EOF.
+evidence/logs/20260714T195912Z-19224.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:57: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:59: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:62: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:65: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:68: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:73: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:86: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:95: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:98: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:126: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:128: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:130: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T195912Z-19224.stdout.log:133: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200002Z-21533.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200110Z-23301.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T200110Z-23301.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T200110Z-23301.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T200110Z-23301.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T200325Z-28452.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:83: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:125: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:127: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200325Z-28452.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200348Z-30067.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T200413Z-31038.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T200413Z-31038.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T200413Z-31038.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T200413Z-31038.stdout.log:30: trailing whitespace.
++                        3.5.14 

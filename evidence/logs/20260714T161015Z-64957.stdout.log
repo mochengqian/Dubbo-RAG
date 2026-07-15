@@ -1,0 +1,361 @@
+        bizChangeLogContext.putName(documentDO.getDocName());
+
+        return BeanUtil.toBean(documentDO, KnowledgeDocumentVO.class);
+    }
+
+    @Override
+    @LogRecord(
+            success = "开始文档分块：{{#bizChangeName}}",
+            fail = "开始文档分块失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_DOCUMENT,
+            subType = BizChangeOperationType.RUN,
+            bizNo = "{{#docId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )
+    public void startChunk(String docId) {
+        KnowledgeDocumentDO beforeDO = documentMapper.selectById(docId);
+        Assert.notNull(beforeDO, () -> new ClientException("文档不存在"));
+        bizChangeLogContext.putName(beforeDO.getDocName());
+        KnowledgeDocumentDO before = BeanUtil.copyProperties(beforeDO, KnowledgeDocumentDO.class);
+        KnowledgeDocumentChunkEvent event = KnowledgeDocumentChunkEvent.builder()
+                .docId(docId)
+                .operator(UserContext.getUsername())
+                .build();
+
+        messageQueueProducer.sendInTransaction(
+                chunkTopic,
+                docId,
+                "文档分块",
+                event,
+                arg -> {
+                    // Wrapper 更新不触发 updateTime 自动填充, 显式刷新, 使卡死恢复以分块开始时刻为基准
+                    int updated = documentMapper.update(
+                            new LambdaUpdateWrapper<KnowledgeDocumentDO>()
+                                    .set(KnowledgeDocumentDO::getStatus, DocumentStatus.RUNNING.getCode())
+                                    .set(KnowledgeDocumentDO::getUpdatedBy, event.getOperator())
+                                    .set(KnowledgeDocumentDO::getUpdateTime, new Date())
+                                    .eq(KnowledgeDocumentDO::getId, docId)
+                                    .ne(KnowledgeDocumentDO::getStatus, DocumentStatus.RUNNING.getCode())
+                    );
+                    if (updated == 0) {
+                        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+                        Assert.notNull(documentDO, () -> new ClientException("文档不存在"));
+                        throw new ClientException("文档分块操作正在进行中，请稍后再试");
+                    }
+                    KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+                    event.setKbId(documentDO.getKbId());
+                    scheduleService.upsertSchedule(documentDO);
+                }
+        );
+        bizChangeLogContext.put(docId, before, documentMapper.selectById(docId));
+    }
+
+    @Override
+    public void executeChunk(String docId) {
+        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+        if (documentDO == null) {
+            log.warn("文档不存在，跳过分块任务, docId={}", docId);
+            return;
+        }
+
+        runChunkTask(documentDO);
+    }
+
+    private void runChunkTask(KnowledgeDocumentDO documentDO) {
+        String docId = documentDO.getId();
+        ProcessMode processMode = ProcessMode.normalize(documentDO.getProcessMode());
+
+        KnowledgeDocumentChunkLogDO chunkLog = KnowledgeDocumentChunkLogDO.builder()
+                .docId(docId)
+                .status(DocumentStatus.RUNNING.getCode())
+                .processMode(processMode.getValue())
+                .chunkStrategy(documentDO.getChunkStrategy())
+                .pipelineId(documentDO.getPipelineId())
+                .startTime(new Date())
+                .build();
+        chunkLogMapper.insert(chunkLog);
+
+        long totalStartTime = System.currentTimeMillis();
+        long extractDuration = 0;
+        long chunkDuration = 0;
+        long embedDuration = 0;
+        long persistDuration = 0;
+
+        try {
+            List<VectorChunk> chunkResults;
+            if (ProcessMode.PIPELINE == processMode) {
+                long start = System.currentTimeMillis();
+                chunkResults = runPipelineProcess(documentDO);
+                chunkDuration = System.currentTimeMillis() - start;
+            } else {
+                ChunkProcessResult result = runChunkProcess(documentDO);
+                extractDuration = result.extractDuration();
+                chunkDuration = result.chunkDuration();
+                embedDuration = result.embedDuration();
+                chunkResults = result.chunks();
+            }
+
+            long persistStart = System.currentTimeMillis();
+            String collectionName = resolveCollectionName(documentDO.getKbId());
+            int savedCount = persistChunksAndVectorsAtomically(collectionName, docId, chunkResults);
+            persistDuration = System.currentTimeMillis() - persistStart;
+
+            long totalDuration = System.currentTimeMillis() - totalStartTime;
+            updateChunkLog(chunkLog.getId(), DocumentStatus.SUCCESS.getCode(), savedCount,
+                    extractDuration, chunkDuration, embedDuration, persistDuration, totalDuration, null);
+        } catch (Exception e) {
+            log.error("文档分块任务执行失败：docId={}", docId, e);
+            markChunkFailed(documentDO.getId());
+            long totalDuration = System.currentTimeMillis() - totalStartTime;
+            updateChunkLog(chunkLog.getId(), DocumentStatus.FAILED.getCode(), 0,
+                    extractDuration, chunkDuration, embedDuration, persistDuration, totalDuration, e.getMessage());
+        }
+    }
+
+    private int persistChunksAndVectorsAtomically(String collectionName, String docId, List<VectorChunk> chunkResults) {
+        List<KnowledgeChunkCreateRequest> chunks = chunkResults.stream()
+                .map(vc -> {
+                    KnowledgeChunkCreateRequest req = new KnowledgeChunkCreateRequest();
+                    req.setChunkId(vc.getChunkId());
+                    req.setIndex(vc.getIndex());
+                    req.setContent(vc.getContent());
+                    return req;
+                })
+                .toList();
+        transactionOperations.executeWithoutResult(status -> {
+            knowledgeChunkService.deleteByDocId(docId);
+            knowledgeChunkService.batchCreate(docId, chunks);
+            vectorStoreService.deleteDocumentVectors(collectionName, docId);
+            vectorStoreService.indexDocumentChunks(collectionName, docId, chunkResults);
+            KnowledgeDocumentDO updateDocumentDO = KnowledgeDocumentDO.builder()
+                    .id(docId)
+                    .chunkCount(chunks.size())
+                    .status(DocumentStatus.SUCCESS.getCode())
+                    .updatedBy(UserContext.getUsername())
+                    .build();
+            documentMapper.updateById(updateDocumentDO);
+        });
+        return chunks.size();
+    }
+
+    private void updateChunkLog(String logId, String status, int chunkCount, long extractDuration,
+                                long chunkDuration, long embedDuration, long persistDuration,
+                                long totalDuration, String errorMessage) {
+        KnowledgeDocumentChunkLogDO update = KnowledgeDocumentChunkLogDO.builder()
+                .id(logId)
+                .status(status)
+                .chunkCount(chunkCount)
+                .extractDuration(extractDuration)
+                .chunkDuration(chunkDuration)
+                .embedDuration(embedDuration)
+                .persistDuration(persistDuration)
+                .totalDuration(totalDuration)
+                .errorMessage(errorMessage)
+                .endTime(new Date())
+                .build();
+        chunkLogMapper.updateById(update);
+    }
+
+    /**
+     * 使用分块策略处理文档，失败直接抛异常，由 runChunkTask 统一处理错误状态
+     * 4 阶段中的前 3 阶段：Extract → Chunk → Embed
+     */
+    private ChunkProcessResult runChunkProcess(KnowledgeDocumentDO documentDO) {
+        ChunkingMode chunkingMode = ChunkingMode.fromValue(documentDO.getChunkStrategy());
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(documentDO.getKbId());
+        String embeddingModel = kbDO.getEmbeddingModel();
+        Map<String, Object> rawConfig = parseChunkConfig(documentDO.getChunkConfig());
+        ChunkingOptions config = chunkingMode.createOptions(rawConfig);
+        // 表格 block-aware 行上限（自由键，缺省走 TableChunker 默认）
+        Integer rowsPerChunk = readInt(rawConfig);
+
+        long extractStart = System.currentTimeMillis();
+
+        // 读出全量字节(与 runPipelineProcess 一致)，用于 MIME 探测 + parseStructured
+        byte[] fileBytes;
+        try (InputStream is = fileStorageService.openStream(documentDO.getFileUrl())) {
+            fileBytes = is.readAllBytes();
+        } catch (Exception e) {
+            throw new RuntimeException("读取文件内容失败：docId=" + documentDO.getId(), e);
+        }
+
+        if (fileBytes.length == 0) {
+            throw new RuntimeException("文件内容为空：docId=" + documentDO.getId());
+        }
+        try {
+            // 按 MIME 路由(与 PIPELINE/ParserNode 同一套规则)：PDF/Word/PPT 命中 MinerU，不再硬编码 Tika
+            String docName = documentDO.getDocName();
+            String mimeType = MimeTypeDetector.detect(fileBytes, docName);
+            if (mimeType == null) {
+                throw new RuntimeException("无法识别文件 MIME 类型：docId=" + documentDO.getId() + ", docName=" + docName);
+            }
+
+            DocumentParser parser = parserSelector.selectByMimeType(mimeType);
+            if (parser == null) {
+                throw new RuntimeException("未找到 MIME [" + mimeType + "] 对应的解析器,docId=" + documentDO.getId());
+            }
+            // Excel 默认命中 POI 简单 key-val；用户在配置里选了 mineru 则切到 MinerU 复杂版面解析
+            if (ParserType.EXCEL_POI.getType().equals(parser.getParserType())
+                    && "mineru".equalsIgnoreCase(readString(rawConfig))) {
+                DocumentParser mineru = parserSelector.select(ParserType.MINERU.getType());
+                if (mineru != null) {
+                    parser = mineru;
+                }
+            }
+            log.info("文档分块-文本提取 docId={} docName={} fileType={} mimeType={} 命中解析器={}",
+                    documentDO.getId(), docName, documentDO.getFileType(), mimeType, parser.getParserType());
+
+            // MinerU 仅实现 parseStructured（未覆写 extractText），统一走结构化解析路径
+            Map<String, Object> options = new HashMap<>();
+            options.put("sourceFile", docName);
+            ParsedDocument parsed = parser.parseStructured(fileBytes, mimeType, options);
+            // blocks 非空走 block-aware（表格/列表等结构化切分），否则用拍平文本走 legacy 策略
+            String text = BlockTextRenderer.render(parsed.blocks());
+            long extractDuration = System.currentTimeMillis() - extractStart;
+
+            long chunkStart = System.currentTimeMillis();
+            List<VectorChunk> chunks = structuredChunkingService.chunk(
+                    parsed.blocks(), text, chunkingMode, config, rowsPerChunk);
+            long chunkDuration = System.currentTimeMillis() - chunkStart;
+
+            long embedStart = System.currentTimeMillis();
+            chunkEmbeddingService.embed(chunks, embeddingModel);
+            long embedDuration = System.currentTimeMillis() - embedStart;
+
+            return new ChunkProcessResult(chunks, extractDuration, chunkDuration, embedDuration);
+        } catch (Exception e) {
+            throw new RuntimeException("文档内容提取或分块失败", e);
+        }
+    }
+
+    private record ChunkProcessResult(List<VectorChunk> chunks, long extractDuration, long chunkDuration,
+                                      long embedDuration) {
+    }
+
+    private record ProcessModeConfig(ProcessMode processMode, ChunkingMode chunkingMode, String chunkConfig,
+                                     String pipelineId) {
+    }
+
+    /**
+     * 使用 Pipeline 处理文档，失败直接抛异常，由 runChunkTask 统一处理错误状态
+     */
+    private List<VectorChunk> runPipelineProcess(KnowledgeDocumentDO documentDO) {
+        String docId = String.valueOf(documentDO.getId());
+        String pipelineId = documentDO.getPipelineId();
+
+        if (pipelineId == null) {
+            throw new IllegalStateException("Pipeline模式下Pipeline ID为空：docId=" + docId);
+        }
+
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(documentDO.getKbId());
+
+        PipelineDefinition pipelineDef = ingestionPipelineService.getDefinition(pipelineId);
+
+        byte[] fileBytes;
+        try (InputStream is = fileStorageService.openStream(documentDO.getFileUrl())) {
+            fileBytes = is.readAllBytes();
+        } catch (Exception e) {
+            throw new RuntimeException("读取文件内容失败：docId=" + docId, e);
+        }
+
+        IngestionContext context = IngestionContext.builder()
+                .taskId(docId)
+                .pipelineId(pipelineId)
+                .rawBytes(fileBytes)
+                .mimeType(documentDO.getFileType())
+                .vectorSpaceId(VectorSpaceId.builder()
+                        .logicalName(kbDO.getCollectionName())
+                        .build())
+                .skipIndexerWrite(true)
+                .build();
+
+        IngestionContext result = ingestionEngine.execute(pipelineDef, context);
+
+        if (result.getError() != null) {
+            throw new RuntimeException("Pipeline执行失败：" + result.getError().getMessage(), result.getError());
+        }
+
+        List<VectorChunk> chunks = result.getChunks();
+        if (chunks == null || chunks.isEmpty()) {
+            log.warn("Pipeline执行完成但未产生分块：docId={}", docId);
+            return List.of();
+        }
+
+        return chunks;
+    }
+
+    public void chunkDocument(KnowledgeDocumentDO documentDO) {
+        if (documentDO == null) {
+            return;
+        }
+        runChunkTask(documentDO);
+    }
+
+    private void markChunkFailed(String docId) {
+        transactionOperations.executeWithoutResult(status -> {
+            KnowledgeDocumentDO update = new KnowledgeDocumentDO();
+            update.setId(docId);
+            update.setStatus(DocumentStatus.FAILED.getCode());
+            update.setUpdatedBy(UserContext.getUsername());
+            documentMapper.updateById(update);
+        });
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    @LogRecord(
+            success = "删除文档：{{#bizChangeName}}",
+            fail = "删除文档失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_DOCUMENT,
+            subType = BizChangeOperationType.DELETE,
+            bizNo = "{{#docId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )
+    public void delete(String docId) {
+        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+        Assert.notNull(documentDO, () -> new ClientException("文档不存在"));
+        bizChangeLogContext.putName(documentDO.getDocName());
+        KnowledgeDocumentDO before = BeanUtil.copyProperties(documentDO, KnowledgeDocumentDO.class);
+
+        // 禁止在文档分块运行时删除
+        if (DocumentStatus.RUNNING.getCode().equals(documentDO.getStatus())) {
+            throw new ClientException("文档正在分块中，无法删除");
+        }
+
+        knowledgeChunkService.deleteByDocId(docId);
+        scheduleService.deleteByDocId(docId);
+        chunkLogMapper.delete(Wrappers.lambdaQuery(KnowledgeDocumentChunkLogDO.class)
+                .eq(KnowledgeDocumentChunkLogDO::getDocId, docId));
+
+        documentDO.setDeleted(1);
+        documentDO.setUpdatedBy(UserContext.getUsername());
+        documentMapper.deleteById(documentDO);
+
+        String collectionName = resolveCollectionName(documentDO.getKbId());
+        vectorStoreService.deleteDocumentVectors(collectionName, docId);
+        deleteStoredFileQuietly(documentDO);
+        bizChangeLogContext.put(docId, before, null);
+    }
+
+    @Override
+    public KnowledgeDocumentVO get(String docId) {
+        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+        Assert.notNull(documentDO, () -> new ClientException("文档不存在"));
+        return BeanUtil.toBean(documentDO, KnowledgeDocumentVO.class);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    @LogRecord(
+            success = "更新文档：{{#bizChangeName}}",
+            fail = "更新文档失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_DOCUMENT,
+            subType = BizChangeOperationType.UPDATE,
+            bizNo = "{{#docId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )
+    public void update(String docId, KnowledgeDocumentUpdateRequest requestParam) {
+        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);

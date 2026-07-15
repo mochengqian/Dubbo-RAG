@@ -1,0 +1,111 @@
+{
+  "algorithm": "sha256",
+  "artifact_count": 21,
+  "artifacts": [
+    {
+      "bytes": 1341,
+      "path": "datasets/README.md",
+      "sha256": "09bcb5c0f2f047d83bcd0130bf3130255e879cfd28f78ed0cca5a74f2a61465e"
+    },
+    {
+      "bytes": 294,
+      "path": "datasets/manifests/chunking.json",
+      "sha256": "c3b7f6be88cf6b498e5b7b5527e8a9e599ca388ef9bbf2faac7d3ccac856813a"
+    },
+    {
+      "bytes": 42695,
+      "path": "datasets/manifests/corpus-manifest.json",
+      "sha256": "42d4c848fac9b020a6f359cb97d46a7db6e98099bb82123f8acf1dd368e8f7c1"
+    },
+    {
+      "bytes": 4193,
+      "path": "datasets/manifests/git-sources.json",
+      "sha256": "caeec922ff52d18bfc7272f944c094b5c002045b5583e1f900cdc4767cd4812f"
+    },
+    {
+      "bytes": 2901,
+      "path": "datasets/manifests/github-collection.json",
+      "sha256": "429d89f5870cdaa372571a5dee7cff610b5acbb0973d8e066093f6c526935f39"
+    },
+    {
+      "bytes": 31360,
+      "path": "datasets/manifests/ragent-import.json",
+      "sha256": "b4f73e106ec8859baa76c776ac7529f058b68b71f0552e233c4cabee1f20e822"
+    },
+    {
+      "bytes": 10446228,
+      "path": "datasets/processed/chunks.jsonl",
+      "sha256": "4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf"
+    },
+    {
+      "bytes": 5210046,
+      "path": "datasets/processed/documents.jsonl",
+      "sha256": "a321d14c7e73b6f39a8962531cf7b75b3e37d8b435b081e6a3139f6da2d3bae4"
+    },
+    {
+      "bytes": 567862,
+      "path": "datasets/raw/api-responses/apache__dubbo-admin.graphql.json",
+      "sha256": "e130f8d6ce14d1d6b8cd64306d21c4564d65eb733e2c497978efb1dfaa24d363"
+    },
+    {
+      "bytes": 239660,
+      "path": "datasets/raw/api-responses/apache__dubbo-admin.tree.json",
+      "sha256": "f421f6ac1987ada72df4187caff5ac3c63d4fa27ad97fcac395c55a87e3beb61"
+    },
+    {
+      "bytes": 624723,
+      "path": "datasets/raw/api-responses/apache__dubbo-go-pixiu.graphql.json",
+      "sha256": "cf32c6f11fdd9da23707aad0425646310b6568de66b31954b471eafe236ce099"
+    },
+    {
+      "bytes": 304786,
+      "path": "datasets/raw/api-responses/apache__dubbo-go-pixiu.tree.json",
+      "sha256": "f28db07f73e9c05ca55da845f25b56867a5f0119ef78d9a3c00ddf3e7b19f90a"
+    },
+    {
+      "bytes": 744605,
+      "path": "datasets/raw/api-responses/apache__dubbo-go.graphql.json",
+      "sha256": "a4abf12b41427282192aa5940e19aebf8f0e298b1ca6ca4d5f6f119c884b6c07"
+    },
+    {
+      "bytes": 402919,
+      "path": "datasets/raw/api-responses/apache__dubbo-go.tree.json",
+      "sha256": "19e01aaf70fd4b57d419394a1274b17ce1623dc35f021d5acd59d7857f734581"
+    },
+    {
+      "bytes": 1542205,
+      "path": "datasets/raw/api-responses/apache__dubbo-website.tree.json",
+      "sha256": "5db21b354bb4ef01aa1cf18156b19ff4ca22faee3a6da78d63e0a20a6cdb57b8"
+    },
+    {
+      "bytes": 3033124,
+      "path": "datasets/raw/git-documents.jsonl",
+      "sha256": "0a2fa2da5d87aa7885256741c796ccecc8ed9596f2051ca42217fb4bbc95a432"
+    },
+    {
+      "bytes": 1806763,
+      "path": "datasets/raw/github-records.jsonl",
+      "sha256": "6539e1a6d6f720fdfd517523dbffd666f422cf20895ba3c269c3c8428cbd4ced"
+    },
+    {
+      "bytes": 1033,
+      "path": "datasets/statistics/cleaning-report.json",
+      "sha256": "dbcd9b1e2307e5e1b6a8f917cdacbbe85626173f8201b9b27b4aea2282ef45ee"
+    },
+    {
+      "bytes": 466,
+      "path": "datasets/statistics/corpus-counts.csv",
+      "sha256": "4f104eee66aae69c5d769f21680a5148b32ca6d4de85354ea5deaa51e49de8ab"
+    },
+    {
+      "bytes": 4642,
+      "path": "datasets/statistics/corpus-statistics.json",
+      "sha256": "7cbc404f21d0e6b6282fba3c0dd1666fa8915ad7845120b5cac43de2b2333c2c"
+    },
+    {
+      "bytes": 615,
+      "path": "datasets/statistics/missing-fields.csv",
+      "sha256": "c1980e1d326f633109b61ae82feb454a21b1b1a40e776080a74424aae86dcbf0"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+d974cbc345f73308389a1e253e138abac418f1cd0e385a99a9dcdab44449f37b  experiments/index/qwen3-embedding-0.6b-1024.npz
+4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf  datasets/processed/chunks.jsonl
+8ebccd2ad67e310eee9a58763b6ffa95ac4c7e63e70c303c24683f7930d1f1b7  datasets/evaluation/v3/frozen/test.jsonl

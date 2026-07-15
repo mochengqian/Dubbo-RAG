@@ -1,0 +1,8 @@
+source_types Counter({'documentation': 622, 'pull_request': 120, 'issue': 119, 'config_example': 105, 'release': 64, 'readme': 13, 'release_document': 4})
+config_example numbered 0 exceptions 3 fault_words 27
+documentation numbered 0 exceptions 14 fault_words 376
+issue numbered 119 exceptions 4 fault_words 43
+pull_request numbered 120 exceptions 7 fault_words 56
+readme numbered 0 exceptions 0 fault_words 2
+release numbered 0 exceptions 1 fault_words 46
+release_document numbered 0 exceptions 1 fault_words 4

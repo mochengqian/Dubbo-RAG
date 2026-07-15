@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dubbo-eval-cfg-001",
+    "score": {
+      "citation_support_score": 1.0,
+      "factual_error": false,
+      "faithfulness_score": 1.0,
+      "reason": "Explicitly states DUBBO_CONFIG_MODE=strict and its use in environment variable.",
+      "relevance_score": 1.0
+    }
+  },
+  {
+    "id": "dubbo-eval-cfg-004",
+    "score": {
+      "citation_support_score": 1.0,
+      "factual_error": false,
+      "faithfulness_score": 1.0,
+      "reason": "Evidence shows dubbo.application.qos-enable=false as a valid configuration example.",
+      "relevance_score": 1.0
+    }
+  },
+  {
+    "id": "dubbo-eval-cfg-008",
+    "score": {
+      "citation_support_score": 1.0,
+      "factual_error": false,
+      "faithfulness_score": 1.0,
+      "reason": "Evidence explicitly lists `dubbo.protocol.name` in ProtocolConfig table with description and default.",
+      "relevance_score": 1.0
+    }
+  }
+]

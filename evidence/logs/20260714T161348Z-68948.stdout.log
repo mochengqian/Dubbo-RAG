@@ -1,0 +1,155 @@
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:22:import com.nageoffer.ai.ragent.infra.model.ModelRoutingExecutor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:43:    private final ModelRoutingExecutor executor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:46:    public RoutingRerankService(ModelSelector selector, ModelRoutingExecutor executor, List<RerankClient> clients) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/model/ModelRoutingExecutor.java:37:public class ModelRoutingExecutor {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/RoutingEmbeddingService.java:22:import com.nageoffer.ai.ragent.infra.model.ModelRoutingExecutor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/RoutingEmbeddingService.java:45:    private final ModelRoutingExecutor executor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/RoutingEmbeddingService.java:50:            ModelRoutingExecutor executor,
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/StreamAsyncExecutor.java:26:import java.util.concurrent.Executor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/StreamAsyncExecutor.java:36:public final class StreamAsyncExecutor {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/StreamAsyncExecutor.java:40:    static StreamCancellationHandle submit(Executor executor,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleLockManager.java:33:import java.util.concurrent.Executors;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleLockManager.java:34:import java.util.concurrent.ScheduledExecutorService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleLockManager.java:49:    private final ScheduledExecutorService heartbeatExecutor = Executors.newSingleThreadScheduledExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleLockManager.java:99:        ScheduledFuture<?> future = heartbeatExecutor.scheduleWithFixedDelay(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleLockManager.java:167:        heartbeatExecutor.shutdownNow();
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/RoutingLLMService.java:27:import com.nageoffer.ai.ragent.infra.model.ModelRoutingExecutor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/RoutingLLMService.java:59:    private final ModelRoutingExecutor executor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/RoutingLLMService.java:66:            ModelRoutingExecutor executor,
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:48:import java.util.concurrent.Executor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:62:    private Executor modelStreamExecutor;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:151:            StreamCancellationHandle inner = StreamAsyncExecutor.submit(
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:152:                    modelStreamExecutor,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/KnowledgeDocumentScheduleJob.java:31:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/KnowledgeDocumentScheduleJob.java:43:    private final Executor knowledgeChunkExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/KnowledgeDocumentScheduleJob.java:53:    @Scheduled(fixedDelay = 60_000, initialDelay = 30_000)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/KnowledgeDocumentScheduleJob.java:64:    @Scheduled(fixedDelayString = "${rag.knowledge.schedule.scan-delay-ms:10000}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/KnowledgeDocumentScheduleJob.java:93:                knowledgeChunkExecutor.execute(() -> scheduleRefreshProcessor.process(lease));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:29:import java.util.concurrent.Executors;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:30:import java.util.concurrent.ScheduledExecutorService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:49:public class MinerUPollingExecutor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:57:    private ScheduledExecutorService scheduler;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:59:    public MinerUPollingExecutor(MinerUClient client, MinerUProperties properties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:66:        this.scheduler = Executors.newScheduledThreadPool(SCHEDULER_THREADS, namedFactory());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:67:        log.info("MinerUPollingExecutor 启动: schedulerThreads={}", SCHEDULER_THREADS);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:164:        log.info("MinerUPollingExecutor 优雅停机中，等待 active 任务最多 {}s", SHUTDOWN_AWAIT_SECONDS);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPollingExecutor.java:168:                log.warn("MinerUPollingExecutor 强制停机");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:49: *   <li>{@link MinerUPollingExecutor#submitAndAwait} 阻塞等待完成</li>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:83:    private final MinerUPollingExecutor pollingExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:89:                                MinerUPollingExecutor pollingExecutor,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:94:        this.pollingExecutor = pollingExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:173:            status = pollingExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:21:import com.alibaba.ttl.threadpool.TtlExecutors;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:26:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:27:import java.util.concurrent.ThreadPoolExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:36:public class ThreadPoolExecutorConfig {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:47:    public Executor mcpBatchExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:48:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:57:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:59:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:66:    public Executor ragContextExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:67:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:76:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:78:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:85:    public Executor ragRetrievalExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:86:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:95:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:97:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:104:    public Executor innerRetrievalExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:105:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:114:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:116:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:123:    public Executor intentClassifyExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:124:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:133:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:135:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:142:    public Executor memorySummaryExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:143:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:152:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:154:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:161:    public Executor modelStreamExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:162:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:171:                new ThreadPoolExecutor.AbortPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:173:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:180:    public Executor chatEntryExecutor(RAGRateLimitProperties rateLimitProperties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:182:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:191:                new ThreadPoolExecutor.AbortPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:194:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:201:    public Executor knowledgeChunkExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:202:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:211:                new ThreadPoolExecutor.AbortPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:213:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:220:    public Executor memoryLoadExecutor() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:221:        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:230:                new ThreadPoolExecutor.CallerRunsPolicy()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ThreadPoolExecutorConfig.java:232:        return TtlExecutors.getTtlExecutor(executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:39:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:41:import java.util.concurrent.ScheduledExecutorService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:43:import java.util.concurrent.ScheduledThreadPoolExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:76:    private final ScheduledExecutorService scheduler;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:102:        this.scheduler = new ScheduledThreadPoolExecutor(schedulerSize, r -> {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:227:                req.onAcquiredExecutor().execute(wrapped);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:292:                req.onAcquiredExecutor().execute(r);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:456:    private static void awaitShutdown(ScheduledExecutorService exec) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:476:                                 Executor onAcquiredExecutor,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:481:            Objects.requireNonNull(onAcquiredExecutor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:499:        private final Executor executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:504:        PollNotifier(IntSupplier permitSupplier, Executor executor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:41:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:57:    private final Executor chatEntryExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:66:                chatEntryExecutor.execute(onAcquire);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:78:                .onAcquiredExecutor(chatEntryExecutor)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java:30:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java:38:    private final Executor memoryLoadExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java:42:                                            Executor memoryLoadExecutor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java:45:        this.memoryLoadExecutor = memoryLoadExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java:59:                    () -> loadSummaryWithFallback(conversationId, userId), memoryLoadExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/DefaultConversationMemoryService.java:62:                    () -> loadHistoryWithFallback(conversationId, userId), memoryLoadExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:37:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:55:    private final Executor ragRetrievalExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:107:                        ragRetrievalExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/JdbcConversationMemorySummaryService.java:44:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/JdbcConversationMemorySummaryService.java:63:    private final Executor memorySummaryExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/JdbcConversationMemorySummaryService.java:73:        CompletableFuture.runAsync(() -> doCompressIfNeeded(conversationId, userId), memorySummaryExecutor)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/IntentParallelRetriever.java:29:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/IntentParallelRetriever.java:44:                                   Executor executor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:29:import com.nageoffer.ai.ragent.rag.core.mcp.McpToolExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:49:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:70:    private final Executor ragContextExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:71:    private final Executor mcpBatchExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:98:                        ragContextExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:252:                        mcpBatchExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:267:        Optional<McpToolExecutor> executorOpt = mcpToolRegistry.getExecutor(toolId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:273:        McpToolExecutor executor = executorOpt.get();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/CollectionParallelRetriever.java:27:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/CollectionParallelRetriever.java:38:    public CollectionParallelRetriever(RetrieverService retrieverService, Executor executor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentResolver.java:36:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentResolver.java:49:    private final Executor intentClassifyExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentResolver.java:66:                        intentClassifyExecutor
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:26:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:47:    private final Executor executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:49:    protected AbstractParallelRetriever(Executor executor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:33:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:50:                                       Executor innerRetrievalExecutor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:52:        this.parallelRetriever = new IntentParallelRetriever(retrieverService, innerRetrievalExecutor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:30:import java.util.concurrent.Executor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:47:                                     Executor innerRetrievalExecutor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:51:        this.parallelRetriever = new CollectionParallelRetriever(retrieverService, innerRetrievalExecutor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolExecutor.java:28:public interface McpToolExecutor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:37:public class McpClientToolExecutor implements McpToolExecutor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:46:    private final Map<String, McpToolExecutor> executorMap = new HashMap<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:49:     * Spring 容器中的所有 McpToolExecutor Bean（自动注入）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:51:    private final List<McpToolExecutor> autoDiscoveredExecutors;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:58:        if (CollUtil.isEmpty(autoDiscoveredExecutors)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:62:        for (McpToolExecutor executor : autoDiscoveredExecutors) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:65:        log.info("MCP 工具自动注册完成, 共注册 {} 个工具", autoDiscoveredExecutors.size());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:69:    public void register(McpToolExecutor executor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:81:        McpToolExecutor existing = executorMap.put(toolId, executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:91:        McpToolExecutor removed = executorMap.remove(toolId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:98:    public Optional<McpToolExecutor> getExecutor(String toolId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:105:                .map(McpToolExecutor::getToolDefinition)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:110:    public List<McpToolExecutor> listAllExecutors() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:35:    void register(McpToolExecutor executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:50:    Optional<McpToolExecutor> getExecutor(String toolId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:64:    List<McpToolExecutor> listAllExecutors();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:90:                McpClientToolExecutor executor = new McpClientToolExecutor(client, tool);

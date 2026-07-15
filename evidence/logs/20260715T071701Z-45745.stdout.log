@@ -1,0 +1,15 @@
+diff --git a/scripts/dubbo/evaluate/validate_frozen.py b/scripts/dubbo/evaluate/validate_frozen.py
+index 7de6bb5..0b3b193 100644
+--- a/scripts/dubbo/evaluate/validate_frozen.py
++++ b/scripts/dubbo/evaluate/validate_frozen.py
+@@ -37,8 +37,8 @@ def require(condition: bool, message: str) -> None:
+ 
+ def main() -> int:
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--manifest", default="datasets/manifests/dubbo-evaluation-frozen.json")
+-    parser.add_argument("--frozen-root", default="datasets/evaluation/frozen")
++    parser.add_argument("--manifest", default="datasets/manifests/dubbo-evaluation-frozen-v3.json")
++    parser.add_argument("--frozen-root", default="datasets/evaluation/v3/frozen")
+     args = parser.parse_args()
+ 
+     manifest_path = pathlib.Path(args.manifest)

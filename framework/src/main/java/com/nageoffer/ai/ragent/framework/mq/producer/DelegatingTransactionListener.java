@@ -23,6 +23,7 @@ import org.apache.rocketmq.spring.annotation.RocketMQTransactionListener;
 import org.apache.rocketmq.spring.core.RocketMQLocalTransactionListener;
 import org.apache.rocketmq.spring.core.RocketMQLocalTransactionState;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.messaging.Message;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -35,6 +36,7 @@ import java.util.function.Consumer;
  * 通用的 RocketMQ 事务消息监听器
  */
 @Slf4j
+@ConditionalOnProperty(name = "rag.async.enabled", havingValue = "true", matchIfMissing = true)
 @RocketMQTransactionListener
 public class DelegatingTransactionListener implements RocketMQLocalTransactionListener {
 

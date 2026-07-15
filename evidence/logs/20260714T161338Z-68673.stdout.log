@@ -1,0 +1,76 @@
+bootstrap/src/test/java/com/nageoffer/ai/ragent/vector/MilvusCollectionTests.java:37:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/vector/MilvusCollectionTests.java:39:public class MilvusCollectionTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/vector/MilvusCollectionTests.java:46:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/service/ConversationMessageServiceTests.java:33:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/service/ConversationMessageServiceTests.java:35:public class ConversationMessageServiceTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/service/ConversationMessageServiceTests.java:39:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:54:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:56:public class InvoiceIndexDocumentTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:66:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:88:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:178:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/RagentCoreApplicationTests.java:23:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/RagentCoreApplicationTests.java:24:class RagentCoreApplicationTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/RagentCoreApplicationTests.java:26:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessorTest.java:60:class ScheduleRefreshProcessorTest {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessorTest.java:110:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessorTest.java:120:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessorTest.java:150:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessorTest.java:179:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessorTest.java:206:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/IntentTreeServiceTests.java:35:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/IntentTreeServiceTests.java:37:public class IntentTreeServiceTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/IntentTreeServiceTests.java:41:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/IntentTreeServiceTests.java:46:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java:34:public class VectorIntentClassifier {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/SimpleIntentClassifierTests.java:37:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/SimpleIntentClassifierTests.java:39:public class SimpleIntentClassifierTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/SimpleIntentClassifierTests.java:45:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/SimpleIntentClassifierTests.java:115:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorTreeIntentClassifierTests.java:30:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorTreeIntentClassifierTests.java:32:public class VectorTreeIntentClassifierTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorTreeIntentClassifierTests.java:40:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorTreeIntentClassifierTests.java:49:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorTreeIntentClassifierTests.java:58:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorTreeIntentClassifierTests.java:67:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/embedding/SiliconFlowEmbeddingServiceTests.java:30:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/embedding/SiliconFlowEmbeddingServiceTests.java:32:public class SiliconFlowEmbeddingServiceTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/embedding/SiliconFlowEmbeddingServiceTests.java:36:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:29:import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:30:import static org.junit.jupiter.api.Assertions.assertEquals;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:40:class DeduplicationPostProcessorTest {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:59:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:62:        assertEquals("Aa".hashCode(), "BB".hashCode(), "前置条件：两段文本哈希碰撞");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:70:        assertEquals(2, out.size(), "哈希碰撞的不同内容 Chunk 不允许被去重合并");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:73:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:79:        assertDoesNotThrow(() -> {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:82:            assertEquals(1, out.size(), "同 id 应去重为 1 条");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:83:            assertEquals(Float.valueOf(0.5f), out.get(0).getScore(), "应保留有分数的那条");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:36:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:38:public class QueryRewriteTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:84:    @ParameterizedTest(name = "QueryRewrite 用例 {index}：{0}")
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:93:        Assertions.assertNotNull(rewritten);
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:94:        Assertions.assertFalse(rewritten.isBlank());
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/QueryRewriteTests.java:97:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:32:@SpringBootTest
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:34:public class MultiQuestionRewriteServiceTests {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:38:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:44:        Assertions.assertNotNull(result);
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:45:        Assertions.assertNotNull(result.rewrittenQuestion());
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:46:        Assertions.assertFalse(result.rewrittenQuestion().isBlank());
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:49:        Assertions.assertNotNull(subs);
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:50:        Assertions.assertFalse(subs.isEmpty());
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:51:        Assertions.assertTrue(subs.stream().allMatch(s -> s != null && !s.isBlank()));
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/rewrite/MultiQuestionRewriteServiceTests.java:54:        Assertions.assertTrue(hasTaobao && hasTmall, "期望子问题能覆盖并列主体：淘宝和天猫");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPdfUploadFlowTest.java:66:@SpringBootTest(classes = RagentApplication.class, webEnvironment = WebEnvironment.NONE)
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPdfUploadFlowTest.java:69:class MinerUPdfUploadFlowTest {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUPdfUploadFlowTest.java:82:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:25:import static org.junit.jupiter.api.Assertions.assertNotNull;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:26:import static org.junit.jupiter.api.Assertions.assertTrue;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:36:class ChunkPackerTest {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:47:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:55:            assertTrue(c.getContent().length() <= 10,
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:60:    @Test
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:71:                assertTrue(!c.getEmbeddingText().contains("http://img.example.com"),
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:75:        assertTrue(found, "合并后 embeddingText 不允许被丢弃");
+bootstrap/src/test/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPackerTest.java:76:        assertNotNull(packed.get(0).getContent());

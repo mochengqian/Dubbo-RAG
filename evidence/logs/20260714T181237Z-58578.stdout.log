@@ -1,0 +1,25 @@
+                                     Table "public.t_rag_trace_run"
+     Column      |              Type              | Collation | Nullable |           Default            
+-----------------+--------------------------------+-----------+----------+------------------------------
+ id              | character varying(20)          |           | not null | 
+ trace_id        | character varying(64)          |           | not null | 
+ trace_name      | character varying(128)         |           |          | 
+ entry_method    | character varying(256)         |           |          | 
+ conversation_id | character varying(20)          |           |          | 
+ task_id         | character varying(20)          |           |          | 
+ user_id         | character varying(20)          |           |          | 
+ status          | character varying(16)          |           | not null | 'RUNNING'::character varying
+ error_message   | character varying(1000)        |           |          | 
+ start_time      | timestamp(3) without time zone |           |          | 
+ end_time        | timestamp(3) without time zone |           |          | 
+ duration_ms     | bigint                         |           |          | 
+ extra_data      | text                           |           |          | 
+ create_time     | timestamp without time zone    |           |          | CURRENT_TIMESTAMP
+ update_time     | timestamp without time zone    |           |          | CURRENT_TIMESTAMP
+ deleted         | smallint                       |           |          | 0
+Indexes:
+    "t_rag_trace_run_pkey" PRIMARY KEY, btree (id)
+    "idx_task_id" btree (task_id)
+    "idx_user_id_trace" btree (user_id)
+    "uk_run_id" UNIQUE CONSTRAINT, btree (trace_id)
+

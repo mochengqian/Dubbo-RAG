@@ -1,0 +1,59 @@
+
+
+def top_indices(scores: np.ndarray, limit: int) -> list[int]:
+    if not len(scores) or limit <= 0:
+        return []
+    limit = min(limit, len(scores))
+    selected = np.argpartition(-scores, limit - 1)[:limit]
+    return sorted((int(index) for index in selected), key=lambda index: (-float(scores[index]), index))
+
+
+def parse_query(question: str) -> dict[str, Any]:
+    lowered = question.casefold()
+    repositories = []
+    aliases = [
+        ("apache/dubbo-go-pixiu", ("apache/dubbo-go-pixiu", "dubbo-go-pixiu", "pixiu")),
+        ("apache/dubbo-admin", ("apache/dubbo-admin", "dubbo-admin")),
+        ("apache/dubbo-website", ("apache/dubbo-website", "dubbo-website")),
+        ("apache/dubbo-go", ("apache/dubbo-go", "dubbo-go")),
+    ]
+    for repository, values in aliases:
+        if any(value in lowered for value in values) and repository not in repositories:
+            repositories.append(repository)
+    number_match = NUMBER_RE.search(question)
+    tracked_type = None
+    number = None
+    if number_match:
+        tracked_type = "pull_request" if number_match.group(1).casefold() in {"pr", "pull request", "pull_request"} else "issue"
+        number = int(number_match.group(2))
+    return {
+        "repositories": repositories,
+        "source_type": tracked_type,
+        "number": number,
+        "config_keys": sorted(set(CONFIG_RE.findall(question))),
+        "versions": sorted(set(match.group(1).lstrip("vV") for match in VERSION_RE.finditer(question))),
+        "domain_scope": bool("dubbo" in lowered or repositories or CONFIG_RE.search(question) or number_match),
+    }
+
+
+def field_match_score(chunk: dict[str, Any], query: dict[str, Any]) -> float:
+    score = 0.0
+    if query["repositories"] and chunk.get("repository") in query["repositories"]:
+        score += 0.30
+    if query["number"] is not None and chunk.get("number") == query["number"]:
+        score += 3.0
+    content = chunk.get("content", "").casefold()
+    metadata_configs = {str(value).casefold() for value in chunk.get("config_keys") or []}
+    for key in query["config_keys"]:
+        if key.casefold() in metadata_configs or key.casefold() in content:
+            score += 1.50
+    metadata_versions = {str(value).casefold().lstrip("v") for value in ([chunk.get("version")] + (chunk.get("related_release_tags") or [])) if value}
+    for version in query["versions"]:
+        if version.casefold() in metadata_versions or version.casefold() in content:
+            score += 0.75
+    return score
+
+
+def field_adapt(candidates: list[dict[str, Any]], query: dict[str, Any], score_field: str) -> list[dict[str, Any]]:
+    filtered = []
+    for candidate in candidates:

@@ -1,0 +1,213 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:20:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:21:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceRunDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:28:public interface RagTraceRecordService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:30:    void startRun(RagTraceRunDO run);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:32:    void finishRun(String traceId, String status, String errorMessage, Date endTime, long durationMs);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:34:    void startNode(RagTraceNodeDO node);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceRecordService.java:36:    void finishNode(String traceId, String nodeId, String status, String errorMessage, Date endTime, long durationMs);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:21:import com.nageoffer.ai.ragent.rag.controller.request.RagTraceRunPageRequest;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:22:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceDetailVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:23:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceNodeVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:24:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceRunVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:31:public interface RagTraceQueryService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:33:    IPage<RagTraceRunVO> pageRuns(RagTraceRunPageRequest request);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:35:    RagTraceDetailVO detail(String traceId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RagTraceQueryService.java:37:    List<RagTraceNodeVO> listNodes(String traceId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:26:import com.nageoffer.ai.ragent.rag.controller.request.RagTraceRunPageRequest;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:27:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceDetailVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:28:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceNodeVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:29:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceRunVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:30:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:31:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceRunDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:32:import com.nageoffer.ai.ragent.rag.dao.mapper.RagTraceNodeMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:33:import com.nageoffer.ai.ragent.rag.dao.mapper.RagTraceRunMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:34:import com.nageoffer.ai.ragent.rag.service.RagTraceQueryService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:52:public class RagTraceQueryServiceImpl implements RagTraceQueryService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:54:    private final RagTraceRunMapper runMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:55:    private final RagTraceNodeMapper nodeMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:59:    public IPage<RagTraceRunVO> pageRuns(RagTraceRunPageRequest request) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:60:        LambdaQueryWrapper<RagTraceRunDO> wrapper = Wrappers.lambdaQuery(RagTraceRunDO.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:61:                .orderByDesc(RagTraceRunDO::getStartTime);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:64:            wrapper.eq(RagTraceRunDO::getTraceId, request.getTraceId());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:67:            wrapper.eq(RagTraceRunDO::getConversationId, request.getConversationId());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:70:            wrapper.eq(RagTraceRunDO::getTaskId, request.getTaskId());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:73:            wrapper.eq(RagTraceRunDO::getStatus, request.getStatus());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:76:        IPage<RagTraceRunDO> pageResult = runMapper.selectPage(request, wrapper);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:83:    public RagTraceDetailVO detail(String traceId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:84:        RagTraceRunDO run = runMapper.selectOne(Wrappers.lambdaQuery(RagTraceRunDO.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:85:                .eq(RagTraceRunDO::getTraceId, traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:92:        return RagTraceDetailVO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:94:                .nodes(listNodes(traceId))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:99:    public List<RagTraceNodeVO> listNodes(String traceId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:100:        List<RagTraceNodeDO> nodes = nodeMapper.selectList(Wrappers.lambdaQuery(RagTraceNodeDO.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:101:                .eq(RagTraceNodeDO::getTraceId, traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:102:                .orderByAsc(RagTraceNodeDO::getStartTime)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:103:                .orderByAsc(RagTraceNodeDO::getId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:107:    private RagTraceRunVO toRunVO(RagTraceRunDO run, Map<String, String> usernameMap, Map<String, Long> ttftMap) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:110:        return RagTraceRunVO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:111:                .traceId(run.getTraceId())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:112:                .traceName(run.getTraceName())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:128:    private Map<String, String> loadUsernameMap(List<RagTraceRunDO> runs) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:134:                .map(RagTraceRunDO::getUserId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:155:    private Map<String, Long> loadTtftMap(List<RagTraceRunDO> runs) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:159:        List<String> traceIds = runs.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:160:                .map(RagTraceRunDO::getTraceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:163:        if (traceIds.isEmpty()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:166:        List<RagTraceNodeDO> ttftNodes = nodeMapper.selectList(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:167:                Wrappers.lambdaQuery(RagTraceNodeDO.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:168:                        .in(RagTraceNodeDO::getTraceId, traceIds)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:169:                        .eq(RagTraceNodeDO::getNodeType, "USER_TTFT")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:170:                        .select(RagTraceNodeDO::getTraceId, RagTraceNodeDO::getDurationMs));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:177:                        RagTraceNodeDO::getTraceId,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:178:                        RagTraceNodeDO::getDurationMs,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:201:    private RagTraceNodeVO toNodeVO(RagTraceNodeDO node) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:202:        return RagTraceNodeVO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceQueryServiceImpl.java:203:                .traceId(node.getTraceId())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:30:import com.nageoffer.ai.ragent.rag.trace.StreamChatTraceRunner;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:47:    private final StreamChatTraceRunner traceRunner;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:57:                () -> traceRunner.run(question, actualConversationId, taskId, callback, traceAware -> {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:64:                            .callback(traceAware)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:21:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:22:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceRunDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:23:import com.nageoffer.ai.ragent.rag.dao.mapper.RagTraceNodeMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:24:import com.nageoffer.ai.ragent.rag.dao.mapper.RagTraceRunMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:25:import com.nageoffer.ai.ragent.rag.service.RagTraceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:36:public class RagTraceRecordServiceImpl implements RagTraceRecordService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:38:    private final RagTraceRunMapper runMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:39:    private final RagTraceNodeMapper nodeMapper;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:42:    public void startRun(RagTraceRunDO run) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:47:    public void finishRun(String traceId, String status, String errorMessage, Date endTime, long durationMs) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:48:        RagTraceRunDO update = RagTraceRunDO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:54:        runMapper.update(update, Wrappers.lambdaUpdate(RagTraceRunDO.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:55:                .eq(RagTraceRunDO::getTraceId, traceId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:59:    public void startNode(RagTraceNodeDO node) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:64:    public void finishNode(String traceId, String nodeId, String status, String errorMessage, Date endTime, long durationMs) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:65:        RagTraceNodeDO update = RagTraceNodeDO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:71:        nodeMapper.update(update, Wrappers.lambdaUpdate(RagTraceNodeDO.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:72:                .eq(RagTraceNodeDO::getTraceId, traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RagTraceRecordServiceImpl.java:73:                .eq(RagTraceNodeDO::getNodeId, nodeId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java:22:import com.nageoffer.ai.ragent.framework.trace.RagTraceNode;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java:38: * 拆为独立 bean 是为了让 Spring AOP 的 {@link RagTraceNode} 拦截生效：
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java:40: * private 方法时，标题生成的 LLM 调用无法挂在 trace 节点下，会变成孤立的 root 节点
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java:55:    @RagTraceNode(name = "conversation-title-gen", type = "TITLE_GEN")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/request/RagTraceRunPageRequest.java:27:public class RagTraceRunPageRequest extends Page {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/request/RagTraceRunPageRequest.java:29:    private String traceId;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:23:import com.nageoffer.ai.ragent.rag.controller.request.RagTraceRunPageRequest;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:24:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceDetailVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:25:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceNodeVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:26:import com.nageoffer.ai.ragent.rag.controller.vo.RagTraceRunVO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:27:import com.nageoffer.ai.ragent.rag.service.RagTraceQueryService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:40:public class RagTraceController {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:42:    private final RagTraceQueryService ragTraceQueryService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:47:    @GetMapping("/rag/traces/runs")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:48:    public Result<IPage<RagTraceRunVO>> pageRuns(RagTraceRunPageRequest request) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:55:    @GetMapping("/rag/traces/runs/{traceId}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:56:    public Result<RagTraceDetailVO> detail(@PathVariable String traceId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:57:        return Results.success(ragTraceQueryService.detail(traceId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:63:    @GetMapping("/rag/traces/runs/{traceId}/nodes")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:64:    public Result<List<RagTraceNodeVO>> nodes(@PathVariable String traceId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RagTraceController.java:65:        return Results.success(ragTraceQueryService.listNodes(traceId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:22:import com.nageoffer.ai.ragent.framework.trace.RagTraceContext;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:23:import com.nageoffer.ai.ragent.framework.trace.RagTraceNode;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:24:import com.nageoffer.ai.ragent.rag.config.RagTraceProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:25:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:26:import com.nageoffer.ai.ragent.rag.service.RagTraceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:48:public class RagTraceAspect {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:54:    private final RagTraceRecordService traceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:55:    private final RagTraceProperties traceProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:57:    @Around("@annotation(traceNode)")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:58:    public Object aroundNode(ProceedingJoinPoint joinPoint, RagTraceNode traceNode) throws Throwable {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:59:        if (!traceProperties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:62:        String traceId = RagTraceContext.getTraceId();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:63:        if (StrUtil.isBlank(traceId)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:70:        String parentNodeId = RagTraceContext.currentNodeId();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:71:        int depth = RagTraceContext.depth();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:75:        traceRecordService.startNode(RagTraceNodeDO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:76:                .traceId(traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:80:                .nodeType(StrUtil.blankToDefault(traceNode.type(), "METHOD"))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:81:                .nodeName(StrUtil.blankToDefault(traceNode.name(), method.getName()))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:88:        RagTraceContext.pushNode(nodeId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:91:            traceRecordService.finishNode(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:92:                    traceId,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:101:            traceRecordService.finishNode(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:102:                    traceId,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:111:            RagTraceContext.popNode();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:120:        if (message.length() <= traceProperties.getMaxErrorLength()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:123:        return message.substring(0, traceProperties.getMaxErrorLength());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceRunVO.java:30:public class RagTraceRunVO {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceRunVO.java:32:    private String traceId;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceRunVO.java:34:    private String traceName;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dao/mapper/RagTraceNodeMapper.java:21:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dao/mapper/RagTraceNodeMapper.java:23:public interface RagTraceNodeMapper extends BaseMapper<RagTraceNodeDO> {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:18:package com.nageoffer.ai.ragent.rag.trace;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:24:import com.nageoffer.ai.ragent.framework.trace.RagTraceContext;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:27:import com.nageoffer.ai.ragent.rag.config.RagTraceProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:28:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:29:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceRunDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:30:import com.nageoffer.ai.ragent.rag.service.RagTraceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:54:    private final RagTraceProperties traceProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:55:    private final RagTraceRecordService traceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:58:     * @param businessLogic 接收 trace 增强后的 callback：onComplete / onError 会触发 finishRun
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:66:        if (!traceProperties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:71:        String traceId = IdUtil.getSnowflakeNextIdStr();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:73:        traceRecordService.startRun(RagTraceRunDO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:74:                .traceId(traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:75:                .traceName(TRACE_NAME)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:89:        StreamCallback traceAwareCallback = new ForwardingStreamCallback(callback) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:92:                recordUserTtft(traceId, runStartTime, startMillis);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:97:                finishRun(traceId, success, error, startMillis);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:101:        RagTraceContext.setTraceId(traceId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:102:        RagTraceContext.setTaskId(taskId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:104:            businessLogic.accept(traceAwareCallback);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:107:            // 走 traceAwareCallback.onError 以复用其内部 CAS，避免与 pipeline 内已触发的终态重复收尾
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:109:                traceAwareCallback.onError(ex);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:111:                // 即使 callback.onError 失败也要保证 trace 能收尾
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:115:            // 异步线程通过 TTL 已拿到 traceId 的快照副本，不依赖此线程的 ThreadLocal
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:116:            RagTraceContext.clear();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:124:    private void recordUserTtft(String traceId, Date runStartTime, long startMillis) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:129:            traceRecordService.startNode(RagTraceNodeDO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:130:                    .traceId(traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:138:            traceRecordService.finishNode(traceId, nodeId, STATUS_SUCCESS, null, new Date(now), durationMs);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:140:            log.warn("写入 user-first-packet 节点失败，traceId：{}", traceId, e);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:144:    private void finishRun(String traceId, boolean success, Throwable error, long startMillis) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:146:            traceRecordService.finishRun(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:147:                    traceId,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:154:            log.warn("finishRun 失败，traceId：{}", traceId, e);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:175:        int max = traceProperties.getMaxErrorLength();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceNodeVO.java:30:public class RagTraceNodeVO {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceNodeVO.java:32:    private String traceId;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceDetailVO.java:30:public class RagTraceDetailVO {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceDetailVO.java:32:    private RagTraceRunVO run;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/RagTraceDetailVO.java:34:    private List<RagTraceNodeVO> nodes;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:18:package com.nageoffer.ai.ragent.rag.trace;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:22:import com.nageoffer.ai.ragent.framework.trace.RagStreamTraceSupport;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:23:import com.nageoffer.ai.ragent.framework.trace.RagTraceContext;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:24:import com.nageoffer.ai.ragent.rag.config.RagTraceProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:25:import com.nageoffer.ai.ragent.rag.dao.entity.RagTraceNodeDO;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:26:import com.nageoffer.ai.ragent.rag.service.RagTraceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:35: * 跨线程 stream trace 实现：解决 @RagTraceNode AOP 在 stream 场景
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:48:    private final RagTraceProperties traceProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:49:    private final RagTraceRecordService traceRecordService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:53:        if (!traceProperties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:56:        String traceId = RagTraceContext.getTraceId();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:57:        if (StrUtil.isBlank(traceId)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:62:        String parentNodeId = RagTraceContext.currentNodeId();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:63:        int depth = RagTraceContext.depth();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:66:        traceRecordService.startNode(RagTraceNodeDO.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:67:                .traceId(traceId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:78:        RagTraceContext.pushNode(nodeId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:80:        return new StreamSpanImpl(traceId, nodeId, startMillis);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:84:        private final String traceId;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:90:        StreamSpanImpl(String traceId, String nodeId, long startMillis) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:91:            this.traceId = traceId;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:102:            if (nodeId.equals(RagTraceContext.currentNodeId())) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:103:                RagTraceContext.popNode();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:113:                traceRecordService.finishNode(traceId, nodeId, STATUS_SUCCESS, null,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:116:                log.warn("stream trace finishSuccess 失败，traceId：{}，nodeId：{}", traceId, nodeId, e);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:126:                traceRecordService.finishNode(traceId, nodeId, STATUS_ERROR,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:129:                log.warn("stream trace finishError 失败，traceId：{}，nodeId：{}", traceId, nodeId, e);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:139:                traceRecordService.finishNode(traceId, nodeId, STATUS_CANCELLED, null,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:142:                log.warn("stream trace finishCancelled 失败，traceId：{}，nodeId：{}", traceId, nodeId, e);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:153:        int max = traceProperties.getMaxErrorLength();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:22:import com.nageoffer.ai.ragent.framework.trace.RagTraceNode;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:64:    @RagTraceNode(name = "multi-channel-retrieval", type = "RETRIEVE_CHANNEL")

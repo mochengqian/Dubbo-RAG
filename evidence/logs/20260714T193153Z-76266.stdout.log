@@ -1,0 +1,15 @@
+ .../request/KnowledgeChunkCreateRequest.java       |   6 +
+ .../knowledge/dao/entity/KnowledgeChunkDO.java     |   3 +
+ .../service/impl/KnowledgeChunkServiceImpl.java    |  30 +
+ .../core/retrieve/MultiChannelRetrievalEngine.java |  15 +
+ .../postprocessor/FusionPostProcessor.java         |  13 +-
+ .../framework/convention/ChunkCitationTest.java    |   2 +-
+ docs/audit/upstream-vs-custom.md                   |   2 +-
+ docs/decisions/0003-retrieval-strategy.md          |   4 +-
+ evidence/commands/execution.log                    | 729 +++++++++++++++++++++
+ evidence/logs/20260714T182446Z-79022.stdout.log    |   5 +
+ .../ragent/framework/convention/ChunkCitation.java |   9 +-
+ infra/postgres.Dockerfile                          |   1 +
+ resources/database/schema_pg.sql                   |   2 +
+ scripts/dubbo/import/import_to_ragent.py           |  15 +-
+ 14 files changed, 827 insertions(+), 9 deletions(-)

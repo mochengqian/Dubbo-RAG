@@ -1,0 +1,7 @@
+        corpus_chunk_id         |     repository     |  source_type   |                                          raw_id                                           
+--------------------------------+--------------------+----------------+-------------------------------------------------------------------------------------------
+ dubbo-000862aecbb9a6060f9a210b | apache/dubbo-admin | config_example | git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/swagger/swagger.json
+ dubbo-3b9ed31bf40e9c3f29388614 | apache/dubbo-admin | documentation  | git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md
+ dubbo-011be80fa7732065bd688571 | apache/dubbo-admin | issue          | github:apache/dubbo-admin:issue:1178
+(3 rows)
+

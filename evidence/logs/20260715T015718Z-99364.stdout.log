@@ -1,0 +1,7 @@
+configs 5
+query_instruction_repr 'Instruct: Given a Dubbo technical question, retrieve relevant passages that answer it\nQuery: '
+common_controls True
+dubbo-go-pixiu 怎么配置 {'repositories': ['apache/dubbo-go-pixiu'], 'source_type': None, 'number': None, 'config_keys': [], 'versions': [], 'domain_scope': True}
+apache/dubbo-go 的 issue #123 {'repositories': ['apache/dubbo-go'], 'source_type': 'issue', 'number': 123, 'config_keys': [], 'versions': [], 'domain_scope': True}
+dubbo-go 与 dubbo-go-pixiu 的关系 {'repositories': ['apache/dubbo-go-pixiu', 'apache/dubbo-go'], 'source_type': None, 'number': None, 'config_keys': [], 'versions': [], 'domain_scope': True}
+Dubbo 3.3.x PR 1234 {'repositories': [], 'source_type': 'pull_request', 'number': 1234, 'config_keys': [], 'versions': ['3.3.x'], 'domain_scope': True}

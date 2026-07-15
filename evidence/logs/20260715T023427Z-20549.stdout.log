@@ -1,0 +1,3 @@
+ evidence/commands/execution.log                 | 585 ++++++++++++++++++++++++
+ evidence/logs/20260715T011424Z-75420.stdout.log | Bin 0 -> 2671 bytes
+ 2 files changed, 585 insertions(+)

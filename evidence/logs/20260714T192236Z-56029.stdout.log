@@ -1,0 +1,19 @@
+./resources/database/schema_pg.sql:204:CREATE TABLE t_knowledge_chunk (
+./resources/database/schema_pg.sql:220:CREATE INDEX idx_doc_id ON t_knowledge_chunk (doc_id);
+./resources/database/schema_pg.sql:221:COMMENT ON TABLE t_knowledge_chunk IS '知识库文档分块表';
+./resources/database/schema_pg.sql:568:-- t_knowledge_chunk
+./resources/database/schema_pg.sql:569:COMMENT ON COLUMN t_knowledge_chunk.id IS 'ID';
+./resources/database/schema_pg.sql:570:COMMENT ON COLUMN t_knowledge_chunk.kb_id IS '知识库ID';
+./resources/database/schema_pg.sql:571:COMMENT ON COLUMN t_knowledge_chunk.doc_id IS '文档ID';
+./resources/database/schema_pg.sql:572:COMMENT ON COLUMN t_knowledge_chunk.chunk_index IS '分块序号';
+./resources/database/schema_pg.sql:573:COMMENT ON COLUMN t_knowledge_chunk.content IS '分块内容';
+./resources/database/schema_pg.sql:574:COMMENT ON COLUMN t_knowledge_chunk.content_hash IS '内容哈希';
+./resources/database/schema_pg.sql:575:COMMENT ON COLUMN t_knowledge_chunk.char_count IS '字符数';
+./resources/database/schema_pg.sql:576:COMMENT ON COLUMN t_knowledge_chunk.token_count IS 'Token数';
+./resources/database/schema_pg.sql:577:COMMENT ON COLUMN t_knowledge_chunk.enabled IS '是否启用';
+./resources/database/schema_pg.sql:578:COMMENT ON COLUMN t_knowledge_chunk.created_by IS '创建人';
+./resources/database/schema_pg.sql:579:COMMENT ON COLUMN t_knowledge_chunk.updated_by IS '修改人';
+./resources/database/schema_pg.sql:580:COMMENT ON COLUMN t_knowledge_chunk.create_time IS '创建时间';
+./resources/database/schema_pg.sql:581:COMMENT ON COLUMN t_knowledge_chunk.update_time IS '更新时间';
+./resources/database/schema_pg.sql:582:COMMENT ON COLUMN t_knowledge_chunk.deleted IS '是否删除 0：正常 1：删除';
+./resources/database/backups/schema_table.sql:157:CREATE TABLE `t_knowledge_chunk`

@@ -19,6 +19,7 @@ package com.nageoffer.ai.ragent.rag.dto;
 
 import cn.hutool.core.util.StrUtil;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.EvidenceDecision;
 import lombok.Builder;
 import lombok.Data;
 
@@ -46,6 +47,9 @@ public class RetrievalContext {
      * 意图 ID -> 分片列表
      */
     private Map<String, List<RetrievedChunk>> intentChunks;
+
+    /** Deterministic evidence admission decision for this retrieval. */
+    private EvidenceDecision evidenceDecision;
 
     /**
      * 是否存在 MCP 上下文

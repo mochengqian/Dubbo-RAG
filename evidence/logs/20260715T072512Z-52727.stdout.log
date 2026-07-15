@@ -1,0 +1,91 @@
+        "citation_count": len(all_citations),
+        "correct_refusal_rate": rounded(mean(is_refusal(row["answer"]) for row in unanswerable)),
+        "false_refusal_rate": rounded(mean(is_refusal(row["answer"]) for row in answerable)),
+        "refusal_count": sum(is_refusal(row["answer"]) for row in rows),
+        "retrieval_latency_ms": {"average": rounded(mean(retrieval_ms)), "p50": rounded(percentile(retrieval_ms, 50)), "p95": rounded(percentile(retrieval_ms, 95))},
+        "rerank_latency_ms": {"average": rounded(mean(rerank_ms)), "p50": rounded(percentile(rerank_ms, 50)), "p95": rounded(percentile(rerank_ms, 95)), "measured_count": len(rerank_ms)},
+        "time_to_first_token_ms": {"average": rounded(mean(ttft_ms)), "p50": rounded(percentile(ttft_ms, 50)), "p95": rounded(percentile(ttft_ms, 95)), "model_call_count": len(model_rows)},
+        "answer_total_latency_ms": {"average": rounded(mean(answer_ms)), "p50": rounded(percentile(answer_ms, 50)), "p95": rounded(percentile(answer_ms, 95))},
+        "record_total_latency_ms": {"average": rounded(mean(total_ms)), "p50": rounded(percentile(total_ms, 50)), "p95": rounded(percentile(total_ms, 95))},
+        "input_tokens_total": sum(int(row["answer_model"].get("input_tokens") or 0) for row in model_rows),
+        "output_tokens_total": sum(int(row["answer_model"].get("output_tokens") or 0) for row in model_rows),
+        "billed_cost_usd": rounded(sum(float(row.get("billed_cost_usd") or 0.0) for row in rows)),
+        "rule_judge_relevance_disagreement_rate": rounded(mean(rule_correct_refusal[item_id] != judge_relevance_pass[item_id] for item_id in rule_correct_refusal)),
+    }
+    return metrics
+
+
+def flatten(prefix: str, value, output: dict) -> None:
+    if isinstance(value, dict):
+        for key, nested in value.items():
+            flatten(f"{prefix}.{key}" if prefix else key, nested, output)
+    elif isinstance(value, (int, float)) and not isinstance(value, bool):
+        output[prefix] = value
+
+
+def main() -> int:
+    judge_rows = read_jsonl(JUDGE_PATH)
+    failed_judges = [row for row in judge_rows if row["status"] != "success"]
+    if failed_judges or len(judge_rows) != 360:
+        raise RuntimeError(f"judge results incomplete: rows={len(judge_rows)} failures={len(failed_judges)}")
+    judge = {(row["scheme"], row["sample_id"]): row for row in judge_rows}
+    per_runs = []
+    for scheme in "ABCDE":
+        for repetition in (1, 2, 3):
+            run_id = f"test-{scheme}-r{repetition}"
+            rows = read_jsonl(RUN_ROOT / run_id / "results.jsonl")
+            metrics = run_metrics(rows, judge, scheme)
+            per_runs.append({"run_id": run_id, "scheme": scheme, "repetition": repetition, "metrics": metrics})
+
+    numeric_paths: dict[str, list[float]] = {}
+    summaries = {}
+    for scheme in "ABCDE":
+        scheme_runs = [run for run in per_runs if run["scheme"] == scheme]
+        for run in scheme_runs:
+            flattened = {}
+            flatten("", run["metrics"], flattened)
+            for path, value in flattened.items():
+                numeric_paths.setdefault(f"{scheme}:{path}", []).append(float(value))
+        summaries[scheme] = {
+            path.split(":", 1)[1]: aggregate(values)
+            for path, values in numeric_paths.items() if path.startswith(f"{scheme}:") and len(values) == 3
+        }
+
+    output = {
+        "schema_version": 1,
+        "definitions": {
+            "retrieval_denominator": "54 answerable fixed-test questions; 18 allow_refusal questions excluded from Recall/MRR",
+            "top3_irrelevant_document_ratio": "strict missing-or-non-golden slots divided by 3 * 54",
+            "citation_accuracy_strict_golden": "cited chunk belongs to frozen golden document/chunk; other plausible evidence is counted non-golden",
+            "citation_completeness_strict_golden": "non-refused answer cites every frozen golden document",
+            "judge_mapping": "one semantic judgment per scheme/sample mapped to three semantically identical repetitions",
+            "standard_deviation": "population standard deviation over three runs",
+            "cost": "local models; billed API cost is 0 USD; electricity not estimated",
+        },
+        "judge_model": "qwen3:4b-instruct artifact 0edcdef34593 (same as answer model; fallback limitation)",
+        "per_run": per_runs,
+        "scheme_summary": summaries,
+    }
+
+    review_candidates = []
+    for scheme in "ABCDE":
+        rows = read_jsonl(RUN_ROOT / f"test-{scheme}-r1" / "results.jsonl")
+        for row in rows:
+            item = judge[(scheme, row["sample"]["id"])]
+            mandatory = row["sample"]["difficulty"] == "hard" or bool(row["sample"]["allow_refusal"])
+            stable_key = hashlib.sha256(f"judge-review-v1:{scheme}:{row['sample']['id']}".encode()).hexdigest()
+            review_candidates.append((not mandatory, stable_key, scheme, row, item))
+    mandatory_count = sum(not candidate[0] for candidate in review_candidates)
+    review_target = max(math.ceil(len(review_candidates) * 0.20), mandatory_count)
+    selected_reviews = sorted(review_candidates)[:review_target]
+    output["manual_review"] = {
+        "status": "pending user review",
+        "reserved_count": len(selected_reviews),
+        "unique_judgment_count": len(review_candidates),
+        "reserved_ratio": rounded(len(selected_reviews) / len(review_candidates)),
+        "selection": "all hard and allow_refusal outputs, then SHA-256 stable sample until at least 20%",
+    }
+    SUMMARY_ROOT.mkdir(parents=True, exist_ok=True)
+    (SUMMARY_ROOT / "metrics.json").write_text(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    with (SUMMARY_ROOT / "metrics.csv").open("w", encoding="utf-8", newline="") as handle:

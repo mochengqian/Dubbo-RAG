@@ -1,0 +1,145 @@
+# Runtime audit
+
+Collected at 2026-07-14 on the local machine. Raw output is `evidence/environment/environment-audit.txt`.
+
+| Item | Observed fact | Impact |
+|---|---|---|
+| OS | macOS 26.5.1, arm64 | Docker images and native tools must support arm64 |
+| CPU/GPU | Apple M5, 10 CPU cores, 8 GPU cores | local CPU/Metal possible; no CUDA |
+| Memory | 16 GiB | avoid enabling all middleware and large local models at once |
+| Disk | 276 GiB available | sufficient for bounded corpus and containers |
+| Java | Initial Homebrew OpenJDK 25.0.2; installed OpenJDK 17.0.19 at `/opt/homebrew/opt/openjdk@17` | JDK 25 compilation did not run Lombok processing; JDK 17 package succeeds |
+| Maven | 3.9.14 | available |
+| Docker | CLI/server 29.3.1, Compose 5.1.1 | Docker Desktop was started; three minimal services are healthy |
+| Node/npm | 25.8.1 / 11.16.0 | available, but newer than typical frontend support range |
+| Python | 3.9.6 | available for corpus/evaluation scripts |
+| Ollama | installed 0.32.0; endpoint `http://127.0.0.1:11434` | exact local chat/embedding artifacts are downloaded separately and recorded in model manifests |
+| Model credentials | no common provider environment-variable names detected | remote model calls currently blocked; no secret values were read or logged |
+| GitHub network | API reachable; anonymous core quota 60/60 at audit | bounded unauthenticated collection is possible; full issue/PR collection needs careful caching/windowing |
+| GitHub web | direct homepage probe timed out once | Git/API clone still succeeded; preserve network failures |
+
+## Verified minimal services
+
+| Service | Exact image/version | Host port | Health evidence |
+|---|---|---:|---|
+| PostgreSQL + pgvector | `pgvector/pgvector:0.8.1-pg16` wrapped by `infra/postgres.Dockerfile` | 5432 | healthy; pgvector `0.8.1`; 22 public tables |
+| Redis | `redis:7.4.2-alpine` | 6379 | healthy; authenticated `PONG` |
+| S3-compatible storage | `minio/minio:RELEASE.2025-04-22T22-12-26Z` | 9000/9001 | healthy; both application buckets created |
+| Backend | Spring Boot 3.5.7 on OpenJDK 17.0.19 | 9090, context `/api/ragent` | started in 5.25 seconds; login and protected settings API succeeded |
+| Local model service | Ollama 0.32.0 | 11434 | `/api/version` succeeded |
+
+The default application also declares RocketMQ, optional Elasticsearch and optional MCP. A real first start without RocketMQ reached Redis, MinIO and PostgreSQL, then failed while starting three message-listener containers. The added `rag.async.enabled` condition defaults to `true` to preserve upstream behavior; `application-local.yaml` sets it to `false` for the minimal runtime. MCP is disabled by an empty server list and keyword retrieval remains `none`. RocketMQ is therefore proven necessary for the upstream asynchronous UI chunking path, but not for manual chunk creation or synchronous evaluation.
+
+## Reproduced failures
+
+1. Maven Central interrupted `groovy-3.0.9.jar` after 7,739,712 of 8,004,986 bytes; retry succeeded.
+2. JDK 25 compilation produced missing Lombok-generated members; JDK 17 package succeeded.
+3. Redis health command originally single-quoted its password variable; the shell did not expand it. The double-quoted command is healthy.
+4. Runtime bind mounts for PostgreSQL init SQL blocked Docker Desktop container start. A tiny derived image now copies the unchanged upstream SQL at build time.
+5. Backend without RocketMQ failed at `RocketMQMessageListenerBeanPostProcessor`; the local conditional toggle resolved the minimal-start case.
+
+The remaining phase-2 acceptance item is the model-backed knowledge write and RAG query. No result is claimed until the local model artifacts finish downloading and the calls succeed.
+# 0001：最小可复现运行环境
+
+- 状态：实施中
+- 日期：2026-07-15（Asia/Shanghai）
+- 上游基准：`2c9c4734f3d452f754eb8121cff688baa578cbef`
+
+## 决策
+
+第一阶段仅启动 PostgreSQL/pgvector、Redis 和 S3 兼容对象存储。PostgreSQL 本地镜像在构建时直接 `COPY` 上游的 `schema_pg.sql` 与 `init_data_pg.sql`，避免复制文件发生初始化脚本漂移，也规避 Docker Desktop 对工作目录运行时 bind mount 的启动阻塞。第三份本地 SQL 将向量列从上游默认 1536 调整为 1024，以适配 639MB 的 `qwen3-embedding:0.6b`，同时保持上游 schema 原文件不变。关键词检索保持 `none`，向量后端使用上游已支持的 `pg`，MCP 服务器列表置空，Query Rewrite 与 Rerank 在基础健康检查阶段关闭。
+
+依赖镜像固定为精确标签；所有口令和端点均由环境变量提供，只提交 `infra/env.example`。本机实际值写入被 Git 忽略的 `infra/.env.local`。
+
+## 理由
+
+上游启动阶段的 `StorageInitializer` 会立即访问 Redis 与对象存储并采用快速失败策略，因此三项依赖都是后端真实启动的最小集合。RocketMQ 仅在异步文档切分链路需要，Elasticsearch 仅在关键词通道需要，二者在基础健康检查成功后再引入并保留独立失败证据。
+
+## 验证条件
+
+1. 三个容器健康；
+2. pgvector 扩展及上游 22 张表初始化成功；
+3. 后端以 `local` profile 启动；
+4. 至少一个 HTTP API 请求成功；
+5. 后续补充最小知识写入和 RAG 请求证据后，将状态改为“已接受”。
+# Copy to infra/.env.local. This example contains no usable remote credentials.
+RAG_POSTGRES_DB=ragent
+RAG_POSTGRES_USER=postgres
+RAG_POSTGRES_PASSWORD=replace-with-local-password
+RAG_POSTGRES_PORT=5432
+
+RAG_REDIS_PASSWORD=replace-with-local-password
+RAG_REDIS_PORT=6379
+
+RAG_S3_ACCESS_KEY=replace-with-local-access-key
+RAG_S3_SECRET_KEY=replace-with-local-secret-key-at-least-8-chars
+RAG_S3_ENDPOINT=http://127.0.0.1:9000
+RAG_S3_PORT=9000
+RAG_S3_CONSOLE_PORT=9001
+
+# Local model endpoint. Exact model IDs are frozen in experiment configs.
+RAG_OLLAMA_ENDPOINT=http://127.0.0.1:11434
+
+# Optional remote providers. Never commit the populated values.
+BAILIAN_API_KEY=
+AIHUBMIX_API_KEY=
+SILICONFLOW_API_KEY=
+MINERU_API_KEY=
+name: dubbo-rag-local
+
+services:
+  postgres:
+    image: dubbo-rag-postgres:pg16-vector0.8.1
+    build:
+      context: ..
+      dockerfile: infra/postgres.Dockerfile
+    environment:
+      POSTGRES_DB: ${RAG_POSTGRES_DB:?set RAG_POSTGRES_DB}
+      POSTGRES_USER: ${RAG_POSTGRES_USER:?set RAG_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${RAG_POSTGRES_PASSWORD:?set RAG_POSTGRES_PASSWORD}
+    ports:
+      - "${RAG_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${RAG_REDIS_PASSWORD:?set RAG_REDIS_PASSWORD}"]
+    ports:
+      - "${RAG_REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$${RAG_REDIS_PASSWORD}\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    environment:
+      RAG_REDIS_PASSWORD: ${RAG_REDIS_PASSWORD:?set RAG_REDIS_PASSWORD}
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${RAG_S3_ACCESS_KEY:?set RAG_S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${RAG_S3_SECRET_KEY:?set RAG_S3_SECRET_KEY}
+    ports:
+      - "${RAG_S3_PORT:-9000}:9000"
+      - "${RAG_S3_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:

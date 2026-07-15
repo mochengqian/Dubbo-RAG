@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/evaluate/generate_candidates.py", line 324, in <module>
+    main()
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/evaluate/generate_candidates.py", line 314, in main
+    raise RuntimeError("duplicate candidate questions generated")
+RuntimeError: duplicate candidate questions generated

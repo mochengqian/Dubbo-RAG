@@ -1,0 +1,9 @@
+dubbo-rag-local-postgres-1 created Created
+dubbo-rag-local-redis-1 created Created
+dubbo-rag-local-minio-1 running Up 38 seconds (healthy)
+issue1473-zk exited Exited (255) 7 weeks ago
+issue1473-mysql exited Exited (255) 7 weeks ago
+cli-proxy-api running Up About a minute
+llm-access-gateway-redis exited Exited (0) 2 months ago
+llm-access-gateway-mysql exited Exited (137) 2 months ago
+llm-gateway-mysql exited Exited (0) 3 months ago

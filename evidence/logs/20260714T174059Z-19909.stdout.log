@@ -1,0 +1,49 @@
+==> Would install 1 formula:
+ollama
+==> Downloading https://ghcr.io/v2/homebrew/core/ollama/manifests/0.32.0
+==> Would install 4 dependencies for ollama:
+mpdecimal
+python@3.14
+mlx
+mlx-c
+==> Would upgrade 2 dependencies for ollama:
+openssl@3
+sqlite
+==> Fetching downloads for: ollama
+==> Installing dependencies for ollama: mpdecimal, openssl@3, sqlite, python@3.14, mlx and mlx-c
+==> Installing ollama dependency: mpdecimal
+==> Pouring mpdecimal--4.0.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/mpdecimal/4.0.1: 22 files, 659.5KB
+==> Installing ollama dependency: openssl@3
+==> Pouring openssl@3--3.6.3.arm64_tahoe.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/openssl@3/3.6.3: 7,633 files, 37.7MB
+==> Installing ollama dependency: sqlite
+==> Pouring sqlite--3.53.3.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/sqlite/3.53.3: 13 files, 5.3MB
+==> Installing ollama dependency: python@3.14
+==> Pouring python@3.14--3.14.6.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/python@3.14/3.14.6: 3,748 files, 75.7MB
+==> Installing ollama dependency: mlx
+==> Pouring mlx--0.32.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/mlx/0.32.0: 442 files, 151.1MB
+==> Installing ollama dependency: mlx-c
+==> Pouring mlx-c--0.6.0_3.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/mlx-c/0.6.0_3: 40 files, 884.0KB
+==> Installing ollama
+==> Pouring ollama--0.32.0.arm64_tahoe.bottle.tar.gz
+==> Caveats
+To start ollama now and restart at login:
+  brew services start ollama
+Or, if you don't want/need a background service you can just run:
+  OLLAMA_FLASH_ATTENTION="1" OLLAMA_KV_CACHE_TYPE="q8_0" /opt/homebrew/opt/ollama/bin/ollama serve
+==> Summary
+🍺  /opt/homebrew/Cellar/ollama/0.32.0: 12 files, 48.6MB
+==> Running `brew cleanup ollama`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+==> ollama
+To start ollama now and restart at login:
+  brew services start ollama
+Or, if you don't want/need a background service you can just run:
+  OLLAMA_FLASH_ATTENTION="1" OLLAMA_KV_CACHE_TYPE="q8_0" /opt/homebrew/opt/ollama/bin/ollama serve

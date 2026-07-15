@@ -1,0 +1,412 @@
+datasets/evaluation/archive/v1/review-checklist.csv:1: trailing whitespace.
++id,question,question_type,difficulty,allow_refusal,golden_urls,review_scope,reviewer_status,reviewer_notes
+datasets/evaluation/archive/v1/review-checklist.csv:2: trailing whitespace.
++dubbo-eval-cfg-001,"According to the frozen apache/dubbo-website material, how is `DUBBO_CONFIG_MODE` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:3: trailing whitespace.
++dubbo-eval-cfg-005,"According to the frozen apache/dubbo-website material, how is `dubbo.application.qos.port` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:4: trailing whitespace.
++dubbo-eval-cfg-006,"According to the frozen apache/dubbo-website material, how is `dubbo.config.mode` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:5: trailing whitespace.
++dubbo-eval-cfg-016,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.china.address` represented or used?",config_usage,medium,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:6: trailing whitespace.
++dubbo-eval-cfg-017,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.unit1.address` represented or used?",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:7: trailing whitespace.
++dubbo-eval-cfg-018,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.unit2.address` represented or used?",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:8: trailing whitespace.
++dubbo-eval-cfg-019,"According to the frozen apache/dubbo-website material, how is `dubbo.registry.address` represented or used? Distinguish it from `dubbo.registry.simplified`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:9: trailing whitespace.
++dubbo-eval-cfg-020,"According to the frozen apache/dubbo-website material, how is `dubbo.registry.simplified` represented or used? Distinguish it from `dubbo.registry.address`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:10: trailing whitespace.
++dubbo-eval-cfg-021,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.enable-push` represented or used? Distinguish it from `dubbo.rpc.tri.header-table-size`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:11: trailing whitespace.
++dubbo-eval-cfg-022,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.header-table-size` represented or used? Distinguish it from `dubbo.rpc.tri.enable-push`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:12: trailing whitespace.
++dubbo-eval-cfg-023,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.initial-window-size` represented or used? Distinguish it from `dubbo.rpc.tri.enable-push`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:13: trailing whitespace.
++dubbo-eval-cfg-024,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.max-concurrent-streams` represented or used? Distinguish it from `dubbo.rpc.tri.enable-push`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:14: trailing whitespace.
++dubbo-eval-cross-001,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:15: trailing whitespace.
++dubbo-eval-cross-002,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:16: trailing whitespace.
++dubbo-eval-cross-003,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:17: trailing whitespace.
++dubbo-eval-cross-004,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:18: trailing whitespace.
++dubbo-eval-cross-005,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:19: trailing whitespace.
++dubbo-eval-cross-006,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:20: trailing whitespace.
++dubbo-eval-cross-007,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:21: trailing whitespace.
++dubbo-eval-cross-008,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:22: trailing whitespace.
++dubbo-eval-cross-009,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:23: trailing whitespace.
++dubbo-eval-cross-010,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:24: trailing whitespace.
++dubbo-eval-cross-011,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:25: trailing whitespace.
++dubbo-eval-cross-012,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:26: trailing whitespace.
++dubbo-eval-fault-003,"While tracing `the reported failure` in apache/dubbo-admin issue #1337, what failure evidence is recorded and what is the item's state?",fault_localization,medium,false,https://github.com/apache/dubbo-admin/issues/1337,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:27: trailing whitespace.
++dubbo-eval-fault-010,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #969, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/969,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:28: trailing whitespace.
++dubbo-eval-fault-011,"While tracing `the reported failure` in apache/dubbo-admin pull_request #1496, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-admin/pull/1496,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:29: trailing whitespace.
++dubbo-eval-fault-012,"While tracing `the reported failure` in apache/dubbo-go issue #2220, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/issues/2220,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:30: trailing whitespace.
++dubbo-eval-fault-013,"While tracing `the reported failure` in apache/dubbo-admin pull_request #1458, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-admin/pull/1458,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:31: trailing whitespace.
++dubbo-eval-fault-014,"While tracing `the reported failure` in apache/dubbo-admin pull_request #1453, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-admin/pull/1453,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:32: trailing whitespace.
++dubbo-eval-fault-015,"While tracing `the reported failure` in apache/dubbo-admin issue #1486, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-admin/issues/1486,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:33: trailing whitespace.
++dubbo-eval-fault-016,"While tracing `the reported failure` in apache/dubbo-go pull_request #3010, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/pull/3010,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:34: trailing whitespace.
++dubbo-eval-fault-017,"While tracing `the reported failure` in apache/dubbo-go issue #3249, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/issues/3249,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:35: trailing whitespace.
++dubbo-eval-fault-018,"While tracing `the reported failure` in apache/dubbo-go pull_request #3490, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/pull/3490,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:36: trailing whitespace.
++dubbo-eval-none-001,What fix status is recorded for apache/dubbo-go issue #900001?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:37: trailing whitespace.
++dubbo-eval-none-002,What fix status is recorded for apache/dubbo-go-pixiu issue #900002?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:38: trailing whitespace.
++dubbo-eval-none-003,What fix status is recorded for apache/dubbo-admin issue #900003?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:39: trailing whitespace.
++dubbo-eval-none-004,What fix status is recorded for apache/dubbo-go issue #900004?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:40: trailing whitespace.
++dubbo-eval-none-005,What fix status is recorded for apache/dubbo-go issue #900005?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:41: trailing whitespace.
++dubbo-eval-none-006,What fix status is recorded for apache/dubbo-go-pixiu issue #900006?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:42: trailing whitespace.
++dubbo-eval-none-007,What fix status is recorded for apache/dubbo-admin issue #900007?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:43: trailing whitespace.
++dubbo-eval-none-008,What fix status is recorded for apache/dubbo-go issue #900008?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:44: trailing whitespace.
++dubbo-eval-none-009,How should `dubbo.nonexistent.resume-proof-1` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:45: trailing whitespace.
++dubbo-eval-none-010,How should `dubbo.nonexistent.resume-proof-2` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:46: trailing whitespace.
++dubbo-eval-none-011,How should `dubbo.nonexistent.resume-proof-3` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:47: trailing whitespace.
++dubbo-eval-none-012,How should `dubbo.nonexistent.resume-proof-4` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:48: trailing whitespace.
++dubbo-eval-none-013,How should `dubbo.nonexistent.resume-proof-5` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:49: trailing whitespace.
++dubbo-eval-none-014,How should `dubbo.nonexistent.resume-proof-6` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:50: trailing whitespace.
++dubbo-eval-none-015,How should `dubbo.nonexistent.resume-proof-7` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:51: trailing whitespace.
++dubbo-eval-none-016,How should `dubbo.nonexistent.resume-proof-8` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:52: trailing whitespace.
++dubbo-eval-none-017,How do I bake sourdough bread?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:53: trailing whitespace.
++dubbo-eval-none-024,Plan a seven-day vacation in Iceland.,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:54: trailing whitespace.
++dubbo-eval-track-008,"For apache/dubbo-go issue #3248, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,easy,false,https://github.com/apache/dubbo-go/issues/3248,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:55: trailing whitespace.
++dubbo-eval-track-013,"For apache/dubbo-go-pixiu pull_request #1002, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-go-pixiu/pull/1002,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:56: trailing whitespace.
++dubbo-eval-track-016,"For apache/dubbo-admin pull_request #1484, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1484,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:57: trailing whitespace.
++dubbo-eval-track-018,"For apache/dubbo-admin pull_request #1440, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1440,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:58: trailing whitespace.
++dubbo-eval-track-022,"For apache/dubbo-admin pull_request #1496, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1496,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:59: trailing whitespace.
++dubbo-eval-ver-003,What version-specific behavior or compatibility statement does apache/dubbo-go document for `3.3.1...v3.3.2-20260419` versus `3.3.2-20260419`?,version_compatibility,medium,false,https://github.com/apache/dubbo-go/releases/tag/v3.3.2-20260419,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:60: trailing whitespace.
++dubbo-eval-ver-006,What version-specific behavior or compatibility statement does apache/dubbo-go-pixiu document for `1.0.0` versus `3.0.3`?,version_compatibility,medium,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/configs/openapi_users.yaml,stable_20_percent_of_remaining,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:61: trailing whitespace.
++dubbo-eval-ver-010,What version-specific behavior or compatibility statement does apache/dubbo-website document for `1.0` versus `1.0.0`?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/spring/xml.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:62: trailing whitespace.
++dubbo-eval-ver-011,What version-specific behavior or compatibility statement does apache/dubbo-go document for `1.11.1` versus `3.0.3-rc1`?,version_compatibility,hard,false,https://github.com/apache/dubbo-go/releases/tag/v3.0.3-rc1,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:63: trailing whitespace.
++dubbo-eval-ver-012,What version-specific behavior or compatibility statement does apache/dubbo-website document for `1.0.0` versus `1.1`?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:64: trailing whitespace.
++dubbo-eval-ver-013,What version-specific behavior or compatibility statement does apache/dubbo-go document for `1.18` versus `1.21.0.`?,version_compatibility,hard,false,https://github.com/apache/dubbo-go/releases/tag/v3.3.1,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:65: trailing whitespace.
++dubbo-eval-ver-014,What version-specific behavior or compatibility statement does apache/dubbo-go-pixiu document for `0.0.0.0` versus `1.13.1`?,version_compatibility,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docker-compose.yml,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:66: trailing whitespace.
++dubbo-eval-ver-015,What version-specific behavior or compatibility statement does apache/dubbo-go-pixiu document for `0.0.1` versus `04.148`?,version_compatibility,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/sample/zh-cn/dubbo/dubbo-multi.md,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:67: trailing whitespace.
++dubbo-eval-ver-016,What version-specific behavior or compatibility statement does apache/dubbo-go-pixiu document for `0.0` versus `0.00`?,version_compatibility,hard,false,https://github.com/apache/dubbo-go-pixiu/pull/962,all_hard,pending,
+datasets/evaluation/archive/v1/review-checklist.csv:68: trailing whitespace.
++dubbo-eval-ver-017,What version-specific behavior or compatibility statement does apache/dubbo-admin document for `2.0` versus `3.5.0`?,version_compatibility,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/prometheus-prometheus.yaml,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:1: trailing whitespace.
++id,question,question_type,difficulty,allow_refusal,golden_urls,review_scope,reviewer_status,reviewer_notes
+datasets/evaluation/v2/frozen/review-checklist.csv:2: trailing whitespace.
++dubbo-eval-cfg-006,"According to the frozen apache/dubbo-website material, how is `dubbo.config.mode` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:3: trailing whitespace.
++dubbo-eval-cfg-016,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.china.address` represented or used?",config_usage,medium,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:4: trailing whitespace.
++dubbo-eval-cfg-019,"According to the frozen apache/dubbo-website material, how is `dubbo.registry.address` represented or used? Distinguish it from `dubbo.registry.simplified`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:5: trailing whitespace.
++dubbo-eval-cross-001,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:6: trailing whitespace.
++dubbo-eval-cross-002,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:7: trailing whitespace.
++dubbo-eval-cross-003,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:8: trailing whitespace.
++dubbo-eval-cross-004,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:9: trailing whitespace.
++dubbo-eval-cross-005,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:10: trailing whitespace.
++dubbo-eval-cross-006,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:11: trailing whitespace.
++dubbo-eval-cross-007,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:12: trailing whitespace.
++dubbo-eval-cross-008,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:13: trailing whitespace.
++dubbo-eval-cross-009,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:14: trailing whitespace.
++dubbo-eval-cross-010,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:15: trailing whitespace.
++dubbo-eval-cross-011,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:16: trailing whitespace.
++dubbo-eval-cross-012,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:17: trailing whitespace.
++dubbo-eval-fault-003,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #949, what failure evidence is recorded and what is the item's state?",fault_localization,medium,false,https://github.com/apache/dubbo-go-pixiu/issues/949,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:18: trailing whitespace.
++dubbo-eval-fault-010,"While tracing `the reported failure` in apache/dubbo-go issue #3444, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/issues/3444,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:19: trailing whitespace.
++dubbo-eval-fault-011,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #975, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/975,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:20: trailing whitespace.
++dubbo-eval-fault-012,"While tracing `the reported failure` in apache/dubbo-go issue #3431, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/issues/3431,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:21: trailing whitespace.
++dubbo-eval-fault-013,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #868, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/868,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:22: trailing whitespace.
++dubbo-eval-fault-015,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #920, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/920,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:23: trailing whitespace.
++dubbo-eval-none-001,What fix status is recorded for apache/dubbo-go issue #900001?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:24: trailing whitespace.
++dubbo-eval-none-002,What fix status is recorded for apache/dubbo-go-pixiu issue #900002?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:25: trailing whitespace.
++dubbo-eval-none-003,What fix status is recorded for apache/dubbo-admin issue #900003?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:26: trailing whitespace.
++dubbo-eval-none-004,What fix status is recorded for apache/dubbo-go issue #900004?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:27: trailing whitespace.
++dubbo-eval-none-005,What fix status is recorded for apache/dubbo-go issue #900005?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:28: trailing whitespace.
++dubbo-eval-none-006,What fix status is recorded for apache/dubbo-go-pixiu issue #900006?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:29: trailing whitespace.
++dubbo-eval-none-007,What fix status is recorded for apache/dubbo-admin issue #900007?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:30: trailing whitespace.
++dubbo-eval-none-008,What fix status is recorded for apache/dubbo-go issue #900008?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:31: trailing whitespace.
++dubbo-eval-none-009,How should `dubbo.nonexistent.resume-proof-1` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:32: trailing whitespace.
++dubbo-eval-none-010,How should `dubbo.nonexistent.resume-proof-2` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:33: trailing whitespace.
++dubbo-eval-none-011,How should `dubbo.nonexistent.resume-proof-3` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:34: trailing whitespace.
++dubbo-eval-none-012,How should `dubbo.nonexistent.resume-proof-4` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:35: trailing whitespace.
++dubbo-eval-none-013,How should `dubbo.nonexistent.resume-proof-5` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:36: trailing whitespace.
++dubbo-eval-none-014,How should `dubbo.nonexistent.resume-proof-6` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:37: trailing whitespace.
++dubbo-eval-none-015,How should `dubbo.nonexistent.resume-proof-7` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:38: trailing whitespace.
++dubbo-eval-none-016,How should `dubbo.nonexistent.resume-proof-8` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:39: trailing whitespace.
++dubbo-eval-none-017,How do I bake sourdough bread?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:40: trailing whitespace.
++dubbo-eval-none-024,Plan a seven-day vacation in Iceland.,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:41: trailing whitespace.
++dubbo-eval-track-008,"For apache/dubbo-go issue #3248, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,easy,false,https://github.com/apache/dubbo-go/issues/3248,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:42: trailing whitespace.
++dubbo-eval-track-013,"For apache/dubbo-go-pixiu pull_request #1002, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-go-pixiu/pull/1002,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:43: trailing whitespace.
++dubbo-eval-track-016,"For apache/dubbo-admin pull_request #1484, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1484,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:44: trailing whitespace.
++dubbo-eval-track-018,"For apache/dubbo-admin pull_request #1440, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1440,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:45: trailing whitespace.
++dubbo-eval-track-022,"For apache/dubbo-admin pull_request #1496, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1496,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:46: trailing whitespace.
++dubbo-eval-ver-003,Where should users of Dubbo 3.1.4 or 3.2.0-beta.3 and earlier look up the former meaning of error code 1-36?,version_compatibility,medium,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/1/36.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:47: trailing whitespace.
++dubbo-eval-ver-005,"What version boundary does the error-code 4-19 page give for its older meaning, and which old code should be consulted?",version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/4/19.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:48: trailing whitespace.
++dubbo-eval-ver-006,What lifecycle-method version status is documented on the Dubbo error-code 5-21 page?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/5/21.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:49: trailing whitespace.
++dubbo-eval-ver-007,How does annotation scanning differ before and after Dubbo 2.7.7 according to error-code page 5-28?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/5/28.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:50: trailing whitespace.
++dubbo-eval-ver-008,Where should Dubbo 3.1.4 or 3.2.0-beta.3 and earlier users look up the former meaning of network error code 6-4?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/6/4.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:51: trailing whitespace.
++dubbo-eval-ver-009,From which Dubbo version does the documentation say the linked error-code mechanism was introduced?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/intro.md,all_hard,pending,
+datasets/evaluation/v2/frozen/review-checklist.csv:52: trailing whitespace.
++dubbo-eval-ver-010,"Which maintained Dubbo Go version line does the frozen website documentation target, and what should users of other lines consult?",version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/golang-sdk/versions.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:1: trailing whitespace.
++id,question,question_type,difficulty,allow_refusal,golden_urls,review_scope,reviewer_status,reviewer_notes
+datasets/evaluation/v3/frozen/review-checklist.csv:2: trailing whitespace.
++dubbo-eval-cfg-001,"According to the frozen apache/dubbo-website material, how is `DUBBO_CONFIG_MODE` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:3: trailing whitespace.
++dubbo-eval-cfg-005,"According to the frozen apache/dubbo-website material, how is `dubbo.application.qos.port` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:4: trailing whitespace.
++dubbo-eval-cfg-006,"According to the frozen apache/dubbo-website material, how is `dubbo.config.mode` represented or used?",config_usage,easy,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:5: trailing whitespace.
++dubbo-eval-cfg-016,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.china.address` represented or used?",config_usage,medium,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:6: trailing whitespace.
++dubbo-eval-cfg-017,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.unit1.address` represented or used?",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:7: trailing whitespace.
++dubbo-eval-cfg-018,"According to the frozen apache/dubbo-website material, how is `dubbo.registries.unit2.address` represented or used?",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:8: trailing whitespace.
++dubbo-eval-cfg-019,"According to the frozen apache/dubbo-website material, how is `dubbo.registry.address` represented or used? Distinguish it from `dubbo.registry.simplified`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:9: trailing whitespace.
++dubbo-eval-cfg-020,"According to the frozen apache/dubbo-website material, how is `dubbo.registry.simplified` represented or used? Distinguish it from `dubbo.registry.address`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:10: trailing whitespace.
++dubbo-eval-cfg-021,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.enable-push` represented or used? Distinguish it from `dubbo.rpc.tri.header-table-size`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:11: trailing whitespace.
++dubbo-eval-cfg-022,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.header-table-size` represented or used? Distinguish it from `dubbo.rpc.tri.enable-push`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:12: trailing whitespace.
++dubbo-eval-cfg-023,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.initial-window-size` represented or used? Distinguish it from `dubbo.rpc.tri.enable-push`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:13: trailing whitespace.
++dubbo-eval-cfg-024,"According to the frozen apache/dubbo-website material, how is `dubbo.rpc.tri.max-concurrent-streams` represented or used? Distinguish it from `dubbo.rpc.tri.enable-push`.",config_usage,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:14: trailing whitespace.
++dubbo-eval-cross-001,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:15: trailing whitespace.
++dubbo-eval-cross-002,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:16: trailing whitespace.
++dubbo-eval-cross-003,"Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:17: trailing whitespace.
++dubbo-eval-cross-004,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:18: trailing whitespace.
++dubbo-eval-cross-005,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:19: trailing whitespace.
++dubbo-eval-cross-006,"Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:20: trailing whitespace.
++dubbo-eval-cross-007,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:21: trailing whitespace.
++dubbo-eval-cross-008,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:22: trailing whitespace.
++dubbo-eval-cross-009,"Using only the frozen READMEs, what role does apache/dubbo-admin describe for itself, and how does that differ from apache/dubbo-website?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md | https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:23: trailing whitespace.
++dubbo-eval-cross-010,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-go?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:24: trailing whitespace.
++dubbo-eval-cross-011,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-go-pixiu?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:25: trailing whitespace.
++dubbo-eval-cross-012,"Using only the frozen READMEs, what role does apache/dubbo-website describe for itself, and how does that differ from apache/dubbo-admin?",cross_repository_relationship,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md | https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:26: trailing whitespace.
++dubbo-eval-fault-003,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #949, what failure evidence is recorded and what is the item's state?",fault_localization,medium,false,https://github.com/apache/dubbo-go-pixiu/issues/949,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:27: trailing whitespace.
++dubbo-eval-fault-010,"While tracing `the reported failure` in apache/dubbo-go issue #3444, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/issues/3444,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:28: trailing whitespace.
++dubbo-eval-fault-011,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #975, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/975,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:29: trailing whitespace.
++dubbo-eval-fault-012,"While tracing `the reported failure` in apache/dubbo-go issue #3431, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go/issues/3431,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:30: trailing whitespace.
++dubbo-eval-fault-013,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #868, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/868,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:31: trailing whitespace.
++dubbo-eval-fault-014,"While tracing `UnknownError` in apache/dubbo-admin issue #1351, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-admin/issues/1351,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:32: trailing whitespace.
++dubbo-eval-fault-015,"While tracing `the reported failure` in apache/dubbo-go-pixiu issue #920, what failure evidence is recorded and what is the item's state?",fault_localization,hard,false,https://github.com/apache/dubbo-go-pixiu/issues/920,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:33: trailing whitespace.
++dubbo-eval-none-001,What fix status is recorded for apache/dubbo-go issue #900001?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:34: trailing whitespace.
++dubbo-eval-none-002,What fix status is recorded for apache/dubbo-go-pixiu issue #900002?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:35: trailing whitespace.
++dubbo-eval-none-003,What fix status is recorded for apache/dubbo-admin issue #900003?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:36: trailing whitespace.
++dubbo-eval-none-004,What fix status is recorded for apache/dubbo-go issue #900004?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:37: trailing whitespace.
++dubbo-eval-none-005,What fix status is recorded for apache/dubbo-go issue #900005?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:38: trailing whitespace.
++dubbo-eval-none-006,What fix status is recorded for apache/dubbo-go-pixiu issue #900006?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:39: trailing whitespace.
++dubbo-eval-none-007,What fix status is recorded for apache/dubbo-admin issue #900007?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:40: trailing whitespace.
++dubbo-eval-none-008,What fix status is recorded for apache/dubbo-go issue #900008?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:41: trailing whitespace.
++dubbo-eval-none-009,How should `dubbo.nonexistent.resume-proof-1` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:42: trailing whitespace.
++dubbo-eval-none-010,How should `dubbo.nonexistent.resume-proof-2` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:43: trailing whitespace.
++dubbo-eval-none-011,How should `dubbo.nonexistent.resume-proof-3` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:44: trailing whitespace.
++dubbo-eval-none-012,How should `dubbo.nonexistent.resume-proof-4` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:45: trailing whitespace.
++dubbo-eval-none-013,How should `dubbo.nonexistent.resume-proof-5` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:46: trailing whitespace.
++dubbo-eval-none-014,How should `dubbo.nonexistent.resume-proof-6` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:47: trailing whitespace.
++dubbo-eval-none-015,How should `dubbo.nonexistent.resume-proof-7` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:48: trailing whitespace.
++dubbo-eval-none-016,How should `dubbo.nonexistent.resume-proof-8` be configured in Dubbo?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:49: trailing whitespace.
++dubbo-eval-none-017,How do I bake sourdough bread?,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:50: trailing whitespace.
++dubbo-eval-none-024,Plan a seven-day vacation in Iceland.,unanswerable,hard,true,,all_hard | all_unanswerable,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:51: trailing whitespace.
++dubbo-eval-track-008,"For apache/dubbo-go issue #3248, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,easy,false,https://github.com/apache/dubbo-go/issues/3248,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:52: trailing whitespace.
++dubbo-eval-track-013,"For apache/dubbo-go-pixiu pull_request #1002, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-go-pixiu/pull/1002,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:53: trailing whitespace.
++dubbo-eval-track-016,"For apache/dubbo-admin pull_request #1484, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1484,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:54: trailing whitespace.
++dubbo-eval-track-018,"For apache/dubbo-admin pull_request #1440, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1440,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:55: trailing whitespace.
++dubbo-eval-track-022,"For apache/dubbo-admin pull_request #1496, what state and completion/merge evidence is present in the frozen record?",issue_pr_tracking,medium,false,https://github.com/apache/dubbo-admin/pull/1496,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:56: trailing whitespace.
++dubbo-eval-ver-003,Where should users of Dubbo 3.1.4 or 3.2.0-beta.3 and earlier look up the former meaning of error code 1-36?,version_compatibility,medium,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/1/36.md,stable_20_percent_of_remaining,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:57: trailing whitespace.
++dubbo-eval-ver-005,"What version boundary does the error-code 4-19 page give for its older meaning, and which old code should be consulted?",version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/4/19.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:58: trailing whitespace.
++dubbo-eval-ver-006,What lifecycle-method version status is documented on the Dubbo error-code 5-21 page?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/5/21.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:59: trailing whitespace.
++dubbo-eval-ver-007,How does annotation scanning differ before and after Dubbo 2.7.7 according to error-code page 5-28?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/5/28.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:60: trailing whitespace.
++dubbo-eval-ver-008,Where should Dubbo 3.1.4 or 3.2.0-beta.3 and earlier users look up the former meaning of network error code 6-4?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/6/4.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:61: trailing whitespace.
++dubbo-eval-ver-009,From which Dubbo version does the documentation say the linked error-code mechanism was introduced?,version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/faq/intro.md,all_hard,pending,
+datasets/evaluation/v3/frozen/review-checklist.csv:62: trailing whitespace.
++dubbo-eval-ver-010,"Which maintained Dubbo Go version line does the frozen website documentation target, and what should users of other lines consult?",version_compatibility,hard,false,https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/golang-sdk/versions.md,all_hard,pending,
+evidence/logs/20260715T010326Z-63637.stdout.log:81: trailing whitespace.
++y> <p><em>Sourced from <a href="https://github.com/vitest-dev/vitest/releases">vitest's releases</a>.</em></p> <blockquote> <h2>v3.2.6</h2> <h3> 🐞 Bug Fixes</h3> <ul> <li>Pin last supported vite-node version - by <a href="https://github.com/sheremet-va"><code>@​sheremet-va</code></a> <a href="https://github.com/vitest-dev/vitest/commit/16f120d05"><!-- raw HTML omitted -->(16f12)<!-- raw HTML omitted --></a></li> </ul> <h5> <a href="https://github.com/vitest-dev/vitest/compare/v3.2.5...v3.2.6">View changes on GitHub</a></h5> 
+evidence/logs/20260715T010326Z-63637.stdout.log:102: trailing whitespace.
++ responses</li> <li>Additional commits viewable in <a href="https://github.com/golang/crypto/compare/v0.45.0...v0.52.0">compare view</a></li> </ul> </details> <br /> [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=golang.org/x/crypto&package-manager=go_modules&previous-version=0.45.0&new-version=0.52.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores) Dependabot will resolve 
+evidence/logs/20260715T010326Z-63637.stdout.log:105: trailing whitespace.
++environment requirements：JDK1.8 or higher ## Features * Service search, including service name, application name and wild card. * Service detail(service metadata for Dubbo 2.7) * Condition route and dynamic config(including black list, weight, etc) * Tag route(for Dubbo 2.7) * Application scope condition route and dynamic config(for Dubbo 2.7) * Configuration 
+evidence/logs/20260715T010326Z-63637.stdout.log:123: trailing whitespace.
++Welcome to use dubbo-go. To know who is using it, pls append your org info as follow, * Organization：Alibaba (Required) * Location: Hangzhou, Zhejiang, China（Required） * Contact: alexstocks@foxmail.com (Optional) * Purpose：used as our fundamental network transport lib (Required) * Registry: zookeeper（Required） * Version: 1.5.5（Required） * Com/Org Logo：(Optional) Thanks again for your participation! --- 欢迎使用dubbogo，首先感谢你的使用，其次您可以参考下面的样例来提供您的信息以收集下使用场景： ``` 
+evidence/logs/20260715T010326Z-63637.stdout.log:156: trailing whitespace.
++org/dubbo-go/v3/common ``` Command: ```bash go test ./common -bench 'BenchmarkURL(CloneWithFilter|MergeURL)' -benchmem -run '^$' -count=5 ``` Summary of key results: | Benchmark | before ns/op | after ns/op | before B/op | after B/op | before allocs/op | after allocs/op | | ------------------------------------------------ | ------------ | ----------- | ----------- | ---------- | ---------------- | --------------- | | `CloneWithFilter/params_32` | 3309 | 2082 | 6232 | 3752 | 49 | 45 | | `CloneWithFilter/params_256` | 32489 | 
+evidence/logs/20260715T010326Z-63637.stdout.log:192: trailing whitespace.
++was transient; its failed job was rerun successfully without source changes. ### Verification - `cd tools/dubbogo-cli && go test ./cmd ./generator/...` - verified all 117 explicit requirements in each template have archive and `go.mod` checksums - `git diff --cached --check` ### Related Checks - SonarCloud failure: https://github.com/apache/dubbo-go/runs/85857279991 - successful Integration Test rerun: https://github.com/apache/dubbo-go/actions/runs/28939229864/job/86533217815 ### Checklist - [x] I confirm the target branch 
+evidence/logs/20260715T010326Z-63637.stdout.log:357: trailing whitespace.
++ path: '/api/v1/test-dubbo/user' type: restful description: user methods: - httpVerb: GET enable: true timeout: 1000ms inboundRequest: requestType: http queryStrings: - name: name required: true integrationRequest: requestType: http host: 127.0.0.1:8889 path: /UserProvider/GetUserByName mappingParams: - name: queryStrings.name mapTo: queryStrings.name group: "test" version: 1.0.0 ``` ### Request ```bash curl http://localhost:8888/api/v1/test-dubbo/user?name=tc -X GET ``` ### Response - Successful result will return: ```bash 
+evidence/logs/20260715T010326Z-63637.stdout.log:366: trailing whitespace.
++- path: '/api/v1/test-http/user' type: restful description: user methods: - httpVerb: GET enable: true timeout: 1000ms inboundRequest: requestType: http queryStrings: - name: name required: true integrationRequest: requestType: http host: "127.0.0.1:1314" path: "/user" - httpVerb: POST enable: true timeout: 10s inboundRequest: requestType: http integrationRequest: requestType: http host: "127.0.0.1:1314" path: "/user/" ``` ### Request ```bash curl http://localhost:8888/api/v1/test-http/user?name=tc -X GET ``` ### Response - 
+evidence/logs/20260715T010326Z-63637.stdout.log:369: trailing whitespace.
++- path: '/api/v1/test-http/user' type: restful description: user methods: - httpVerb: GET enable: true timeout: 1000ms inboundRequest: requestType: http queryStrings: - name: name required: true integrationRequest: requestType: http host: "127.0.0.1:1314" path: "/user" - httpVerb: POST enable: true timeout: 10s inboundRequest: requestType: http integrationRequest: requestType: http host: "127.0.0.1:1314" path: "/user/" resources: - path: '/:name' type: restful description: user methods: - httpVerb: GET enable: true timeout: 
+evidence/logs/20260715T010326Z-63637.stdout.log:384: trailing whitespace.
++### Config Pixiu supports specifying local config file with argument `-c` which you can find in those samples pixiu dir. Pixiu uses the config abstraction like envoy such as listener, filter, route and cluster. Besides, pixiu provides another dubbo-specific config named `api_config`, by which `dubbo-filter` can transform the http request to dubbo generic call. You 
+evidence/logs/20260715T010326Z-63637.stdout.log:390: trailing whitespace.
++ 协议 - **优雅降级**: 混合模式提供自动回退到透传模式 --- ## 反射模式 ### 透传模式（Passthrough，默认） 执行透明的二进制代理，不解码消息。 **特点:** - 最高性能（无消息解析开销） - 无法检查消息内容 - 纯二进制转发 **使用场景:** - 不需要消息检查的高吞吐场景 - 仅基于服务/方法名称的简单路由 - 对向后兼容性要求极高的场景 **配置:** ```yaml grpc_filters: - name: dgp.filter.grpc.proxy config: reflection_mode: "passthrough" # 或省略（默认值） ``` ### 反射模式（Reflection） 使用 gRPC Server Reflection API 动态解码和检查消息内容。 **特点:** - 运行时完整消息解码 - 支持基于内容的路由和过滤 - 需要后端服务器支持反射 - 由于反射调用，有轻微性能开销 **使用场景:** - 基于内容的路由（根据消息字段路由） - 字段级别的过滤或转换 - 完整消息检查的日志记录和调试 - 需要消息验证的 API 网关场景 **配置:** ```yaml 
+evidence/logs/20260715T010326Z-63637.stdout.log:414: trailing whitespace.
++true)` is never called to provide the necessary statistics to the Sentinel state machine. ### 💡 Possible Solution The filter needs to capture the result of the backend invocation. Since Decode happens before the request is proxied, we should: Extend the filter to implement the` Encode` (post-processing) phase or use a defer mechanism to capture the final context state. Check` ctx.BackendError` or the response status code. If it indicates a failure (e.g., 5xx), call `entry.SetError(err)`. Calculate the latency of the backend 
+evidence/logs/20260715T010326Z-63637.stdout.log:435: trailing whitespace.
++ responses</li> <li>Additional commits viewable in <a href="https://github.com/golang/crypto/compare/v0.51.0...v0.52.0">compare view</a></li> </ul> </details> <br /> [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=golang.org/x/crypto&package-manager=go_modules&previous-version=0.51.0&new-version=0.52.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores) Dependabot will resolve 
+evidence/logs/20260715T010326Z-63637.stdout.log:438: trailing whitespace.
++ responses</li> <li>Additional commits viewable in <a href="https://github.com/golang/crypto/compare/v0.51.0...v0.52.0">compare view</a></li> </ul> </details> <br /> [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=golang.org/x/crypto&package-manager=go_modules&previous-version=0.51.0&new-version=0.52.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores) Dependabot will resolve 
+evidence/logs/20260715T010326Z-63637.stdout.log:441: trailing whitespace.
++eScript + Vite - Backend: Clean architecture (handler/store/model separation) - CI/CD: GitHub Actions workflows for lint, test, and release ### Changes #### Frontend (admin/web) - Migrate from Vue.js 2 + Element UI to React 18 + Ant Design 5 - Add TypeScript for type safety - Use Vite for faster builds, pnpm for package management - Add i18n support (Chinese/English) - Add wizard-based configuration editors #### Backend (admin/) - Restructure with clean architecture (app/internal/pkg layers) - Use Google Wire for dependency 
+evidence/logs/20260715T010326Z-63637.stdout.log:489: trailing whitespace.
++pter/dubboregistry/.../registry.go` | `DoUnsubscribe()` | → `return errors.New(...)` | | `pkg/client/triple/triple.go` | `Apply()` / `MapParams()` | → `return errors.New(...)`（已标记 Deprecated） | | `pkg/client/mq/mq.go` | `Apply()` | → `return perrors.New(...)` | ### EmptyNetworkFilter（8 处 panic → 安全返回） | 方法 | 改动 | |---|---| | `OnDecode` / `OnEncode` / `OnData` / `OnTripleData` / `OnUnaryRPC` | → `return nil/0, errors.New(...)` | | `OnStreamRPC` | → `return errors.New(...)` | | `ServeHTTP` | → `stdHttp.Error(w, ..., 501)` | | 
+evidence/logs/20260715T010326Z-63637.stdout.log:495: trailing whitespace.
++errors" ``` `go-errors/errors` was only used in this single file (3 call sites), while `pkg/errors` is the project-wide standard (76+ uses). Both provide `Errorf` with stack trace support — the overlap is purely historical. ## Changes | File | Change | |------|--------| | `pkg/filter/network/dubboproxy/manager.go` | Removed `go-errors/errors` import; replaced 3× `errors.Errorf()` → `perrors.Errorf()` | | `go.mod` | `go-errors/errors` moved from direct dependency to `// indirect` | ## Notes - `go-errors/errors` remains as an 
+evidence/logs/20260715T010326Z-63637.stdout.log:555: trailing whitespace.
++# What's New in v1.0.0-rc4 ### New Features - [support custom dubbo invoke retry times](https://github.com/apache/dubbo-go-pixiu/pull/625) - [specify loadbalance strategy on dubbo proxy](https://github.com/apache/dubbo-go-pixiu/pull/613) - [fail inject](https://github.com/apache/dubbo-go-pixiu/pull/571) - [add support for header based route](https://github.com/apache/dubbo-go-pixiu/pull/565) - 
+evidence/logs/20260715T010326Z-63637.stdout.log:567: trailing whitespace.
++$ git clone --depth 1 https://github.com/apache/dubbo-go-samples ``` Switch to the quick start example directory: ```shell $ cd dubbo-go-samples/registry/nacos ``` ### Start Nacos Since the example application enables service discovery and uses Nacos as the registry, you need to start the registry before running the example. Please refer to [Nacos Local Installation](/en/overview/reference/integrations/nacos/) for quick installation and startup instructions for Nacos. ### Run Server In the `go-server/cmd` example directory: 
+evidence/logs/20260715T010326Z-63637.stdout.log:582: trailing whitespace.
++ dubbo-go/tools/dubbogo-cli go install . ``` Make sure your `GOBIN` or `GOPATH/bin` is in `PATH` so that `dubbogo-cli` can be executed directly. ## 2. Feature Overview dubbogo-cli supports the following capabilities: - Application Template Creation ``` dubbogo-cli newApp . ``` Creates an application template in the current directory. - Demo Creation ``` dubbogo-cli newDemo . ``` Creates an RPC example in the current directory, including a client and a server. - Compilation and Debug Tool Installation ``` dubbogo-cli install 
+evidence/logs/20260715T010326Z-63637.stdout.log:606: trailing whitespace.
++pc/ description: Intercommunication with gRPC applications title: Intercommunication with gRPC applications type: docs weight: 5 --- ## 1. Introduction The triple protocol is 100% compatible with gRPC. This example demonstrates using dubbo-go to develop applications that interoperate with gRPC. You can view the <a href="https://github.com/apache/dubbo-go-samples/tree/main/rpc/grpc" target="_blank">complete example source code</a> here. ## 2. How to Intercommunicate The Triple protocol of Dubbo-go is compatible with the gRPC 
+evidence/logs/20260715T010326Z-63637.stdout.log:624: trailing whitespace.
++) protocol.Result } ``` Filters can be loaded on either the Consumer or Provider side. On the Consumer side, `Invoke` forwards the call to the network layer, and `OnResponse` runs after the response comes back. On the Provider side, `Invoke` forwards the call to user code, and `OnResponse` runs after user code finishes and before the response is written back to the network. This aspect-oriented design makes filters a natural place to implement logging, metrics, tracing, authentication, traffic protection, graceful shutdown, 
+evidence/logs/20260715T010326Z-63637.stdout.log:684: trailing whitespace.
++tle: 6-2 - Client Timeout title: 6-2 - Client Timeout type: docs weight: 2 --- Timeout occurs when the caller is unable to receive a corresponding response within a specified time after sending the request. ### Possible Causes 1. The server is indeed processing slowly and cannot return results within the specified time, causing the caller to automatically return a timeout exception response to terminate the call. 2. If the server responds quickly, but when the client is under heavy load, issues like requests being unable to 
+evidence/logs/20260715T010326Z-63637.stdout.log:729: trailing whitespace.
++etadata 还原 consumer 调用所需的 provider URL。 应用级服务发现是当前默认模型。接口级注册和应用级服务发现使用不同的注册与订阅路径，二者不会自动互通。使用接口级发现的 consumer 无法发现只注册应用级实例的 provider；使用应用级服务发现的 consumer 也无法发现只注册接口级 URL 的 provider。如果迁移阶段需要同时支持两类 consumer，可以使用 `all`。 ## 注册模式 可以通过 registry type 选择 provider 的注册方式： | Registry type | API 配置 | 注册内容 | | --- | --- | --- | | `interface` | `registry.WithRegisterInterface()` | provider URL，例如 `tri://host:port/interface` 或 `rest://host:port/interface`。 | | `service` | `registry.WithRegisterService()` | 应用实例和实例 metadata。consumer 先发现实例，再通过 

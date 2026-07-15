@@ -1,0 +1,17 @@
+{"frozen_count": 103, "manifest_sha256": "1fc819e72d006fdac6428c134bb28e2d4ff83444b5f7736b32e69f0ceb9d7701", "review_checklist_count": 61, "status": "valid", "test_count": 72, "tune_count": 31}
+datasets/evaluation/candidate/candidates-v3.jsonl: OK
+datasets/evaluation/v3/candidate/verified-candidates.jsonl: OK
+datasets/evaluation/v3/frozen/all.jsonl: OK
+datasets/evaluation/v3/frozen/tune.jsonl: OK
+datasets/evaluation/v3/frozen/test.jsonl: OK
+datasets/evaluation/v3/frozen/review-checklist.csv: OK
+datasets/evaluation/v3/statistics.json: OK
+datasets/manifests/dubbo-evaluation-frozen-v3.json: OK
+scripts/dubbo/evaluate/generate_candidates.py: OK
+scripts/dubbo/evaluate/verify_and_freeze.py: OK
+scripts/dubbo/evaluate/validate_frozen.py: OK
+canonical_count 103
+types {'config_usage': 24, 'cross_repository_relationship': 12, 'fault_localization': 15, 'unanswerable': 18, 'issue_pr_tracking': 24, 'version_compatibility': 10}
+difficulty {'easy': 16, 'medium': 37, 'hard': 50}
+splits {'test': 72, 'tune': 31}
+refusal 18

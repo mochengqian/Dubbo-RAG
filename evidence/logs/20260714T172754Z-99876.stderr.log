@@ -1,0 +1,5 @@
+ Container dubbo-rag-local-redis-1 Starting 
+ Container dubbo-rag-local-postgres-1 Starting 
+ Container dubbo-rag-local-minio-1 Starting 
+ Container dubbo-rag-local-minio-1 Started 
+

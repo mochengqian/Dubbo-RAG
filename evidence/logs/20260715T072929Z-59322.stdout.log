@@ -1,0 +1,6 @@
+{"status": "valid", "raw_records": 1048, "processed_documents": 1047, "chunks": 4668, "checks": ["required_fields", "unique_ids", "referential_integrity", "content_sha256", "max_chunk_length"]}
+{"controlled_fields": ["corpus", "evaluation", "index", "prompt", "top_k", "vector_candidate_limit", "keyword_candidate_limit", "rerank_candidate_limit", "rerank_chunk_chars", "prompt_chunk_chars", "prompt_evidence_limit", "rrf_k", "concurrency", "timeout_seconds", "answer", "embedding", "rerank", "query_rewrite_enabled"], "schemes": ["A", "B", "C", "D", "E"], "status": "valid"}
+{"frozen_count": 103, "manifest_sha256": "1fc819e72d006fdac6428c134bb28e2d4ff83444b5f7736b32e69f0ceb9d7701", "review_checklist_count": 61, "status": "valid", "test_count": 72, "tune_count": 31}
+{"errors": [], "status": "valid", "validated_result_rows": 1080, "validated_run_count": 15}
+{"judge_rows": 360, "runs": 15, "schemes": ["A", "B", "C", "D", "E"], "status": "success"}
+{"status": "success", "case_count": 10, "types": ["field_filter_too_strict", "data_missing", "keyword_miss", "vector_misrecall", "rerank_error", "citation_not_supported", "generation_factual_error", "generation_false_refusal_without_gate", "version_conflict_or_miss", "cross_repository_conflict_or_miss"]}

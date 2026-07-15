@@ -1,0 +1,67 @@
+{
+  "id": "dubbo-eval-cfg-009",
+  "gate": {
+    "allowed": true,
+    "citation_constraint_passed": null,
+    "citation_urls": [
+      "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+      "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+      "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+      "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+      "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+    ],
+    "refusal_reason": null,
+    "retrieval_trace": {
+      "candidate_count": 10,
+      "lexical_coverage": 0.75,
+      "parsed_query": {
+        "config_keys": [
+          "dubbo.protocol.port"
+        ],
+        "domain_scope": true,
+        "number": null,
+        "repositories": [
+          "apache/dubbo-website"
+        ],
+        "source_type": null,
+        "versions": []
+      }
+    },
+    "used_chunk_ids": [
+      "dubbo-7d5e92b0c0a6c5084960cb6e",
+      "dubbo-d1b96ee9b0138c96d3c06d66",
+      "dubbo-de92e334cf1ebe07dc31f722",
+      "dubbo-b738ae003fe0347ccf378369",
+      "dubbo-d096dfe0406fd4fd76bd752e"
+    ]
+  },
+  "timing": {
+    "fielded": 16.703,
+    "fusion": 0.09,
+    "keyword": 21.115,
+    "query_embedding": 168.378,
+    "rerank": 4827.994,
+    "retrieval_total": 5045.625,
+    "vector": 11.264
+  },
+  "top3": [
+    {
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+      "rrf": 0.014925373134328358,
+      "rerank": 0.9996428489685059,
+      "field_boost": null
+    },
+    {
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/principle.md",
+      "rrf": 0.015873015873015872,
+      "rerank": 0.99959796667099,
+      "field_boost": null
+    },
+    {
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/properties.md",
+      "rrf": 0.02314071696094168,
+      "rerank": 0.9993645548820496,
+      "field_boost": null
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ragent-ai                                                          [pom]
+[INFO] framework                                                          [jar]
+[INFO] infra-ai                                                           [jar]
+[INFO] bootstrap                                                          [jar]
+[INFO] mcp-server                                                         [jar]
+[INFO] 
+[INFO] ----------------------< com.nageoffer.ai:ragent >-----------------------
+[INFO] Building ragent-ai 0.0.1-SNAPSHOT                                  [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ ragent ---
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ ragent ---
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ ragent ---
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:framework >---------------------
+[INFO] Building framework 0.0.1-SNAPSHOT                                  [2/5]
+[INFO]   from framework/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ framework ---
+[INFO] Deleting /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/framework/target
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ framework ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ framework ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 38 source files with javac [debug parameters target 17] to target/classes
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ framework ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/framework/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ framework ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ framework ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ framework ---
+[INFO] Building jar: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/framework/target/framework-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:infra-ai >----------------------
+[INFO] Building infra-ai 0.0.1-SNAPSHOT                                   [3/5]
+[INFO]   from infra-ai/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ infra-ai ---
+[INFO] Deleting /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/target
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ infra-ai ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ infra-ai ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 47 source files with javac [debug parameters target 17] to target/classes
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ infra-ai ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ infra-ai ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ infra-ai ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ infra-ai ---
+[INFO] Building jar: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/target/infra-ai-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:bootstrap >---------------------
+[INFO] Building bootstrap 0.0.1-SNAPSHOT                                  [4/5]
+[INFO]   from bootstrap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ bootstrap ---
+[INFO] Deleting /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ bootstrap ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ bootstrap ---
+[INFO] Copying 20 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ bootstrap ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 438 source files with javac [debug parameters target 17] to target/classes
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/JsonResponseParser.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/JsonResponseParser.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ bootstrap ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ bootstrap ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ bootstrap ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug parameters target 17] to target/test-classes
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java uses or overrides a deprecated API.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ bootstrap ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ bootstrap ---
+[INFO] Building jar: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.7:repackage (default) @ bootstrap ---
+[INFO] Replacing main artifact /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --------------------< com.nageoffer.ai:mcp-server >---------------------
+[INFO] Building mcp-server 0.0.1-SNAPSHOT                                 [5/5]
+[INFO]   from mcp-server/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ mcp-server ---
+[INFO] Deleting /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/mcp-server/target
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ mcp-server ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ mcp-server ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ mcp-server ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters target 17] to target/classes
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ mcp-server ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ mcp-server ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/mcp-server/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ mcp-server ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ mcp-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ mcp-server ---
+[INFO] Building jar: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/mcp-server/target/mcp-server-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.7:repackage (default) @ mcp-server ---
+[INFO] Replacing main artifact /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/mcp-server/target/mcp-server-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/mcp-server/target/mcp-server-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ragent-ai 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] ragent-ai .......................................... SUCCESS [  0.500 s]
+[INFO] framework .......................................... SUCCESS [  1.350 s]
+[INFO] infra-ai ........................................... SUCCESS [  0.538 s]
+[INFO] bootstrap .......................................... SUCCESS [  4.477 s]
+[INFO] mcp-server ......................................... SUCCESS [  0.258 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.264 s
+[INFO] Finished at: 2026-07-15T03:52:51+08:00
+[INFO] ------------------------------------------------------------------------

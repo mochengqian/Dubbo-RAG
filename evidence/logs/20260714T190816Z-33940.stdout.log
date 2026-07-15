@@ -1,0 +1,10 @@
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:26:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/index/InvoiceIndexDocumentTests.java:91:        List<RetrievedChunk> retrievedChunks = retrieverService.retrieve(question, 5);
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:42:    private RetrievedChunk chunk(String id, String text, Float score) {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:43:        RetrievedChunk c = new RetrievedChunk();
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:50:    private List<SearchChannelResult> singleChannel(List<RetrievedChunk> chunks) {
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:63:        List<RetrievedChunk> chunks = new ArrayList<>();
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:67:        List<RetrievedChunk> out = new DeduplicationPostProcessor()
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:75:        List<RetrievedChunk> chunks = new ArrayList<>();
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessorTest.java:80:            List<RetrievedChunk> out = new DeduplicationPostProcessor()

@@ -1,0 +1,71 @@
+            success = "删除知识库：{{#kbId}}",
+            fail = "删除知识库失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_BASE,
+            subType = BizChangeOperationType.DELETE,
+            bizNo = "{{#kbId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )
+    public void delete(String kbId) {
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(kbId);
+        if (kbDO == null || kbDO.getDeleted() != null && kbDO.getDeleted() == 1) {
+            throw new ClientException("知识库不存在");
+        }
+        KnowledgeBaseDO before = BeanUtil.copyProperties(kbDO, KnowledgeBaseDO.class);
+
+        Long docCount = knowledgeDocumentMapper.selectCount(
+                Wrappers.lambdaQuery(KnowledgeDocumentDO.class)
+                        .eq(KnowledgeDocumentDO::getKbId, kbId)
+                        .eq(KnowledgeDocumentDO::getDeleted, 0)
+        );
+        if (docCount != null && docCount > 0) {
+            throw new ClientException("当前知识库下还有文档，请删除文档");
+        }
+
+        String operator = UserContext.getUsername();
+        KnowledgeBaseCleanupEvent event = KnowledgeBaseCleanupEvent.builder()
+                .kbId(kbId)
+                .collectionName(kbDO.getCollectionName())
+                .operator(operator)
+                .build();
+
+        // 事务消息：本地事务软删知识库，提交后由消费者异步回收底层物理资源（Milvus collection / bucket / 残留向量）
+        messageQueueProducer.sendInTransaction(
+                cleanupTopic,
+                kbId,
+                "知识库删除清理",
+                event,
+                arg -> {
+                    kbDO.setUpdatedBy(operator);
+                    int rows = knowledgeBaseMapper.deleteById(kbDO);
+                    if (rows == 0) {
+                        throw new ClientException("知识库不存在或已删除");
+                    }
+                }
+        );
+        bizChangeLogContext.put(kbId, before, null);
+    }
+
+    @Override
+    public KnowledgeBaseVO queryById(String kbId) {
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(kbId);
+        if (kbDO == null || kbDO.getDeleted() != null && kbDO.getDeleted() == 1) {
+            throw new ClientException("知识库不存在");
+        }
+        return BeanUtil.toBean(kbDO, KnowledgeBaseVO.class);
+    }
+
+    @Override
+    public IPage<KnowledgeBaseVO> pageQuery(KnowledgeBasePageRequest requestParam) {
+        LambdaQueryWrapper<KnowledgeBaseDO> queryWrapper = Wrappers.lambdaQuery(KnowledgeBaseDO.class)
+                .like(StringUtils.hasText(requestParam.getName()), KnowledgeBaseDO::getName, requestParam.getName())
+                .eq(KnowledgeBaseDO::getDeleted, 0)
+                .orderByDesc(KnowledgeBaseDO::getUpdateTime);
+
+        Page<KnowledgeBaseDO> page = new Page<>(requestParam.getCurrent(), requestParam.getSize());
+        IPage<KnowledgeBaseDO> result = knowledgeBaseMapper.selectPage(page, queryWrapper);
+        Map<String, Long> docCountMap = new HashMap<>();
+        if (CollUtil.isNotEmpty(result.getRecords())) {
+            List<String> kbIds = result.getRecords().stream()
+                    .map(KnowledgeBaseDO::getId)
+                    .filter(Objects::nonNull)

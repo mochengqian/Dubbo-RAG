@@ -1,0 +1,18 @@
+github:apache/dubbo-admin:issue:1337 [Refractor] Improve the structure and definition of web handler, error definition
+github:apache/dubbo-admin:issue:1351 [Feature] Frontend: error code unfied and toast message
+github:apache/dubbo-go:issue:2220 Application interface configuration, The provider will fail to register if it is restarted immediately.
+github:apache/dubbo-go:issue:3361 [FEATURE] Migrate GenericException from dubbo-go to dubbo-go-hessian2
+github:apache/dubbo-go:issue:3431 [BUG] consistenthashing: toKey ignores configured hash.arguments indexes
+github:apache/dubbo-go:issue:3444 [BUG][Triple] Generated Triple unary handlers cannot use SetHeader/SetTrailer
+github:apache/dubbo-go:issue:3472 [Feature] 泛化调用优化
+github:apache/dubbo-go:issue:3480 [BUG] Polaris interface registry may keep stale providers after initial load
+github:apache/dubbo-go-pixiu:issue:868 [BUG] arm  go test fail
+github:apache/dubbo-go-pixiu:issue:869 [BUG] HTTP circuit breaker filter fails to trip due to missing error and latency reporting
+github:apache/dubbo-go-pixiu:issue:920 [BUG] Router method wildcard no longer matches non-HTTP route methods after snapshot refactor
+github:apache/dubbo-go-pixiu:issue:938 [FEATURE] Collapse EndpointChecker HandleFailure timeout argument in next major
+github:apache/dubbo-go-pixiu:issue:949 RFC: treat duplicate endpoint IDs as a hard configuration error
+github:apache/dubbo-go-pixiu:issue:952 [Bug] MCP tools/call response is empty: wrapping overwrites TargetResp without clearing Content-Length
+github:apache/dubbo-go-pixiu:issue:975 [BUG] Hot reload endpoint reads request body without size limit
+github:apache/dubbo-go-pixiu:issue:976 [BUG] pixiu-admin JWT validation allows hardcoded default key and does not restrict signing method
+github:apache/dubbo-go-pixiu:issue:989 [BUG] Review findings on develop: startup lifecycle, Kafka facade panic, and aggressive shutdown/error handling
+17

@@ -1,0 +1,10 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java:47:    public void onMessage(MessageWrapper<KnowledgeDocumentChunkEvent> message) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:144:    public KnowledgeDocumentVO upload(String kbId, KnowledgeDocumentUploadRequest requestParam, MultipartFile file) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:195:    public void startChunk(String docId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:205:        messageQueueProducer.sendInTransaction(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:343:    private ChunkProcessResult runChunkProcess(KnowledgeDocumentDO documentDO) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:411:    private record ChunkProcessResult(List<VectorChunk> chunks, long extractDuration, long chunkDuration,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:415:    private record ProcessModeConfig(ProcessMode processMode, ChunkingMode chunkingMode, String chunkConfig,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:422:    private List<VectorChunk> runPipelineProcess(KnowledgeDocumentDO documentDO) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:467:    public void chunkDocument(KnowledgeDocumentDO documentDO) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:873:    private ProcessModeConfig resolveProcessModeConfig(KnowledgeDocumentUploadRequest request) {

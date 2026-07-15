@@ -1,0 +1,105 @@
+2.4M	datasets/evaluation
+datasets/evaluation/README.md
+datasets/evaluation/archive/v1/all.jsonl
+datasets/evaluation/archive/v1/candidates.jsonl
+datasets/evaluation/archive/v1/original-manifest.json
+datasets/evaluation/archive/v1/review-checklist.csv
+datasets/evaluation/archive/v1/statistics.json
+datasets/evaluation/archive/v1/test.jsonl
+datasets/evaluation/archive/v1/tune.jsonl
+datasets/evaluation/archive/v1/verified-candidates.jsonl
+datasets/evaluation/candidate/candidates-v2.jsonl
+datasets/evaluation/candidate/candidates-v3.jsonl
+datasets/evaluation/v2/candidate/verified-candidates.jsonl
+datasets/evaluation/v2/frozen/all.jsonl
+datasets/evaluation/v2/frozen/review-checklist.csv
+datasets/evaluation/v2/frozen/test.jsonl
+datasets/evaluation/v2/frozen/tune.jsonl
+datasets/evaluation/v2/statistics.json
+datasets/evaluation/v3/candidate/verified-candidates.jsonl
+datasets/evaluation/v3/frozen/all.jsonl
+datasets/evaluation/v3/frozen/review-checklist.csv
+datasets/evaluation/v3/frozen/test.jsonl
+datasets/evaluation/v3/frozen/tune.jsonl
+datasets/evaluation/v3/statistics.json
+ M docs/audit/upstream-vs-custom.md
+ M evidence/commands/execution.log
+?? datasets/evaluation/
+?? datasets/manifests/dubbo-evaluation-frozen-v2.json
+?? datasets/manifests/dubbo-evaluation-frozen-v3.json
+?? docs/decisions/0004-evaluation-protocol.md
+?? evidence/hashes/evaluation-v3.sha256
+?? evidence/logs/20260715T005214Z-51315.stderr.log
+?? evidence/logs/20260715T005214Z-51315.stdout.log
+?? evidence/logs/20260715T005307Z-52149.stderr.log
+?? evidence/logs/20260715T005307Z-52149.stdout.log
+?? evidence/logs/20260715T005326Z-52696.stderr.log
+?? evidence/logs/20260715T005326Z-52696.stdout.log
+?? evidence/logs/20260715T005353Z-52986.stderr.log
+?? evidence/logs/20260715T005353Z-52986.stdout.log
+?? evidence/logs/20260715T005408Z-53484.stderr.log
+?? evidence/logs/20260715T005408Z-53484.stdout.log
+?? evidence/logs/20260715T005417Z-53891.stderr.log
+?? evidence/logs/20260715T005417Z-53891.stdout.log
+?? evidence/logs/20260715T005449Z-54436.stderr.log
+?? evidence/logs/20260715T005449Z-54436.stdout.log
+?? evidence/logs/20260715T005500Z-54661.stderr.log
+?? evidence/logs/20260715T005500Z-54661.stdout.log
+?? evidence/logs/20260715T005801Z-55673.stderr.log
+?? evidence/logs/20260715T005801Z-55673.stdout.log
+?? evidence/logs/20260715T005810Z-56188.stderr.log
+?? evidence/logs/20260715T005810Z-56188.stdout.log
+?? evidence/logs/20260715T005819Z-56701.stderr.log
+?? evidence/logs/20260715T005819Z-56701.stdout.log
+?? evidence/logs/20260715T005844Z-57498.stderr.log
+?? evidence/logs/20260715T005844Z-57498.stdout.log
+?? evidence/logs/20260715T005858Z-57853.stderr.log
+?? evidence/logs/20260715T005858Z-57853.stdout.log
+?? evidence/logs/20260715T005915Z-58432.stderr.log
+?? evidence/logs/20260715T005915Z-58432.stdout.log
+?? evidence/logs/20260715T005923Z-58860.stderr.log
+?? evidence/logs/20260715T005923Z-58860.stdout.log
+?? evidence/logs/20260715T005931Z-59190.stderr.log
+?? evidence/logs/20260715T005931Z-59190.stdout.log
+?? evidence/logs/20260715T005939Z-59681.stderr.log
+?? evidence/logs/20260715T005939Z-59681.stdout.log
+?? evidence/logs/20260715T010120Z-60526.stderr.log
+?? evidence/logs/20260715T010120Z-60526.stdout.log
+?? evidence/logs/20260715T010132Z-61464.stderr.log
+?? evidence/logs/20260715T010132Z-61464.stdout.log
+?? evidence/logs/20260715T010236Z-61982.stderr.log
+?? evidence/logs/20260715T010236Z-61982.stdout.log
+?? evidence/logs/20260715T010248Z-62730.stderr.log
+?? evidence/logs/20260715T010248Z-62730.stdout.log
+?? evidence/logs/20260715T010314Z-63134.stderr.log
+?? evidence/logs/20260715T010314Z-63134.stdout.log
+?? evidence/logs/20260715T010326Z-63637.stderr.log
+?? evidence/logs/20260715T010326Z-63637.stdout.log
+?? evidence/logs/20260715T010341Z-64007.stderr.log
+?? evidence/logs/20260715T010341Z-64007.stdout.log
+?? evidence/logs/20260715T010407Z-64406.stderr.log
+?? evidence/logs/20260715T010407Z-64406.stdout.log
+?? evidence/logs/20260715T010431Z-64794.stderr.log
+?? evidence/logs/20260715T010431Z-64794.stdout.log
+?? evidence/logs/20260715T010548Z-65625.stderr.log
+?? evidence/logs/20260715T010548Z-65625.stdout.log
+?? evidence/logs/20260715T010655Z-66883.stderr.log
+?? evidence/logs/20260715T010655Z-66883.stdout.log
+?? evidence/logs/20260715T010707Z-67733.stderr.log
+?? evidence/logs/20260715T010707Z-67733.stdout.log
+?? evidence/logs/20260715T010747Z-68357.stderr.log
+?? evidence/logs/20260715T010747Z-68357.stdout.log
+?? evidence/logs/20260715T010803Z-69156.stderr.log
+?? evidence/logs/20260715T010803Z-69156.stdout.log
+?? evidence/logs/20260715T010827Z-69742.stderr.log
+?? evidence/logs/20260715T010827Z-69742.stdout.log
+?? evidence/logs/20260715T011007Z-70917.stderr.log
+?? evidence/logs/20260715T011007Z-70917.stdout.log
+?? evidence/logs/20260715T011212Z-71944.stderr.log
+?? evidence/logs/20260715T011212Z-71944.stdout.log
+?? evidence/logs/20260715T011257Z-72718.stderr.log
+?? evidence/logs/20260715T011257Z-72718.stdout.log
+?? findings.md
+?? progress.md
+?? scripts/dubbo/evaluate/
+?? task_plan.md

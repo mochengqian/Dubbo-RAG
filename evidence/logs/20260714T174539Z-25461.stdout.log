@@ -1,0 +1,51 @@
+@RequiredArgsConstructor
+@Validated
+public class KnowledgeChunkController {
+
+    private final KnowledgeChunkService knowledgeChunkService;
+
+    /**
+     * 分页查询 Chunk 列表
+     */
+    @GetMapping("/knowledge-base/docs/{doc-id}/chunks")
+    public Result<IPage<KnowledgeChunkVO>> pageQuery(@PathVariable("doc-id") String docId,
+                                                     @Validated KnowledgeChunkPageRequest requestParam) {
+        return Results.success(knowledgeChunkService.pageQuery(docId, requestParam));
+    }
+
+    /**
+     * 新增 Chunk
+     */
+    @PostMapping("/knowledge-base/docs/{doc-id}/chunks")
+    public Result<KnowledgeChunkVO> create(@PathVariable("doc-id") String docId,
+                                           @RequestBody KnowledgeChunkCreateRequest request) {
+        return Results.success(knowledgeChunkService.create(docId, request));
+    }
+
+    /**
+     * 更新 Chunk 内容
+     */
+    @PutMapping("/knowledge-base/docs/{doc-id}/chunks/{chunk-id}")
+    public Result<Void> update(@PathVariable("doc-id") String docId,
+                               @PathVariable("chunk-id") String chunkId,
+                               @RequestBody KnowledgeChunkUpdateRequest request) {
+        knowledgeChunkService.update(docId, chunkId, request);
+        return Results.success();
+    }
+
+    /**
+     * 删除 Chunk
+     */
+    @DeleteMapping("/knowledge-base/docs/{doc-id}/chunks/{chunk-id}")
+    public Result<Void> delete(@PathVariable("doc-id") String docId,
+                               @PathVariable("chunk-id") String chunkId) {
+        knowledgeChunkService.delete(docId, chunkId);
+        return Results.success();
+    }
+
+    /**
+     * 启用或禁用单条 Chunk
+     */
+    @PatchMapping("/knowledge-base/docs/{doc-id}/chunks/{chunk-id}/enable")
+    public Result<Void> enable(@PathVariable("doc-id") String docId,
+                               @PathVariable("chunk-id") String chunkId,

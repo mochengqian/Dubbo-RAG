@@ -31,6 +31,7 @@ import com.nageoffer.ai.ragent.rag.core.rewrite.QueryRewriteService;
 import com.nageoffer.ai.ragent.rag.core.rewrite.RewriteResult;
 import com.nageoffer.ai.ragent.rag.dto.RetrievalContext;
 import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.EvidenceDecision;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import com.nageoffer.ai.ragent.framework.convention.Result;
@@ -86,6 +87,7 @@ public class EvalController {
         List<String> contextDocIds = resolveContextDocIds(uniqueChunks);
         // doc 维度的 docId 列表：保持原语义（按 chunk 顺序首次出现、过滤 null）
         List<String> docIds = dedupNonBlank(contextDocIds);
+        EvidenceDecision decision = rc == null ? null : rc.getEvidenceDecision();
 
         return EvalResponse.builder()
                 .retrievedDocIds(docIds)
@@ -98,6 +100,12 @@ public class EvalController {
                 .subIntents(extractSubIntents(subIntents))
                 .intentLeafIds(extractTopLeafIds(subIntents))
                 .latencyMs(latencyMs)
+                .citations(decision == null ? List.of() : decision.getCitations())
+                .usedChunkIds(decision == null ? List.of() : decision.getUsedChunkIds())
+                .citationUrls(decision == null ? List.of() : decision.getCitationUrls())
+                .refusalReason(decision == null ? null : decision.getRefusalReason())
+                .retrievalTrace(decision == null ? Map.of() : decision.getRetrievalTrace())
+                .evidenceDecision(decision)
                 .build();
     }
 

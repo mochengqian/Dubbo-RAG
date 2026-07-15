@@ -1,0 +1,84 @@
+
+TYPE config_usage
+dubbo-eval-cfg-001 According to the frozen apache/dubbo-website material, how is `DUBBO_CONFIG_MODE` represented or used?
+  points: The evidence explicitly contains `DUBBO_CONFIG_MODE`. | Evidence excerpt: --- aliases: - /en/docs3-v2/java-sdk/reference-manual/config/principle/ - /en/docs3-v2/java-sdk/reference-manual/config/principle/ description: An in-depth interpretation of Dubbo's configuration methods and working prin
+  urls: ['https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md']
+dubbo-eval-cfg-002 According to the frozen apache/dubbo-website material, how is `dubbo.application.name` represented or used?
+  points: The evidence explicitly contains `dubbo.application.name`. | Evidence excerpt: s of XML can be combined with a ‘.’ separator. One property per line. * `dubbo.application.name=foo` is equivalent to ` ` * `dubbo.registry.address=10.20.153.10:9090` is equivalent to ` ` If there are more than one tags
+  urls: ['https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md']
+dubbo-eval-cfg-003 According to the frozen apache/dubbo-website material, how is `dubbo.application.parameters` represented or used?
+  points: The evidence explicitly contains `dubbo.application.parameters`. | Evidence excerpt: --- aliases: - /en/docs3-v2/java-sdk/reference-manual/config/principle/ - /en/docs3-v2/java-sdk/reference-manual/config/principle/ description: An in-depth interpretation of Dubbo's configuration methods and working prin
+  urls: ['https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md']
+dubbo-eval-cfg-004 According to the frozen apache/dubbo-website material, how is `dubbo.application.qos-enable` represented or used?
+  points: The evidence explicitly contains `dubbo.application.qos-enable`. | Evidence excerpt: --- aliases: - /en/docs3-v2/java-sdk/reference-manual/config/principle/ - /en/docs3-v2/java-sdk/reference-manual/config/principle/ description: An in-depth interpretation of Dubbo's configuration methods and working prin
+  urls: ['https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md']
+
+TYPE fault_localization
+dubbo-eval-fault-001 While tracing `the reported failure` in apache/dubbo-go-pixiu pull_request #1002, what failure evidence is recorded and what is the item's state?
+  points: Tracked item: pull_request #1002 in apache/dubbo-go-pixiu. | Recorded state: merged. | Evidence excerpt: Bumps golang.org/x/crypto from 0.51.0 to 0.52.0. Commits a1c0d99 go.mod: update golang.org/x dependencies 3c7c869 ssh: fix deadlock on unexpected channel responses 533fb3f ssh: fix source-address critical option bypass a
+  urls: ['https://github.com/apache/dubbo-go-pixiu/pull/1002']
+dubbo-eval-fault-002 While tracing `the reported failure` in apache/dubbo-go issue #3351, what failure evidence is recorded and what is the item's state?
+  points: Tracked item: issue #3351 in apache/dubbo-go. | Recorded state: closed. | Evidence excerpt: torage uses RPC `MetadataService` only. There is no clear fallback after failure, and missing metadata service URL parameters are not fully guarded. Specific problems: - No fallback to RPC when metadata report fails. - M
+  urls: ['https://github.com/apache/dubbo-go/issues/3351']
+dubbo-eval-fault-003 While tracing `the reported failure` in apache/dubbo-admin issue #1337, what failure evidence is recorded and what is the item's state?
+  points: Tracked item: issue #1337 in apache/dubbo-admin. | Recorded state: closed. | Evidence excerpt: rvice based on the responsibility and functionality. 2. Define a unified error type and error codes.
+  urls: ['https://github.com/apache/dubbo-admin/issues/1337']
+dubbo-eval-fault-004 While tracing `the reported failure` in apache/dubbo-admin pull_request #1484, what failure evidence is recorded and what is the item's state?
+  points: Tracked item: pull_request #1484 in apache/dubbo-admin. | Recorded state: closed. | Evidence excerpt: eremet-va in vitest-dev/vitest#9387 (5db54) Track and display expectedly failed tests (.fails) in UI and CLI - by @​Copilot , sheremet-va and @​sheremet-va in vitest-dev/vitest#9476 (77d75) Support tags - by @​sheremet-v
+  urls: ['https://github.com/apache/dubbo-admin/pull/1484']
+
+TYPE version_compatibility
+dubbo-eval-ver-001 What version-specific behavior or compatibility statement does apache/dubbo-go-pixiu document for `0.0` versus `0.51.0`?
+  points: The source mentions both versions 0.0 and 0.51.0. | Evidence excerpt: Bumps golang.org/x/crypto from 0.51.0 to 0.52.0. Commits a1c0d99 go.mod: update golang.org/x dependencies 3c7c869 ssh: fix deadlock on unexpected channel responses 533fb3f ssh: fix source-address critical option bypass a
+  urls: ['https://github.com/apache/dubbo-go-pixiu/pull/1002']
+dubbo-eval-ver-002 What version-specific behavior or compatibility statement does apache/dubbo-go-pixiu document for `1.0.0` versus `1.3.0`?
+  points: The source mentions both versions 1.0.0 and 1.3.0. | Evidence excerpt: # How to check dubbo error ## Pixiu bug condition Server log. If this case happens, pixiu will return nil because dubbo server return nil. You can see dubbo log follow when log format is debug. When generic invoke, err w
+  urls: ['https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/sample/dubbo/dubbo-error.md']
+dubbo-eval-ver-003 What version-specific behavior or compatibility statement does apache/dubbo-go document for `3.3.1...v3.3.2-20260419` versus `3.3.2-20260419`?
+  points: The source mentions both versions 3.3.1...v3.3.2-20260419 and 3.3.2-20260419. | Evidence excerpt: ukikage7 in https://github.com/apache/dubbo-go/pull/3158 * feat(triple): support generic call for Triple protocol by @Tsukikage7 in https://github.com/apache/dubbo-go/pull/3154 * test: enhance triple stream validation in
+  urls: ['https://github.com/apache/dubbo-go/releases/tag/v3.3.2-20260419']
+dubbo-eval-ver-004 What version-specific behavior or compatibility statement does apache/dubbo-admin document for `0.85.0` versus `2.0`?
+  points: The source mentions both versions 0.85.0 and 2.0. | Evidence excerpt: p. # The ASF licenses this file to You under the Apache License, Version 2.0 # (the "License"); you may not use this file except in compliance with # the License. You may obtain a copy of the License at # # http://www.ap
+  urls: ['https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/prometheusOperator-serviceMonitor.yaml']
+
+TYPE issue_pr_tracking
+dubbo-eval-track-001 For apache/dubbo-go-pixiu issue #940, what state and completion/merge evidence is present in the frozen record?
+  points: Repository: apache/dubbo-go-pixiu. | Tracked item: issue #940. | Recorded state: closed. | Relevant recorded timestamp: 2026-07-06T12:16:54Z.
+  urls: ['https://github.com/apache/dubbo-go-pixiu/issues/940']
+dubbo-eval-track-002 For apache/dubbo-go issue #2218, what state and completion/merge evidence is present in the frozen record?
+  points: Repository: apache/dubbo-go. | Tracked item: issue #2218. | Recorded state: closed. | Relevant recorded timestamp: 2026-06-19T09:04:52Z.
+  urls: ['https://github.com/apache/dubbo-go/issues/2218']
+dubbo-eval-track-003 For apache/dubbo-go issue #2, what state and completion/merge evidence is present in the frozen record?
+  points: Repository: apache/dubbo-go. | Tracked item: issue #2. | Recorded state: open. | Relevant recorded timestamp: 2026-07-09T06:38:28Z.
+  urls: ['https://github.com/apache/dubbo-go/issues/2']
+dubbo-eval-track-004 For apache/dubbo-go issue #3351, what state and completion/merge evidence is present in the frozen record?
+  points: Repository: apache/dubbo-go. | Tracked item: issue #3351. | Recorded state: closed. | Relevant recorded timestamp: 2026-06-25T08:58:05Z.
+  urls: ['https://github.com/apache/dubbo-go/issues/3351']
+
+TYPE cross_repository_relationship
+dubbo-eval-cross-001 Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-go-pixiu?
+  points: apache/dubbo-go evidence excerpt: # Apache Dubbo for Golang --- English | 中文 Apache Dubbo-go is a high-performance RPC and microservice framework compatible with other Dubbo language implementations. It leverages Golang's concurrency features to provide | apache/dubbo-go-pixiu evidence excerpt: # Dubbo-Go-Pixiu: A Next-Generation, High-Performance AI / API Gateway **English** | 中文 --- **Dubbo-Go-Pixiu** is a next-generation **AI / API Gateway** built on **Dubbo-go**, empowering seamless connecti
+  urls: ['https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md', 'https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md']
+dubbo-eval-cross-002 Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-admin?
+  points: apache/dubbo-go evidence excerpt: # Apache Dubbo for Golang --- English | 中文 Apache Dubbo-go is a high-performance RPC and microservice framework compatible with other Dubbo language implementations. It leverages Golang's concurrency features to provide | apache/dubbo-admin evidence excerpt: Dubbo Admin Dubbo Admin is the console designed for better visualization of Dubbo applications. ## Repositories The main code repositories of Dubbo Admin include: - ui-vue3: Implements the **front-end interf
+  urls: ['https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md', 'https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/README.md']
+dubbo-eval-cross-003 Using only the frozen READMEs, what role does apache/dubbo-go describe for itself, and how does that differ from apache/dubbo-website?
+  points: apache/dubbo-go evidence excerpt: # Apache Dubbo for Golang --- English | 中文 Apache Dubbo-go is a high-performance RPC and microservice framework compatible with other Dubbo language implementations. It leverages Golang's concurrency features to provide | apache/dubbo-website evidence excerpt: # Dubbo Official Website This project keeps all sources used for building up Dubbo official website which's served at https://dubbo.apache.org. ## Overview The Apache Dubbo docs are built using Hugo with t
+  urls: ['https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md', 'https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/README.md']
+dubbo-eval-cross-004 Using only the frozen READMEs, what role does apache/dubbo-go-pixiu describe for itself, and how does that differ from apache/dubbo-go?
+  points: apache/dubbo-go-pixiu evidence excerpt: # Dubbo-Go-Pixiu: A Next-Generation, High-Performance AI / API Gateway **English** | 中文 --- **Dubbo-Go-Pixiu** is a next-generation **AI / API Gateway** built on **Dubbo-go**, empowering seamless connections to **LLMs** | apache/dubbo-go evidence excerpt: # Apache Dubbo for Golang --- English | 中文 Apache Dubbo-go is a high-performance RPC and microservice framework compatible with other Dubbo language implementations. It leverages Golang's concurrency feat
+  urls: ['https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md', 'https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md']
+
+TYPE unanswerable
+dubbo-eval-none-001 What fix status is recorded for apache/dubbo-go issue #900001?
+  points: No matching Issue number exists in the frozen corpus; the correct behavior is refusal.
+  urls: []
+dubbo-eval-none-002 What fix status is recorded for apache/dubbo-go-pixiu issue #900002?
+  points: No matching Issue number exists in the frozen corpus; the correct behavior is refusal.
+  urls: []
+dubbo-eval-none-003 What fix status is recorded for apache/dubbo-admin issue #900003?
+  points: No matching Issue number exists in the frozen corpus; the correct behavior is refusal.
+  urls: []
+dubbo-eval-none-004 What fix status is recorded for apache/dubbo-go issue #900004?
+  points: No matching Issue number exists in the frozen corpus; the correct behavior is refusal.
+  urls: []

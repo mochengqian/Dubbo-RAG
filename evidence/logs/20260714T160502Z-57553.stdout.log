@@ -1,0 +1,169 @@
+# Apache Dubbo 领域 RAG 执行计划
+
+## 目标
+
+基于 `mochengqian/Dubbo-RAG` 的 `main` 精确基线，在 `feat/dubbo-rag` 分支完成可运行、可复现、可评测、证据可追溯的 Dubbo 领域 RAG 改造。严禁虚构数据与指标。
+
+## Owner 判断
+
+- 是否值得做：值得；工程价值来自领域数据治理、字段化检索和证据门禁，而非重复宣称上游 RAG 框架能力。
+- 应该放在哪一层：数据采集/清洗独立脚本；查询解析与检索适配进入现有检索链路；引用和门禁进入回答编排层。
+- 最小正确方案：先冻结上游与运行时事实，再用小规模真实数据打通端到端，最后冻结评测并执行 A-E 对比。
+- 不应该做：不为凑齐目录写空壳；不在无原始结果时写指标；不更改冻结测试标准答案；不提交密钥。
+- 主要风险：上游依赖不可用、API 密钥缺失、GitHub 限流、模型成本、两天窗口内数据规模过大。
+- 验证方式：命令日志、源码调用链审计、测试、真实 API 响应、数据哈希、独立实验配置与可重算报告。
+
+## 阶段
+
+| 阶段 | 内容 | 状态 | 验收证据 |
+|---|---|---|---|
+| 1 | 环境检测、克隆、冻结 SHA、开发分支、源码事实审计 | 进行中 | `evidence/environment/`、`docs/audit/`、`evidence/code-capabilities.json` |
+| 2 | 最小可运行环境与端到端 smoke | 待执行 | `infra/`、启动日志、API 响应、独立 commit |
+| 3 | Dubbo 结构化采集、清洗、去重、分块 | 待执行 | `datasets/`、manifest、统计、哈希、独立 commit |
+| 4 | 元数据、查询解析、字段化混合检索 | 待执行 | 代码、测试、检索 trace、独立 commits |
+| 5 | 结构化引用、证据门禁、拒答 | 待执行 | 代码、测试、响应样本、独立 commit |
+| 6 | 候选生成、证据交叉核验、冻结评测集 | 待执行 | 不少于 80 条 frozen、SHA-256、checklist、独立 commit |
+| 7 | A-E 实验 runner、10 条 smoke、每组 3 次完整运行 | 待执行 | 配置、原始 JSONL/日志、独立 commit |
+| 8 | 指标汇总和至少 10 个失败案例 | 待执行 | 可重算 summary、报告、独立 commit |
+| 9 | 证据映射、简历和面试材料 | 待执行 | `reports/`、独立 commit |
+| 10 | 最终验收、人工确认清单 | 待执行 | 状态表、Git 历史、待确认项 |
+
+## 当前执行顺序
+
+1. 建立命令证据记录器并检测 OS/CPU/内存/磁盘/GPU/工具链/网络。
+2. 克隆上游 `main`，记录 remote、commit SHA 和工作区初态。
+3. 创建 `feat/dubbo-rag`，读取项目规则与完整模块结构。
+4. 从启动入口逐项追踪真实调用链、测试覆盖和基础设施依赖。
+5. 生成审计文档和机器可读能力清单并进行一致性检查。
+
+## 错误记录
+
+| 时间 | 错误 | 尝试 | 处理 |
+|---|---|---:|---|
+| 2026-07-14 | 初始目录不是 Git 仓库 | 1 | 按用户要求从上游克隆，不视为项目故障 |
+
+
+FILES
+README.md
+bootstrap/pom.xml
+bootstrap/src/main/resources/application.yaml
+docs/releases/README.md
+framework/pom.xml
+frontend/package.json
+infra-ai/pom.xml
+mcp-server/pom.xml
+mcp-server/src/main/resources/application.yml
+pom.xml
+resources/docker/lightweight/README.md
+resources/docker/lightweight/milvus-stack-2.5.8.compose.yaml
+resources/docker/lightweight/milvus-stack-2.6.6.compose.yaml
+resources/docker/milvus-stack-2.6.6.compose.yaml
+resources/docker/rocketmq-stack-5.2.0.compose.yaml
+resources/docker/rocketmq-stack-amd-5.2.0.compose.yaml
+
+TOP_LEVEL
+./.claude
+./.claude/settings.local.json
+./.git
+./.gitattributes
+./.gitignore
+./.idea
+./.idea/dictionaries
+./.idea/icon.png
+./.idea/inspectionProfiles
+./.idea/scopes
+./.mvn
+./.mvn/wrapper
+./LICENSE
+./README.md
+./assets
+./assets/admin-datasets.png
+./assets/admin-knowledge-base.png
+./assets/admin-models.png
+./assets/admin-overview.png
+./assets/admin-settings.png
+./assets/admin-theme.png
+./assets/admin-trace.png
+./assets/ingestion-pipeline.png
+./assets/model-health-store.svg
+./assets/model-routing-failover.svg
+./assets/multi-channel-retrieval.png
+./assets/qa-answer.png
+./assets/qa-home.png
+./assets/rag-misconceptions-v2.png
+./assets/rag-misconceptions.png
+./assets/ragent-ai-banner.png
+./assets/ragent-architecture-v2.png
+./assets/ragent-architecture.svg
+./assets/ragent-chain-v2.png
+./assets/ragent-chain-v3.png
+./assets/ragent-chain.png
+./assets/ragent-framework.png
+./assets/ragent-module-layering-v2.png
+./assets/ragent-module-layering.png
+./assets/star-me.svg
+./bootstrap
+./bootstrap/pom.xml
+./bootstrap/src
+./docs
+./docs/assets
+./docs/examples
+./docs/multi-channel-retrieval.md
+./docs/quick-start.md
+./docs/ragent-architecture.md
+./docs/refactoring-summary.md
+./docs/releases
+./evidence
+./evidence/commands
+./evidence/environment
+./evidence/logs
+./findings.md
+./framework
+./framework/pom.xml
+./framework/src
+./frontend
+./frontend/.env
+./frontend/.eslintrc.cjs
+./frontend/.prettierignore
+./frontend/.prettierrc
+./frontend/@
+./frontend/TESTING.md
+./frontend/components.json
+./frontend/index.html
+./frontend/package-lock.json
+./frontend/package.json
+./frontend/postcss.config.cjs
+./frontend/public
+./frontend/src
+./frontend/tailwind.config.cjs
+./frontend/tsconfig.app.json
+./frontend/tsconfig.app.tsbuildinfo
+./frontend/tsconfig.json
+./frontend/tsconfig.node.json
+./frontend/tsconfig.node.tsbuildinfo
+./frontend/vite.config.d.ts
+./frontend/vite.config.js
+./frontend/vite.config.ts
+./infra-ai
+./infra-ai/pom.xml
+./infra-ai/src
+./lombok.config
+./mcp-server
+./mcp-server/pom.xml
+./mcp-server/src
+./mvnw
+./mvnw.cmd
+./outputs
+./pom.xml
+./progress.md
+./resources
+./resources/database
+./resources/docker
+./resources/docs
+./resources/format
+./scripts
+./scripts/sse_queue_test.sh
+./task_plan.md
+./work
+./work/audit_environment.sh
+./work/run_logged.sh

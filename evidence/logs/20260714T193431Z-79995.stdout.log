@@ -1,0 +1,57 @@
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:21:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:28: * <p>该类对 Spring 的 SseEmitter 进行封装，提供了线程安全的事件发送功能，
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:32:public class SseEmitterSender {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:37:    private final SseEmitter emitter;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:46:     * Spring 的 SseEmitter 实例，用于实际的 SSE 通信
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:48:    public SseEmitterSender(SseEmitter emitter) {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:76:            emitter.send(SseEmitter.event().name(eventName).data(data));
+framework/src/main/java/com/nageoffer/ai/ragent/framework/web/SseEmitterSender.java:115:     * 调用 SseEmitter 的 completeWithError 方法，通知客户端连接异常终止
+framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java:65:     * Stable, backend-independent citation projection.
+framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java:67:    private ChunkCitation citation;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/RetrievedChunk.java:74:        this.citation = ChunkCitation.from(id, this.metadata);
+framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/ChunkCitation.java:31: * Stable citation metadata propagated with every retrieved chunk.
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RAGChatService.java:20:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RAGChatService.java:36:    void streamChat(String question, String conversationId, Boolean deepThinking, SseEmitter emitter);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:102:        ChunkCitation citation = chunk.getCitation() != null
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:105:        chunk.setCitation(citation);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:108:        String conflict = conflict(query.getRepositories(), citation.getRepository(), "repository");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:110:        conflict = conflict(query.getSourceTypes(), citation.getSourceType(), "source_type");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:112:        conflict = conflict(query.getStates(), citation.getState(), "state");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:115:        String number = normalizeNumber(citation.getNumber());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:119:            String sourceType = citation.getSourceType();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:134:            conflict = typedNumberConflict(query.getIssueNumbers(), number, citation.getSourceType(), "issue");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:138:            conflict = typedNumberConflict(query.getPullRequestNumbers(), number, citation.getSourceType(), "pull_request");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:152:        if (matchesValue(query.getRepositories(), citation.getRepository())) matches.add("repository");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:153:        if (matchesValue(query.getSourceTypes(), citation.getSourceType())) matches.add("source_type");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:154:        if (matchesValue(query.getStates(), citation.getState())) matches.add("state");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:26:import com.nageoffer.ai.ragent.framework.web.SseEmitterSender;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:39:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:63:    public void enqueue(String question, String conversationId, SseEmitter emitter, Runnable onAcquire) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:89:    private void handleReject(String question, String conversationId, SseEmitter emitter) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:141:    private void sendRejectEvents(SseEmitter emitter, RejectedContext rejectedContext) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/ChatQueueLimiter.java:142:        SseEmitterSender sender = new SseEmitterSender(emitter);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:128:        callback.onContent(decision.getPrompt());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:129:        callback.onComplete();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:165:        callback.onContent("未检索到与问题相关的文档内容。");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:166:        callback.onComplete();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java:30:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java:51:    public SseEmitter chat(@RequestParam String question,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java:54:        SseEmitter emitter = new SseEmitter(ragDefaultProperties.getSseTimeoutMs());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:109:                .citation(ChunkCitation.from(hit.id(), metadata))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatHandlerParams.java:25:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatHandlerParams.java:38:    private final SseEmitter emitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamCallbackFactory.java:26:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamCallbackFactory.java:49:    public StreamCallback createChatEventHandler(SseEmitter emitter,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:25:import com.nageoffer.ai.ragent.framework.web.SseEmitterSender;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:79:    public void register(String taskId, SseEmitterSender sender, Supplier<CompletionPayload> onCancelSupplier) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:166:    private void sendCancelAndDone(SseEmitterSender sender, CompletionPayload payload) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:180:        private volatile SseEmitterSender sender;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatEventHandler.java:28:import com.nageoffer.ai.ragent.framework.web.SseEmitterSender;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatEventHandler.java:44:    private final SseEmitterSender sender;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatEventHandler.java:63:        this.sender = new SseEmitterSender(params.getEmitter());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatEventHandler.java:127:    public void onContent(String chunk) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamChatEventHandler.java:157:    public void onComplete() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:108:                            .citation(ChunkCitation.from(id, metadata))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:34:import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:51:    public void streamChat(String question, String conversationId, Boolean deepThinking, SseEmitter emitter) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:128:                            .citation(ChunkCitation.from(id, metadata))

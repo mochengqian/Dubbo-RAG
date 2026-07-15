@@ -1,0 +1,120 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalResponse.java:30:public class EvalResponse {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalResponse.java:38:     * 召回的 chunk 主键列表（RetrievedChunk.id，已去重；用于调试）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:27: * 用途：控制评测专用接口（/rag/eval/sync）和 AOP 切面是否启用
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:33:public class EvalProperties {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:22:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:55:public class EvalController {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:64:    @GetMapping("/rag/eval")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:76:        List<RetrievedChunk> uniqueChunks = flattenChunks(rc);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:78:                .map(RetrievedChunk::getId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:82:                .map(RetrievedChunk::getText)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:105:     * 摊平 intentChunks（Map<intentId, List<RetrievedChunk>>），按 chunk id 去重并保留首次顺序
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:107:    private List<RetrievedChunk> flattenChunks(RetrievalContext rc) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:125:    private List<String> resolveContextDocIds(List<RetrievedChunk> chunks) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:130:                .map(RetrievedChunk::getId)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:24:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:56:    public List<RetrievedChunk> retrieve(RetrieveRequest retrieveParam) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:62:    public List<RetrievedChunk> retrieveByVector(float[] vector, RetrieveRequest retrieveParam) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:76:    public List<RetrievedChunk> retrieveGlobal(String query, List<String> collectionNames, int candidateBudget) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:94:    private List<RetrievedChunk> searchShared(float[] vector, String filter, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:123:                    return RetrievedChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:60:     * @return RetrievedChunk 列表（包含 chunk 内容、得分、metadata 等）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:62:    default List<RetrievedChunk> retrieve(String query, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:80:     * @return RetrievedChunk 列表（包含 chunk 内容、得分、metadata 等）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:82:    List<RetrievedChunk> retrieve(RetrieveRequest retrieveParam);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:97:     * @return RetrievedChunk 列表（按相似度排序）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:99:    List<RetrievedChunk> retrieveByVector(float[] vector, RetrieveRequest retrieveParam);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:123:     * @return RetrievedChunk 列表（按相似度倒序）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:125:    default List<RetrievedChunk> retrieveGlobal(String query, List<String> collectionNames, int candidateBudget) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:28:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:46: * 映射为与向量结果同构的 {@link RetrievedChunk}
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:60:    public List<RetrievedChunk> search(String query, List<String> collectionNames, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:99:    private RetrievedChunk toChunk(Hit<KeywordHitDocument> hit) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:104:        return RetrievedChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:23:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:46:    public List<RetrievedChunk> retrieve(RetrieveRequest request) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:53:    public List<RetrievedChunk> retrieveByVector(float[] vector, RetrieveRequest request) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:64:    public List<RetrievedChunk> retrieveGlobal(String query, List<String> collectionNames, int candidateBudget) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:79:    private List<RetrievedChunk> queryByCollections(float[] vector, List<String> collectionNames, int limit) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:103:                    return RetrievedChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/SearchResultPostProcessor.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/SearchResultPostProcessor.java:65:    List<RetrievedChunk> process(List<RetrievedChunk> chunks,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:22:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:105:        Map<String, List<RetrievedChunk>> mergedIntentChunks = new HashMap<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:202:        List<RetrievedChunk> chunks = multiChannelRetrievalEngine.retrieveKnowledgeChannels(subIntents, topK);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:209:        Map<String, List<RetrievedChunk>> intentChunks = new HashMap<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:288:                                      Map<String, List<RetrievedChunk>> intentChunks) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/KeywordRetrieverService.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/KeywordRetrieverService.java:33: * 返回类型复用 {@link RetrievedChunk}，与向量结果在通道出口处同构，融合层无需区分来源
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/KeywordRetrieverService.java:45:    List<RetrievedChunk> search(String query, List<String> collectionNames, int topK);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java:61:    public List<RetrievedChunk> process(List<RetrievedChunk> chunks,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:71:    public List<RetrievedChunk> retrieveKnowledgeChannels(List<SubQuestionIntent> subIntents, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:157:    private List<RetrievedChunk> executePostProcessors(List<SearchChannelResult> results,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:173:        List<RetrievedChunk> chunks = results.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:76:    public List<RetrievedChunk> process(List<RetrievedChunk> chunks,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:84:        List<RetrievedChunk> ranked = results != null && results.size() > 1
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:95:    private List<RetrievedChunk> fuseByRrf(List<RetrievedChunk> chunks, List<SearchChannelResult> results) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:100:            List<RetrievedChunk> channelChunks = result.getChunks();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:108:        List<RetrievedChunk> fused = new ArrayList<>(chunks);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:109:        for (RetrievedChunk chunk : fused) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:121:    private List<RetrievedChunk> truncateForRerank(List<RetrievedChunk> ranked, List<SearchChannelResult> results) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:124:        List<RetrievedChunk> candidates = truncate
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:138:    private String chunkKey(RetrievedChunk chunk) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/IntentParallelRetriever.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/IntentParallelRetriever.java:52:    public List<RetrievedChunk> executeParallelRetrieval(String question,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/IntentParallelRetriever.java:66:    protected List<RetrievedChunk> createRetrievalTask(String question, IntentTask task, int ignoredTopK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:59:    public List<RetrievedChunk> process(List<RetrievedChunk> chunks,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:63:        Map<String, RetrievedChunk> chunkMap = new LinkedHashMap<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:72:                    for (RetrievedChunk chunk : result.getChunks()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:80:                            RetrievedChunk existing = chunkMap.get(key);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:94:    private String generateChunkKey(RetrievedChunk chunk) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:106:    private static float scoreOf(RetrievedChunk chunk) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/CollectionParallelRetriever.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/CollectionParallelRetriever.java:44:    protected List<RetrievedChunk> createRetrievalTask(String question, String collectionName, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:22:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:88:            List<RetrievedChunk> chunks = keywordRetriever.search(context.getMainQuestion(), collections, topK);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:23:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:95:    private PromptPlan planPrompt(List<NodeScore> intents, Map<String, List<RetrievedChunk>> intentChunks) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:103:                    List<RetrievedChunk> chunks = intentChunks == null ? null : intentChunks.get(key);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:61:    public final List<RetrievedChunk> executeParallelRetrieval(String question,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:65:        record RetrievalFuture<T>(T target, CompletableFuture<List<RetrievedChunk>> future) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:70:                    CompletableFuture<List<RetrievedChunk>> future = CompletableFuture.supplyAsync(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:79:        List<RetrievedChunk> allChunks = new ArrayList<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:85:                List<RetrievedChunk> chunks = future.future.join();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:110:    private static float scoreOf(RetrievedChunk chunk) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/AbstractParallelRetriever.java:123:    protected abstract List<RetrievedChunk> createRetrievalTask(String question, T target, int topK);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/ContextFormatter.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/ContextFormatter.java:40:    String formatKbContext(List<NodeScore> kbIntents, Map<String, List<RetrievedChunk>> rerankedByIntent, int topK);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:104:            List<RetrievedChunk> allChunks = retrieveByIntents(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:154:    private List<RetrievedChunk> retrieveByIntents(String question,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/PromptContext.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/PromptContext.java:64:    private Map<String, List<RetrievedChunk>> intentChunks;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:22:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:46:    public String formatKbContext(List<NodeScore> kbIntents, Map<String, List<RetrievedChunk>> rerankedByIntent, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:62:    private String formatSingleIntentContext(NodeScore nodeScore, Map<String, List<RetrievedChunk>> rerankedByIntent, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:63:        List<RetrievedChunk> chunks = rerankedByIntent.get(nodeScore.getNode().getId());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:75:    private String formatMultiIntentContext(List<NodeScore> kbIntents, Map<String, List<RetrievedChunk>> rerankedByIntent, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:93:        List<RetrievedChunk> allChunks = rerankedByIntent.values().stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:104:                .map(RetrievedChunk::getText)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:109:    private String formatChunksWithoutIntent(Map<String, List<RetrievedChunk>> rerankedByIntent, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:111:        List<RetrievedChunk> chunks = new ArrayList<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:112:        for (List<RetrievedChunk> list : rerankedByIntent.values()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:116:            for (RetrievedChunk chunk : list) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:131:                .map(RetrievedChunk::getText)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:195:    private String joinChunkTexts(List<RetrievedChunk> chunks, int topK) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:198:                .map(RetrievedChunk::getText)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dto/RetrievalContext.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dto/RetrievalContext.java:48:    private Map<String, List<RetrievedChunk>> intentChunks;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:21:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:125:            List<RetrievedChunk> allChunks;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/SearchChannelResult.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/SearchChannelResult.java:50:    private List<RetrievedChunk> chunks;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dto/KbResult.java:20:import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dto/KbResult.java:31:public record KbResult(String groupedContext, Map<String, List<RetrievedChunk>> intentChunks) {

@@ -1,0 +1,686 @@
+  storage:
+    type: s3  # 可选 s3（rustfs / minio）/ oss（阿里云）
+    kb-bucket: ragent-sources        # 全局知识库桶（私有），所有知识库文档按 collectionName 目录隔离；OSS 桶名全局唯一，生产需按部署覆盖
+    asset-bucket: ragent-assets # 多模态资产桶（公共读），PDF 抽出的图片等供浏览器匿名直连预览
+    s3:
+      endpoint: http://localhost:9000
+      access-key: rustfsadmin
+      secret-key: rustfsadmin
+      region: us-east-1
+      path-style: true
+      public-url:  # 内外网端点不同时配置，留空回退 endpoint
+    oss:
+      endpoint: https://oss-cn-hangzhou.aliyuncs.com
+      access-key: ${OSS_ACCESS_KEY:}
+      secret-key: ${OSS_SECRET_KEY:}
+      region: cn-hangzhou
+      public-url:  # 虚拟主机式基址（含 bucket 子域），如 https://ragent-assets.oss-cn-hangzhou.aliyuncs.com；留空由 endpoint 推导
+
+  vector:
+    type: pg  # 可选 milvus / pg
+
+  keyword:
+    type: none  # 可选 none / es
+    es:
+      uris: http://127.0.0.1:9200
+      index: rag_keyword_store  # 全库共享索引，按 collection_name 字段区分知识库
+      analyzer: ik_max_word
+      search-analyzer: ik_smart
+
+  default:
+    collection-name: rag_default_store
+    dimension: 1536
+    metric-type: COSINE
+    sse-timeout-ms: 300000  # SSE 全局超时（毫秒），默认 5 分钟
+
+  query-rewrite:
+    enabled: true
+
+  rerank:
+    enabled: true
+
+  rate-limit:
+    global:
+      enabled: true
+      max-concurrent: 10
+      max-wait-seconds: 15
+      lease-seconds: 30
+      poll-interval-ms: 200
+
+  memory:
+    history-keep-turns: 4
+    summary-start-turns: 5
+    summary-enabled: true
+    summary-max-chars: 200
+    title-max-length: 30
+
+  semaphore:
+    document-upload:
+      name: rag:document:upload
+      max-concurrent: 10
+      max-wait-seconds: 5
+      lease-seconds: 300
+
+  knowledge:
+    schedule:
+      scan-delay-ms: 10000
+      lock-seconds: 900
+      batch-size: 20
+      min-interval-seconds: 60
+
+  mcp:
+    servers:
+      - name: default
+        url: http://localhost:9099
+
+  search:
+    channels:
+      vector-global:
+        confidence-threshold: 0.6
+        top-k-multiplier: 3
+        candidate-budget: 100
+      intent-directed:
+        enabled: true
+        min-intent-score: 0.4
+        top-k-multiplier: 2
+      keyword:
+        enabled: true
+        mode: both
+        top-k-multiplier: 2
+    fusion:
+      strategy: rrf
+      rrf-k: 60
+      rerank-candidate-limit: 50  # RRF 融合后送入 Rerank 的候选上限，<=0 不截断（经验值 40~100）
+
+  trace:
+    enabled: true
+    max-error-length: 1000
+
+  # 图片解析（图生文）配置
+  # 产出一段自包含的知识文本：既说清"图是什么"，又完整保留所有文字与层级
+  image-parse:
+    description-prompt: |-
+      请把这张图片的内容转写成一段自包含的知识文本，用于知识库检索与问答，不要描述颜色、布局、字体等视觉样式。要求：
+      1. 开头用一两句话说明这张图是什么（主题、类型、用途），让人不看图也能明白讲的是什么。
+      2. 随后按图中的分组、层级、流程关系，完整转写所有文字内容（OCR），保留每个分组标题与其下属条目的归属关系，不要遗漏任何文字。
+      3. 若是图表、架构图或流程图，请补充说明各部分之间的关系（如包含、调用、先后顺序），而不只是罗列文字。
+      4. 保持术语准确完整，表述贴近用户可能的提问方式。
+      5. 最后另起一行，用一句话自然引出图片（例如"下方为该内容对应的原始图片："），以便在这段文字后紧接着展示图片。
+    max-output-tokens: 4096
+
+ai:
+spring:
+  datasource:
+    username: ${RAG_POSTGRES_USER}
+    password: ${RAG_POSTGRES_PASSWORD}
+    url: jdbc:postgresql://127.0.0.1:${RAG_POSTGRES_PORT:5432}/${RAG_POSTGRES_DB:ragent}?client_encoding=UTF8
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${RAG_REDIS_PORT:6379}
+      password: ${RAG_REDIS_PASSWORD}
+
+rag:
+  async:
+    enabled: false
+  dubbo:
+    fielded-retrieval:
+      enabled: ${RAG_DUBBO_FIELDED_RETRIEVAL_ENABLED:true}
+    evidence-gate:
+      enabled: ${RAG_DUBBO_EVIDENCE_GATE_ENABLED:true}
+      max-citations: ${RAG_DUBBO_EVIDENCE_MAX_CITATIONS:20}
+      min-lexical-coverage: ${RAG_DUBBO_EVIDENCE_MIN_LEXICAL_COVERAGE:0.08}
+  storage:
+    type: s3
+    s3:
+      endpoint: ${RAG_S3_ENDPOINT:http://127.0.0.1:9000}
+      access-key: ${RAG_S3_ACCESS_KEY}
+      secret-key: ${RAG_S3_SECRET_KEY}
+  vector:
+    type: pg
+  keyword:
+    type: none
+  default:
+    dimension: 1024
+  query-rewrite:
+    enabled: false
+  rerank:
+    enabled: false
+  mcp:
+    servers: []
+
+ai:
+  providers:
+    ollama:
+      url: ${RAG_OLLAMA_ENDPOINT:http://127.0.0.1:11434}
+  chat:
+    default-model: qwen3-local-4b-instruct
+    deep-thinking-model: qwen3-local-4b-instruct
+    candidates:
+      - id: qwen3-local-4b-instruct
+        provider: ollama
+        model: qwen3:4b-instruct
+        priority: 1
+  embedding:
+    default-model: qwen3-embedding-local-0.6b
+    candidates:
+      - id: qwen3-embedding-local-0.6b
+        provider: ollama
+        model: qwen3-embedding:0.6b
+        dimension: ${rag.default.dimension}
+        priority: 1
+  rerank:
+    default-model: rerank-noop
+    candidates:
+      - id: rerank-noop
+        provider: noop
+        model: noop
+        priority: 1
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/aop/RagTraceAspect.java:59:        if (!traceProperties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:41:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:65:    private final SearchChannelProperties searchProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:161:        return retrievalEngine.retrieve(ctx.getSubIntents(), searchProperties.getDefaultTopK());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/SampleQuestionServiceImpl.java:133:        String keyword = StrUtil.trimToNull(requestParam.getKeyword());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/QueryTermMappingAdminServiceImpl.java:150:        String keyword = StrUtil.trimToNull(requestParam.getKeyword());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:27:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:61:    private final SearchChannelProperties searchProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:71:        RetrievalContext rc = retrievalEngine.retrieve(subIntents, searchProperties.getDefaultTopK());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:47:    public ElasticsearchClient elasticsearchClient(KeywordProperties keywordProperties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessor.java:64:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:29:@ConfigurationProperties(prefix = "rag.search")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:30:public class SearchChannelProperties {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:63:        private Keyword keyword = new Keyword();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:129:    public static class Keyword {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:20:import com.nageoffer.ai.ragent.rag.core.vector.KeywordSyncingVectorStoreService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:22:import com.nageoffer.ai.ragent.rag.core.vector.keyword.KeywordIndexService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:33: * 当容器中存在 {@link KeywordIndexService}（即 rag.keyword.type != none）时，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:34: * 把真实的 {@link VectorStoreService} bean 包成 {@link KeywordSyncingVectorStoreService}，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:43:public class KeywordSyncVectorStorePostProcessor implements BeanPostProcessor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:45:    private final ObjectProvider<KeywordIndexService> keywordIndexServiceProvider;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:50:                && !(bean instanceof KeywordSyncingVectorStoreService)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:51:            KeywordIndexService keywordIndexService = keywordIndexServiceProvider.getIfAvailable();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:54:                return new KeywordSyncingVectorStoreService(vectorStore, keywordIndexService);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordProperties.java:32:public class KeywordProperties {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:73:        if (!properties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/KeywordIndexService.java:37:public interface KeywordIndexService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:26:import com.nageoffer.ai.ragent.rag.config.KeywordProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:52:public class EsKeywordIndexService implements KeywordIndexService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:61:    private final KeywordProperties keywordProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:21:import com.nageoffer.ai.ragent.rag.core.vector.keyword.KeywordIndexService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:36:public class KeywordSyncingVectorStoreService implements VectorStoreService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:39:    private final KeywordIndexService keywordIndexService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:41:    public KeywordSyncingVectorStoreService(VectorStoreService delegate,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:42:                                            KeywordIndexService keywordIndexService) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:50:        syncKeyword(docId, () -> keywordIndexService.indexDocumentChunks(collectionName, docId, chunks));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:56:        syncKeyword(docId, () -> keywordIndexService.updateChunk(collectionName, docId, chunk));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:62:        syncKeyword(docId, () -> keywordIndexService.deleteDocumentIndex(collectionName, docId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:68:        syncKeyword(chunkId, () -> keywordIndexService.deleteChunkById(collectionName, chunkId));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:74:        syncKeyword(null, () -> keywordIndexService.deleteChunksByIds(collectionName, chunkIds));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/KeywordSyncingVectorStoreService.java:80:    private void syncKeyword(String docId, Runnable action) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:66:        if (!traceProperties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:55:        return queryByCollections(vector, List.of(request.getCollectionName()), request.getTopK());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:29:import com.nageoffer.ai.ragent.rag.config.KeywordProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:54:public class EsKeywordRetrieverService implements KeywordRetrieverService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:57:    private final KeywordProperties keywordProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:67:            SearchResponse<KeywordHitDocument> resp = esClient.search(s -> s
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:84:                    KeywordHitDocument.class);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:86:            List<Hit<KeywordHitDocument>> hits = resp.hits().hits();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:99:    private RetrievedChunk toChunk(Hit<KeywordHitDocument> hit) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:100:        KeywordHitDocument source = hit.source();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:116:    private static class KeywordHitDocument {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:25:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:69:    private final SearchChannelProperties searchProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:91:        int finalTopK = topK > 0 ? topK : searchProperties.getDefaultTopK();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:247:                .map(IntentNode::getTopK)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/KeywordRetrieverService.java:35:public interface KeywordRetrieverService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/RagStreamTraceSupportImpl.java:53:        if (!traceProperties.isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:67:        return searchShared(vector, filter, retrieveParam.getTopK());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:56:public class MultiChannelRetrievalEngine {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:91:                .filter(channel -> channel.isEnabled(context))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:161:                .filter(processor -> processor.isEnabled(context))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/SearchResultPostProcessor.java:55:    boolean isEnabled(SearchContext context);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java:42:    private final RerankService rerankService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java:56:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java:69:        return rerankService.rerank(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/RerankPostProcessor.java:72:                context.getTopK()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/strategy/IntentParallelRetriever.java:102:            Integer nodeTopK = nodeScore.getNode().getTopK();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:22:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:59:    private final SearchChannelProperties properties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessor.java:72:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:22:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:45:    private final SearchChannelProperties properties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:49:                                       SearchChannelProperties properties,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:66:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:68:        if (!properties.getChannels().getIntentDirected().isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:103:            int topKMultiplier = properties.getChannels().getIntentDirected().getTopKMultiplier();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/IntentDirectedSearchChannel.java:107:                    context.getTopK(),
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:23:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:26:import com.nageoffer.ai.ragent.rag.core.retrieve.keyword.KeywordRetrieverService;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:47:public class KeywordSearchChannel implements SearchChannel {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:52:    private final KeywordRetrieverService keywordRetriever;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:53:    private final SearchChannelProperties properties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:58:        return "KeywordSearch";
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:72:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:73:        return properties.getChannels().getKeyword().isEnabled();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:86:            int topKMultiplier = properties.getChannels().getKeyword().getTopKMultiplier();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:87:            int topK = context.getTopK() * Math.max(1, topKMultiplier);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:110:        String mode = properties.getChannels().getKeyword().getMode();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/SearchChannel.java:49:    boolean isEnabled(SearchContext context);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/DeduplicationPostProcessor.java:54:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:22:import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:39:    private final SearchChannelProperties properties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:45:                                     SearchChannelProperties properties,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:65:    public boolean isEnabled(SearchContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:67:        if (!properties.getChannels().getVectorGlobal().isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:72:        if (!properties.getChannels().getIntentDirected().isEnabled()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:124:            SearchChannelProperties.VectorGlobal config = properties.getChannels().getVectorGlobal();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:128:                int budget = config.resolveCandidateBudget(context.getTopK());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:132:                int perCollectionTopK = context.getTopK() * config.getTopKMultiplier();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:133:                allChunks = parallelRetriever.executeParallelRetrieval(context.getMainQuestion(), collections, perCollectionTopK);
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.nageoffer.ai.ragent.rag.core.retrieve;
+
+import cn.hutool.core.collection.CollUtil;
+import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+import com.nageoffer.ai.ragent.framework.trace.RagTraceNode;
+import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchChannel;
+import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchChannelResult;
+import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchContext;
+import com.nageoffer.ai.ragent.rag.core.retrieve.postprocessor.SearchResultPostProcessor;
+import com.nageoffer.ai.ragent.rag.dubbo.query.DubboQuery;
+import com.nageoffer.ai.ragent.rag.dubbo.query.DubboQueryParser;
+import com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor;
+import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.stream.Collectors;
+
+/**
+ * 多通道检索引擎
+ * <p>
+ * 负责协调多个检索通道和后置处理器：
+ * 1. 并行执行所有启用的检索通道
+ * 2. 依次执行后置处理器链
+ * 3. 返回最终的检索结果
+ */
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class MultiChannelRetrievalEngine {
+
+    private final List<SearchChannel> searchChannels;
+    private final List<SearchResultPostProcessor> postProcessors;
+    private final Executor ragRetrievalExecutor;
+    private final DubboQueryParser dubboQueryParser;
+
+    /**
+     * 执行多通道检索（仅 KB 场景）
+     *
+     * @param subIntents 子问题意图列表
+     * @param topK       期望返回的结果数量
+     * @return 检索到的 Chunk 列表
+     */
+    @RagTraceNode(name = "multi-channel-retrieval", type = "RETRIEVE_CHANNEL")
+    public List<RetrievedChunk> retrieveKnowledgeChannels(List<SubQuestionIntent> subIntents, int topK) {
+        // 构建检索上下文
+        SearchContext context = buildSearchContext(subIntents, topK);
+
+        // 【阶段1：多通道并行检索】
+        List<SearchChannelResult> channelResults = executeSearchChannels(context);
+        if (CollUtil.isEmpty(channelResults)) {
+            return List.of();
+        }
+
+        // 【阶段2：后置处理器链】
+        return executePostProcessors(channelResults, context);
+    }
+
+    /**
+     * 执行所有启用的检索通道
+     */
+    private List<SearchChannelResult> executeSearchChannels(SearchContext context) {
+        // 过滤启用的通道
+        List<SearchChannel> enabledChannels = searchChannels.stream()
+                .filter(channel -> channel.isEnabled(context))
+                .sorted(Comparator.comparingInt(SearchChannel::getPriority))
+                .toList();
+
+        if (enabledChannels.isEmpty()) {
+            return List.of();
+        }
+
+        log.info("启用的检索通道：{}",
+                enabledChannels.stream().map(SearchChannel::getName).toList());
+
+        List<CompletableFuture<SearchChannelResult>> futures = enabledChannels.stream()
+                .map(channel -> CompletableFuture.supplyAsync(
+                        () -> {
+                            try {
+                                log.info("执行检索通道：{}", channel.getName());
+                                return channel.search(context);
+                            } catch (Exception e) {
+                                log.error("检索通道 {} 执行失败", channel.getName(), e);
+                                return emptyResult(channel);
+                            }
+                        },
+                        ragRetrievalExecutor
+                ))
+                .toList();
+
+        // 等待所有通道完成并统计
+        int successCount = 0;
+        int failureCount = 0;
+        int totalChunks = 0;
+
+        List<SearchChannelResult> results = futures.stream()
+                .map(CompletableFuture::join)
+                .filter(Objects::nonNull)
+                .toList();
+
+        // 打印详细统计信息
+        for (SearchChannelResult result : results) {
+            int chunkCount = result.getChunks().size();
+            totalChunks += chunkCount;
+
+            if (chunkCount > 0) {
+                successCount++;
+                log.info("通道 {} 完成 ✓ - 检索到 {} 个 Chunk，耗时：{}ms",
+                        result.getChannelName(),
+                        chunkCount,
+                        result.getLatencyMs()
+                );
+            } else {
+                failureCount++;
+                log.warn("通道 {} 完成但无结果 - 耗时：{}ms",
+                        result.getChannelName(),
+                        result.getLatencyMs()
+                );
+            }
+        }
+
+        log.info("多通道检索统计 - 总通道数: {}, 有结果: {}, 无结果: {}, Chunk 总数: {}",
+                enabledChannels.size(), successCount, failureCount, totalChunks);
+
+        return results;
+    }
+
+    /**
+     * 执行后置处理器链
+     */
+    private List<RetrievedChunk> executePostProcessors(List<SearchChannelResult> results,
+                                                       SearchContext context) {
+        // 过滤启用的处理器并排序
+        List<SearchResultPostProcessor> enabledProcessors = postProcessors.stream()
+                .filter(processor -> processor.isEnabled(context))
+                .sorted(Comparator.comparingInt(SearchResultPostProcessor::getOrder))
+                .toList();
+
+        if (enabledProcessors.isEmpty()) {
+            log.warn("没有启用的后置处理器，直接返回原始结果");
+            return results.stream()
+                    .flatMap(r -> r.getChunks().stream())
+                    .collect(Collectors.toList());
+        }
+
+        // 初始 Chunk 列表（所有通道的结果合并）
+        List<RetrievedChunk> chunks = results.stream()
+                .flatMap(r -> r.getChunks().stream())
+                .collect(Collectors.toList());
+
+        int initialSize = chunks.size();
+
+        // 依次执行处理器
+        for (SearchResultPostProcessor processor : enabledProcessors) {
+            try {
+                int beforeSize = chunks.size();
+                chunks = processor.process(chunks, results, context);
+                int afterSize = chunks.size();
+
+                log.info("后置处理器 {} 完成 - 输入: {} 个 Chunk, 输出: {} 个 Chunk, 变化: {}",
+                        processor.getName(),
+                        beforeSize,
+                        afterSize,
+                        (afterSize - beforeSize > 0 ? "+" : "") + (afterSize - beforeSize)
+                );
+            } catch (Exception e) {
+                log.error("后置处理器 {} 执行失败，跳过该处理器", processor.getName(), e);
+                // 继续执行下一个处理器，不中断整个链
+            }
+        }
+
+        log.info("后置处理器链执行完成 - 初始: {} 个 Chunk, 最终: {} 个 Chunk",
+                initialSize, chunks.size());
+
+        return chunks;
+    }
+
+    private SearchChannelResult emptyResult(SearchChannel channel) {
+        return SearchChannelResult.builder()
+                .channelType(channel.getType())
+                .channelName(channel.getName())
+                .chunks(List.of())
+                .build();
+    }
+
+    /**
+     * 构建检索上下文
+     */
+    private SearchContext buildSearchContext(List<SubQuestionIntent> subIntents, int topK) {
+        String question = CollUtil.isEmpty(subIntents) ? "" : subIntents.get(0).subQuestion();
+        List<String> subQuestions = CollUtil.isEmpty(subIntents)
+                ? List.of()
+                : subIntents.stream().map(SubQuestionIntent::subQuestion).filter(Objects::nonNull).toList();
+        String parseInput = subQuestions.isEmpty() ? question : String.join("\n", subQuestions);
+        DubboQuery dubboQuery = dubboQueryParser.parse(parseInput);
+        Map<String, Object> metadata = new HashMap<>();
+        metadata.put(DubboFieldedRetrievalPostProcessor.QUERY_CONTEXT_KEY, dubboQuery);
+
+        return SearchContext.builder()
+                .originalQuestion(question)
+                .rewrittenQuestion(question)
+                .subQuestions(subQuestions)
+                .intents(subIntents)
+                .topK(topK)
+                .metadata(metadata)
+                .build();
+    }
+}
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.nageoffer.ai.ragent.rag.config;
+
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
+/**
+ * RAG 检索配置
+ */
+@Data
+@Component
+@ConfigurationProperties(prefix = "rag.search")
+public class SearchChannelProperties {
+
+    /**
+     * 默认返回的 TopK
+     */
+    private int defaultTopK = 10;
+
+    /**
+     * 检索通道配置
+     */
+    private Channels channels = new Channels();
+
+    /**
+     * 多通道结果融合配置
+     */
+    private Fusion fusion = new Fusion();
+
+    @Data
+    public static class Channels {
+
+        /**
+         * 向量全局检索配置
+         */
+        private VectorGlobal vectorGlobal = new VectorGlobal();
+
+        /**
+         * 意图定向检索配置
+         */
+        private IntentDirected intentDirected = new IntentDirected();
+
+        /**
+         * 关键词检索配置
+         */
+        private Keyword keyword = new Keyword();
+    }
+
+    @Data
+    public static class VectorGlobal {
+
+        /**
+         * 是否启用
+         */
+        private boolean enabled = true;
+
+        /**
+         * 意图置信度阈值
+         * 当意图识别的最高分数低于此阈值时，启用全局检索
+         */
+        private double confidenceThreshold = 0.6;
+
+        /**
+         * 单意图补充检索阈值
+         * 当仅识别出一个意图且分数低于此阈值时，启用全局检索作为安全网
+         */
+        private double singleIntentSupplementThreshold = 0.8;
+
+        /**
+         * TopK 倍数
+         * 仅逐库并行 fan-out 兜底路径（如 Milvus）使用，每库召回 topK * 倍数
+         */
+        private int topKMultiplier = 3;
+
+        /**
+         * 全局检索候选预算
+         * 单次全局查询的 LIMIT 上限，与 fusion.rerankCandidateLimit 配合控制候选规模
+         * <=0 时回退到 topK * topKMultiplier 的旧语义
+         */
+        private int candidateBudget = 100;
+
+        /**
+         * 解析全局检索候选预算
+         * 优先使用绝对预算 candidateBudget；未配置（<=0）时回退到 topK * topKMultiplier
+         */
+        public int resolveCandidateBudget(int topK) {
+            return candidateBudget > 0 ? candidateBudget : topK * Math.max(1, topKMultiplier);
+        }
+    }
+
+    @Data
+    public static class IntentDirected {
+
+        /**
+         * 是否启用
+         */
+        private boolean enabled = true;
+
+        /**
+         * 最低意图分数
+         * 低于此分数的意图节点会被过滤
+         */
+        private double minIntentScore = 0.4;
+
+        /**
+         * TopK 倍数
+         */
+        private int topKMultiplier = 2;
+    }
+
+    @Data
+    public static class Keyword {
+
+        /**
+         * 是否启用
+         * 仅当 rag.keyword.type != none（存在关键词检索实现）时才会真正生效
+         */
+        private boolean enabled = false;
+
+        /**
+         * 检索范围
+         * intent 仅意图域 / global 全库 / both 意图优先，无意图时全库兜底
+         */
+        private String mode = "both";
+
+        /**
+         * TopK 倍数
+         * 关键词召回更多候选，后续通过融合与 Rerank 筛选
+         */
+        private int topKMultiplier = 2;
+    }
+
+    @Data
+    public static class Fusion {
+
+        /**
+         * 融合策略
+         * rrf 倒数名次融合（当前唯一实现），off 关闭融合直接透传
+         */
+        private String strategy = "rrf";
+
+        /**
+         * RRF 平滑常数 k
+         * 值越大越弱化高名次的优势，通常取 60
+         */
+        private int rrfK = 60;
+
+        /**
+         * Rerank 候选上限
+         * RRF 融合排序后仅保留前 N 个高分候选送入 Rerank 精排，
+         * 既控制 Rerank 的成本与延迟，又让多路命中的候选凭 RRF 分数优先入选
+         * <=0 表示不截断（全量送入 Rerank），行业经验值 40~100
+         */
+        private int rerankCandidateLimit = 50;
+    }
+}

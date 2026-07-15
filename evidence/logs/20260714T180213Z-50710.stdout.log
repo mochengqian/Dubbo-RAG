@@ -1,0 +1,14 @@
+        ragChatService.streamChat(question, conversationId, deepThinking, emitter);
+        return emitter;
+    }
+
+    /**
+     * 停止指定任务
+     */
+    @IdempotentSubmit
+    @PostMapping(value = "/rag/v3/stop")
+    public Result<Void> stop(@RequestParam String taskId) {
+        ragChatService.stopTask(taskId);
+        return Results.success();
+    }
+}

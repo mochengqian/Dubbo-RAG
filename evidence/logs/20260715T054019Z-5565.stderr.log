@@ -1,0 +1,5 @@
+  File "scripts/dubbo/report/analyze_failures.py", line 107
+    add("version_conflict_or_miss", "E", row, "Version normalization/filtering or downstream evidence validation did not yield a supported final answer.", "Version statements are limited to ten curated frozen source-bound candidates; broader compatibility claims remain out of scope.")
+    ^
+SyntaxError: invalid syntax
+

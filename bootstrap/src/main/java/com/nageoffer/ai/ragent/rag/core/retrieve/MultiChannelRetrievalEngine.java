@@ -24,6 +24,9 @@ import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchChannel;
 import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchChannelResult;
 import com.nageoffer.ai.ragent.rag.core.retrieve.channel.SearchContext;
 import com.nageoffer.ai.ragent.rag.core.retrieve.postprocessor.SearchResultPostProcessor;
+import com.nageoffer.ai.ragent.rag.dubbo.query.DubboQuery;
+import com.nageoffer.ai.ragent.rag.dubbo.query.DubboQueryParser;
+import com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor;
 import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,7 +34,9 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -53,6 +58,7 @@ public class MultiChannelRetrievalEngine {
     private final List<SearchChannel> searchChannels;
     private final List<SearchResultPostProcessor> postProcessors;
     private final Executor ragRetrievalExecutor;
+    private final DubboQueryParser dubboQueryParser;
 
     /**
      * 执行多通道检索（仅 KB 场景）
@@ -208,12 +214,21 @@ public class MultiChannelRetrievalEngine {
      */
     private SearchContext buildSearchContext(List<SubQuestionIntent> subIntents, int topK) {
         String question = CollUtil.isEmpty(subIntents) ? "" : subIntents.get(0).subQuestion();
+        List<String> subQuestions = CollUtil.isEmpty(subIntents)
+                ? List.of()
+                : subIntents.stream().map(SubQuestionIntent::subQuestion).filter(Objects::nonNull).toList();
+        String parseInput = subQuestions.isEmpty() ? question : String.join("\n", subQuestions);
+        DubboQuery dubboQuery = dubboQueryParser.parse(parseInput);
+        Map<String, Object> metadata = new HashMap<>();
+        metadata.put(DubboFieldedRetrievalPostProcessor.QUERY_CONTEXT_KEY, dubboQuery);
 
         return SearchContext.builder()
                 .originalQuestion(question)
                 .rewrittenQuestion(question)
+                .subQuestions(subQuestions)
                 .intents(subIntents)
                 .topK(topK)
+                .metadata(metadata)
                 .build();
     }
 }

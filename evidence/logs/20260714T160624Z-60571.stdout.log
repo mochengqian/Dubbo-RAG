@@ -1,0 +1,372 @@
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:20:import io.modelcontextprotocol.server.McpServerFeatures;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:21:import io.modelcontextprotocol.spec.McpSchema.Tool;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:22:import io.modelcontextprotocol.spec.McpSchema.JsonSchema;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:23:import io.modelcontextprotocol.spec.McpSchema.TextContent;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:24:import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:25:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:39:public class WeatherMcpExecutor {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:74:    public McpServerFeatures.SyncToolSpecification weatherToolSpecification() {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/WeatherMcpExecutor.java:75:        return new McpServerFeatures.SyncToolSpecification(buildTool(),
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:20:import io.modelcontextprotocol.server.McpServerFeatures;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:21:import io.modelcontextprotocol.spec.McpSchema.Tool;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:22:import io.modelcontextprotocol.spec.McpSchema.JsonSchema;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:23:import io.modelcontextprotocol.spec.McpSchema.TextContent;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:24:import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:25:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:41:public class TicketMcpExecutor {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:93:    public McpServerFeatures.SyncToolSpecification ticketToolSpecification() {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/TicketMcpExecutor.java:94:        return new McpServerFeatures.SyncToolSpecification(buildTool(),
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:20:import io.modelcontextprotocol.server.McpServerFeatures;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:21:import io.modelcontextprotocol.spec.McpSchema.Tool;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:22:import io.modelcontextprotocol.spec.McpSchema.JsonSchema;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:23:import io.modelcontextprotocol.spec.McpSchema.TextContent;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:24:import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:25:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:41:public class SalesMcpExecutor {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:65:    public McpServerFeatures.SyncToolSpecification salesToolSpecification() {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/executor/SalesMcpExecutor.java:66:        return new McpServerFeatures.SyncToolSpecification(buildTool(),
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/McpServerApplication.java:27:public class McpServerApplication {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/McpServerApplication.java:30:        SpringApplication.run(McpServerApplication.class, args);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeBaseServiceImpl.java:251:        // 事务消息：本地事务软删知识库，提交后由消费者异步回收底层物理资源（Milvus collection / bucket / 残留向量）
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:20:import io.modelcontextprotocol.server.McpServer;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:21:import io.modelcontextprotocol.server.McpServerFeatures;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:22:import io.modelcontextprotocol.server.McpSyncServer;
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:34:public class McpServerConfig {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:49:    public McpSyncServer mcpServer(HttpServletStreamableServerTransportProvider transportProvider,
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:50:                                   List<McpServerFeatures.SyncToolSpecification> toolSpecs) {
+mcp-server/src/main/java/com/nageoffer/ai/ragent/mcp/config/McpServerConfig.java:51:        return McpServer.sync(transportProvider)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/filter/UploadRateLimitFilter.java:29:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/filter/UploadRateLimitFilter.java:48:    private final RedissonClient redissonClient;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/RocketMQProducerAdapter.java:27:import org.apache.rocketmq.spring.core.RocketMQTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/RocketMQProducerAdapter.java:35: * 基于 RocketMQ 的消息生产者
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/RocketMQProducerAdapter.java:39:public class RocketMQProducerAdapter implements MessageQueueProducer {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/RocketMQProducerAdapter.java:41:    private final RocketMQTemplate rocketMQTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/MessageQueueProducer.java:36:     * @return RocketMQ 发送结果，包含 msgId、sendStatus 等信息
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/event/KnowledgeBaseCleanupEvent.java:30: * 负责异步回收知识库独占的底层物理资源（Milvus collection / bucket / 残留向量）
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:22:import org.apache.rocketmq.spring.annotation.RocketMQTransactionListener;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:23:import org.apache.rocketmq.spring.core.RocketMQLocalTransactionListener;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:24:import org.apache.rocketmq.spring.core.RocketMQLocalTransactionState;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:35: * 通用的 RocketMQ 事务消息监听器
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:38:@RocketMQTransactionListener
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:39:public class DelegatingTransactionListener implements RocketMQLocalTransactionListener {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:66:    public RocketMQLocalTransactionState executeLocalTransaction(Message message, Object arg) {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:71:            return RocketMQLocalTransactionState.ROLLBACK;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:75:            return RocketMQLocalTransactionState.COMMIT;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:78:            return RocketMQLocalTransactionState.ROLLBACK;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:83:    public RocketMQLocalTransactionState checkLocalTransaction(Message message) {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:88:            return RocketMQLocalTransactionState.ROLLBACK;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:93:            RocketMQLocalTransactionState state = committed
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:94:                    ? RocketMQLocalTransactionState.COMMIT
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:95:                    : RocketMQLocalTransactionState.ROLLBACK;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/mq/producer/DelegatingTransactionListener.java:100:            return RocketMQLocalTransactionState.UNKNOWN;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java:27:import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java:28:import org.apache.rocketmq.spring.core.RocketMQListener;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java:38:@RocketMQMessageListener(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeDocumentChunkConsumer.java:42:public class KnowledgeDocumentChunkConsumer implements RocketMQListener<MessageWrapper<KnowledgeDocumentChunkEvent>> {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java:28:import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java:29:import org.apache.rocketmq.spring.core.RocketMQListener;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java:42:@RocketMQMessageListener(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java:46:public class KnowledgeBaseCleanupConsumer implements RocketMQListener<MessageWrapper<KnowledgeBaseCleanupEvent>> {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentConsumeAspect.java:27:import org.springframework.data.redis.core.StringRedisTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentConsumeAspect.java:44:    private final StringRedisTemplate stringRedisTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentConsumeAspect.java:63:        String absentAndGet = stringRedisTemplate.execute(
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentConsumeAspect.java:83:            stringRedisTemplate.opsForValue().set(
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentConsumeAspect.java:91:            stringRedisTemplate.delete(uniqueKey);
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentSubmitAspect.java:31:import org.redisson.api.RedissonClient;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentSubmitAspect.java:49:    private final RedissonClient redissonClient;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/distributedid/SnowflakeIdInitializer.java:27:import org.springframework.data.redis.core.StringRedisTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/distributedid/SnowflakeIdInitializer.java:44:    private final StringRedisTemplate stringRedisTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/distributedid/SnowflakeIdInitializer.java:56:            List<Long> result = stringRedisTemplate.execute(script, Collections.emptyList());
+framework/src/main/java/com/nageoffer/ai/ragent/framework/config/RocketMQAutoConfiguration.java:22:import com.nageoffer.ai.ragent.framework.mq.producer.RocketMQProducerAdapter;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/config/RocketMQAutoConfiguration.java:23:import org.apache.rocketmq.spring.core.RocketMQTemplate;
+framework/src/main/java/com/nageoffer/ai/ragent/framework/config/RocketMQAutoConfiguration.java:28: * RocketMQ 消息队列自动装配配置
+framework/src/main/java/com/nageoffer/ai/ragent/framework/config/RocketMQAutoConfiguration.java:31:public class RocketMQAutoConfiguration {
+framework/src/main/java/com/nageoffer/ai/ragent/framework/config/RocketMQAutoConfiguration.java:39:    public MessageQueueProducer messageQueueProducer(RocketMQTemplate rocketMQTemplate,
+framework/src/main/java/com/nageoffer/ai/ragent/framework/config/RocketMQAutoConfiguration.java:41:        return new RocketMQProducerAdapter(rocketMQTemplate, transactionListener);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/config/SemaphoreInitializer.java:24:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/config/SemaphoreInitializer.java:35:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/config/RagSemaphoreProperties.java:44:         * Redisson 信号量名称
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeBaseCreateRequest.java:36:     * Milvus Collection 名称
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/IndexerNode.java:51: * 主要功能包括：解析配置、生成向量嵌入、确保向量空间存在以及将数据批量插入到 Milvus 等向量数据库
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/vo/KnowledgeBaseVO.java:46:     * Milvus Collection 名称
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:148:                .mcpToolId(requestParam.getMcpToolId())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:405:                    .mcpToolId(node.getMcpToolId())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/dao/entity/KnowledgeBaseDO.java:57:     * Milvus Collection 名称（创建后禁止修改）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/node/FetcherNode.java:40: * 数据摄取负责从多元化的存储介质（如 Local FS、HTTP/HTTPS、OSS 等）中检索并载入文档原始字节流
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/dao/entity/KnowledgeDocumentDO.java:87:     * 文件地址（存 OSS / NFS 等路径）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:29:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:64:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/ratelimit/FairDistributedRateLimiter.java:82:                                      RedissonClient redissonClient,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUClient.java:43: *   <li>{@link #uploadFile} 把文件字节 PUT 上传到 MinerU OSS</li>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUClient.java:125:     * 注意:目标是 OSS 预签名 PUT 链接,按 MinerU 官方要求<b>不设 Content-Type、不带 Authorization</b>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java:25:import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java:26:import org.apache.rocketmq.spring.core.RocketMQListener;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java:35:@RocketMQMessageListener(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/mq/MessageFeedbackConsumer.java:39:public class MessageFeedbackConsumer implements RocketMQListener<MessageWrapper<MessageFeedbackEvent>> {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/VectorStoreAdmin.java:41:     * - Milvus：删除该知识库对应的 collection（不存在则跳过）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/BatchUploadTicket.java:24: * uploadUrl 是 MinerU OSS 的预签名 PUT 链接(24h 有效),把文件字节直接 PUT 上去即可
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:24:import org.springframework.jdbc.core.JdbcTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:34:    private final JdbcTemplate jdbcTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:41:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:57:            // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:69:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/FileStorageService.java:30: * 在 S3 兼容存储与阿里云 OSS 间切换，业务代码只依赖本接口
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:27:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:48: *   <li>{@link MinerUClient#uploadFile} 把源文件字节 PUT 上传到 MinerU OSS</li>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:86:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:92:                                RedissonClient redissonClient) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUDocumentParser.java:166:        // 2. 把源文件字节直接 PUT 上传到 MinerU OSS
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:29: * 在 S3 兼容存储（rustfs / minio）与阿里云 OSS 间切换。所有知识库文档共用一个全局桶 {@code kbBucket}，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:46:     * 私有桶，文档仅服务端 openStream 读取，不对外直连；OSS 桶名全局唯一，生产需按部署覆盖
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:56:     * S3 兼容存储配置（type=s3 生效）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:58:    private S3 s3 = new S3();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:61:     * 阿里云 OSS 配置（type=oss 生效）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:66:    public static class S3 {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:69:         * S3 服务端点，如 rustfs 的 <a href="http://localhost:9000">...</a>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:84:         * 区域，S3 兼容存储通常任填，默认 us-east-1
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:110:         * OSS 服务端点，如 <a href="https://oss-cn-hangzhou.aliyuncs.com">...</a>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:125:         * 区域，如 cn-hangzhou，OSS V4 签名可能需要
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:132:        if (context.hasMcp() && !context.hasKb()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:133:            return planMcpOnly(context);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:135:        if (!context.hasMcp() && context.hasKb()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:138:        if (context.hasMcp() && context.hasKb()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:149:                .mcpContext(context.getMcpContext())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:155:    private PromptBuildPlan planMcpOnly(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:156:        List<NodeScore> intents = context.getMcpIntents();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:169:                .mcpContext(context.getMcpContext())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:178:                .mcpContext(context.getMcpContext())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:221:        if (StrUtil.isNotBlank(context.getMcpContext())) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:222:            sb.append(renderSection("mcp-evidence", Map.of("body", context.getMcpContext().trim())));
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:213:                .mcpContext(ctx.getMcpContext())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:229:                .temperature(ctx.hasMcp() ? 0.3D : 0D)  // MCP 场景稍微放宽温度
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:230:                .topP(ctx.hasMcp() ? 0.8D : 1D)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:20:import co.elastic.clients.elasticsearch.ElasticsearchClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:42:@ConditionalOnClass(ElasticsearchClient.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:47:    public ElasticsearchClient elasticsearchClient(KeywordProperties keywordProperties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:58:        return new ElasticsearchClient(transport);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/PromptContext.java:69:    public boolean hasMcp() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/ContextFormatter.java:22:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/ContextFormatter.java:49:    String formatMcpContext(Map<String, List<CallToolResult>> toolResults, List<NodeScore> mcpIntents);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:26:import software.amazon.awssdk.services.s3.S3Client;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:35:import software.amazon.awssdk.services.s3.model.S3Exception;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:36:import software.amazon.awssdk.services.s3.model.S3Object;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:37:import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:49: * S3 兼容存储（rustfs / minio）的 {@link ObjectStorageClient} 实现
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:51: * {@code rag.storage.type=s3}（默认）时注册。承接原 S3FileStorageService 的裸 S3 逻辑，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:57:public class S3ObjectStorageClient implements ObjectStorageClient {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:63:    private final S3Client s3Client;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:64:    private final S3Presigner s3Presigner;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:71:    public S3ObjectStorageClient(S3Client s3Client, S3Presigner s3Presigner, RagStorageProperties properties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:74:        this.publicBaseUrl = properties.getS3().resolvePublicUrl();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:78:     * 通过 S3Presigner 生成预签名 URL，配合 HttpURLConnection 流式上传
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:80:     * 为什么不用 SDK 的 putObject / S3TransferManager？
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:144:                    .map(S3Object::key)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:165:        } catch (S3Exception e) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:180:        } catch (S3Exception e) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:181:            // RustFS/S3 对不存在的 bucket 可能返回 404 而非 NoSuchBucketException
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:246:                        "S3 流式上传失败: HTTP %d, url=%s, body=%s",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/JdbcConversationMemorySummaryService.java:35:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/memory/JdbcConversationMemorySummaryService.java:62:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ChatRateLimiterConfig.java:21:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/ChatRateLimiterConfig.java:34:    public FairDistributedRateLimiter chatRateLimiter(RedissonClient redissonClient,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:20:import com.aliyun.oss.OSS;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:21:import com.aliyun.oss.OSSException;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:25:import com.aliyun.oss.model.OSSObjectSummary;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:38: * 阿里云 OSS 的 {@link ObjectStorageClient} 实现
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:40: * {@code rag.storage.type=oss} 时注册。OSS SDK 的 putObject 配合 contentLength 即按块流式、
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:41: * 不整包缓冲堆内存，且内置重试，故 streamPut 与 reliablePut 共用同一调用，达到与 S3 零堆一致的目标，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:42: * 无需把预签名技术强加到 OSS
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:50:     * OSS deleteObjects 单次上限 1000
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:54:    private final OSS ossClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:57:    public OssObjectStorageClient(OSS ossClient, RagStorageProperties properties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:109:                    .map(OSSObjectSummary::getKey)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:140:        } catch (OSSException e) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:25:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:26:import io.modelcontextprotocol.spec.McpSchema.TextContent;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:137:    public String formatMcpContext(Map<String, List<CallToolResult>> toolResults,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:149:            if (node == null || StrUtil.isBlank(node.getMcpToolId())) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatter.java:152:            toolToIntent.putIfAbsent(node.getMcpToolId(), node);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolExecutor.java:20:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolExecutor.java:21:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolExecutor.java:28:public interface McpToolExecutor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:33:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:53:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/handler/StreamTaskManager.java:56:    public StreamTaskManager(RedissonClient redissonClient) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:88:         * 仅逐库并行 fan-out 兜底路径（如 Milvus）使用，每库召回 topK * 倍数
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/NodeScoreFilters.java:40:                .filter(ns -> StrUtil.isNotBlank(ns.getNode().getMcpToolId()))
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:22:import co.elastic.clients.elasticsearch.ElasticsearchClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:56:    private final ElasticsearchClient esClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:25:import org.springframework.data.redis.core.StringRedisTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:40:    private final StringRedisTemplate stringRedisTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:57:            String cacheJson = stringRedisTemplate.opsForValue().get(CACHE_KEY);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:78:            stringRedisTemplate.opsForValue().set(CACHE_KEY, cacheJson, CACHE_EXPIRE_DAYS, TimeUnit.DAYS);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/rewrite/QueryTermMappingCacheManager.java:90:        Boolean deleted = stringRedisTemplate.delete(CACHE_KEY);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:20:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:28:public interface McpToolRegistry {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:35:    void register(McpToolExecutor executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:50:    Optional<McpToolExecutor> getExecutor(String toolId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpToolRegistry.java:64:    List<McpToolExecutor> listAllExecutors();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentNode.java:96:     * Milvus Collection 名称（仅对 kind=KB 有意义）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentNode.java:129:     * - 叶子节点才挂知识库（Milvus Collection）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:25:import org.springframework.jdbc.core.JdbcTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:38:    private final JdbcTemplate jdbcTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:47:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:63:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:72:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:82:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:89:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:21:import io.milvus.v2.client.MilvusClientV2;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:42:public class MilvusVectorStoreAdmin implements VectorStoreAdmin {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:44:    private final MilvusClientV2 milvusClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:49:        // 全 Milvus 共用一个物理 collection，幂等确保其存在；各知识库以 collection_name 标量字段区分
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:138:        log.info("已创建 Milvus 共享 collection: {}", sharedCollection);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:28:import io.milvus.v2.client.MilvusClientV2;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:47:public class MilvusVectorStoreService implements VectorStoreService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:51:    private final MilvusClientV2 milvusClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:88:        log.info("Milvus chunk 建立/写入向量索引成功, collection={}, rows={}", collectionName, resp.getInsertCnt());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:120:        log.info("Milvus 更新 chunk 向量索引成功, collection={}, docId={}, chunkId={}, upsertCnt={}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:135:        log.info("Milvus 删除指定文档的所有 chunk 向量索引成功, collection={}, docId={}, deleteCnt={}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:150:        log.info("Milvus 删除指定 chunk 向量索引成功, collection={}, chunkId={}, deleteCnt={}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:170:        log.info("Milvus 批量删除 chunk 向量索引成功, collection={}, count={}, deleteCnt={}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:214:     * 全 Milvus 共用的物理 collection（所有知识库的 chunk 都写在这里，按 collection_name 标量字段区分）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieveRequest.java:30: * - 支持指定 Milvus collectionName
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieveRequest.java:61:     * 实现层可以根据 Map 自动拼接 Milvus Expr（AND 连接）。
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:20:import io.modelcontextprotocol.client.McpSyncClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:21:import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:22:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:23:import io.modelcontextprotocol.spec.McpSchema.TextContent;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:24:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:32: * MCP 工具执行器：通过官方 SDK 的 McpSyncClient 调用远端 MCP Server 暴露的工具
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:37:public class McpClientToolExecutor implements McpToolExecutor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:39:    private final McpSyncClient mcpClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dto/RetrievalContext.java:53:    public boolean hasMcp() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dto/RetrievalContext.java:68:        return !hasMcp() && !hasKb();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordProperties.java:48:     * 与 Milvus 共享 collection、PG 共享表同构：单索引承载所有知识库，按 collection_name 字段区分
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/DefaultIntentClassifier.java:240:                if (node.getMcpToolId() != null) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/DefaultIntentClassifier.java:241:                    sb.append("  toolId=").append(node.getMcpToolId()).append("\n");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/DefaultIntentClassifier.java:282:            node.setMcpToolId(each.getMcpToolId());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:22:import co.elastic.clients.elasticsearch.ElasticsearchClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:52:    private final ElasticsearchClient esClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:21:import io.modelcontextprotocol.client.McpClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:22:import io.modelcontextprotocol.client.McpSyncClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:24:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:25:import io.modelcontextprotocol.spec.McpSchema.Implementation;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:26:import io.modelcontextprotocol.spec.McpSchema.ListToolsResult;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:44:@EnableConfigurationProperties(McpClientProperties.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:45:public class McpClientAutoConfiguration {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:47:    private final McpClientProperties properties;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:48:    private final McpToolRegistry toolRegistry;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:50:    private final List<McpSyncClient> clients = new ArrayList<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:54:        List<McpClientProperties.ServerConfig> servers = properties.getServers();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:60:        for (McpClientProperties.ServerConfig server : servers) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:65:    private void registerRemoteTools(McpClientProperties.ServerConfig server) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:75:            McpSyncClient client = McpClient.sync(transport)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:90:                McpClientToolExecutor executor = new McpClientToolExecutor(client, tool);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:100:        for (McpSyncClient client : clients) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageInitializer.java:26:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageInitializer.java:39: * 集群环境下用 Redisson 分布式锁保证只建一次：先判断是否存在 → 拿锁 → 双重检查 → 建桶
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageInitializer.java:52:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/VectorSpaceInitializer.java:28:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/VectorSpaceInitializer.java:37: * 后端无关——Milvus 建共享 collection，PG 依赖迁移脚本建表故此处为空操作，均以 {@link VectorStoreAdmin} 抹平差异
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/VectorSpaceInitializer.java:38: * 集群环境下用 Redisson 分布式锁保证只建一次：先判断是否存在 → 拿锁 → 双重检查 → 创建
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/VectorSpaceInitializer.java:52:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:24:import org.springframework.data.redis.core.StringRedisTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:39:    private final StringRedisTemplate stringRedisTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:59:            String cacheJson = stringRedisTemplate.opsForValue().get(INTENT_TREE_CACHE_KEY);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:84:            stringRedisTemplate.opsForValue().set(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:101:        Boolean deleted = stringRedisTemplate.delete(INTENT_TREE_CACHE_KEY);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/intent/IntentTreeCacheManager.java:116:            return stringRedisTemplate.hasKey(INTENT_TREE_CACHE_KEY);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:21:import io.milvus.v2.client.MilvusClientV2;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:28: * Milvus 客户端配置类
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:31: * 通过 Spring 容器统一创建并管理 {@link MilvusClientV2} 实例，用于向量数据的增删改查、索引管理等操作<br>
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:45:public class MilvusConfig {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:48:     * 构建 Milvus 客户端 Bean
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:52:     * 自动调用 {@link MilvusClientV2#close()} 释放连接资源
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:55:     * @param uri   Milvus 服务访问地址，例如 {@code http://localhost:19530} 或 gRPC 地址
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:56:     * @param token 访问 Milvus 的鉴权 Token，可为空；为空时不启用 Token 认证
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:57:     * @return 配置完成的 {@link MilvusClientV2} 客户端实例
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:60:    public MilvusClientV2 milvusClient(@Value("${milvus.uri}") String uri,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:73:        // 创建并返回 Milvus 客户端
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:74:        return new MilvusClientV2(builder.build());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:28:import com.nageoffer.ai.ragent.rag.core.mcp.McpParameterExtractor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:29:import com.nageoffer.ai.ragent.rag.core.mcp.McpToolExecutor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:30:import com.nageoffer.ai.ragent.rag.core.mcp.McpToolRegistry;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:36:import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:37:import io.modelcontextprotocol.spec.McpSchema.TextContent;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:38:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:67:    private final McpParameterExtractor mcpParameterExtractor;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:68:    private final McpToolRegistry mcpToolRegistry;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:126:                boolean hasMcp = StrUtil.isNotBlank(context.mcpContext());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:127:                if (hasKb || hasMcp) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:133:                if (hasMcp) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:155:                ? executeMcpAndMerge(intent.subQuestion(), mcpIntents)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:186:    private String executeMcpAndMerge(String question, List<NodeScore> mcpIntents) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:191:        Map<String, List<CallToolResult>> toolResults = executeMcpTools(question, mcpIntents);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:196:        return contextFormatter.formatMcpContext(toolResults, mcpIntents);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:231:    private Map<String, List<CallToolResult>> executeMcpTools(String question,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:240:                            String toolId = ns.getNode().getMcpToolId();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:242:                                CallToolResult result = executeSingleMcpTool(question, ns.getNode());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:265:    private CallToolResult executeSingleMcpTool(String question, IntentNode intentNode) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:266:        String toolId = intentNode.getMcpToolId();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:267:        Optional<McpToolExecutor> executorOpt = mcpToolRegistry.getExecutor(toolId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngine.java:273:        McpToolExecutor executor = executorOpt.get();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpParameterExtractor.java:20:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpParameterExtractor.java:27:public interface McpParameterExtractor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpParameterExtractor.java:33:     * @param tool         MCP 工具定义（McpSchema.Tool）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpParameterExtractor.java:42:     * @param tool                 MCP 工具定义（McpSchema.Tool）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:24:import io.milvus.v2.client.MilvusClientV2;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:44:public class MilvusRetrieverService implements RetrieverService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:47:    private final MilvusClientV2 milvusClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:20:import com.aliyun.oss.OSS;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:21:import com.aliyun.oss.OSSClientBuilder;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:28:import software.amazon.awssdk.services.s3.S3Client;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:29:import software.amazon.awssdk.services.s3.S3Configuration;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:30:import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:37: * 依 {@code rag.storage.type} 二选一注册：s3（rustfs / minio，默认）注册 {@link S3Client} + {@link S3Presigner}，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:38: * oss 注册阿里云 {@link OSS} 客户端。与其对应的 {@code ObjectStorageClient} 实现按同一条件注册
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:45:    public S3Client s3Client(RagStorageProperties properties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:46:        RagStorageProperties.S3 s3 = properties.getS3();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:47:        return S3Client.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:57:     * S3 预签名器：签名在 URL query 参数中完成，配合 HttpURLConnection 实现零堆内存的流式上传
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:61:    public S3Presigner s3Presigner(RagStorageProperties properties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:62:        RagStorageProperties.S3 s3 = properties.getS3();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:63:        return S3Presigner.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:68:                .serviceConfiguration(S3Configuration.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:76:    public OSS ossClient(RagStorageProperties properties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:78:        return new OSSClientBuilder().build(oss.getEndpoint(), oss.getAccessKey(), oss.getSecretKey());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/DefaultFileStorageService.java:31:import org.redisson.api.RedissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/DefaultFileStorageService.java:44: * 底层裸操作委托给注入的 {@link ObjectStorageClient}（S3 或 OSS，由 {@code rag.storage.type} 决定）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/DefaultFileStorageService.java:57:    private final RedissonClient redissonClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/DefaultFileStorageService.java:62:                                     RedissonClient redissonClient,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/LLMMcpParameterExtractor.java:32:import io.modelcontextprotocol.spec.McpSchema.JsonSchema;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/LLMMcpParameterExtractor.java:33:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/LLMMcpParameterExtractor.java:56:public class LLMMcpParameterExtractor implements McpParameterExtractor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientProperties.java:31:public class McpClientProperties {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/VectorGlobalSearchChannel.java:131:                // 后端不支持（如 Milvus 每库一 collection）：退化为逐库并行 fan-out 兜底
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:22:import io.modelcontextprotocol.spec.McpSchema.Tool;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:40:public class DefaultMcpToolRegistry implements McpToolRegistry {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:46:    private final Map<String, McpToolExecutor> executorMap = new HashMap<>();
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:49:     * Spring 容器中的所有 McpToolExecutor Bean（自动注入）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:51:    private final List<McpToolExecutor> autoDiscoveredExecutors;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:62:        for (McpToolExecutor executor : autoDiscoveredExecutors) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:69:    public void register(McpToolExecutor executor) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:81:        McpToolExecutor existing = executorMap.put(toolId, executor);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:91:        McpToolExecutor removed = executorMap.remove(toolId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:98:    public Optional<McpToolExecutor> getExecutor(String toolId) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:105:                .map(McpToolExecutor::getToolDefinition)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/DefaultMcpToolRegistry.java:110:    public List<McpToolExecutor> listAllExecutors() {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:28: * - 封装对向量数据库（如 Milvus / pgVector / Elasticsearch KNN）的检索能力
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:105:     * - 返回 false 时，通道退化为逐库并行 fan-out（如 Milvus 每库一个 collection）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:25:import org.springframework.jdbc.core.JdbcTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:36:    private final JdbcTemplate jdbcTemplate;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:75:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:77:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:91:        // noinspection SqlDialectInspection,SqlNoDataSourceInspection
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dao/entity/IntentNodeDO.java:79:     * Milvus Collection 名称（仅对 kind=0 有意义）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalResponse.java:61:    private boolean hasMcp;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/ObjectStorageClient.java:25: * S3 兼容存储（rustfs / minio）与阿里云 OSS 各一实现，由 {@code rag.storage.type} 通过 {@code @ConditionalOnProperty}
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/ObjectStorageClient.java:34:     * 各后端选择自身最省内存的方式实现：S3 用预签名 URL + HttpURLConnection 零堆流式，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/ObjectStorageClient.java:35:     * OSS 用 SDK putObject 配合 contentLength 按块流式。不保证自动重试，失败需业务层重试
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/ObjectStorageClient.java:93:     * S3/rustfs 为 path-style（{@code {base}/{bucket}/{key}}），OSS 为虚拟主机式（{@code {bucketBase}/{key}}）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:95:                .mcpContext(rc == null ? null : rc.getMcpContext())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:96:                .hasMcp(rc != null && rc.hasMcp())

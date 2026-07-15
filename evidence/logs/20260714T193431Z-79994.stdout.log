@@ -1,0 +1,7 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalResponse.java:30:public class EvalResponse {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:33:public class EvalProperties {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:38:     * false（默认）：EvalController 和 EvalRetrievalCaptureAspect 不注册，零运行时开销
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:55:public class EvalController {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:65:    public Result<EvalResponse> chat(@RequestParam String question) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:75:    private EvalResponse buildResponse(RetrievalContext rc, List<SubQuestionIntent> subIntents, long latencyMs) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:90:        return EvalResponse.builder()

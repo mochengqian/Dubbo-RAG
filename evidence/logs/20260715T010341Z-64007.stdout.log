@@ -1,0 +1,12 @@
+github:apache/dubbo-admin:issue:1337 [] [Refractor] Improve the structure and definition of web handler, error definition
+github:apache/dubbo-admin:issue:1351 ['UnknownError'] [Feature] Frontend: error code unfied and toast message
+github:apache/dubbo-go:issue:2220 [] Application interface configuration, The provider will fail to register if it is restarted immediately.
+github:apache/dubbo-go:issue:3361 ['GenericException'] [FEATURE] Migrate GenericException from dubbo-go to dubbo-go-hessian2
+github:apache/dubbo-go:issue:3472 ['GenericException', 'generic.GenericException', 'hessian2.GenericException'] [Feature] 泛化调用优化
+github:apache/dubbo-go-pixiu:issue:868 [] [BUG] arm  go test fail
+github:apache/dubbo-go-pixiu:issue:869 ['ctx.BackendError', 'entry.SetError'] [BUG] HTTP circuit breaker filter fails to trip due to missing error and latency reporting
+github:apache/dubbo-go-pixiu:issue:905 [] [FEATURE] cluster 模块问题梳理与优化方向
+github:apache/dubbo-go-pixiu:issue:938 [] [FEATURE] Collapse EndpointChecker HandleFailure timeout argument in next major
+github:apache/dubbo-go-pixiu:issue:949 [] RFC: treat duplicate endpoint IDs as a hard configuration error
+github:apache/dubbo-go-pixiu:issue:989 [] [BUG] Review findings on develop: startup lifecycle, Kafka facade panic, and aggressive shutdown/error handling
+count 11

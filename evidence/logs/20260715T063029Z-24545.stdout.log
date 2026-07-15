@@ -1,0 +1,7 @@
+53:- Answer model: Ollama `qwen3:4b-instruct` artifact `0edcdef34593`; embedding: `qwen3-embedding:0.6b` artifact `ac6da0dfba84`; reranker: `AuditAid/Qwen3_Reranker:0.6B_Q8` blob `22c9979…`. The attempted distinct `qwen3:4b` judge was unreliable; final automatic scoring falls back to the same `qwen3:4b-instruct` model with a grading prompt.
+70:Recall/MRR exclude the 18 refusal questions. Faithfulness, relevance and factual error are automatic `qwen3:4b` judgments, not human ratings. Strict citation accuracy counts only citations linked to frozen golden documents; plausible non-golden evidence is counted as non-golden.
+85:- Failed distinct-judge raw output: `experiments/judging/qwen3-4b-test-v1/results.jsonl` and interrupted `qwen3-4b-test-v1-retry1`. Reportable fallback judge raw output: `experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl`.
+107:| Reported answer-quality scores | `2c9c473…` | judge/report scripts, evidence commit `{evidence_commit}` | judge schema + review checklist | 360 raw fallback judgments mapped to 1,080 rows; distinct judge failure retained | no | conditional: label automatic same-model judge |
+126:- 建立 A～E 五方案、每组 3 次的固定测试流程，落盘 15 个 run / 1,080 条原始结果，并由脚本重算检索、引用、拒答、自动 judge 与 P50/P95 指标。
+128:说明：评测集是“AI 构建并独立交叉核验的候选评测集”；独立 `qwen3:4b` judge 尝试失败后，自动答案评分回退为回答模型 `qwen3:4b-instruct` 的不同评分 Prompt，等待用户 checklist 复核，不能描述为人工评测。
+172:    ("为什么 judge 与回答模型分离？", "回答是 qwen3:4b-instruct，judge 是 qwen3:4b。", "native think=false + JSON schema 探针通过，保存每条原始响应。", "judge_answers.py", "qwen3-4b-test-v1", "同一模型家族仍可能有相关偏差。"),

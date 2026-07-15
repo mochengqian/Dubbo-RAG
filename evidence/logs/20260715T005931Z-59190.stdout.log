@@ -1,0 +1,22 @@
+scripts/dubbo/evaluate/generate_candidates.py:42:def clean_text(value: str) -> str:
+scripts/dubbo/clean/clean_corpus.py:46:def redact_secrets(text: str, counters: collections.Counter[str]) -> str:
+scripts/dubbo/clean/clean_corpus.py:49:    counters["redacted_jwt_example"] += jwt_count
+scripts/dubbo/clean/clean_corpus.py:50:    counters["redacted_known_secret_example"] += secret_count
+scripts/dubbo/clean/clean_corpus.py:54:def clean_comments(comments: list[dict[str, Any]], counters: collections.Counter[str]) -> list[dict[str, Any]]:
+scripts/dubbo/clean/clean_corpus.py:58:        body = redact_secrets(str(comment.get("body") or ""), counters).strip()
+scripts/dubbo/clean/clean_corpus.py:95:    title = redact_secrets(str(record.get("title") or ""), counters).strip()
+scripts/dubbo/clean/clean_corpus.py:96:    body = redact_secrets(str(record.get("body") or ""), counters).replace("\x00", "").strip()
+scripts/dubbo/clean/clean_corpus.py:116:        "comments_filtered": max(0, int(record.get("comments_collected") or len(record.get("comments") or [])) - len(retained_comments)),
+scripts/dubbo/clean/clean_corpus.py:202:            "secret_examples": "preserve raw source, but redact JWT and known provider token formats from processed text",
+scripts/dubbo/clean/clean_corpus.py:46:def redact_secrets(text: str, counters: collections.Counter[str]) -> str:
+scripts/dubbo/clean/clean_corpus.py:49:    counters["redacted_jwt_example"] += jwt_count
+scripts/dubbo/clean/clean_corpus.py:50:    counters["redacted_known_secret_example"] += secret_count
+scripts/dubbo/clean/clean_corpus.py:54:def clean_comments(comments: list[dict[str, Any]], counters: collections.Counter[str]) -> list[dict[str, Any]]:
+scripts/dubbo/clean/clean_corpus.py:58:        body = redact_secrets(str(comment.get("body") or ""), counters).strip()
+scripts/dubbo/clean/clean_corpus.py:95:    title = redact_secrets(str(record.get("title") or ""), counters).strip()
+scripts/dubbo/clean/clean_corpus.py:96:    body = redact_secrets(str(record.get("body") or ""), counters).replace("\x00", "").strip()
+scripts/dubbo/clean/clean_corpus.py:116:        "comments_filtered": max(0, int(record.get("comments_collected") or len(record.get("comments") or [])) - len(retained_comments)),
+scripts/dubbo/clean/clean_corpus.py:202:            "secret_examples": "preserve raw source, but redact JWT and known provider token formats from processed text",
+scripts/dubbo/collect/collect_git_sources.py:168:                path, body = future.result()
+scripts/dubbo/collect/collect_git_sources.py:172:            body = fetched[path]
+scripts/dubbo/runtime/smoke-fielded-retrieval.py:18:    body = json.dumps(payload).encode() if payload is not None else None

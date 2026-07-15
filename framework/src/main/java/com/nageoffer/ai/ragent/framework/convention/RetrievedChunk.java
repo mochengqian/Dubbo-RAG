@@ -22,6 +22,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * RAG 检索命中结果
  * <p>
@@ -51,4 +54,23 @@ public class RetrievedChunk {
      * 数值越大表示与查询的相关性越高
      */
     private Float score;
+
+    /**
+     * Backend-native metadata retained for fielded retrieval and trace output.
+     */
+    @Builder.Default
+    private Map<String, Object> metadata = new HashMap<>();
+
+    /**
+     * Stable, backend-independent citation projection.
+     */
+    private ChunkCitation citation;
+
+    public RetrievedChunk(String id, String text, Float score) {
+        this.id = id;
+        this.text = text;
+        this.score = score;
+        this.metadata = new HashMap<>();
+        this.citation = ChunkCitation.from(id, this.metadata);
+    }
 }

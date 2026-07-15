@@ -81,6 +81,9 @@ public class KnowledgeChunkDO {
      */
     private Integer tokenCount;
 
+    /** JSON source metadata retained so vector re-indexing does not lose provenance. */
+    private String metadataJson;
+
     /**
      * 是否启用 0：禁用 1：启用
      */

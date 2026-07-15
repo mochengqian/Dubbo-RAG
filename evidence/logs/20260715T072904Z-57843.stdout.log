@@ -1,0 +1,9 @@
+bootstrap/src/test/java/com/nageoffer/ai/ragent/framework/convention/ChunkCitationTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/prompt/DefaultContextFormatterCitationTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrievalEngineEvidenceBoundaryTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/core/retrieve/postprocessor/FusionPostProcessorTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGateTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/dubbo/query/DubboQueryParserTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/dubbo/retrieval/DubboFieldedRetrievalPostProcessorTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGeneratorTest.java
+bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipelineEvidenceGateTest.java

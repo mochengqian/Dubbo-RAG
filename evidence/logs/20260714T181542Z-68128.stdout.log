@@ -1,0 +1,6 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationServiceImpl.java:56:    private final ConversationTitleGenerator titleGenerator;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java:45:public class ConversationTitleGenerator {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/ConversationTitleGenerator.java:51:    @RagTraceNode(name = "conversation-title-gen", type = "TITLE_GEN")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MemoryProperties.java:69:    private Integer titleMaxLength = 30;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGSettingsController.java:106:                .titleMaxLength(props.getTitleMaxLength())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:151:        private Integer titleMaxLength;

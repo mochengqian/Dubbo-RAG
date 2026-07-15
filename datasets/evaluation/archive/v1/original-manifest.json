@@ -1,0 +1,102 @@
+{
+  "artifacts": {
+    "datasets/evaluation/candidate/candidates.jsonl": {
+      "bytes": 214042,
+      "sha256": "3ab668f56a3c1646af6c2410721daeffe71daac0318854fac82dcbbf54790ab4"
+    },
+    "datasets/evaluation/candidate/verified-candidates.jsonl": {
+      "bytes": 225611,
+      "sha256": "bf9b1138b8c87a11e0db7bdd83715b4bae542bc0d7b2cff4d08364a285846a3c"
+    },
+    "datasets/evaluation/frozen/all.jsonl": {
+      "bytes": 219999,
+      "sha256": "c8225586882cd0aa12cd483b19b9a33495c5cf0646eabb487f6725dec8525fcd"
+    },
+    "datasets/evaluation/frozen/review-checklist.csv": {
+      "bytes": 19020,
+      "sha256": "6939ed0e04e465fc9a093d45b3b1373e2ea8379c8ed59ac42758c6a82fb506ec"
+    },
+    "datasets/evaluation/frozen/test.jsonl": {
+      "bytes": 153241,
+      "sha256": "d9ee6aada9dada49f804df8b1a643049e1b45558660c57e920c14eace7519420"
+    },
+    "datasets/evaluation/frozen/tune.jsonl": {
+      "bytes": 66758,
+      "sha256": "5a18852b0ecc73e2f73c565d2ab2c7d984794d51f5e1c8c72587401f7711047a"
+    },
+    "datasets/evaluation/statistics.json": {
+      "bytes": 986,
+      "sha256": "b5aafa1f8b1de690ca88706e58eddaec202d403ba154c93f324d2e2db273d317"
+    },
+    "datasets/processed/chunks.jsonl": {
+      "bytes": 10446228,
+      "sha256": "4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf"
+    },
+    "datasets/processed/documents.jsonl": {
+      "bytes": 5210046,
+      "sha256": "a321d14c7e73b6f39a8962531cf7b75b3e37d8b435b081e6a3139f6da2d3bae4"
+    },
+    "datasets/raw/git-documents.jsonl": {
+      "bytes": 3033124,
+      "sha256": "0a2fa2da5d87aa7885256741c796ccecc8ed9596f2051ca42217fb4bbc95a432"
+    },
+    "datasets/raw/github-records.jsonl": {
+      "bytes": 1806763,
+      "sha256": "6539e1a6d6f720fdfd517523dbffd666f422cf20895ba3c269c3c8428cbd4ced"
+    }
+  },
+  "candidate_generation": "deterministic AI-authored templates grounded only in frozen corpus metadata and excerpts",
+  "counts": {
+    "allow_refusal_counts": {
+      "False": 95,
+      "True": 18
+    },
+    "candidate_count": 119,
+    "difficulty_counts": {
+      "easy": 16,
+      "hard": 55,
+      "medium": 42
+    },
+    "disputed_count": 6,
+    "disputed_ids": [
+      "dubbo-eval-none-018",
+      "dubbo-eval-none-019",
+      "dubbo-eval-none-020",
+      "dubbo-eval-none-021",
+      "dubbo-eval-none-022",
+      "dubbo-eval-none-023"
+    ],
+    "question_type_counts": {
+      "config_usage": 24,
+      "cross_repository_relationship": 12,
+      "fault_localization": 18,
+      "issue_pr_tracking": 24,
+      "unanswerable": 18,
+      "version_compatibility": 17
+    },
+    "review_checklist_count": 67,
+    "review_remaining_population": 58,
+    "review_remaining_sample_count": 12,
+    "review_remaining_sample_ratio": 0.20689655172413793,
+    "split_counts": {
+      "test": 79,
+      "tune": 34
+    },
+    "test_count": 79,
+    "tune_count": 34,
+    "verified_count": 113,
+    "verifier_status_counts": {
+      "cross_verified": 95,
+      "disputed": 6,
+      "verified_absent": 18
+    }
+  },
+  "dataset_id": "dubbo-rag-evaluation-v1",
+  "evaluation_label": "AI-built and independently cross-verified candidate evaluation set; not a human evaluation set",
+  "frozen_at": "2026-07-15T01:01:20Z",
+  "schema_version": 1,
+  "split_policy": "stable SHA-256 ordering; 30% tune and 70% test over accepted candidates",
+  "standard_answers_frozen": true,
+  "user_confirmed": false,
+  "verification_policy": "reopen frozen raw JSONL; match source metadata/URL/redacted body excerpt and processed/chunk linkage; absence checks search every raw record"
+}

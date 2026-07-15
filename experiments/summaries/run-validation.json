@@ -1,0 +1,209 @@
+{
+  "controlled_values": {
+    "concurrency": 1,
+    "config": {
+      "answer": {
+        "artifact": "0edcdef34593",
+        "context_tokens": 8192,
+        "endpoint": "http://127.0.0.1:11436/api/chat",
+        "max_tokens": 180,
+        "model": "qwen3:4b-instruct",
+        "provider": "ollama-native",
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "concurrency": 1,
+      "embedding": {
+        "artifact": "ac6da0dfba84",
+        "dimension": 1024,
+        "endpoint": "http://127.0.0.1:11434/v1/embeddings",
+        "model": "qwen3-embedding:0.6b",
+        "provider": "ollama-openai-compatible",
+        "query_instruction": "Instruct: Given a Dubbo technical question, retrieve relevant passages that answer it\nQuery: "
+      },
+      "keyword_candidate_limit": 50,
+      "prompt": "experiments/configs/answer-prompt.txt",
+      "prompt_chunk_chars": 700,
+      "prompt_evidence_limit": 3,
+      "query_rewrite_enabled": false,
+      "rerank": {
+        "artifact_blob_sha256": "22c9979ce4fbcdc5acdc310c6641c32797eff1aa980b8f7a2db8a8ea23429a48",
+        "endpoint": "http://127.0.0.1:11435/v1/rerank",
+        "model": "Qwen3-Reranker-0.6B-Q8_0",
+        "ollama_source": "AuditAid/Qwen3_Reranker:0.6B_Q8",
+        "provider": "llama.cpp-openai-compatible"
+      },
+      "rerank_candidate_limit": 20,
+      "rerank_chunk_chars": 1200,
+      "rrf_k": 60,
+      "timeout_seconds": 180,
+      "top_k": 10,
+      "vector_candidate_limit": 50
+    },
+    "corpus_sha256": "4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf",
+    "evaluation_sha256": "8ebccd2ad67e310eee9a58763b6ffa95ac4c7e63e70c303c24683f7930d1f1b7",
+    "git_sha": "fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb",
+    "index_sha256": "d974cbc345f73308389a1e253e138abac418f1cd0e385a99a9dcdab44449f37b",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "prompt_sha256": "ac7c4392896def6f9bdaaae39a5f16241969084885cfbf41bc3209c981479d39"
+  },
+  "errors": [],
+  "expected_run_count": 15,
+  "expected_samples_per_run": 72,
+  "runs": [
+    {
+      "elapsed_ms": 392430.125,
+      "repetition": 1,
+      "results_bytes": 1478463,
+      "results_sha256": "84cc663ff298c30e067a9ca1bb05bd485d3327341a1dcc347c182cf100cbc25a",
+      "run_id": "test-A-r1",
+      "sample_count": 72,
+      "scheme": "A",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 385993.726,
+      "repetition": 2,
+      "results_bytes": 1478447,
+      "results_sha256": "97ffc1035d3d09655ca7d546b765889347c133750d1660cf766fcc0520d84cb8",
+      "run_id": "test-A-r2",
+      "sample_count": 72,
+      "scheme": "A",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 370522.793,
+      "repetition": 3,
+      "results_bytes": 1478450,
+      "results_sha256": "4591cc04530231810934330ca04d6cd3a0daf13e640b4ea82da17d3d509f4db3",
+      "run_id": "test-A-r3",
+      "sample_count": 72,
+      "scheme": "A",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 287135.191,
+      "repetition": 1,
+      "results_bytes": 1455125,
+      "results_sha256": "6d5d1938c206ca8a6bcbb4268a6615d6c9850600dc1650d9a1acc62a2f49653b",
+      "run_id": "test-B-r1",
+      "sample_count": 72,
+      "scheme": "B",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 229979.228,
+      "repetition": 2,
+      "results_bytes": 1455093,
+      "results_sha256": "a828fda8f6597b37b4c095d017403072ba1970a2cafde2d91004a7ebe9e72f0c",
+      "run_id": "test-B-r2",
+      "sample_count": 72,
+      "scheme": "B",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 268191.177,
+      "repetition": 3,
+      "results_bytes": 1455114,
+      "results_sha256": "d221dece288801c958076b216a7aaac21e1869e7ad8f5eb78de2ca34ae1263dd",
+      "run_id": "test-B-r3",
+      "sample_count": 72,
+      "scheme": "B",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 577219.524,
+      "repetition": 1,
+      "results_bytes": 1158557,
+      "results_sha256": "c67f095ed933750e670187b89672b3d445c8ffbb0155ae8926c6305091d53742",
+      "run_id": "test-C-r1",
+      "sample_count": 72,
+      "scheme": "C",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 487215.666,
+      "repetition": 2,
+      "results_bytes": 1158490,
+      "results_sha256": "cb7ea1d2efafbd81ade60f046d3a7038da6cb99dd24eedcd203f6b09e98bae85",
+      "run_id": "test-C-r2",
+      "sample_count": 72,
+      "scheme": "C",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 533839.091,
+      "repetition": 3,
+      "results_bytes": 1158530,
+      "results_sha256": "59e151174eb9c048a1ca6cefc58015413de208ec825dd04da04ed3c61ba658cc",
+      "run_id": "test-C-r3",
+      "sample_count": 72,
+      "scheme": "C",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 791567.768,
+      "repetition": 1,
+      "results_bytes": 1210396,
+      "results_sha256": "a62372646e631fce953a12ea50c0571e7e4817f0db84c9d6b5bcb6e21d4cc25e",
+      "run_id": "test-D-r1",
+      "sample_count": 72,
+      "scheme": "D",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 673291.382,
+      "repetition": 2,
+      "results_bytes": 1210332,
+      "results_sha256": "86c237685a3b00d85596f725fc35977025501389f9ad0933238dd1468f6702ea",
+      "run_id": "test-D-r2",
+      "sample_count": 72,
+      "scheme": "D",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 749185.413,
+      "repetition": 3,
+      "results_bytes": 1210371,
+      "results_sha256": "e375b431ea51cbc343cb966c1557197d6e46079e494d1c7d072b6393c5969c70",
+      "run_id": "test-D-r3",
+      "sample_count": 72,
+      "scheme": "D",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 706310.766,
+      "repetition": 1,
+      "results_bytes": 1205019,
+      "results_sha256": "56ebfdb93045b49cf1bc47bc068679b855ad39caa7e6eef2e33f10fa651be0f3",
+      "run_id": "test-E-r1",
+      "sample_count": 72,
+      "scheme": "E",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 556873.314,
+      "repetition": 2,
+      "results_bytes": 1204948,
+      "results_sha256": "6a7617dd355236d4da44e74d09cbe7aa38e0afe4ffbbbca094a038220a94f37e",
+      "run_id": "test-E-r2",
+      "sample_count": 72,
+      "scheme": "E",
+      "status": "success"
+    },
+    {
+      "elapsed_ms": 683947.037,
+      "repetition": 3,
+      "results_bytes": 1205004,
+      "results_sha256": "6aabef0d84812946773af54625045b5966fc8cc88a293083f39c4c5beb67f19f",
+      "run_id": "test-E-r3",
+      "sample_count": 72,
+      "scheme": "E",
+      "status": "success"
+    }
+  ],
+  "schema_version": 1,
+  "status": "valid",
+  "validated_result_rows": 1080,
+  "validated_run_count": 15
+}

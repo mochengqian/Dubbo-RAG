@@ -1,0 +1,3 @@
+{"candidate_count": 109, "output": "datasets/evaluation/candidate/candidates-v3.jsonl", "question_type_counts": {"config_usage": 24, "cross_repository_relationship": 12, "fault_localization": 15, "issue_pr_tracking": 24, "unanswerable": 24, "version_compatibility": 10}}
+frozen_at=2026-07-15T01:07:47Z
+{"disputed": 6, "manifest": "datasets/manifests/dubbo-evaluation-frozen-v3.json", "review_checklist": 61, "test": 72, "tune": 31, "verified": 103}

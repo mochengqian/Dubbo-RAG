@@ -1,0 +1,5 @@
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/LLMService.java:40: * - 参数化控制（温度、top_p、max_tokens、stop 等）
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/LLMService.java:77:     * RAG 上下文（contextChunks），生成参数（temperature 等）
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:239:            body.addProperty("temperature", request.getTemperature());
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:248:            body.addProperty("max_tokens", request.getMaxTokens());
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/vlm/RoutingVlmService.java:145:            body.addProperty("max_tokens", maxOutputTokens);

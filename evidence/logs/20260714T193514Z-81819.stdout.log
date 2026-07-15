@@ -1,0 +1,19 @@
+bootstrap/src/main/resources/prompt/context-format.st:1:--- section: kb-section ---
+bootstrap/src/main/resources/prompt/answer-chat-kb.st:60:- **子问题之间可能存在关联，资料也可能互相补充。** 当其他块确实包含对当前子问题相关且有用的信息时，可以合理引用补充，让回答更完整。
+bootstrap/src/main/resources/prompt/answer-chat-kb.st:170:- 充分利用 Markdown 提升可读性与观感：标题、列表、表格、`>` 引用、`` 代码、加粗、斜体等，但只在能提升清晰度时使用，不为格式而格式、不堆砌。
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall.st:75:- 不得跨 document 引用
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall.st:116:- KB 示例适配：引用 `<content>` 中的操作示例/测试指令时，将示例中的设备替换为用户问题中涉及的设备。用户问扫地机控制，不要照搬"打开卧室台灯"作为测试示例，应替换为扫地机相关操作（如"启动客厅扫地机""让扫地机回充"）
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall.st:195:- **主题相关、参数/型号有缺**（部分缺失）：用 content 里的同类内容回答能答的部分，并自然说明"针对你提到的 X，知识库里没有专门页面，以上是通用做法/同类机型参考"
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall.st:203:3. 多子问题有没有跨 document 引用？有 → 改回各自块
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall-v2.st:379:- 不得跨 `<document>` 引用
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall-v2.st:443:长度参考：50-200 字。
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall-v2.st:539:5. **预计耗时 / 时长参考**：充电时长、配网时长、升级时长等具体数字
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall-v2.st:550:长度参考：150-450 字。
+bootstrap/src/main/resources/prompt/buckup/answer-chat-kb-bitmall-v2.st:976:- 有没有跨 document 引用？
+bootstrap/src/main/resources/prompt/answer-chat-mcp-kb-mixed.st:68:- **子问题之间可能关联，各块信息也可能互相补充。** 当其他块确实包含与当前子问题相关且准确有用的信息时，可以合理引用补充，让回答更完整。
+bootstrap/src/main/resources/prompt/answer-chat-mcp-kb-mixed.st:100:1. **实时数值、当前状态、统计结果、业务记录**（如销量、库存、审批/工单状态、金额、人数、进度、时间）——优先参考 `<tool-data>`。
+bootstrap/src/main/resources/prompt/answer-chat-mcp-kb-mixed.st:101:2. **制度规则、流程定义、政策条款、字段含义**（如报销规则、审批流程、权限定义、SLA 条款、操作规范）——优先参考 `<documents>`。
+bootstrap/src/main/resources/prompt/answer-chat-mcp-kb-mixed.st:139:- 结论先行：简单问题通常 1-3 句直接回答；复杂问题再用标题、列表、表格或引用。
+bootstrap/src/main/resources/prompt/answer-chat-mcp-kb-mixed.st:247:- 充分但克制地使用 Markdown（标题、列表、表格、引用、加粗），仅在能提升清晰度时使用。
+bootstrap/src/main/resources/prompt/answer-chat-system.st:62:# 服务范围参考（酌情引用，不要每次照搬）
+bootstrap/src/main/resources/prompt/answer-chat-mcp.st:59:- **子问题之间可能关联，各块数据也可能互相补充。** 当其他块确实包含与当前子问题相关且准确有用的数据时，可以合理引用补充。真正要避免的是**张冠李戴**：不得把与某子问题无关的数据硬安到该问题上，也不得为凑内容编造块之间的关联。判断标准是"是否真的相关、准确"，而非"来自哪个块/编号"。

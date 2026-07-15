@@ -1,0 +1,8 @@
+same_ids True ['dubbo-eval-cfg-009', 'dubbo-eval-cross-008', 'dubbo-eval-fault-008', 'dubbo-eval-track-002', 'dubbo-eval-none-002', 'dubbo-eval-ver-005', 'dubbo-eval-cfg-017', 'dubbo-eval-cross-010', 'dubbo-eval-fault-012', 'dubbo-eval-track-001']
+types Counter({'config_usage': 2, 'cross_repository_relationship': 2, 'fault_localization': 2, 'issue_pr_tracking': 2, 'unanswerable': 1, 'version_compatibility': 1})
+summary
+smoke-A-r1 {'rows': 10, 'failed': 0, 'retrieved_lengths': Counter({10: 10}), 'refusals': 8, 'model_calls': 10, 'citation_pass': Counter({None: 10})}
+smoke-B-r1 {'rows': 10, 'failed': 0, 'retrieved_lengths': Counter({10: 10}), 'refusals': 10, 'model_calls': 10, 'citation_pass': Counter({None: 10})}
+smoke-C-r1 {'rows': 10, 'failed': 0, 'retrieved_lengths': Counter({10: 5, 0: 5}), 'refusals': 7, 'model_calls': 10, 'citation_pass': Counter({None: 10})}
+smoke-D-r1 {'rows': 10, 'failed': 0, 'retrieved_lengths': Counter({10: 5, 0: 5}), 'refusals': 5, 'model_calls': 10, 'citation_pass': Counter({None: 10})}
+smoke-E-r1 {'rows': 10, 'failed': 0, 'retrieved_lengths': Counter({10: 5, 0: 5}), 'refusals': 6, 'model_calls': 4, 'citation_pass': Counter({None: 6, True: 4})}

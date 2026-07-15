@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/mochengqian/Dubbo-RAG",
+  "branch": "main",
+  "commit": "2c9c4734f3d452f754eb8121cff688baa578cbef",
+  "verified_by": ["git ls-remote", "git rev-parse HEAD"],
+  "development_branch": "feat/dubbo-rag",
+  "frozen_at": "2026-07-14T15:55:00Z"
+}

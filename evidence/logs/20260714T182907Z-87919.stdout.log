@@ -1,0 +1,1343 @@
+evidence/logs/20260714T161944Z-73652.stdout.log:138: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:142: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:146: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:150: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:154: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:158: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:160: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:162: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T161944Z-73652.stdout.log:165: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T161944Z-73652.stdout.log:171: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T161944Z-73652.stdout.log:182: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-4: 
+evidence/logs/20260714T161944Z-73652.stdout.log:183: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-4 has unmet prerequisites: 
+evidence/logs/20260714T161944Z-73652.stdout.log:191: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: 
+evidence/logs/20260714T161944Z-73652.stdout.log:192: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-3 has unmet prerequisites: 
+evidence/logs/20260714T161944Z-73652.stdout.log:198: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: 
+evidence/logs/20260714T161944Z-73652.stdout.log:199: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-2 has unmet prerequisites: 
+evidence/logs/20260714T161944Z-73652.stdout.log:205: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: 
+evidence/logs/20260714T161944Z-73652.stdout.log:206: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-1 has unmet prerequisites: 
+evidence/logs/20260714T161944Z-73652.stdout.log:449: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T161944Z-73652.stdout.log:709: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T161944Z-73652.stdout.log:772: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T161944Z-73652.stdout.log:786: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T161944Z-73652.stdout.log:788: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T161944Z-73652.stdout.log:791: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T162320Z-76015.stdout.log:2: trailing whitespace.
++unbound none                 
+evidence/logs/20260714T162403Z-77228.stdout.log:2: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:6: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:10: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:14: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:18: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:22: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:24: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:26: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T162403Z-77228.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:40: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-4: 
+evidence/logs/20260714T162403Z-77228.stdout.log:41: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-4 has unmet prerequisites: 
+evidence/logs/20260714T162403Z-77228.stdout.log:45: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: 
+evidence/logs/20260714T162403Z-77228.stdout.log:46: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-3 has unmet prerequisites: 
+evidence/logs/20260714T162403Z-77228.stdout.log:48: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: 
+evidence/logs/20260714T162403Z-77228.stdout.log:49: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-2 has unmet prerequisites: 
+evidence/logs/20260714T162403Z-77228.stdout.log:51: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: 
+evidence/logs/20260714T162403Z-77228.stdout.log:52: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-1 has unmet prerequisites: 
+evidence/logs/20260714T162403Z-77228.stdout.log:55: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:57: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1005: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1007: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1011: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1016: trailing whitespace.
++[WARNING] COMPILATION WARNING : 
+evidence/logs/20260714T162403Z-77228.stdout.log:1024: trailing whitespace.
++[ERROR] COMPILATION ERROR : 
+evidence/logs/20260714T162403Z-77228.stdout.log:1155: trailing whitespace.
++[INFO] 42 errors 
+evidence/logs/20260714T162403Z-77228.stdout.log:1159: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1171: trailing whitespace.
++[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project framework: Compilation failure: Compilation failure: 
+evidence/logs/20260714T162403Z-77228.stdout.log:1302: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1305: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T162403Z-77228.stdout.log:1308: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T162918Z-85278.stderr.log:1: trailing whitespace.
++ Image pgvector/pgvector:0.8.1-pg16 Pulling 
+evidence/logs/20260714T162918Z-85278.stderr.log:2: trailing whitespace.
++ Image redis:7.4.2-alpine Pulling 
+evidence/logs/20260714T162918Z-85278.stderr.log:3: trailing whitespace.
++ Image minio/minio:RELEASE.2025-04-22T22-12-26Z Pulling 
+evidence/logs/20260714T162918Z-85278.stderr.log:9783: trailing whitespace.
++ Image redis:7.4.2-alpine Pulled 
+evidence/logs/20260714T162918Z-85278.stderr.log:20324: trailing whitespace.
++ Image pgvector/pgvector:0.8.1-pg16 Pulled 
+evidence/logs/20260714T162918Z-85278.stderr.log:32146: trailing whitespace.
++ Image minio/minio:RELEASE.2025-04-22T22-12-26Z Pulled 
+evidence/logs/20260714T162918Z-85278.stderr.log:32147: trailing whitespace.
++ Network dubbo-rag-local_default Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32148: trailing whitespace.
++ Network dubbo-rag-local_default Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32149: trailing whitespace.
++ Volume dubbo-rag-local_postgres-data Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32150: trailing whitespace.
++ Volume dubbo-rag-local_postgres-data Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32151: trailing whitespace.
++ Volume dubbo-rag-local_redis-data Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32152: trailing whitespace.
++ Volume dubbo-rag-local_redis-data Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32153: trailing whitespace.
++ Volume dubbo-rag-local_minio-data Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32154: trailing whitespace.
++ Volume dubbo-rag-local_minio-data Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32155: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32156: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32157: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Creating 
+evidence/logs/20260714T162918Z-85278.stderr.log:32158: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32159: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32160: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Created 
+evidence/logs/20260714T162918Z-85278.stderr.log:32161: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Starting 
+evidence/logs/20260714T162918Z-85278.stderr.log:32162: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Starting 
+evidence/logs/20260714T162918Z-85278.stderr.log:32163: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Starting 
+evidence/logs/20260714T162918Z-85278.stderr.log:32164: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Started 
+evidence/logs/20260714T162918Z-85278.stderr.log:32165: new blank line at EOF.
+evidence/logs/20260714T163042Z-85917.stdout.log:31: trailing whitespace.
++evidence/logs/20260714T162403Z-77228.stdout.log:1024:[ERROR] COMPILATION ERROR : 
+evidence/logs/20260714T172211Z-95513.stdout.log:32: trailing whitespace.
++==> Regenerating font cache, this may take a while
+evidence/logs/20260714T172211Z-95513.stdout.log:33: trailing whitespace.
++==> /opt/homebrew/Cellar/fontconfig/2.18.2/bin/fc-cache --force --really-force -
+evidence/logs/20260714T172509Z-97342.stderr.log:1: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Recreate 
+evidence/logs/20260714T172509Z-97342.stderr.log:2: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Recreate 
+evidence/logs/20260714T172509Z-97342.stderr.log:3: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Recreate 
+evidence/logs/20260714T172509Z-97342.stderr.log:4: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Recreated 
+evidence/logs/20260714T172509Z-97342.stderr.log:5: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Recreated 
+evidence/logs/20260714T172509Z-97342.stderr.log:6: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Recreated 
+evidence/logs/20260714T172509Z-97342.stderr.log:7: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Starting 
+evidence/logs/20260714T172509Z-97342.stderr.log:8: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Starting 
+evidence/logs/20260714T172509Z-97342.stderr.log:9: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Starting 
+evidence/logs/20260714T172509Z-97342.stderr.log:10: new blank line at EOF.
+evidence/logs/20260714T172641Z-98275.stderr.log:1: trailing whitespace.
++error during connect: Post "http://%2FUsers%2Fluan%2F.docker%2Frun%2Fdocker.sock/v1.54/containers/dubbo-rag-local-postgres-1/start": 
+evidence/logs/20260714T172714Z-98732.stdout.log:1: trailing whitespace.
++✓ Starting Docker Desktop
+evidence/logs/20260714T172754Z-99876.stderr.log:1: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Starting 
+evidence/logs/20260714T172754Z-99876.stderr.log:2: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Starting 
+evidence/logs/20260714T172754Z-99876.stderr.log:3: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Starting 
+evidence/logs/20260714T172754Z-99876.stderr.log:4: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Started 
+evidence/logs/20260714T172754Z-99876.stderr.log:5: new blank line at EOF.
+evidence/logs/20260714T172913Z-2321.stderr.log:1: trailing whitespace.
++error during connect: Post "http://%2FUsers%2Fluan%2F.docker%2Frun%2Fdocker.sock/v1.54/containers/dubbo-rag-local-postgres-1/start": 
+evidence/logs/20260714T173216Z-3893.stdout.log:1: trailing whitespace.
++✓ Starting Docker Desktop
+evidence/logs/20260714T173301Z-5721.stderr.log:1: trailing whitespace.
++ Image dubbo-rag-postgres:pg16-vector0.8.1 Building 
+evidence/logs/20260714T173301Z-5721.stderr.log:2: trailing whitespace.
++ Image dubbo-rag-postgres:pg16-vector0.8.1 Built 
+evidence/logs/20260714T173310Z-6188.stderr.log:1: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Recreate 
+evidence/logs/20260714T173310Z-6188.stderr.log:2: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Recreate 
+evidence/logs/20260714T173310Z-6188.stderr.log:3: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Recreate 
+evidence/logs/20260714T173310Z-6188.stderr.log:4: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Recreated 
+evidence/logs/20260714T173310Z-6188.stderr.log:5: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Recreated 
+evidence/logs/20260714T173310Z-6188.stderr.log:6: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Recreated 
+evidence/logs/20260714T173310Z-6188.stderr.log:7: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Starting 
+evidence/logs/20260714T173310Z-6188.stderr.log:8: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Starting 
+evidence/logs/20260714T173310Z-6188.stderr.log:9: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Starting 
+evidence/logs/20260714T173310Z-6188.stderr.log:10: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Started 
+evidence/logs/20260714T173310Z-6188.stderr.log:11: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Started 
+evidence/logs/20260714T173310Z-6188.stderr.log:12: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Started 
+evidence/logs/20260714T173355Z-8496.stdout.log:2: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:6: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:10: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:14: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:18: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:22: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:24: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:26: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173355Z-8496.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:40: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-4: 
+evidence/logs/20260714T173355Z-8496.stdout.log:41: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-4 has unmet prerequisites: 
+evidence/logs/20260714T173355Z-8496.stdout.log:45: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: 
+evidence/logs/20260714T173355Z-8496.stdout.log:46: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-3 has unmet prerequisites: 
+evidence/logs/20260714T173355Z-8496.stdout.log:48: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: 
+evidence/logs/20260714T173355Z-8496.stdout.log:49: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-2 has unmet prerequisites: 
+evidence/logs/20260714T173355Z-8496.stdout.log:51: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: 
+evidence/logs/20260714T173355Z-8496.stdout.log:52: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-1 has unmet prerequisites: 
+evidence/logs/20260714T173355Z-8496.stdout.log:55: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:57: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:59: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:65: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:71: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:87: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:90: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:99: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:101: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:109: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:111: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:115: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:118: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:121: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1009: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1011: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1015: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1021: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1023: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1027: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1033: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1036: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1039: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1111: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1116: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1118: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1122: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1126: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1128: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1135: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1138: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173355Z-8496.stdout.log:1147: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173627Z-12759.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T173627Z-12759.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T173627Z-12759.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T173627Z-12759.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T173627Z-12759.stdout.log:101: trailing whitespace.
++2026-07-15T01:36:42.120+08:00  INFO 12774 --- [ragent-service] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+evidence/logs/20260714T173627Z-12759.stdout.log:150: new blank line at EOF.
+evidence/logs/20260714T173749Z-14839.stdout.log:2: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:6: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:10: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:14: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:18: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:22: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:24: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:26: trailing whitespace.
++[WARNING] 
+evidence/logs/20260714T173749Z-14839.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:40: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-4: 
+evidence/logs/20260714T173749Z-14839.stdout.log:41: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-4 has unmet prerequisites: 
+evidence/logs/20260714T173749Z-14839.stdout.log:45: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: 
+evidence/logs/20260714T173749Z-14839.stdout.log:46: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-3 has unmet prerequisites: 
+evidence/logs/20260714T173749Z-14839.stdout.log:48: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: 
+evidence/logs/20260714T173749Z-14839.stdout.log:49: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-2 has unmet prerequisites: 
+evidence/logs/20260714T173749Z-14839.stdout.log:51: trailing whitespace.
++[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: 
+evidence/logs/20260714T173749Z-14839.stdout.log:52: trailing whitespace.
++The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-1 has unmet prerequisites: 
+evidence/logs/20260714T173749Z-14839.stdout.log:55: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:57: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:59: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:65: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:71: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:87: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:90: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:95: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:101: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:107: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:111: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:125: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:127: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:131: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:139: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:159: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:164: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:166: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:170: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:173: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:175: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:179: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:182: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:185: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:188: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173749Z-14839.stdout.log:194: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T173805Z-15967.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T173805Z-15967.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T173805Z-15967.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T173805Z-15967.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T175000Z-30097.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:80: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:82: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:111: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:367: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:369: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:371: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175000Z-30097.stdout.log:374: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175213Z-32189.stderr.log:1: trailing whitespace.
++ Image dubbo-rag-postgres:pg16-vector0.8.1 Building 
+evidence/logs/20260714T175213Z-32189.stderr.log:2: trailing whitespace.
++ Image dubbo-rag-postgres:pg16-vector0.8.1 Built 
+evidence/logs/20260714T175213Z-32189.stderr.log:3: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Running 
+evidence/logs/20260714T175213Z-32189.stderr.log:4: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Running 
+evidence/logs/20260714T175213Z-32189.stderr.log:5: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Recreate 
+evidence/logs/20260714T175213Z-32189.stderr.log:6: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Recreated 
+evidence/logs/20260714T175213Z-32189.stderr.log:7: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Starting 
+evidence/logs/20260714T175213Z-32189.stderr.log:8: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Started 
+evidence/logs/20260714T175213Z-32189.stderr.log:9: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Waiting 
+evidence/logs/20260714T175213Z-32189.stderr.log:10: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Waiting 
+evidence/logs/20260714T175213Z-32189.stderr.log:11: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Waiting 
+evidence/logs/20260714T175213Z-32189.stderr.log:12: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Healthy 
+evidence/logs/20260714T175213Z-32189.stderr.log:13: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Healthy 
+evidence/logs/20260714T175213Z-32189.stderr.log:14: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Healthy 
+evidence/logs/20260714T175229Z-32798.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:25: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:33: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:38: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:52: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:54: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:57: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:69: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:80: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:82: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:91: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:93: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:96: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:102: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:112: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175229Z-32798.stdout.log:125: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T175229Z-32798.stdout.log:128: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T175229Z-32798.stdout.log:131: trailing whitespace.
++[ERROR] 
+evidence/logs/20260714T175405Z-36297.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175405Z-36297.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175448Z-37858.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T175448Z-37858.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T175448Z-37858.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T175448Z-37858.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T175747Z-43216.stderr.log:1: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Stopping 
+evidence/logs/20260714T175747Z-43216.stderr.log:2: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Stopping 
+evidence/logs/20260714T175747Z-43216.stderr.log:3: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Stopping 
+evidence/logs/20260714T175747Z-43216.stderr.log:4: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Stopped 
+evidence/logs/20260714T175747Z-43216.stderr.log:5: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:6: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Removed 
+evidence/logs/20260714T175747Z-43216.stderr.log:7: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Stopped 
+evidence/logs/20260714T175747Z-43216.stderr.log:8: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:9: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Removed 
+evidence/logs/20260714T175747Z-43216.stderr.log:10: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Stopped 
+evidence/logs/20260714T175747Z-43216.stderr.log:11: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:12: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Removed 
+evidence/logs/20260714T175747Z-43216.stderr.log:13: trailing whitespace.
++ Volume dubbo-rag-local_minio-data Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:14: trailing whitespace.
++ Volume dubbo-rag-local_postgres-data Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:15: trailing whitespace.
++ Volume dubbo-rag-local_redis-data Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:16: trailing whitespace.
++ Network dubbo-rag-local_default Removing 
+evidence/logs/20260714T175747Z-43216.stderr.log:17: trailing whitespace.
++ Volume dubbo-rag-local_minio-data Removed 
+evidence/logs/20260714T175747Z-43216.stderr.log:18: trailing whitespace.
++ Volume dubbo-rag-local_postgres-data Removed 
+evidence/logs/20260714T175747Z-43216.stderr.log:19: trailing whitespace.
++ Volume dubbo-rag-local_redis-data Removed 
+evidence/logs/20260714T175747Z-43216.stderr.log:20: trailing whitespace.
++ Network dubbo-rag-local_default Removed 
+evidence/logs/20260714T175759Z-43595.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43595.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T175759Z-43596.stderr.log:1: trailing whitespace.
++ Image dubbo-rag-postgres:pg16-vector0.8.1 Building 
+evidence/logs/20260714T175759Z-43596.stderr.log:2: trailing whitespace.
++ Image dubbo-rag-postgres:pg16-vector0.8.1 Built 
+evidence/logs/20260714T175759Z-43596.stderr.log:3: trailing whitespace.
++ Network dubbo-rag-local_default Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:4: trailing whitespace.
++ Network dubbo-rag-local_default Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:5: trailing whitespace.
++ Volume dubbo-rag-local_minio-data Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:6: trailing whitespace.
++ Volume dubbo-rag-local_minio-data Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:7: trailing whitespace.
++ Volume dubbo-rag-local_postgres-data Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:8: trailing whitespace.
++ Volume dubbo-rag-local_postgres-data Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:9: trailing whitespace.
++ Volume dubbo-rag-local_redis-data Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:10: trailing whitespace.
++ Volume dubbo-rag-local_redis-data Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:11: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:12: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:13: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Creating 
+evidence/logs/20260714T175759Z-43596.stderr.log:14: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:15: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:16: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Created 
+evidence/logs/20260714T175759Z-43596.stderr.log:17: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Starting 
+evidence/logs/20260714T175759Z-43596.stderr.log:18: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Starting 
+evidence/logs/20260714T175759Z-43596.stderr.log:19: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Starting 
+evidence/logs/20260714T175759Z-43596.stderr.log:20: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Started 
+evidence/logs/20260714T175759Z-43596.stderr.log:21: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Started 
+evidence/logs/20260714T175759Z-43596.stderr.log:22: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Started 
+evidence/logs/20260714T175759Z-43596.stderr.log:23: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Waiting 
+evidence/logs/20260714T175759Z-43596.stderr.log:24: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Waiting 
+evidence/logs/20260714T175759Z-43596.stderr.log:25: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Waiting 
+evidence/logs/20260714T175759Z-43596.stderr.log:26: trailing whitespace.
++ Container dubbo-rag-local-redis-1 Healthy 
+evidence/logs/20260714T175759Z-43596.stderr.log:27: trailing whitespace.
++ Container dubbo-rag-local-minio-1 Healthy 
+evidence/logs/20260714T175759Z-43596.stderr.log:28: trailing whitespace.
++ Container dubbo-rag-local-postgres-1 Healthy 
+evidence/logs/20260714T175837Z-46253.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T175837Z-46253.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T175837Z-46253.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T175837Z-46253.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T175837Z-46253.stdout.log:59: trailing whitespace.
++org.springframework.dao.DataIntegrityViolationException: 
+evidence/logs/20260714T175837Z-46253.stdout.log:140: trailing whitespace.
++org.springframework.dao.DataIntegrityViolationException: 
+evidence/logs/20260714T175837Z-46253.stdout.log:219: trailing whitespace.
++2026-07-15T02:12:33.730+08:00 ERROR 46273 --- [ragent-service] [nio-9090-exec-9] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://127.0.0.1:9090/api/ragent/rag/v3/chat?question=How+can+I+set+the+Dubbo+application+name+with+a+JVM+property%2c+and+what+is+the+equivalent+environment+variable%3f 
+evidence/logs/20260714T175837Z-46253.stdout.log:221: trailing whitespace.
++org.springframework.dao.DataIntegrityViolationException: 
+evidence/logs/20260714T175837Z-46253.stdout.log:423: trailing whitespace.
++2026-07-15T02:12:33.736+08:00 ERROR 46273 --- [ragent-service] [nio-9090-exec-9] o.a.c.c.C.[.[.[.[dispatcherServlet]      : Servlet.service() for servlet [dispatcherServlet] in context with path [/api/ragent] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: 
+evidence/logs/20260714T175837Z-46253.stdout.log:496: trailing whitespace.
++2026-07-15T02:12:33.743+08:00 ERROR 46273 --- [ragent-service] [nio-9090-exec-9] c.n.a.r.f.web.GlobalExceptionHandler     : [GET] http://127.0.0.1:9090/api/ragent/rag/v3/chat?question=How+can+I+set+the+Dubbo+application+name+with+a+JVM+property%2c+and+what+is+the+equivalent+environment+variable%3f 
+evidence/logs/20260714T180616Z-52611.stdout.log:1: trailing whitespace.
++NAME                    ID              SIZE      MODIFIED           
+evidence/logs/20260714T180616Z-52611.stdout.log:2: trailing whitespace.
++qwen3-embedding:0.6b    ac6da0dfba84    639 MB    13 seconds ago        
+evidence/logs/20260714T180616Z-52611.stdout.log:3: trailing whitespace.
++qwen3:4b                359d7dd4bcda    2.5 GB    About a minute ago    
+evidence/logs/20260714T180641Z-53659.stdout.log:2: new blank line at EOF.
+evidence/logs/20260714T180702Z-54273.stdout.log:2: new blank line at EOF.
+evidence/logs/20260714T181237Z-58576.stdout.log:2: trailing whitespace.
++     Column     |              Type              | Collation | Nullable |           Default            
+evidence/logs/20260714T181237Z-58576.stdout.log:4: trailing whitespace.
++ id             | character varying(20)          |           | not null | 
+evidence/logs/20260714T181237Z-58576.stdout.log:5: trailing whitespace.
++ trace_id       | character varying(20)          |           | not null | 
+evidence/logs/20260714T181237Z-58576.stdout.log:6: trailing whitespace.
++ node_id        | character varying(20)          |           | not null | 
+evidence/logs/20260714T181237Z-58576.stdout.log:7: trailing whitespace.
++ parent_node_id | character varying(20)          |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:9: trailing whitespace.
++ node_type      | character varying(16)          |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:10: trailing whitespace.
++ node_name      | character varying(128)         |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:11: trailing whitespace.
++ class_name     | character varying(256)         |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:12: trailing whitespace.
++ method_name    | character varying(128)         |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:14: trailing whitespace.
++ error_message  | character varying(1000)        |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:15: trailing whitespace.
++ start_time     | timestamp(3) without time zone |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:16: trailing whitespace.
++ end_time       | timestamp(3) without time zone |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:17: trailing whitespace.
++ duration_ms    | bigint                         |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:18: trailing whitespace.
++ extra_data     | text                           |           |          | 
+evidence/logs/20260714T181237Z-58576.stdout.log:25: new blank line at EOF.
+evidence/logs/20260714T181237Z-58577.stdout.log:1: trailing whitespace.
++NAME                    ID              SIZE      PROCESSOR    CONTEXT    UNTIL                   
+evidence/logs/20260714T181237Z-58577.stdout.log:2: trailing whitespace.
++qwen3:4b                359d7dd4bcda    2.9 GB    100% GPU     4096       4 minutes from now         
+evidence/logs/20260714T181237Z-58577.stdout.log:3: trailing whitespace.
++qwen3-embedding:0.6b    ac6da0dfba84    2.2 GB    100% GPU     4096       About a minute from now    
+evidence/logs/20260714T181237Z-58578.stdout.log:2: trailing whitespace.
++     Column      |              Type              | Collation | Nullable |           Default            
+evidence/logs/20260714T181237Z-58578.stdout.log:4: trailing whitespace.
++ id              | character varying(20)          |           | not null | 
+evidence/logs/20260714T181237Z-58578.stdout.log:5: trailing whitespace.
++ trace_id        | character varying(64)          |           | not null | 
+evidence/logs/20260714T181237Z-58578.stdout.log:6: trailing whitespace.
++ trace_name      | character varying(128)         |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:7: trailing whitespace.
++ entry_method    | character varying(256)         |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:8: trailing whitespace.
++ conversation_id | character varying(20)          |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:9: trailing whitespace.
++ task_id         | character varying(20)          |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:10: trailing whitespace.
++ user_id         | character varying(20)          |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:12: trailing whitespace.
++ error_message   | character varying(1000)        |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:13: trailing whitespace.
++ start_time      | timestamp(3) without time zone |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:14: trailing whitespace.
++ end_time        | timestamp(3) without time zone |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:15: trailing whitespace.
++ duration_ms     | bigint                         |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:16: trailing whitespace.
++ extra_data      | text                           |           |          | 
+evidence/logs/20260714T181237Z-58578.stdout.log:25: new blank line at EOF.
+evidence/logs/20260714T181249Z-59275.stdout.log:1: trailing whitespace.
++      trace_id       |       node_name        | method_name | status  | error_message | duration_ms 
+evidence/logs/20260714T181249Z-59275.stdout.log:7: new blank line at EOF.
+evidence/logs/20260714T181249Z-59276.stdout.log:1: trailing whitespace.
++      trace_id       | status |                                                                    error_message                                                                    |       start_time        |        end_time         | duration_ms |       task_id       |   conversation_id   
+evidence/logs/20260714T181249Z-59276.stdout.log:4: trailing whitespace.
++                     |        | ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(128)                      +|                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:5: trailing whitespace.
++                     |        | ### The error may exist in com/nageoffer/ai/ragent/rag/dao/mapper/ConversationMapper.java (best guess)                                             +|                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:6: trailing whitespace.
++                     |        | ### The error may involve com.nageoffer.ai.ragent.rag.dao.mapper.ConversationMapper.insert-Inline                                                  +|                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:7: trailing whitespace.
++                     |        | ### The error occurred while setting parameters                                                                                                    +|                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:8: trailing whitespace.
++                     |        | ### SQL: INSERT INTO t_conversation  ( id, conversation_id, user_id, title, last_time, create_time, update_time )  VALUES (  ?, ?, ?, ?, ?, ?, ?  )+|                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:9: trailing whitespace.
++                     |        | ### Cause: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(128)                                                +|                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:10: trailing whitespace.
++                     |        | ; ERROR: value too long for type character varying(128)                                                                                             |                         |                         |             |                     | 
+evidence/logs/20260714T181249Z-59276.stdout.log:12: new blank line at EOF.
+evidence/logs/20260714T181705Z-70855.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:83: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:107: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T181705Z-70855.stdout.log:110: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182354Z-76925.stdout.log:1: trailing whitespace.
++NAME                    ID              SIZE      MODIFIED       
+evidence/logs/20260714T182354Z-76925.stdout.log:2: trailing whitespace.
++qwen3:4b-instruct       0edcdef34593    2.5 GB    8 seconds ago     
+evidence/logs/20260714T182354Z-76925.stdout.log:3: trailing whitespace.
++qwen3-embedding:0.6b    ac6da0dfba84    639 MB    17 minutes ago    
+evidence/logs/20260714T182354Z-76925.stdout.log:4: trailing whitespace.
++qwen3:4b                359d7dd4bcda    2.5 GB    18 minutes ago    
+evidence/logs/20260714T182433Z-78281.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:10: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:15: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:17: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:19: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:21: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:27: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:30: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:35: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:39: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:41: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:44: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:47: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:63: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:66: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:70: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:75: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:78: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:81: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:84: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:89: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:92: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:94: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:97: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:103: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:105: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:108: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:114: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:117: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:120: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:124: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:129: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:132: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:134: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:137: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:141: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:143: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:146: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:149: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:152: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:155: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182433Z-78281.stdout.log:161: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182446Z-79022.stdout.log:27: trailing whitespace.
++ _ _   |_  _ _|_. ___ _ |    _ 
+evidence/logs/20260714T182446Z-79022.stdout.log:28: trailing whitespace.
++| | |\/|_)(_| | |_\  |_)||_|_\ 
+evidence/logs/20260714T182446Z-79022.stdout.log:29: trailing whitespace.
++     /               |         
+evidence/logs/20260714T182446Z-79022.stdout.log:30: trailing whitespace.
++                        3.5.14 
+evidence/logs/20260714T182558Z-82099.stdout.log:1: trailing whitespace.
++      trace_id       | status  |                                                                    error_message                                                                    |       start_time        |        end_time         | duration_ms |       task_id       |   conversation_id   
+evidence/logs/20260714T182558Z-82099.stdout.log:5: trailing whitespace.
++                     |         | ### Error updating database.  Cause: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(128)                      +|                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:6: trailing whitespace.
++                     |         | ### The error may exist in com/nageoffer/ai/ragent/rag/dao/mapper/ConversationMapper.java (best guess)                                             +|                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:7: trailing whitespace.
++                     |         | ### The error may involve com.nageoffer.ai.ragent.rag.dao.mapper.ConversationMapper.insert-Inline                                                  +|                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:8: trailing whitespace.
++                     |         | ### The error occurred while setting parameters                                                                                                    +|                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:9: trailing whitespace.
++                     |         | ### SQL: INSERT INTO t_conversation  ( id, conversation_id, user_id, title, last_time, create_time, update_time )  VALUES (  ?, ?, ?, ?, ?, ?, ?  )+|                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:10: trailing whitespace.
++                     |         | ### Cause: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(128)                                                +|                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:11: trailing whitespace.
++                     |         | ; ERROR: value too long for type character varying(128)                                                                                             |                         |                         |             |                     | 
+evidence/logs/20260714T182558Z-82099.stdout.log:13: new blank line at EOF.
+evidence/logs/20260714T182605Z-82488.stdout.log:1: trailing whitespace.
++      trace_id       |        node_name        |        method_name        | status  | duration_ms 
+evidence/logs/20260714T182605Z-82488.stdout.log:18: new blank line at EOF.
+evidence/logs/20260714T182617Z-82983.stdout.log:1: trailing whitespace.
++   conversation_id   |            title             | title_chars 
+evidence/logs/20260714T182617Z-82983.stdout.log:6: trailing whitespace.
++         id          |          collection_name           | dimensions 
+evidence/logs/20260714T182617Z-82983.stdout.log:10: new blank line at EOF.
+evidence/logs/20260714T182757Z-85372.stdout.log:11: trailing whitespace.
++ 
+evidence/logs/20260714T182757Z-85372.stdout.log:24: trailing whitespace.
++ 
+evidence/logs/20260714T182757Z-85372.stdout.log:44: trailing whitespace.
++ 
+evidence/logs/20260714T182757Z-85372.stdout.log:64: trailing whitespace.
++ 
+evidence/logs/20260714T182757Z-85372.stdout.log:81: trailing whitespace.
++ 
+evidence/logs/20260714T182757Z-85372.stdout.log:145: trailing whitespace.
++ 
+evidence/logs/20260714T182757Z-85372.stdout.log:151: trailing whitespace.
++ 
+evidence/logs/20260714T182807Z-85707.stdout.log:4: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:9: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:14: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:16: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:18: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:24: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:26: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:29: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:32: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:34: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:37: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:40: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:43: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:48: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:50: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:53: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:56: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:58: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:61: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:64: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:67: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:72: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:74: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:77: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:80: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:82: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:85: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:88: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:91: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:349: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:351: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:353: trailing whitespace.
++[INFO] 
+evidence/logs/20260714T182807Z-85707.stdout.log:356: trailing whitespace.
++[INFO] 

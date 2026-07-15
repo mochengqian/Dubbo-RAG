@@ -1,0 +1,55 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-07-15T01:54:49.044+08:00  INFO 37883 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : Starting RagentApplication using Java 17.0.19 with PID 37883 (/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/target/bootstrap-0.0.1-SNAPSHOT.jar started by luan in /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com)
+2026-07-15T01:54:49.045+08:00  INFO 37883 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : The following 1 profile is active: "local"
+2026-07-15T01:54:49.771+08:00  INFO 37883 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-15T01:54:49.773+08:00  INFO 37883 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-07-15T01:54:49.801+08:00  INFO 37883 --- [ragent-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 0 Redis repository interfaces.
+2026-07-15T01:54:50.183+08:00  WARN 37883 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mzt.logapi.starter.configuration.LogRecordProxyAutoConfiguration' of type [com.mzt.logapi.starter.configuration.LogRecordProxyAutoConfiguration$$SpringCGLIB$$0] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [keywordSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-07-15T01:54:50.193+08:00  WARN 37883 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'mzt.log.record-com.mzt.logapi.starter.configuration.LogRecordProperties' of type [com.mzt.logapi.starter.configuration.LogRecordProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [keywordSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-07-15T01:54:50.196+08:00  WARN 37883 --- [ragent-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'logRecordPerformanceMonitor' of type [com.mzt.logapi.service.impl.DefaultLogRecordPerformanceMonitor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [keywordSyncVectorStorePostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-07-15T01:54:50.482+08:00  INFO 37883 --- [ragent-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2026-07-15T01:54:50.493+08:00  INFO 37883 --- [ragent-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-15T01:54:50.493+08:00  INFO 37883 --- [ragent-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-07-15T01:54:50.511+08:00  INFO 37883 --- [ragent-service] [           main] o.a.c.c.C.[.[localhost].[/api/ragent]    : Initializing Spring embedded WebApplicationContext
+2026-07-15T01:54:50.511+08:00  INFO 37883 --- [ragent-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1433 ms
+2026-07-15T01:54:50.546+08:00  INFO 37883 --- [ragent-service] [           main] org.redisson.Version                     : Redisson 4.0.0
+2026-07-15T01:54:51.233+08:00  INFO 37883 --- [ragent-service] [isson-netty-1-5] o.redisson.connection.ConnectionsHolder  : 1 connections initialized for 127.0.0.1/127.0.0.1:6379
+2026-07-15T01:54:51.278+08:00  INFO 37883 --- [ragent-service] [sson-netty-1-19] o.redisson.connection.ConnectionsHolder  : 24 connections initialized for 127.0.0.1/127.0.0.1:6379
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.14 
+2026-07-15T01:54:53.022+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.c.p.m.MinerUPollingExecutor      : MinerUPollingExecutor 启动: schedulerThreads=4
+2026-07-15T01:54:53.030+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.c.p.mineru.MinerUDocumentParser  : MinerU 分布式解析限流初始化: semaphoreName=rag:mineru:parse, maxConcurrent=5
+2026-07-15T01:54:53.263+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.k.config.SemaphoreInitializer    : Initialized document upload semaphore: name=rag:document:upload, maxConcurrent=10
+2026-07-15T01:54:53.322+08:00  INFO 37883 --- [ragent-service] [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (ragent-producer_pg) init on namesrv 127.0.0.1:9876
+2026-07-15T01:54:53.663+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.rag.config.StorageInitializer    : 对象存储桶就绪 bucket=ragent-sources
+2026-07-15T01:54:53.681+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.rag.config.StorageInitializer    : 对象存储桶就绪（公共读）bucket=ragent-assets
+2026-07-15T01:54:53.686+08:00  INFO 37883 --- [ragent-service] [           main] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Starting...
+2026-07-15T01:54:53.777+08:00  INFO 37883 --- [ragent-service] [           main] com.zaxxer.hikari.pool.HikariPool        : RagentHikariPool - Added connection org.postgresql.jdbc.PgConnection@75922191
+2026-07-15T01:54:53.778+08:00  INFO 37883 --- [ragent-service] [           main] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Start completed.
+2026-07-15T01:54:53.788+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.r.config.VectorSpaceInitializer  : 向量共享空间就绪 collection=rag_default_store
+2026-07-15T01:54:53.855+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具注册跳过, 未发现任何工具执行器
+2026-07-15T01:54:53.855+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.r.c.mcp.DefaultMcpToolRegistry   : MCP 工具自动注册完成, 共注册 0 个工具
+2026-07-15T01:54:53.914+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.r.c.m.McpClientAutoConfiguration : 未配置 MCP Server，跳过远程工具注册
+2026-07-15T01:54:53.952+08:00  INFO 37883 --- [ragent-service] [           main] c.n.a.r.f.d.SnowflakeIdInitializer       : 分布式Snowflake初始化完成, workerId: 2, datacenterId: 0
+2026-07-15T01:54:54.145+08:00  INFO 37883 --- [ragent-service] [           main] m.e.s.MybatisPlusApplicationContextAware : Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@7c22d4f
+2026-07-15T01:54:54.737+08:00  INFO 37883 --- [ragent-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path '/api/ragent'
+2026-07-15T01:54:54.744+08:00  INFO 37883 --- [ragent-service] [           main] c.nageoffer.ai.ragent.RagentApplication  : Started RagentApplication in 6.037 seconds (process running for 6.346)
+2026-07-15T01:55:37.988+08:00  INFO 37883 --- [ragent-service] [nio-9090-exec-1] o.a.c.c.C.[.[localhost].[/api/ragent]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-15T01:55:37.988+08:00  INFO 37883 --- [ragent-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-07-15T01:55:37.989+08:00  INFO 37883 --- [ragent-service] [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-07-15T01:57:29.264+08:00  INFO 37883 --- [ragent-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-15T01:57:31.275+08:00  INFO 37883 --- [ragent-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-07-15T01:57:32.743+08:00  INFO 37883 --- [ragent-service] [ionShutdownHook] c.n.a.r.c.p.m.MinerUPollingExecutor      : MinerUPollingExecutor 优雅停机中，等待 active 任务最多 10s
+2026-07-15T01:57:32.749+08:00  INFO 37883 --- [ragent-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Shutdown initiated...
+2026-07-15T01:57:32.751+08:00  INFO 37883 --- [ragent-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : RagentHikariPool - Shutdown completed.

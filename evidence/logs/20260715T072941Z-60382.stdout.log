@@ -1,0 +1,16 @@
+ M evidence/commands/execution.log
+?? evidence/logs/20260715T072800Z-56265.stderr.log
+?? evidence/logs/20260715T072800Z-56265.stdout.log
+?? evidence/logs/20260715T072812Z-56584.stderr.log
+?? evidence/logs/20260715T072812Z-56584.stdout.log
+?? evidence/logs/20260715T072904Z-57843.stderr.log
+?? evidence/logs/20260715T072904Z-57843.stdout.log
+?? evidence/logs/20260715T072915Z-58457.stderr.log
+?? evidence/logs/20260715T072915Z-58457.stdout.log
+?? evidence/logs/20260715T072929Z-59322.stderr.log
+?? evidence/logs/20260715T072929Z-59322.stdout.log
+?? evidence/logs/20260715T072941Z-60382.stderr.log
+?? evidence/logs/20260715T072941Z-60382.stdout.log
+?? findings.md
+?? progress.md
+?? task_plan.md

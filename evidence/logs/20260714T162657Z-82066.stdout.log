@@ -1,0 +1,146 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeDocumentService.java:98:     * @param enabled 是否启用
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeDocumentService.java:100:    void enable(String docId, boolean enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:91:     * @param enabled 是否启用
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:93:    void enableChunk(String docId, String chunkId, boolean enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:100:     * @param enabled      true=启用，false=禁用
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:102:    void batchToggleEnabled(String docId, KnowledgeChunkBatchRequest requestParam, boolean enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:109:     * @param enabled 是否启用
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/KnowledgeChunkService.java:111:    void updateEnabledByDocId(String docId, String kbId, boolean enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessor.java:109:            boolean enabled = state.document.getScheduleEnabled() != null && state.document.getScheduleEnabled() == 1;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessor.java:111:                enabled = false;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/schedule/ScheduleRefreshProcessor.java:116:            if (enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:147:                .enabled(1)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:224:                    .enabled(1)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:353:            success = "{{#enabled ? '启用' : '禁用'}} Chunk：{{#chunkId}}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:356:            subType = "{{#enabled ? 'ENABLE' : 'DISABLE'}}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:361:    public void enableChunk(String docId, String chunkId, boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:367:        validateDocumentEnabledForChunkEnable(documentDO, enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:375:        int enabledValue = enabled ? 1 : 0;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:376:        if (chunkDO.getEnabled().equals(enabledValue)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:381:        chunkDO.setEnabled(enabledValue);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:387:        log.info("{}Chunk 成功, kbId={}, docId={}, chunkId={}", enabled ? "启用" : "禁用", documentDO.getKbId(), docId, chunkId);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:389:        if (enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:400:            success = "批量{{#enabled ? '启用' : '禁用'}} Chunk：{{#docId}}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:403:            subType = "{{#enabled ? 'ENABLE' : 'DISABLE'}}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:408:    public void batchToggleEnabled(String docId, KnowledgeChunkBatchRequest requestParam, boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:422:        validateDocumentEnabledForChunkEnable(documentDO, enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:440:        int enabledValue = enabled ? 1 : 0;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:444:                        .ne(KnowledgeChunkDO::getEnabled, enabledValue)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:449:            throw new ClientException(enabled ? "所有 Chunk 已全部启用，无需重复操作" : "所有 Chunk 已全部禁用，无需重复操作");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:458:        if (enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:489:        log.info("批量{}Chunk 成功, kbId={}, docId={}, count={}", enabled ? "启用" : "禁用",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:496:    public void updateEnabledByDocId(String docId, String kbId, boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:497:        int enabledValue = enabled ? 1 : 0;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:501:                        .set(KnowledgeChunkDO::getEnabled, enabledValue)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:504:        log.info("根据文档ID更新所有Chunk启用状态, kbId={}, docId={}, enabled={}", kbId, docId, enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentScheduleServiceImpl.java:72:        boolean enabled = documentDO.getScheduleEnabled() != null && documentDO.getScheduleEnabled() == 1;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentScheduleServiceImpl.java:74:            enabled = false;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentScheduleServiceImpl.java:77:            enabled = false;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentScheduleServiceImpl.java:81:        if (enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentScheduleServiceImpl.java:106:                    .enabled(enabled ? 1 : 0)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentScheduleServiceImpl.java:115:                            .set(KnowledgeDocumentScheduleDO::getEnabled, enabled ? 1 : 0)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:161:                .enabled(1)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:723:            success = "{{#enabled ? '启用' : '禁用'}}文档：{{#bizChangeName}}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:726:            subType = "{{#enabled ? 'ENABLE' : 'DISABLE'}}",
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:731:    public void enable(String docId, boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:743:        int targetEnabled = enabled ? 1 : 0;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:755:        if (enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:777:            knowledgeChunkService.updateEnabledByDocId(docId, String.valueOf(kbDO.getId()), enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeDocumentServiceImpl.java:779:            if (!enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/mq/KnowledgeBaseCleanupConsumer.java:51:     * 关键词索引实现惰性解析：rag.keyword.type=none 时无该 bean，getIfAvailable() 返回 null 即跳过 ES 清理
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:28: * 生产环境默认 false，评测环境通过 -Dragent.eval.enabled=true 或独立 profile 开启
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:41:    private boolean enabled = false;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/vo/KnowledgeDocumentVO.java:68:    private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeDocumentCreateRequest.java:53:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeChunkPageRequest.java:26:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java:96:                               @RequestParam("value") boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java:97:        knowledgeChunkService.enableChunk(docId, chunkId, enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java:106:                                    @RequestParam("value") boolean enabled,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java:108:        knowledgeChunkService.batchToggleEnabled(docId, request, enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeDocumentController.java:151:                               @RequestParam("value") boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeDocumentController.java:152:        documentService.enable(docId, enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:54:@ConditionalOnProperty(prefix = "app.eval", name = "enabled", havingValue = "true")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/vo/KnowledgeChunkVO.java:73:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/dao/entity/KnowledgeChunkDO.java:87:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/dao/entity/KnowledgeDocumentScheduleDO.java:63:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/request/QueryTermMappingCreateRequest.java:51:    private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/request/QueryTermMappingUpdateRequest.java:51:    private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/dao/entity/KnowledgeDocumentDO.java:79:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:159:                .enabled(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:309:            List<IntentNodeDO> enabledButNotSelected = descendants.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:312:            if (CollectionUtils.isNotEmpty(enabledButNotSelected)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:317:                                summarizeNodeNames(enabledButNotSelected)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:355:                List<IntentNodeDO> enabledDescendants = notSelectedDescendants.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:358:                if (CollectionUtils.isNotEmpty(enabledDescendants)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:363:                                    summarizeNodeNames(enabledDescendants)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/service/impl/IntentTreeServiceImpl.java:407:                    .enabled(1)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/request/IntentNodeCreateRequest.java:47:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/request/IntentNodeUpdateRequest.java:42:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/QueryTermMappingVO.java:41:    private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/QueryTermMappingAdminServiceImpl.java:178:                .enabled(record.getEnabled() != null && record.getEnabled() == 1)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGSettingsController.java:74:                                .enabled(ragConfigProperties.getQueryRewriteEnabled())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGSettingsController.java:78:                                        .enabled(ragRateLimitProperties.getGlobalEnabled())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGSettingsController.java:156:                                    .enabled(c.getEnabled())
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/DefaultFileStorageService.java:44: * 底层裸操作委托给注入的 {@link ObjectStorageClient}（S3 或 OSS，由 {@code rag.storage.type} 决定）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:30:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "pg")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/IntentNodeTreeVO.java:44:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/KeywordIndexService.java:35: * 通过 rag.keyword.type 选择实现，none 时无实现被注册，写侧装饰器也随之不注册
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:46: * 仅当开启 ES 关键词检索（rag.keyword.type=es）时装配
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:118:            private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:210:        private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:212:        public QueryRewriteSettings(Boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:213:            this.enabled = enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:221:            private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:223:            public QueryRewriteSettingsBuilder enabled(Boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:224:                this.enabled = enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:229:                return new QueryRewriteSettings(enabled);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:264:        private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:270:        public GlobalRateLimit(Boolean enabled, Integer maxConcurrent, Integer maxWaitSeconds,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:272:            this.enabled = enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:284:            private Boolean enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:290:            public GlobalRateLimitBuilder enabled(Boolean enabled) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:291:                this.enabled = enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/vo/SystemSettingsVO.java:316:                return new GlobalRateLimit(enabled, maxConcurrent, maxWaitSeconds, leaseSeconds, pollIntervalMs);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:41:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:115:                        "mmap.enabled", "false"
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:51: * {@code rag.storage.type=s3}（默认）时注册。承接原 S3FileStorageService 的裸 S3 逻辑，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:56:@ConditionalOnProperty(name = "rag.storage.type", havingValue = "s3", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:46:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:35:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "pg")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:40: * {@code rag.storage.type=oss} 时注册。OSS SDK 的 putObject 配合 contentLength 即按块流式、
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:46:@ConditionalOnProperty(name = "rag.storage.type", havingValue = "oss")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:33:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "pg")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/ObjectStorageClient.java:25: * S3 兼容存储（rustfs / minio）与阿里云 OSS 各一实现，由 {@code rag.storage.type} 通过 {@code @ConditionalOnProperty}
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:43:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:44: * 仅当开启 ES 关键词检索（rag.keyword.type=es）时装配
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/KeywordRetrieverService.java:30: * 通过 rag.keyword.type 选择实现，none（默认）时无任何实现被注册，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:38: * 仅当开启 ES 关键词检索（rag.keyword.type=es）时才注册，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dao/entity/IntentNodeDO.java:122:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:84:        List<SearchChannel> enabledChannels = searchChannels.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:89:        if (enabledChannels.isEmpty()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:94:                enabledChannels.stream().map(SearchChannel::getName).toList());
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:96:        List<CompletableFuture<SearchChannelResult>> futures = enabledChannels.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:143:                enabledChannels.size(), successCount, failureCount, totalChunks);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:154:        List<SearchResultPostProcessor> enabledProcessors = postProcessors.stream()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:159:        if (enabledProcessors.isEmpty()) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MultiChannelRetrievalEngine.java:174:        for (SearchResultPostProcessor processor : enabledProcessors) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dao/entity/QueryTermMappingDO.java:62:    private Integer enabled;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RAGConfigProperties.java:36: *     enabled: true
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RAGConfigProperties.java:49:    @Value("${rag.query-rewrite.enabled:true}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RAGConfigProperties.java:58:    @Value("${rag.rerank.enabled:true}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagStorageProperties.java:28: * 与 {@code rag.vector.type}(pg/milvus)、{@code rag.keyword.type}(none/es) 同构，通过 {@code type}
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RAGRateLimitProperties.java:34:    @Value("${rag.rate-limit.global.enabled:true}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/RagTraceProperties.java:35:    private boolean enabled = true;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:33: * 当容器中存在 {@link KeywordIndexService}（即 rag.keyword.type != none）时，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/GuidanceProperties.java:32:    private Boolean enabled = true;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:44:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:37: * 仅当 rag.keyword.type=es 且 classpath 存在 ES 客户端时才装配，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:43:@ConditionalOnProperty(name = "rag.keyword.type", havingValue = "es")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:72:        private boolean enabled = true;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:114:        private boolean enabled = true;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:133:         * 仅当 rag.keyword.type != none（存在关键词检索实现）时才会真正生效
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/SearchChannelProperties.java:135:        private boolean enabled = false;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:37: * 依 {@code rag.storage.type} 二选一注册：s3（rustfs / minio，默认）注册 {@link S3Client} + {@link S3Presigner}，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:44:    @ConditionalOnProperty(name = "rag.storage.type", havingValue = "s3", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:60:    @ConditionalOnProperty(name = "rag.storage.type", havingValue = "s3", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:75:    @ConditionalOnProperty(name = "rag.storage.type", havingValue = "oss")

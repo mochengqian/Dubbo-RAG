@@ -1,0 +1,10 @@
+ .gitignore                                         |    2 +
+ .../knowledge/mq/KnowledgeBaseCleanupConsumer.java |    2 +
+ .../mq/KnowledgeDocumentChunkConsumer.java         |    2 +
+ .../ai/ragent/rag/mq/MessageFeedbackConsumer.java  |    2 +
+ .../service/impl/ConversationTitleGenerator.java   |   25 +-
+ docs/audit/runtime-audit.md                        |   45 +-
+ evidence/commands/execution.log                    | 1476 ++++++++++++++++++++
+ .../mq/producer/DelegatingTransactionListener.java |    2 +
+ pom.xml                                            |    5 +
+ 9 files changed, 1553 insertions(+), 8 deletions(-)

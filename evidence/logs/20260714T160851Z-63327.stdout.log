@@ -1,0 +1,48 @@
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RerankService.java:28:public interface RerankService {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/NoopRerankClient.java:29:public class NoopRerankClient implements RerankClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:52:public class BaiLianRerankClient implements RerankClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:40:public class RoutingRerankService implements RerankService {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/RoutingEmbeddingService.java:42:public class RoutingEmbeddingService implements EmbeddingService {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/AbstractOpenAIStyleEmbeddingClient.java:48:public abstract class AbstractOpenAIStyleEmbeddingClient implements EmbeddingClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/EmbeddingService.java:39:public interface EmbeddingService {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/http/ModelClientException.java:27:public class ModelClientException extends RuntimeException {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/AIHubMixEmbeddingClient.java:25:public class AIHubMixEmbeddingClient extends AbstractOpenAIStyleEmbeddingClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AbstractOpenAIStyleChatClient.java:55:public abstract class AbstractOpenAIStyleChatClient implements ChatClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/OllamaEmbeddingClient.java:27:public class OllamaEmbeddingClient extends AbstractOpenAIStyleEmbeddingClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/LLMService.java:48:public interface LLMService {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/embedding/SiliconFlowEmbeddingClient.java:25:public class SiliconFlowEmbeddingClient extends AbstractOpenAIStyleEmbeddingClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/BaiLianChatClient.java:29:public class BaiLianChatClient extends AbstractOpenAIStyleChatClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/SiliconFlowChatClient.java:29:public class SiliconFlowChatClient extends AbstractOpenAIStyleChatClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/OllamaChatClient.java:29:public class OllamaChatClient extends AbstractOpenAIStyleChatClient {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/RoutingLLMService.java:47:public class RoutingLLMService implements LLMService {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/AIHubMixChatClient.java:29:public class AIHubMixChatClient extends AbstractOpenAIStyleChatClient {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/HttpClientHelper.java:41:public class HttpClientHelper {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/core/parser/mineru/MinerUClient.java:53:public class MinerUClient {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:54:@ConditionalOnProperty(prefix = "app.eval", name = "enabled", havingValue = "true")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreAdmin.java:30:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "pg")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:51:@ConditionalOnProperty(prefix = "rag.keyword", name = "type", havingValue = "es")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:33:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "pg")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:42:@ConditionalOnClass(ElasticsearchClient.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:43:@ConditionalOnProperty(name = "rag.keyword.type", havingValue = "es")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:44:public class EsClientConfig {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientToolExecutor.java:37:public class McpClientToolExecutor implements McpToolExecutor {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:49:@ConditionalOnProperty(prefix = "rag.keyword", name = "type", havingValue = "es")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreAdmin.java:41:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientProperties.java:31:public class McpClientProperties {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/HttpClientConfig.java:31:public class HttpClientConfig {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/MilvusVectorStoreService.java:46:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/MilvusConfig.java:44:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/PgVectorStoreService.java:35:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "pg")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/mcp/McpClientAutoConfiguration.java:45:public class McpClientAutoConfiguration {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:41:public class StorageClientConfig {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:44:    @ConditionalOnProperty(name = "rag.storage.type", havingValue = "s3", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:60:    @ConditionalOnProperty(name = "rag.storage.type", havingValue = "s3", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/StorageClientConfig.java:75:    @ConditionalOnProperty(name = "rag.storage.type", havingValue = "oss")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:56:@ConditionalOnProperty(name = "rag.storage.type", havingValue = "s3", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/S3ObjectStorageClient.java:57:public class S3ObjectStorageClient implements ObjectStorageClient {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:43:@ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordSyncVectorStorePostProcessor.java:37: * 使用 {@link ObjectProvider} 惰性解析而非 @ConditionalOnBean —— BeanPostProcessor 实例化过早，
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/ObjectStorageClient.java:25: * S3 兼容存储（rustfs / minio）与阿里云 OSS 各一实现，由 {@code rag.storage.type} 通过 {@code @ConditionalOnProperty}
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:46:@ConditionalOnProperty(name = "rag.storage.type", havingValue = "oss")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/storage/OssObjectStorageClient.java:47:public class OssObjectStorageClient implements ObjectStorageClient {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:46:@ConditionalOnProperty(prefix = "rag.keyword", name = "type", havingValue = "es")

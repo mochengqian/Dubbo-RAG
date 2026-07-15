@@ -1,0 +1,6 @@
+ .../rag/core/retrieve/PgRetrieverService.java      |  37 ++-
+ .../keyword/EsKeywordRetrieverService.java         |  66 +++-
+ .../core/vector/keyword/EsKeywordIndexService.java |  56 +++-
+ evidence/commands/execution.log                    | 369 +++++++++++++++++++++
+ .../framework/convention/RetrievedChunk.java       |  22 ++
+ 5 files changed, 542 insertions(+), 8 deletions(-)

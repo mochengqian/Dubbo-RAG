@@ -1,0 +1,762 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ragent-ai                                                          [pom]
+[INFO] framework                                                          [jar]
+[INFO] infra-ai                                                           [jar]
+[INFO] bootstrap                                                          [jar]
+[INFO] 
+[INFO] ----------------------< com.nageoffer.ai:ragent >-----------------------
+[INFO] Building ragent-ai 0.0.1-SNAPSHOT                                  [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ ragent ---
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ ragent ---
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:framework >---------------------
+[INFO] Building framework 0.0.1-SNAPSHOT                                  [2/4]
+[INFO]   from framework/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ framework ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ framework ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/framework/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ framework ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ framework ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:infra-ai >----------------------
+[INFO] Building infra-ai 0.0.1-SNAPSHOT                                   [3/4]
+[INFO]   from infra-ai/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ infra-ai ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ infra-ai ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ infra-ai ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ infra-ai ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ infra-ai ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:bootstrap >---------------------
+[INFO] Building bootstrap 0.0.1-SNAPSHOT                                  [4/4]
+[INFO]   from bootstrap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ bootstrap ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ bootstrap ---
+[INFO] Copying 20 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ bootstrap ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 433 source files with javac [debug parameters target 17] to target/classes
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/HttpClientHelper.java: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/HttpClientHelper.java uses or overrides a deprecated API.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/HttpClientHelper.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/JsonResponseParser.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/JsonResponseParser.java: Recompile with -Xlint:unchecked for details.
+[INFO] Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] location of system modules is not set in conjunction with -source 17
+  not setting the location of system modules may lead to class files that cannot run on JDK 17
+    --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically
+[INFO] 1 warning
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/controller/DashboardController.java:[37,36] variable dashboardService not initialized in the default constructor
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[91,66] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardOverviewGroupVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[100,35] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardOverviewVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[127,38] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardPerformanceVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[155,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[161,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[167,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[173,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[194,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[198,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[209,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[215,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[221,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[227,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[248,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[252,50] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[259,33] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendsVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[269,21] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.user.dao.entity.UserDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[270,21] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.user.dao.entity.UserDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[275,21] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[276,21] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[281,21] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationMessageDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[282,21] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationMessageDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[360,38] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardOverviewKpiVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[579,45] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[593,45] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[611,45] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[629,45] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[56,47] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[81,29] invalid method reference
+  cannot find symbol
+    symbol:   method getBizId()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[82,29] invalid method reference
+  cannot find symbol
+    symbol:   method getBizType()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[83,38] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[93,29] invalid method reference
+  cannot find symbol
+    symbol:   method getBizId()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[94,29] invalid method reference
+  cannot find symbol
+    symbol:   method getBizType()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[95,29] invalid method reference
+  cannot find symbol
+    symbol:   method getOperationType()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[96,38] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[190,50] cannot find symbol
+  symbol:   method getSuccess()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[184,27] cannot find symbol
+  symbol:   method getId()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[185,29] cannot find symbol
+  symbol:   method getBizType()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[186,30] cannot find symbol
+  symbol:   method getBizId()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[187,32] cannot find symbol
+  symbol:   method getOperationType()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[188,33] cannot find symbol
+  symbol:   method getOperatorId()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[189,31] cannot find symbol
+  symbol:   method getActionDesc()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[191,35] cannot find symbol
+  symbol:   method getCreateTime()
+  location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[52,33] cannot find symbol
+  symbol:   method getEndTime()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[51,33] cannot find symbol
+  symbol:   method getBeginTime()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[50,33] cannot find symbol
+  symbol:   method getSuccess()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[45,109] cannot find symbol
+  symbol:   method getBizType()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[45,69] invalid method reference
+  cannot find symbol
+    symbol:   method getBizType()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[45,53] cannot find symbol
+  symbol:   method getBizType()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[46,55] cannot find symbol
+  symbol:   method getBizId()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[46,69] invalid method reference
+  cannot find symbol
+    symbol:   method getBizId()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[46,107] cannot find symbol
+  symbol:   method getBizId()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[47,53] cannot find symbol
+  symbol:   method getOperationType()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[47,75] invalid method reference
+  cannot find symbol
+    symbol:   method getOperationType()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[47,121] cannot find symbol
+  symbol:   method getOperationType()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[48,53] cannot find symbol
+  symbol:   method getOperatorId()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[48,72] invalid method reference
+  cannot find symbol
+    symbol:   method getOperatorId()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[48,115] cannot find symbol
+  symbol:   method getOperatorId()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[49,55] cannot find symbol
+  symbol:   method getOperatorName()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[49,76] invalid method reference
+  cannot find symbol
+    symbol:   method getOperatorName()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[49,121] cannot find symbol
+  symbol:   method getOperatorName()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[50,56] invalid method reference
+  cannot find symbol
+    symbol:   method getSuccess()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[50,96] cannot find symbol
+  symbol:   method getSuccess()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[51,58] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[51,101] cannot find symbol
+  symbol:   method getBeginTime()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[52,56] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[52,99] cannot find symbol
+  symbol:   method getEndTime()
+  location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[53,30] invalid method reference
+  cannot find symbol
+    symbol:   method getCreateTime()
+    location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[48,44] cannot find symbol
+  symbol:   method getEmbedding()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[48,72] cannot find symbol
+  symbol:   method getEmbedding()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[64,34] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[65,21] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[67,17] cannot find symbol
+  symbol:   method getContent()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[67,47] cannot find symbol
+  symbol:   method getContent()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[83,26] cannot find symbol
+  symbol:   method setEmbedding(float[])
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/StructuredChunkingService.java:[133,40] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ParagraphChunker.java:[54,44] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/TableChunker.java:[96,27] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ImageChunker.java:[59,40] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/CodeChunker.java:[46,40] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ListChunker.java:[83,27] cannot find symbol
+  symbol:   method builder()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[97,26] cannot find symbol
+  symbol:   method setIndex(int)
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[142,42] cannot find symbol
+  symbol:   method getBlockType()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[171,41] cannot find symbol
+  symbol:   method getBlockType()
+  location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[177,29] cannot find symbol
+  symbol:   method getContent()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[177,59] cannot find symbol
+  symbol:   method getContent()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[181,42] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[181,75] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[182,24] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[183,24] cannot find symbol
+  symbol:   method getContent()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[184,18] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[184,51] cannot find symbol
+  symbol:   method getEmbeddingText()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[194,44] cannot find symbol
+  symbol:   method getSectionContext()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[194,78] cannot find symbol
+  symbol:   method getSectionContext()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[195,35] cannot find symbol
+  symbol:   method getSectionContext()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[197,18] cannot find symbol
+  symbol:   method getSourceBlockIds()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[198,40] cannot find symbol
+  symbol:   method getSourceBlockIds()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[200,18] cannot find symbol
+  symbol:   method getAssets()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[201,32] cannot find symbol
+  symbol:   method getAssets()
+  location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ragent-ai 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] ragent-ai .......................................... SUCCESS [  0.704 s]
+[INFO] framework .......................................... SUCCESS [  0.276 s]
+[INFO] infra-ai ........................................... SUCCESS [  0.036 s]
+[INFO] bootstrap .......................................... FAILURE [  1.593 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.784 s
+[INFO] Finished at: 2026-07-15T03:14:21+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project bootstrap: Compilation failure: Compilation failure: 
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/controller/DashboardController.java:[37,36] variable dashboardService not initialized in the default constructor
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[91,66] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardOverviewGroupVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[100,35] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardOverviewVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[127,38] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardPerformanceVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[155,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[161,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[167,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[173,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[194,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[198,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[209,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[215,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[221,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[227,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[248,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[252,50] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendSeriesVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[259,33] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendsVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[269,21] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.user.dao.entity.UserDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[270,21] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.user.dao.entity.UserDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[275,21] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[276,21] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[281,21] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationMessageDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[282,21] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.rag.dao.entity.ConversationMessageDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[360,38] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardOverviewKpiVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[579,45] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[593,45] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[611,45] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/admin/service/impl/DashboardServiceImpl.java:[629,45] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.admin.controller.vo.DashboardTrendPointVO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[56,47] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[81,29] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getBizId()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[82,29] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getBizType()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[83,38] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[93,29] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getBizId()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[94,29] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getBizType()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[95,29] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getOperationType()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[96,38] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[190,50] cannot find symbol
+[ERROR]   symbol:   method getSuccess()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[184,27] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[185,29] cannot find symbol
+[ERROR]   symbol:   method getBizType()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[186,30] cannot find symbol
+[ERROR]   symbol:   method getBizId()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[187,32] cannot find symbol
+[ERROR]   symbol:   method getOperationType()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[188,33] cannot find symbol
+[ERROR]   symbol:   method getOperatorId()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[189,31] cannot find symbol
+[ERROR]   symbol:   method getActionDesc()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogRecordService.java:[191,35] cannot find symbol
+[ERROR]   symbol:   method getCreateTime()
+[ERROR]   location: variable record of type com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[52,33] cannot find symbol
+[ERROR]   symbol:   method getEndTime()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[51,33] cannot find symbol
+[ERROR]   symbol:   method getBeginTime()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[50,33] cannot find symbol
+[ERROR]   symbol:   method getSuccess()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[45,109] cannot find symbol
+[ERROR]   symbol:   method getBizType()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[45,69] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getBizType()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[45,53] cannot find symbol
+[ERROR]   symbol:   method getBizType()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[46,55] cannot find symbol
+[ERROR]   symbol:   method getBizId()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[46,69] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getBizId()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[46,107] cannot find symbol
+[ERROR]   symbol:   method getBizId()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[47,53] cannot find symbol
+[ERROR]   symbol:   method getOperationType()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[47,75] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getOperationType()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[47,121] cannot find symbol
+[ERROR]   symbol:   method getOperationType()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[48,53] cannot find symbol
+[ERROR]   symbol:   method getOperatorId()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[48,72] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getOperatorId()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[48,115] cannot find symbol
+[ERROR]   symbol:   method getOperatorId()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[49,55] cannot find symbol
+[ERROR]   symbol:   method getOperatorName()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[49,76] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getOperatorName()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[49,121] cannot find symbol
+[ERROR]   symbol:   method getOperatorName()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[50,56] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getSuccess()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[50,96] cannot find symbol
+[ERROR]   symbol:   method getSuccess()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[51,58] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[51,101] cannot find symbol
+[ERROR]   symbol:   method getBeginTime()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[52,56] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[52,99] cannot find symbol
+[ERROR]   symbol:   method getEndTime()
+[ERROR]   location: variable requestParam of type com.nageoffer.ai.ragent.audit.controller.request.BizChangeLogPageRequest
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/audit/service/impl/BizChangeLogServiceImpl.java:[53,30] invalid method reference
+[ERROR]   cannot find symbol
+[ERROR]     symbol:   method getCreateTime()
+[ERROR]     location: class com.nageoffer.ai.ragent.audit.dao.entity.BizChangeLogDO
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[48,44] cannot find symbol
+[ERROR]   symbol:   method getEmbedding()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[48,72] cannot find symbol
+[ERROR]   symbol:   method getEmbedding()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[64,34] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[65,21] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[67,17] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[67,47] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/ChunkEmbeddingService.java:[83,26] cannot find symbol
+[ERROR]   symbol:   method setEmbedding(float[])
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/StructuredChunkingService.java:[133,40] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ParagraphChunker.java:[54,44] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/TableChunker.java:[96,27] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ImageChunker.java:[59,40] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/CodeChunker.java:[46,40] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ListChunker.java:[83,27] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[97,26] cannot find symbol
+[ERROR]   symbol:   method setIndex(int)
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[142,42] cannot find symbol
+[ERROR]   symbol:   method getBlockType()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[171,41] cannot find symbol
+[ERROR]   symbol:   method getBlockType()
+[ERROR]   location: class com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[177,29] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[177,59] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[181,42] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[181,75] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[182,24] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[183,24] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[184,18] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[184,51] cannot find symbol
+[ERROR]   symbol:   method getEmbeddingText()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[194,44] cannot find symbol
+[ERROR]   symbol:   method getSectionContext()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[194,78] cannot find symbol
+[ERROR]   symbol:   method getSectionContext()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[195,35] cannot find symbol
+[ERROR]   symbol:   method getSectionContext()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[197,18] cannot find symbol
+[ERROR]   symbol:   method getSourceBlockIds()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[198,40] cannot find symbol
+[ERROR]   symbol:   method getSourceBlockIds()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[200,18] cannot find symbol
+[ERROR]   symbol:   method getAssets()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/core/chunk/blockaware/ChunkPacker.java:[201,32] cannot find symbol
+[ERROR]   symbol:   method getAssets()
+[ERROR]   location: variable c of type com.nageoffer.ai.ragent.core.chunk.VectorChunk
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :bootstrap

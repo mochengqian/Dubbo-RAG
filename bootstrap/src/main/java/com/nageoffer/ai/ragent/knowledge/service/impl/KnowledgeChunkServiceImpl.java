@@ -22,6 +22,8 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -59,7 +61,9 @@ import org.springframework.util.StringUtils;
 
 import cn.hutool.crypto.SecureUtil;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -78,6 +82,7 @@ public class KnowledgeChunkServiceImpl implements KnowledgeChunkService {
     private final VectorStoreService vectorStoreService;
     private final TransactionOperations transactionOperations;
     private final BizChangeLogContext bizChangeLogContext;
+    private final ObjectMapper objectMapper;
 
     @Override
     public IPage<KnowledgeChunkVO> pageQuery(String docId, KnowledgeChunkPageRequest requestParam) {
@@ -144,6 +149,7 @@ public class KnowledgeChunkServiceImpl implements KnowledgeChunkService {
                 .contentHash(contentHash)
                 .charCount(charCount)
                 .tokenCount(tokenCount)
+                .metadataJson(writeMetadata(requestParam.getMetadata()))
                 .enabled(1)
                 .createdBy(UserContext.getUsername())
                 .updatedBy(UserContext.getUsername())
@@ -221,6 +227,7 @@ public class KnowledgeChunkServiceImpl implements KnowledgeChunkService {
                     .contentHash(SecureUtil.sha256(content))
                     .charCount(content.length())
                     .tokenCount(resolveTokenCount(content))
+                    .metadataJson(writeMetadata(request.getMetadata()))
                     .enabled(1)
                     .createdBy(username)
                     .updatedBy(username)
@@ -241,6 +248,7 @@ public class KnowledgeChunkServiceImpl implements KnowledgeChunkService {
                             .chunkId(String.valueOf(each.getId()))
                             .content(each.getContent())
                             .index(each.getChunkIndex())
+                            .metadata(readMetadata(each.getMetadataJson()))
                             .build())
                     .toList();
             if (CollUtil.isNotEmpty(vectorChunks)) {
@@ -302,6 +310,7 @@ public class KnowledgeChunkServiceImpl implements KnowledgeChunkService {
                         .chunkId(chunkId)
                         .content(newContent)
                         .index(chunkDO.getChunkIndex())
+                        .metadata(readMetadata(chunkDO.getMetadataJson()))
                         .embedding(toArray(embedContent(newContent, embeddingModel)))
                         .build()
         );
@@ -554,11 +563,32 @@ public class KnowledgeChunkServiceImpl implements KnowledgeChunkService {
                 .index(chunkDO.getChunkIndex())
                 .content(chunkDO.getContent())
                 .chunkId(String.valueOf(chunkDO.getId()))
+                .metadata(readMetadata(chunkDO.getMetadataJson()))
                 .embedding(vector)
                 .build();
         vectorStoreService.indexDocumentChunks(collectionName, docId, List.of(chunk));
 
         log.debug("同步 Chunk 到向量库成功, collectionName={}, docId={}, chunkId={}", collectionName, docId, chunkDO.getId());
+    }
+
+    private String writeMetadata(Map<String, Object> metadata) {
+        try {
+            return objectMapper.writeValueAsString(metadata == null ? Map.of() : metadata);
+        } catch (Exception e) {
+            throw new ClientException("Chunk metadata must be JSON serializable");
+        }
+    }
+
+    private Map<String, Object> readMetadata(String json) {
+        if (!StringUtils.hasText(json)) {
+            return new HashMap<>();
+        }
+        try {
+            return new HashMap<>(objectMapper.readValue(json, new TypeReference<Map<String, Object>>() { }));
+        } catch (Exception e) {
+            log.warn("Failed to restore chunk metadata", e);
+            return new HashMap<>();
+        }
     }
 
     /**

@@ -1,0 +1,6 @@
+scheme	retrieval_recall_at_1	retrieval_recall_at_3	retrieval_mrr	correct_issue_pr_hit_rate	correct_refusal_rate	false_refusal_rate	citation_accuracy_strict_golden	citation_completeness_strict_golden	answer_faithfulness	answer_relevance	factual_error_rate	record_total_latency_ms.average
+A	0.1311	0.2623	0.2271	0.0	1.0	0.7049	0.3793	0.3333	0.4306	0.4306	0.5694	5307.0313
+B	0.0656	0.1311	0.12	0.0	1.0	0.8361	0.5625	0.5	0.3472	0.3472	0.6528	3625.6209
+C	0.7377	0.9016	0.8273	0.6111	1.0	0.1475	0.8033	0.8269	0.7222	0.6528	0.3611	7391.4005
+D	0.7869	0.9016	0.8672	0.6111	1.0	0.082	0.7442	0.7679	0.7569	0.7431	0.2778	10240.7834
+E	0.7869	0.9016	0.8672	0.6111	1.0	0.2951	0.8351	0.7907	0.7847	0.7847	0.2222	9005.621

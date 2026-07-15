@@ -1,0 +1,91 @@
+
+        KnowledgeChunkDO chunkDO = chunkMapper.selectById(chunkId);
+        Assert.notNull(chunkDO, () -> new ClientException("Chunk 不存在"));
+        Assert.isTrue(chunkDO.getDocId().equals(docId), () -> new ClientException("Chunk 不属于该文档"));
+        KnowledgeChunkDO before = BeanUtil.copyProperties(chunkDO, KnowledgeChunkDO.class);
+
+        String newContent = requestParam.getContent();
+        Assert.notBlank(newContent, () -> new ClientException("Chunk 内容不能为空"));
+
+        if (newContent.equals(chunkDO.getContent())) {
+            bizChangeLogContext.skip();
+            return;
+        }
+
+        chunkDO.setContent(newContent);
+        chunkDO.setContentHash(SecureUtil.sha256(newContent));
+        chunkDO.setCharCount(newContent.length());
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(documentDO.getKbId());
+        String embeddingModel = kbDO.getEmbeddingModel();
+        String collectionName = kbDO.getCollectionName();
+        chunkDO.setTokenCount(resolveTokenCount(newContent));
+        chunkDO.setUpdatedBy(UserContext.getUsername());
+
+        chunkMapper.updateById(chunkDO);
+
+        log.info("更新 Chunk 成功, kbId={}, docId={}, chunkId={}", documentDO.getKbId(), docId, chunkId);
+
+        // 同步向量数据库
+        vectorStoreService.updateChunk(
+                collectionName,
+                docId,
+                VectorChunk.builder()
+                        .chunkId(chunkId)
+                        .content(newContent)
+                        .index(chunkDO.getChunkIndex())
+                        .embedding(toArray(embedContent(newContent, embeddingModel)))
+                        .build()
+        );
+        bizChangeLogContext.put(chunkId, before, chunkMapper.selectById(chunkId));
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    @LogRecord(
+            success = "删除 Chunk：{{#chunkId}}",
+            fail = "删除 Chunk 失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_CHUNK,
+            subType = BizChangeOperationType.DELETE,
+            bizNo = "{{#chunkId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )
+    public void delete(String docId, String chunkId) {
+        KnowledgeDocumentDO documentDO = documentMapper.selectById(docId);
+        Assert.notNull(documentDO, () -> new ClientException("文档不存在"));
+        if (DocumentStatus.RUNNING.getCode().equals(documentDO.getStatus())) {
+            throw new ClientException("文档正在分块处理中，暂不支持删除 Chunk");
+        }
+
+        KnowledgeChunkDO chunkDO = chunkMapper.selectById(chunkId);
+        Assert.notNull(chunkDO, () -> new ClientException("Chunk 不存在"));
+        Assert.isTrue(chunkDO.getDocId().equals(docId), () -> new ClientException("Chunk 不属于该文档"));
+        KnowledgeChunkDO before = BeanUtil.copyProperties(chunkDO, KnowledgeChunkDO.class);
+
+        KnowledgeBaseDO kbDO = knowledgeBaseMapper.selectById(documentDO.getKbId());
+        Assert.notNull(kbDO, () -> new ServiceException("知识库不存在"));
+        String collectionName = kbDO.getCollectionName();
+
+        chunkMapper.deleteById(chunkId);
+
+        documentMapper.update(Wrappers.lambdaUpdate(KnowledgeDocumentDO.class)
+                .eq(KnowledgeDocumentDO::getId, docId)
+                .setSql("chunk_count = CASE WHEN chunk_count > 0 THEN chunk_count - 1 ELSE 0 END"));
+
+        log.info("删除 Chunk 成功, kbId={}, docId={}, chunkId={}", documentDO.getKbId(), docId, chunkId);
+
+        deleteChunkFromVector(collectionName, chunkId);
+        bizChangeLogContext.put(chunkId, before, null);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    @LogRecord(
+            success = "{{#enabled ? '启用' : '禁用'}} Chunk：{{#chunkId}}",
+            fail = "修改 Chunk 启用状态失败：{{#_errorMsg}}",
+            type = BizChangeBizType.KNOWLEDGE_CHUNK,
+            subType = "{{#enabled ? 'ENABLE' : 'DISABLE'}}",
+            bizNo = "{{#chunkId}}",
+            extra = BizChangeLogContext.SNAPSHOT_EXPRESSION,
+            condition = BizChangeLogContext.RECORD_CONDITION
+    )

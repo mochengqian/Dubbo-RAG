@@ -1,2 +1,4 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+datasets/evaluation/**/*.csv binary
+evidence/logs/** binary

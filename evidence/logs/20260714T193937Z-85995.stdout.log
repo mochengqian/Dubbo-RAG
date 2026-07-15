@@ -1,0 +1,8 @@
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:59:        DubboQuery query = queryParser.parse(StrUtil.nullToEmpty(question));
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:187:        trace.put("question", StrUtil.nullToEmpty(question));
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:271:        return sourceType.equalsIgnoreCase(StrUtil.nullToEmpty(c.getSourceType()))
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:307:        String text = (StrUtil.nullToEmpty(citation(chunk).getTitle()) + "\n" + StrUtil.nullToEmpty(chunk.getText()))
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:315:        String normalized = StrUtil.nullToEmpty(value).trim().toLowerCase(Locale.ROOT);
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:334:                .map(chunk -> StrUtil.nullToEmpty(citation(chunk).getTitle()) + "\n" + StrUtil.nullToEmpty(chunk.getText()))
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:342:        String normalized = StrUtil.nullToEmpty(value).toLowerCase(Locale.ROOT);
+./bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/dubbo/evidence/DubboEvidenceGate.java:365:        String normalized = StrUtil.nullToEmpty(question).toLowerCase(Locale.ROOT);

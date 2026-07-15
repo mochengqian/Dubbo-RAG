@@ -1,0 +1,41 @@
+package com.nageoffer.ai.ragent.framework.mq.producer;
+
+import com.nageoffer.ai.ragent.framework.mq.MessageWrapper;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.spring.annotation.RocketMQTransactionListener;
+import org.apache.rocketmq.spring.core.RocketMQLocalTransactionListener;
+import org.apache.rocketmq.spring.core.RocketMQLocalTransactionState;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.Message;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+import java.util.function.Consumer;
+
+/**
+ * 通用的 RocketMQ 事务消息监听器
+ */
+@Slf4j
+@RocketMQTransactionListener
+public class DelegatingTransactionListener implements RocketMQLocalTransactionListener {
+
+    static final String HEADER_TX_ID = "TRANSACTION_CONTEXT_ID";
+    static final String HEADER_TOPIC = "TRANSACTION_TOPIC";
+
+    /**
+     * 本地事务执行逻辑，per-message，仅当前实例有效
+     */
+    private final ConcurrentMap<String, Consumer<Object>> localTransactionMap = new ConcurrentHashMap<>();
+
+    /**
+     * 事务回查逻辑，per-topic，所有实例共享（Spring Bean 注册）
+     */
+    private final ConcurrentMap<String, TransactionChecker> checkerMap = new ConcurrentHashMap<>();
+
+    @Autowired
+    private PlatformTransactionManager transactionManager;
+
+    public void registerLocalTransaction(String txId, Consumer<Object> localTransaction) {
+        localTransactionMap.put(txId, localTransaction);

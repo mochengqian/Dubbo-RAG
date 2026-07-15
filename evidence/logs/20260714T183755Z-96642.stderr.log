@@ -1,0 +1,24 @@
+Cloning into 'work/upstream-sources/dubbo-website'...
+error: RPC failed; curl 28 Recv failure: Operation timed out
+fatal: expected flush after ref listing
+Traceback (most recent call last):
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/collect/collect_git_sources.py", line 206, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/collect/collect_git_sources.py", line 114, in main
+    target = checkout(repo, spec, work_root)
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/collect/collect_git_sources.py", line 88, in checkout
+    run_git([
+    ~~~~~~~^^
+        "clone", "--depth", "1", "--filter=blob:none", "--sparse",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "--branch", str(spec["branch"]), f"https://github.com/{repo}.git", str(target),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/collect/collect_git_sources.py", line 61, in run_git
+    result = subprocess.run(["git", *args], cwd=cwd, env=env, check=True, text=True, stdout=subprocess.PIPE)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'clone', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', 'master', 'https://github.com/apache/dubbo-website.git', 'work/upstream-sources/dubbo-website']' returned non-zero exit status 128.

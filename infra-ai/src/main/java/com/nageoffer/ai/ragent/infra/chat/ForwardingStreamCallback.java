@@ -52,6 +52,11 @@ public abstract class ForwardingStreamCallback implements StreamCallback {
         delegate.onThinking(content);
     }
 
+    @Override
+    public final void onEvidence(Object evidence) {
+        delegate.onEvidence(evidence);
+    }
+
     /**
      * 流式响应到达「第一个 onContent」时触发一次，常用于记录用户感知首包 TTFT
      * 默认空实现

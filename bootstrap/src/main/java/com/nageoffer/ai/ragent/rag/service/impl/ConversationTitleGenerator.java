@@ -44,6 +44,10 @@ import static com.nageoffer.ai.ragent.rag.constant.RAGConstant.CONVERSATION_TITL
 @RequiredArgsConstructor
 public class ConversationTitleGenerator {
 
+    private static final int DEFAULT_TITLE_MAX_LENGTH = 30;
+    private static final int DATABASE_TITLE_MAX_LENGTH = 128;
+    private static final String DEFAULT_TITLE = "新对话";
+
     private final MemoryProperties memoryProperties;
     private final PromptTemplateLoader promptTemplateLoader;
     private final LLMService llmService;
@@ -52,7 +56,7 @@ public class ConversationTitleGenerator {
     public String generate(String question) {
         int maxLen = memoryProperties.getTitleMaxLength();
         if (maxLen <= 0) {
-            maxLen = 30;
+            maxLen = DEFAULT_TITLE_MAX_LENGTH;
         }
         String prompt = promptTemplateLoader.render(
                 CONVERSATION_TITLE_PROMPT_PATH,
@@ -69,10 +73,25 @@ public class ConversationTitleGenerator {
                     .topP(0.3D)
                     .thinking(false)
                     .build();
-            return llmService.chat(request);
+            return normalizeTitle(llmService.chat(request), maxLen);
         } catch (Exception ex) {
             log.warn("生成会话标题失败", ex);
-            return "新对话";
+            return DEFAULT_TITLE;
         }
+    }
+
+    static String normalizeTitle(String generatedTitle, int configuredMaxLength) {
+        if (generatedTitle == null || generatedTitle.isBlank()) {
+            return DEFAULT_TITLE;
+        }
+        int maxLength = configuredMaxLength > 0 ? configuredMaxLength : DEFAULT_TITLE_MAX_LENGTH;
+        maxLength = Math.min(maxLength, DATABASE_TITLE_MAX_LENGTH);
+
+        String normalized = generatedTitle.strip();
+        int codePointCount = normalized.codePointCount(0, normalized.length());
+        if (codePointCount <= maxLength) {
+            return normalized;
+        }
+        return normalized.substring(0, normalized.offsetByCodePoints(0, maxLength));
     }
 }

@@ -1,0 +1,178 @@
+  PID ELAPSED STAT  %CPU %MEM COMMAND
+92428   08:03 S      0.0  0.1 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python scripts/dubbo/evaluate/build_experiment_index.py
+NAME                    ID              SIZE      PROCESSOR    CONTEXT    UNTIL              
+qwen3-embedding:0.6b    ac6da0dfba84    2.2 GB    100% GPU     4096       4 minutes from now    
+COMMAND     PID USER   FD   TYPE             DEVICE SIZE/OFF                NODE NAME
+ControlCe   635 luan   10u  IPv4 0x572ea0d7d03ceba6      0t0                 TCP *:7000 (LISTEN)
+ControlCe   635 luan   11u  IPv6 0xbd828e73d64368c6      0t0                 TCP *:7000 (LISTEN)
+ControlCe   635 luan   12u  IPv4 0x96977576b6148d36      0t0                 TCP *:5000 (LISTEN)
+ControlCe   635 luan   13u  IPv6 0x72778717e7d3cb78      0t0                 TCP *:5000 (LISTEN)
+rapportd    645 luan   10u  IPv4  0x84e2ccf8050aa67      0t0                 TCP *:63083 (LISTEN)
+rapportd    645 luan   11u  IPv6 0x5a79e28a6c7f12c4      0t0                 TCP *:63083 (LISTEN)
+rapportd    645 luan   21u  IPv4 0xe3b4dbfad1b12f32      0t0                 TCP 192.168.0.101:63083->192.168.0.108:50026 (ESTABLISHED)
+identitys   687 luan   45u  IPv6 0xd0b6431595ddabfe      0t0                 TCP [fe80:13::d976:9b35:220f:52f5]:1028->[fe80:13::eef1:d097:ac18:77c2]:1025 (ESTABLISHED)
+identitys   687 luan   46u  IPv6 0xd0b6431595ddabfe      0t0                 TCP [fe80:13::d976:9b35:220f:52f5]:1028->[fe80:13::eef1:d097:ac18:77c2]:1025 (ESTABLISHED)
+identitys   687 luan   48u  IPv6 0x63bb8e7a878a8b88      0t0                 TCP [fe80:13::d976:9b35:220f:52f5]:1024->[fe80:13::eef1:d097:ac18:77c2]:1024 (ESTABLISHED)
+clash-ver  1217 luan   14u  IPv4  0xa28320e0c245331      0t0                 TCP 127.0.0.1:33331 (LISTEN)
+Google     1442 luan   27u  IPv4 0x95661ff8002ea6bd      0t0                 TCP 127.0.0.1:52022->127.0.0.1:7890 (ESTABLISHED)
+Google     1442 luan   28u  IPv4 0xd5a7f6db6c8268ce      0t0                 TCP 127.0.0.1:59366->127.0.0.1:7890 (ESTABLISHED)
+Google     1442 luan   29u  IPv4 0x426d31d09a05af35      0t0                 TCP 127.0.0.1:62973->127.0.0.1:7890 (ESTABLISHED)
+Google     1442 luan   31u  IPv4 0x6a6b1eeb9dda3cd9      0t0                 TCP 127.0.0.1:59261->127.0.0.1:7890 (ESTABLISHED)
+Google     1442 luan   33u  IPv4 0xd8e54bcd43066e50      0t0                 TCP 127.0.0.1:59552->127.0.0.1:7890 (ESTABLISHED)
+å\x93\x94  2384 luan   29u  IPv6 0x7e502e85cb306e74      0t0                 TCP *:53198 (LISTEN)
+å\x93\x94  2384 luan   74u  IPv6 0x6cb7a88d570901ac      0t0                 TCP *:22331 (LISTEN)
+å\x93\x94  2387 luan   20u  IPv4 0x14d17e156024e230      0t0                 TCP 192.168.0.101:62910->122.248.50.165:7826 (ESTABLISHED)
+å\x93\x94  2387 luan   21u  IPv4  0x5713f8cb32c3ba5      0t0                 TCP 192.168.0.101:55873->120.240.224.19:443 (ESTABLISHED)
+å\x93\x94  2387 luan   23u  IPv4 0x42c0ba29af323aec      0t0                 TCP 192.168.0.101:62954->122.248.50.165:7826 (ESTABLISHED)
+å\x93\x94  2387 luan   24u  IPv4 0x8490e062d0288339      0t0                 TCP 192.168.0.101:65165->111.12.62.11:443 (ESTABLISHED)
+å\x93\x94  2387 luan   27u  IPv4 0xebb36a3e4ddc2359      0t0                 TCP 192.168.0.101:62975->223.109.175.205:443 (ESTABLISHED)
+com.docke  4873 luan    5u  IPv6 0xb43c8e5038af501e      0t0                 TCP 127.0.0.1:5432->127.0.0.1:59551 (ESTABLISHED)
+com.docke  4873 luan   12u  IPv6 0x6adc42e998c27eef      0t0                 TCP 127.0.0.1:5432->127.0.0.1:60096 (ESTABLISHED)
+com.docke  4873 luan   13u  IPv6 0x55a9d6b7f4619279      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54926 (ESTABLISHED)
+com.docke  4873 luan   14u  IPv6 0x793254c4168ba236      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54927 (ESTABLISHED)
+com.docke  4873 luan   16u  IPv6 0x2f8868d68c366283      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54928 (ESTABLISHED)
+com.docke  4873 luan   67u  IPv6 0x848aeb715801e565      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54929 (ESTABLISHED)
+com.docke  4873 luan   71u  IPv6 0x5279912b399867a7      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54930 (ESTABLISHED)
+com.docke  4873 luan   73u  IPv6 0x697aa44d5d7ba87c      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54931 (ESTABLISHED)
+com.docke  4873 luan   75u  IPv6 0xdadbb363bbc37567      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54932 (ESTABLISHED)
+com.docke  4873 luan   76u  IPv6 0x3040b82be0961092      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54933 (ESTABLISHED)
+com.docke  4873 luan   78u  IPv6 0xe15d93361d119adc      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54934 (ESTABLISHED)
+com.docke  4873 luan   96u  IPv6 0x593ab40f2641821d      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54935 (ESTABLISHED)
+com.docke  4873 luan  124u  IPv6 0x2d554605c8feaf48      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54936 (ESTABLISHED)
+com.docke  4873 luan  129u  IPv6 0x330304c8a779ff4d      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54937 (ESTABLISHED)
+com.docke  4873 luan  132u  IPv6  0x89d425424a9ab0b      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54938 (ESTABLISHED)
+com.docke  4873 luan  134u  IPv6 0xff786f771c4e3062      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54939 (ESTABLISHED)
+com.docke  4873 luan  135u  IPv6 0x2f9f83c17f990eaa      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54940 (ESTABLISHED)
+com.docke  4873 luan  140u  IPv6 0xaaf9e8e5d7fa565f      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54941 (ESTABLISHED)
+com.docke  4873 luan  147u  IPv6 0x3ddf6b53234b6831      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54942 (ESTABLISHED)
+com.docke  4873 luan  148u  IPv6 0x15f47653195be59c      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54943 (ESTABLISHED)
+com.docke  4873 luan  149u  IPv6 0x68d7cbf2e2435e14      0t0                 TCP *:9000 (LISTEN)
+com.docke  4873 luan  151u  IPv6 0x73fe6abf7307621a      0t0                 TCP *:9001 (LISTEN)
+com.docke  4873 luan  153u  IPv6 0x87960d8013c798c8      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54944 (ESTABLISHED)
+com.docke  4873 luan  154u  IPv6 0xf77f173217d434d3      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54945 (ESTABLISHED)
+com.docke  4873 luan  155u  IPv6 0xdc0413b8f365e098      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54946 (ESTABLISHED)
+com.docke  4873 luan  156u  IPv6 0x116435a5fcbd5af6      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54947 (ESTABLISHED)
+com.docke  4873 luan  157u  IPv6  0x97d3ae44324e852      0t0                 TCP *:6379 (LISTEN)
+com.docke  4873 luan  158u  IPv6 0x7b817a91dfa2faa3      0t0                 TCP *:5432 (LISTEN)
+com.docke  4873 luan  159u  IPv6 0xbc17a97ead178993      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54948 (ESTABLISHED)
+com.docke  4873 luan  160u  IPv6 0x21a29d0a1c322915      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54949 (ESTABLISHED)
+com.docke  4873 luan  161u  IPv6 0x6eb93288e98eba9f      0t0                 TCP 127.0.0.1:6379->127.0.0.1:54950 (ESTABLISHED)
+com.docke  4873 luan  163u  IPv6 0xeeabe602273d2914      0t0                 TCP 127.0.0.1:5432->127.0.0.1:59663 (ESTABLISHED)
+com.docke  4873 luan  172u  IPv6 0x5c6c7b3842d8c000      0t0                 TCP 127.0.0.1:5432->127.0.0.1:59824 (ESTABLISHED)
+com.docke  4873 luan  173u  IPv6 0xda6d438d32b0bdcc      0t0                 TCP 127.0.0.1:5432->127.0.0.1:58943 (ESTABLISHED)
+com.docke  4873 luan  176u  IPv6 0x2271ea227dea71bf      0t0                 TCP *:8317 (LISTEN)
+com.docke  4873 luan  177u  IPv6 0x2c3641c22b1617d1      0t0                 TCP *:8085 (LISTEN)
+com.docke  4873 luan  178u  IPv6 0xe7323ac5d206c5c7      0t0                 TCP *:1455 (LISTEN)
+com.docke  4873 luan  179u  IPv6 0xd8f2c14a96df2c89      0t0                 TCP *:11451 (LISTEN)
+com.docke  4873 luan  180u  IPv6 0xa3d4726f14a15494      0t0                 TCP *:51121 (LISTEN)
+com.docke  4873 luan  181u  IPv6 0xcfebbc30a4a33d3d      0t0                 TCP *:54545 (LISTEN)
+ollama    22524 luan    4u  IPv4 0xf3a9083f8184ff0e      0t0                 TCP 127.0.0.1:11434 (LISTEN)
+ollama    22524 luan    7u  IPv4 0xc50af9c661ce5e50      0t0                 TCP 127.0.0.1:11434->127.0.0.1:56128 (ESTABLISHED)
+ollama    22524 luan    9u  IPv4 0x876ea6f2935c0b65      0t0                 TCP 127.0.0.1:56177->127.0.0.1:60170 (ESTABLISHED)
+java      31053 luan  110u  IPv6   0x42cbd4c963a1de      0t0                 TCP 127.0.0.1:54927->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  111u  IPv6 0x64ca69dfd923d2be      0t0                 TCP 127.0.0.1:54926->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  114u  IPv6 0x9fdc288ea34f4d6a      0t0                 TCP 127.0.0.1:54928->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  116u  IPv6 0xd3d2f6d94f7194b7      0t0                 TCP 127.0.0.1:54929->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  118u  IPv6 0x78651a7cb12e65f9      0t0                 TCP 127.0.0.1:54930->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  120u  IPv6 0xeed2e15dc2ab2756      0t0                 TCP 127.0.0.1:54931->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  122u  IPv6 0x24f5767ce0a20cf7      0t0                 TCP 127.0.0.1:54932->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  124u  IPv6 0x9fc5078747264c6c      0t0                 TCP 127.0.0.1:54933->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  126u  IPv6 0x7980a677e9ce75e2      0t0                 TCP 127.0.0.1:54934->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  128u  IPv6 0x791c41ab5ec6f5f3      0t0                 TCP 127.0.0.1:54935->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  130u  IPv6 0xbca7e9148271fe71      0t0                 TCP 127.0.0.1:54936->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  132u  IPv6 0x3cebb9fbdf298be0      0t0                 TCP 127.0.0.1:54937->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  134u  IPv6 0x9d2f4e7da6a9f32c      0t0                 TCP 127.0.0.1:54938->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  136u  IPv6 0xc72605fe9eff55be      0t0                 TCP 127.0.0.1:54939->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  138u  IPv6 0xea41a599df806080      0t0                 TCP 127.0.0.1:54940->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  140u  IPv6 0x3acf372911baf0d8      0t0                 TCP 127.0.0.1:54941->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  142u  IPv6 0x43622be48fb912aa      0t0                 TCP 127.0.0.1:54942->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  143u  IPv6 0x7dfad0982c1db6b8      0t0                 TCP 127.0.0.1:54943->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  145u  IPv6 0xad7aa41ab02d43aa      0t0                 TCP 127.0.0.1:54944->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  146u  IPv6  0xabeb102d2dc18bd      0t0                 TCP 127.0.0.1:54945->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  147u  IPv6 0x532b658d0d81b2d3      0t0                 TCP 127.0.0.1:54946->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  148u  IPv6 0xf8a3abcf2ac9cef6      0t0                 TCP 127.0.0.1:54947->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  149u  IPv6 0x3bc214476958fc22      0t0                 TCP 127.0.0.1:54948->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  150u  IPv6 0x9f71ec04c2640d9b      0t0                 TCP 127.0.0.1:54949->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  151u  IPv6 0x91b9c7dd30b76003      0t0                 TCP 127.0.0.1:54950->127.0.0.1:6379 (ESTABLISHED)
+java      31053 luan  155u  IPv6 0x8e406926d4274f7a      0t0                 TCP 127.0.0.1:60096->127.0.0.1:5432 (ESTABLISHED)
+java      31053 luan  156u  IPv6 0x4eda7f02ce6be2a3      0t0                 TCP 127.0.0.1:59663->127.0.0.1:5432 (ESTABLISHED)
+java      31053 luan  157u  IPv6 0x2b8d9b0b1a1a5525      0t0                 TCP 127.0.0.1:59551->127.0.0.1:5432 (ESTABLISHED)
+java      31053 luan  158u  IPv6 0xa722578505ae45ed      0t0                 TCP 127.0.0.1:59824->127.0.0.1:5432 (ESTABLISHED)
+java      31053 luan  159u  IPv6 0xacc1e1cec0414d56      0t0                 TCP 127.0.0.1:58943->127.0.0.1:5432 (ESTABLISHED)
+java      31053 luan  194u  IPv6 0x9946da4c6bb2bb54      0t0                 TCP *:9090 (LISTEN)
+æ\x8a\x96 36407 luan   32u  IPv4 0x8b9d522b1c0fc290      0t0                 TCP 127.0.0.1:63554->127.0.0.1:7890 (ESTABLISHED)
+æ\x8a\x96 36413 luan   15u  IPv4 0x1bda39054036bcf3      0t0                 TCP 127.0.0.1:62963->127.0.0.1:7890 (ESTABLISHED)
+æ\x8a\x96 36413 luan   19u  IPv4 0x4cd57586b8ba9506      0t0                 TCP 127.0.0.1:62906->127.0.0.1:7890 (ESTABLISHED)
+æ\x8a\x96 36413 luan   20u  IPv4 0x3dd84bec338ecc59      0t0                 TCP 127.0.0.1:62907->127.0.0.1:7890 (ESTABLISHED)
+æ\x8a\x96 36413 luan   28u  IPv4 0x8bea509be63684d8      0t0                 TCP 127.0.0.1:62939->127.0.0.1:7890 (ESTABLISHED)
+WeChat    43867 luan   46u  IPv4 0x91f7d6e8eaaf4dd4      0t0                 TCP 192.168.0.101:62926->120.232.51.126:80 (ESTABLISHED)
+WeChat    43867 luan  165u  IPv4 0xbad47fd5629c4cce      0t0                 TCP 127.0.0.1:14013 (LISTEN)
+WeChat    43867 luan  170u  IPv4  0xb502452401013dd      0t0                 TCP 127.0.0.1:14016 (LISTEN)
+WeChat    43867 luan  175u  IPv4 0x44063eed00ad3aa5      0t0                 TCP 127.0.0.1:14019 (LISTEN)
+WeChat    43867 luan  180u  IPv4 0xef8eaa0a61dcade2      0t0                 TCP 127.0.0.1:14022 (LISTEN)
+WeChat    43867 luan  185u  IPv4 0x108ae25f65771649      0t0                 TCP 127.0.0.1:14023 (LISTEN)
+Codex\x20 44225 luan   19u  IPv4 0xdcbf73469a01aa88      0t0                 TCP 127.0.0.1:57268->127.0.0.1:7890 (ESTABLISHED)
+Codex\x20 44225 luan   26u  IPv4 0xc1c9c72ec075ec7b      0t0                 TCP 127.0.0.1:55202->127.0.0.1:7890 (ESTABLISHED)
+Codex\x20 44225 luan   27u  IPv4 0xc57e1c41ca98ab70      0t0                 TCP 127.0.0.1:52020->127.0.0.1:7890 (ESTABLISHED)
+Codex\x20 44225 luan   28u  IPv4 0xd9b3a631b13ffb7c      0t0                 TCP 127.0.0.1:57792->127.0.0.1:7890 (ESTABLISHED)
+Codex\x20 44225 luan   29u  IPv4 0x9fe20324c68e549a      0t0                 TCP 127.0.0.1:57811->127.0.0.1:7890 (ESTABLISHED)
+codex     46999 luan   15u  IPv4 0x726790bf950b07bb      0t0                 TCP 127.0.0.1:57901->127.0.0.1:7890 (ESTABLISHED)
+codex     46999 luan   17u  IPv4 0xb1e3d768fdf31354      0t0                 TCP 127.0.0.1:55910->127.0.0.1:7890 (ESTABLISHED)
+llama-ser 90205 luan    3u  IPv4 0x41ed90605f07d35f      0t0                 TCP 127.0.0.1:11435 (LISTEN)
+Python    92428 luan  cwd    DIR               1,16     1024            28823860 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+Python    92428 luan  txt    REG               1,16   101280            26590771 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python
+Python    92428 luan  txt    REG               1,16  5864880            26590760 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Python3
+Python    92428 luan  txt    REG               1,16  2374000 1152921500312573277 /usr/lib/dyld
+Python    92428 luan  txt    REG               1,16   205616            26591430 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/math.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   151024            26591352 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_heapq.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   202384            26591312 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_blake2.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   172560            26591350 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_hashlib.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   272592            26591342 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_datetime.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   251504            26591384 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_sha3.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   171456            26591354 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_json.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   241568            26591388 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_socket.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   172976            26591396 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_struct.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   169376            26591422 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/binascii.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   135120            26591310 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_bisect.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   136800            26591376 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_random.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   168160            26591386 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_sha512.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   206512            26591418 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/array.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   171856            26591444 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/select.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   170768            26591454 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/zlib.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   368576            26591392 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_ssl.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   171920            26591358 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_lzma.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   137104            26591314 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_bz2.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   158976            30104549 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/.dylibs/libgcc_s.1.1.dylib
+Python    92428 luan  txt    REG               1,16   136224            26591428 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/grp.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   136432            26591378 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_scproxy.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   134096            26591328 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_contextvars.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   371440            30104548 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/.dylibs/libquadmath.0.dylib
+Python    92428 luan  txt    REG               1,16   326992            26591368 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_pickle.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   137888            26591372 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_posixsubprocess.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   122467            30104271 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/core/_multiarray_tests.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   134720            26591366 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_opcode.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16  3164512            30104226 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/core/_multiarray_umath.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   312240            26591334 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_ctypes.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16    93560            30105021 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_sfc64.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   173024            30104444 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/linalg/_umath_linalg.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   102309            30104996 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/fft/_pocketfft_internal.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   128858            30105022 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_mt19937.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   207807            30105011 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/bit_generator.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   111753            30105025 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_philox.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16  3700784            30104547 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/.dylibs/libgfortran.5.dylib
+Python    92428 luan  txt    REG               1,16   700200            30105017 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/mtrand.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   250361            30105031 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_common.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   129368            30105020 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_pcg64.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   364547            30105026 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_bounded_integers.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16   826716            30105019 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/random/_generator.cpython-39-darwin.so
+Python    92428 luan  txt    REG               1,16 23198400            30104550 /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/work/experiment-venv/lib/python3.9/site-packages/numpy/.dylibs/libopenblas64_.0.dylib
+Python    92428 luan  txt    REG               1,16  2340544            26591450 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/unicodedata.cpython-39-darwin.so
+Python    92428 luan    0r   CHR                3,2      0t0                 336 /dev/null
+Python    92428 luan    1   PIPE 0xda788d27098fd652    16384                     ->0xdb354d720fad54cd
+Python    92428 luan    2   PIPE 0xab60800cfa7fda0d    16384                     ->0xbea557678cfb5af1
+Python    92428 luan    3r   CHR               17,1   0t2512                 612 /dev/urandom
+Python    92428 luan    4u  IPv4  0x5ae1f6eeed55689      0t0                 TCP 127.0.0.1:56128->127.0.0.1:11434 (ESTABLISHED)
+Python    92428 luan   62   PIPE 0xab60800cfa7fda0d    16384                     ->0xbea557678cfb5af1
+Python    92428 luan   63   PIPE 0xda788d27098fd652    16384                     ->0xdb354d720fad54cd
+llama-ser 92478 luan    3u  IPv4 0x20f8a9cfdea68fa9      0t0                 TCP 127.0.0.1:60170 (LISTEN)
+llama-ser 92478 luan    8u  IPv4 0x84eb8628a8a795c9      0t0                 TCP 127.0.0.1:60170->127.0.0.1:56177 (ESTABLISHED)

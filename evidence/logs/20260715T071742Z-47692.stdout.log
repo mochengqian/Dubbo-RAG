@@ -1,0 +1,2 @@
+COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+ollama  46766 luan    3u  IPv4 0x4cd57586b8ba9506      0t0  TCP 127.0.0.1:11434 (LISTEN)

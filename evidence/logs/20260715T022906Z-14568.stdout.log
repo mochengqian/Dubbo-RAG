@@ -1,0 +1,13 @@
+{
+  "answer": "The evidence does not contain any information about how `dubbo.protocol.port` is represented or used. INSUFFICIENT_EVIDENCE",
+  "input_tokens": 2699,
+  "output_tokens": 27,
+  "ttft_ms": 12493.898,
+  "total_ms": 13917.867,
+  "raw_durations": {
+    "eval_duration": 1423899000,
+    "load_duration": 3700194291,
+    "prompt_eval_duration": 8768347000,
+    "total_duration": 13912408416
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "dubbo-eval-cfg-009",
+  "answer": "The evidence does not contain any information about how `dubbo.protocol.port` is represented or used. Therefore, the answer is:\n\nINSUFFICIENT_EVIDENCE",
+  "citations": [],
+  "timing": {
+    "fielded": null,
+    "fusion": null,
+    "keyword": null,
+    "query_embedding": 184.182,
+    "rerank": null,
+    "retrieval_total": 185.52,
+    "vector": 1.325
+  },
+  "model": {
+    "content": "The evidence does not contain any information about how `dubbo.protocol.port` is represented or used. Therefore, the answer is:\n\nINSUFFICIENT_EVIDENCE",
+    "input_tokens": 3091,
+    "output_tokens": 33,
+    "raw_final_event": {
+      "created_at": "2026-07-15T01:58:55.859557Z",
+      "done": true,
+      "done_reason": "stop",
+      "eval_count": 33,
+      "eval_duration": 1837504000,
+      "load_duration": 3145656167,
+      "message": {
+        "content": "",
+        "role": "assistant"
+      },
+      "model": "qwen3:4b-instruct",
+      "prompt_eval_count": 3091,
+      "prompt_eval_duration": 10505193000,
+      "total_duration": 15506886500
+    },
+    "stream_event_count": 33,
+    "total_ms": 15509.586,
+    "ttft_ms": 13690.094
+  },
+  "status": "success"
+}

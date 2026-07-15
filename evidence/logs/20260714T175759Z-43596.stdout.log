@@ -1,0 +1,44 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 646B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from postgres.Dockerfile
+#2 transferring dockerfile: 357B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/pgvector/pgvector:0.8.1-pg16
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 694B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+#6 resolve docker.io/pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337 done
+#6 DONE 0.0s
+
+#7 [2/4] COPY resources/database/schema_pg.sql /docker-entrypoint-initdb.d/001-schema.sql
+#7 CACHED
+
+#8 [3/4] COPY resources/database/init_data_pg.sql /docker-entrypoint-initdb.d/002-init-data.sql
+#8 CACHED
+
+#9 [4/4] COPY infra/init/003-local-vector-dimension.sql /docker-entrypoint-initdb.d/003-local-vector-dimension.sql
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:88dae3ff0149968b5ceaae823a5bec92f6e487da28d5085ecb8291e708f112f1 done
+#10 exporting config sha256:3a35c88efdd0ad61f17efa0e01962f1d4b13b37eaf222ebdf757851882356a98 done
+#10 exporting attestation manifest sha256:ada0593c062aeee793be766b682992fd7778018ba54d7aeb7449f9d18f4e8127 done
+#10 exporting manifest list sha256:b4f15426ef02d1098e2432a0067d91b34489bbf89650836958700c4212606f81 done
+#10 naming to docker.io/library/dubbo-rag-postgres:pg16-vector0.8.1 done
+#10 unpacking to docker.io/library/dubbo-rag-postgres:pg16-vector0.8.1 0.0s done
+#10 DONE 0.1s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s

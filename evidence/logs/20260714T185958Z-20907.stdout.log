@@ -1,0 +1,5 @@
+      collection_name      | vectors | min_dims | max_dims 
+---------------------------+---------+----------+----------
+ dubbo_corpus_4af9251a0997 |     100 |     1024 |     1024
+(1 row)
+

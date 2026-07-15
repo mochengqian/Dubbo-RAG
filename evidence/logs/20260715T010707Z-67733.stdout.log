@@ -1,0 +1,27 @@
+Counter({'config_usage': 19, 'unanswerable': 6, 'fault_localization': 1})
+dubbo-eval-cfg-001 config_usage Disputed: required evidence term absent after raw reopen: DUBBO_CONFIG_MODE
+dubbo-eval-cfg-003 config_usage Disputed: required evidence term absent after raw reopen: dubbo.application.parameters
+dubbo-eval-cfg-004 config_usage Disputed: required evidence term absent after raw reopen: dubbo.application.qos-enable
+dubbo-eval-cfg-005 config_usage Disputed: required evidence term absent after raw reopen: dubbo.application.qos.port
+dubbo-eval-cfg-007 config_usage Disputed: required evidence term absent after raw reopen: dubbo.metadata-report.address
+dubbo-eval-cfg-008 config_usage Disputed: required evidence term absent after raw reopen: dubbo.protocol.name
+dubbo-eval-cfg-009 config_usage Disputed: required evidence term absent after raw reopen: dubbo.protocol.port
+dubbo-eval-cfg-010 config_usage Disputed: required evidence term absent after raw reopen: dubbo.protocols.dubbo.name
+dubbo-eval-cfg-011 config_usage Disputed: required evidence term absent after raw reopen: dubbo.protocols.dubbo.port
+dubbo-eval-cfg-012 config_usage Disputed: required evidence term absent after raw reopen: dubbo.protocols.hessian.name
+dubbo-eval-cfg-013 config_usage Disputed: required evidence term absent after raw reopen: dubbo.protocols.hessian.port
+dubbo-eval-cfg-015 config_usage Disputed: required evidence term absent after raw reopen: dubbo.provider.version
+dubbo-eval-cfg-017 config_usage Disputed: required evidence term absent after raw reopen: dubbo.registries.unit1.address
+dubbo-eval-cfg-018 config_usage Disputed: required evidence term absent after raw reopen: dubbo.registries.unit2.address
+dubbo-eval-cfg-020 config_usage Disputed: required evidence term absent after raw reopen: dubbo.registry.simplified
+dubbo-eval-cfg-021 config_usage Disputed: required evidence term absent after raw reopen: dubbo.rpc.tri.enable-push
+dubbo-eval-cfg-022 config_usage Disputed: required evidence term absent after raw reopen: dubbo.rpc.tri.header-table-size
+dubbo-eval-cfg-023 config_usage Disputed: required evidence term absent after raw reopen: dubbo.rpc.tri.initial-window-size
+dubbo-eval-cfg-024 config_usage Disputed: required evidence term absent after raw reopen: dubbo.rpc.tri.max-concurrent-streams
+dubbo-eval-fault-014 fault_localization Disputed: required evidence term absent after raw reopen: UnknownError
+dubbo-eval-none-018 unanswerable Disputed: claimed-absent terms occur in raw corpus: weather
+dubbo-eval-none-019 unanswerable Disputed: claimed-absent terms occur in raw corpus: stock
+dubbo-eval-none-020 unanswerable Disputed: claimed-absent terms occur in raw corpus: write
+dubbo-eval-none-021 unanswerable Disputed: claimed-absent terms occur in raw corpus: final
+dubbo-eval-none-022 unanswerable Disputed: claimed-absent terms occur in raw corpus: repair, leaking
+dubbo-eval-none-023 unanswerable Disputed: claimed-absent terms occur in raw corpus: compose

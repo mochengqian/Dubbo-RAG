@@ -63,6 +63,13 @@ public interface StreamCallback {
     }
 
     /**
+     * Emits structured evidence independently from generated text. The generic payload keeps the
+     * model-provider module decoupled from domain-specific RAG DTOs.
+     */
+    default void onEvidence(Object evidence) {
+    }
+
+    /**
      * 整个推理流程结束（全部内容推送完毕）
      * <p>
      * 用途：

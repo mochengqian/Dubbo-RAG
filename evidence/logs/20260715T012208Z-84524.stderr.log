@@ -1,0 +1,19 @@
+0.00.055.889 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.055.908 W srv  llama_server: embeddings enabled with n_batch (2048) > n_ubatch (512)
+0.00.055.908 W srv  llama_server: setting n_batch = n_ubatch = 512 to avoid assertion failure
+0.00.057.426 I srv    load_model: loading model '/Users/luan/.ollama/models/blobs/sha256-ad693e485b0b193e1fa84c92c1fc195c05958d7b836fcb201c3828a31a3eb8ea'
+0.00.403.373 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.502.583 W llama_init_from_model: model default pooling_type is [-1], but [4] was specified
+0.00.726.431 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.00.734.564 I srv  llama_server: model loaded
+0.00.734.569 I srv  llama_server: listening on http://127.0.0.1:11435
+0.15.576.888 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.15.576.891 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.15.689.062 I slot      release: id  0 | task 0 | stop processing: n_tokens = 21, truncated = 0
+0.15.689.077 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.500 (> 0.100 thold), f_keep = 0.429
+0.15.689.080 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.15.715.243 I slot      release: id  0 | task 1 | stop processing: n_tokens = 18, truncated = 0
+0.15.715.256 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.474 (> 0.100 thold), f_keep = 0.500
+0.15.715.260 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+0.15.746.536 I slot      release: id  0 | task 2 | stop processing: n_tokens = 19, truncated = 0
+0.26.288.787 I srv    operator(): operator(): cleaning up before exit...

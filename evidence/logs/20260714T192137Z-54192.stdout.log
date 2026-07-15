@@ -1,0 +1,8 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/service/impl/KnowledgeChunkServiceImpl.java:26:import com.baomidou.mybatisplus.core.metadata.IPage;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeChunkBatchRequest.java:28:public class KnowledgeChunkBatchRequest {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeChunkPageRequest.java:24:public class KnowledgeChunkPageRequest extends Page {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeChunkCreateRequest.java:26:public class KnowledgeChunkCreateRequest {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/request/KnowledgeChunkUpdateRequest.java:26:public class KnowledgeChunkUpdateRequest {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeChunkController.java:20:import com.baomidou.mybatisplus.core.metadata.IPage;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeBaseController.java:20:import com.baomidou.mybatisplus.core.metadata.IPage;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/knowledge/controller/KnowledgeDocumentController.java:20:import com.baomidou.mybatisplus.core.metadata.IPage;

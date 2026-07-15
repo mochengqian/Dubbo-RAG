@@ -1,0 +1,110 @@
+# Experiment report
+
+## Scope and reproducibility
+
+- Frozen upstream: `2c9c4734f3d452f754eb8121cff688baa578cbef`.
+- Frozen test: 72 rows (`8ebccd2ad67e310eee9a58763b6ffa95ac4c7e63e70c303c24683f7930d1f1b7`), of which 61 are answerable and 11 permit refusal.
+- Corpus: 4,668 chunks (`4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf`).
+- A–E: three complete runs each, 15 runs and 1,080 raw result rows; `experiments/summaries/run-validation.json` reports zero structural errors.
+- Answer model: Ollama `qwen3:4b-instruct` artifact `0edcdef34593`; embedding: `qwen3-embedding:0.6b` artifact `ac6da0dfba84`; reranker: `AuditAid/Qwen3_Reranker:0.6B_Q8` blob `22c9979…`. The attempted distinct `qwen3:4b` judge was unreliable; final automatic scoring falls back to the same `qwen3:4b-instruct` model with a grading prompt.
+- Local billed API cost is USD 0. Electricity is not estimated. The automatic judge checklist remains pending user review.
+
+## A–E definitions
+
+- A: vector only; no rewrite or rerank.
+- B: BM25 keyword only.
+- C: keyword + vector + Dubbo field adaptation + RRF.
+- D: C + Qwen3 rerank.
+- E: D + structured citations + deterministic evidence gate/refusal.
+
+## Retrieval effectiveness (three-run mean)
+
+| Scheme | Recall@1 | Recall@3 | MRR | Top3 irrelevant | Correct Issue/PR hit |
+|---|---:|---:|---:|---:|---:|
+| A | 0.1311 | 0.2623 | 0.2271 | 0.8852 | 0.0000 |
+| B | 0.0656 | 0.1311 | 0.1200 | 0.9508 | 0.0000 |
+| C | 0.7377 | 0.9016 | 0.8273 | 0.3552 | 0.6111 |
+| D | 0.7869 | 0.9016 | 0.8672 | 0.4153 | 0.6111 |
+| E | 0.7869 | 0.9016 | 0.8672 | 0.4153 | 0.6111 |
+
+Recall/MRR and Top3 irrelevant ratio exclude the 11 refusal questions. Top3 irrelevant uses a strict `3 × 61` denominator; a missing slot or non-golden document is irrelevant. Correct Issue/PR hit has 18 answerable tracking questions per run.
+
+## Answer, citation and refusal effectiveness (three-run mean)
+
+| Scheme | Faithfulness | Relevance | Strict citation accuracy | Strict citation completeness | Judge citation support | Correct refusal | False refusal | Factual error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 0.4306 | 0.4306 | 0.3793 | 0.3333 | 0.4167 | 1.0000 | 0.7049 | 0.5694 |
+| B | 0.3472 | 0.3472 | 0.5625 | 0.5000 | 0.3472 | 1.0000 | 0.8361 | 0.6528 |
+| C | 0.7222 | 0.6528 | 0.8033 | 0.8269 | 0.6458 | 1.0000 | 0.1475 | 0.3611 |
+| D | 0.7569 | 0.7431 | 0.7442 | 0.7679 | 0.7153 | 1.0000 | 0.0820 | 0.2778 |
+| E | 0.7847 | 0.7847 | 0.8351 | 0.7907 | 0.7778 | 1.0000 | 0.2951 | 0.2222 |
+
+Faithfulness, relevance, judge citation support and factual error are same-model `qwen3:4b-instruct` automatic judgments, not human ratings. Strict citation accuracy/completeness, refusal rates and retrieval metrics are deterministic rules over frozen evidence. Plausible non-golden evidence is counted as non-golden by the strict citation metrics.
+
+Observed absolute changes (not percentage claims): E Recall@3 minus A Recall@3 = `0.6393`; E strict citation accuracy minus D = `0.0909`. The evidence gate also increased false refusals: E minus D = `0.2131`. Formula: `after - before`, n=72 per run (retrieval denominator 61), three repetitions, same machine and model controls.
+
+## Performance and token observations (three-run mean)
+
+| Scheme | Retrieval avg ms | Retrieval P95 ms | Rerank avg ms | TTFT P50 ms | Record P95 ms | Input tokens/run | Output tokens/run |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 235.7874 | 381.6196 | N/A | 3312.5288 | 11831.7540 | 90789.0000 | 2293.0000 |
+| B | 41.6487 | 89.0680 | N/A | 2789.3263 | 6697.1619 | 79270.0000 | 1315.0000 |
+| C | 298.4049 | 432.2302 | N/A | 2776.0248 | 12694.1029 | 74625.0000 | 6470.0000 |
+| D | 2534.4966 | 4587.0882 | 2329.2660 | 2895.0113 | 16682.2539 | 78896.0000 | 6957.0000 |
+| E | 2323.9351 | 4462.0547 | 2097.1318 | 2690.5028 | 15920.0474 | 64624.0000 | 6454.0000 |
+
+Latency is local single-concurrency observation on macOS arm64 (Apple M5, 16 GiB), not a capacity or production benchmark. E can have fewer model calls because deterministic gate refusals skip generation.
+
+Each metric's `mean / min / max / population standard deviation` is stored in `experiments/summaries/metrics.json` and flattened in `metrics.csv`. Key reproducibility rows are:
+
+| Scheme | Recall@1 mean/min/max/std | Record latency average mean/min/max/std |
+|---|---|---|
+| A | 0.1311 / 0.1311 / 0.1311 / 0.0000 | 5307.0313 / 5136.6412 / 5438.9584 / 126.3816 |
+| B | 0.0656 / 0.0656 / 0.0656 / 0.0000 | 3625.6209 / 3183.8721 / 3978.1773 / 330.3500 |
+| C | 0.7377 / 0.7377 / 0.7377 / 0.0000 | 7391.4005 / 6761.4216 / 8007.4363 / 508.7789 |
+| D | 0.7869 / 0.7869 / 0.7869 / 0.0000 | 10240.7834 / 9345.9531 / 10981.8730 / 676.6514 |
+| E | 0.7869 / 0.7869 / 0.7869 / 0.0000 | 9005.6210 / 7728.8394 / 9799.0305 / 911.6502 |
+
+## Raw evidence and limitations
+
+- Raw runs: `experiments/runs/test-[A-E]-r[1-3]/results.jsonl`.
+- Failed distinct-judge raw output: `experiments/judging/qwen3-4b-test-v1/results.jsonl` and interrupted `qwen3-4b-test-v1-retry1`. Reportable fallback judge raw output: `experiments/judging/qwen3-4b-instruct-fallback-v2/results.jsonl`.
+- Recomputed metrics: `experiments/summaries/metrics.json` and `.csv`.
+- Failure analysis: `reports/failure-cases.md` and `experiments/summaries/failure-cases.json`.
+- Human review remains pending for `experiments/summaries/judge-review-checklist.csv` and the evaluation dataset checklist.
+# Evidence map
+
+`user_confirmed` remains false for candidate evaluation and automatic judge review. A claim marked “conditional” may be used only with that qualification.
+
+| Candidate claim | Upstream baseline | Custom code / commit | Test or validation | Data / run evidence | User confirmed | Resume status |
+|---|---|---|---|---|---|---|
+| Audited upstream main chain and separated inherited capabilities | `2c9c473…` | `docs/audit/*`, `6234d69` | `evidence/code-capabilities.json` | repository/runtime audit logs | n/a | allowed |
+| Built reproducible local runtime and completed real RAG request | `2c9c473…` | local profile/runtime scripts, `fb696ce` | Java tests + SSE smoke | `evidence/runtime/*` | n/a | allowed as local smoke |
+| Built Dubbo corpus pipeline | `2c9c473…` | `scripts/dubbo/collect|clean|chunk`, `4136c20` | invariants and rerun hashes | 1,048 raw / 1,047 clean / 4,668 chunks | n/a | allowed |
+| Added Dubbo metadata and query parser | `2c9c473…` | parser/model/storage changes, `74a89a2` | focused Java tests | metadata import manifest | n/a | allowed |
+| Adapted inherited hybrid retrieval to Dubbo fields | `2c9c473…` | field adapter, `c4fa21c`; experiment fix `fdfe8ee` | Java/Python tests and before/after smoke | `smoke-C-r1`, `smoke-C-r2` | n/a | allowed; do not claim hybrid framework from scratch |
+| Added structured citations and evidence gate | `2c9c473…` | `4b28227` | 31 Java tests + real SSE allow/refuse smoke | SSE traces and E raw runs | n/a | allowed |
+| Froze AI-built, cross-verified candidate evaluation set | `2c9c473…` | `6d5013e` | `validate_frozen.py` | 103 total, 31 tune, 72 test | no | conditional; never call human evaluation |
+| Ran A–E three times on fixed test | `2c9c473…` | runner `8c075d6`, fix `fdfe8ee` | `validate_runs.py` | 15 runs / 1,080 rows, evidence commit `703f530044af027c6dbdbd859febe59af8350a68` | no | allowed with exact protocol |
+| Reported answer-quality scores | `2c9c473…` | judge/report scripts, evidence commit `703f530044af027c6dbdbd859febe59af8350a68` | judge schema + review checklist | 360 raw fallback judgments mapped to 1,080 rows; distinct judge failure retained | no | conditional: label automatic same-model judge |
+| Enterprise/production/high-concurrency outcome | none | none | none | none | no | prohibited |
+# Resume material
+
+## One-page version
+
+**Apache Dubbo domain RAG — execution engineer**
+
+- 面向 Dubbo 配置、故障、版本和 Issue/PR 追踪场景，构建可复现数据流水线，实际采集 1,048 条 raw 记录，清洗为 1,047 条文档并生成 4,668 个可回链 chunk；保留限窗、过滤原因、SHA-256 与原始 API 响应。
+- 在上游已有向量/关键词/RRF/rerank 框架上新增 Dubbo repository/version/config/异常/编号解析、字段过滤与 boost；固定 72 条 test、同模型三次运行中，A→E Recall@3 从 `0.2623` 到 `0.9016`（绝对变化 `0.6393`）。
+- 新增结构化引用、证据门禁与拒答 trace；D→E 的严格引用准确率从 `0.7442` 到 `0.8351`（绝对变化 `0.0909`），同时有答案问题误拒答率从 `0.0820` 升至 `0.2951`，原样保留该副作用与失败案例。
+- 建立 A～E 五方案、每组 3 次的固定测试流程，落盘 15 个 run / 1,080 条原始结果，并由脚本重算检索、引用、拒答、自动 judge 与 P50/P95 指标。
+
+说明：评测集是“AI 构建并独立交叉核验的候选评测集”；独立 `qwen3:4b` judge 尝试失败后，自动答案评分回退为回答模型 `qwen3:4b-instruct` 的不同评分 Prompt，等待用户 checklist 复核，不能描述为人工评测。
+
+## Detailed version
+
+业务问题：通用 RAG 难以可靠处理 Dubbo 的跨仓库编号冲突、版本/配置精确约束和证据不足场景。
+
+我的改造：冻结上游 SHA 后审计真实主链路；采集官方文档与三个 Apache 仓库的 README/docs/Issue/PR/Release；扩展检索元数据、Dubbo 查询解析和 field-first 混合召回；增加结构化 citation、冲突检测、低证据拒答与完整 retrieval trace；建立冻结候选集和 A–E 控制实验。
+
+可核验结果：语料 1,048 raw / 1,047 cleaned / 4,668 chunks；候选评测 103 条（31 tune / 72 test）；15 次完整 run、1,080 条原始结果、运行结构校验错误 0。效果与性能数字见 `reports/experiment-report.md`，边界与失败见 `reports/failure-cases.md`。

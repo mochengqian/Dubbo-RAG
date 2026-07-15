@@ -1,0 +1,65 @@
+{
+  "allow_refusal_counts": {
+    "False": 65,
+    "True": 18
+  },
+  "candidate_count": 109,
+  "difficulty_counts": {
+    "easy": 10,
+    "hard": 42,
+    "medium": 31
+  },
+  "disputed_count": 26,
+  "disputed_ids": [
+    "dubbo-eval-cfg-001",
+    "dubbo-eval-cfg-003",
+    "dubbo-eval-cfg-004",
+    "dubbo-eval-cfg-005",
+    "dubbo-eval-cfg-007",
+    "dubbo-eval-cfg-008",
+    "dubbo-eval-cfg-009",
+    "dubbo-eval-cfg-010",
+    "dubbo-eval-cfg-011",
+    "dubbo-eval-cfg-012",
+    "dubbo-eval-cfg-013",
+    "dubbo-eval-cfg-015",
+    "dubbo-eval-cfg-017",
+    "dubbo-eval-cfg-018",
+    "dubbo-eval-cfg-020",
+    "dubbo-eval-cfg-021",
+    "dubbo-eval-cfg-022",
+    "dubbo-eval-cfg-023",
+    "dubbo-eval-cfg-024",
+    "dubbo-eval-fault-014",
+    "dubbo-eval-none-018",
+    "dubbo-eval-none-019",
+    "dubbo-eval-none-020",
+    "dubbo-eval-none-021",
+    "dubbo-eval-none-022",
+    "dubbo-eval-none-023"
+  ],
+  "question_type_counts": {
+    "config_usage": 5,
+    "cross_repository_relationship": 12,
+    "fault_localization": 14,
+    "issue_pr_tracking": 24,
+    "unanswerable": 18,
+    "version_compatibility": 10
+  },
+  "review_checklist_count": 51,
+  "review_remaining_population": 41,
+  "review_remaining_sample_count": 9,
+  "review_remaining_sample_ratio": 0.21951219512195122,
+  "split_counts": {
+    "test": 58,
+    "tune": 25
+  },
+  "test_count": 58,
+  "tune_count": 25,
+  "verified_count": 83,
+  "verifier_status_counts": {
+    "cross_verified": 65,
+    "disputed": 26,
+    "verified_absent": 18
+  }
+}

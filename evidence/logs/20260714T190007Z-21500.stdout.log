@@ -1,0 +1,3 @@
+{"output": "datasets/manifests/corpus-manifest.json", "counts": {"raw_records": 1048, "cleaned_records": 1047, "filtered_records": 1, "chunks": 4668, "releases": 64}}
+{"output": "datasets/README.md", "raw": 1048, "chunks": 4668}
+{"artifact_count": 21, "output": "evidence/hashes/corpus-sha256.json"}

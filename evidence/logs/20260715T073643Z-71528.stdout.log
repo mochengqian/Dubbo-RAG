@@ -1,0 +1,10 @@
+[feat/dubbo-rag eb6737c] chore: archive pre-push verification logs
+ 9 files changed, 36 insertions(+)
+ create mode 100644 evidence/logs/20260715T073347Z-69142.stderr.log
+ create mode 100644 evidence/logs/20260715T073347Z-69142.stdout.log
+ create mode 100644 evidence/logs/20260715T073615Z-70348.stderr.log
+ create mode 100644 evidence/logs/20260715T073615Z-70348.stdout.log
+ create mode 100644 evidence/logs/20260715T073627Z-71075.stderr.log
+ create mode 100644 evidence/logs/20260715T073627Z-71075.stdout.log
+ create mode 100644 evidence/logs/20260715T073643Z-71537.stderr.log
+ create mode 100644 evidence/logs/20260715T073643Z-71537.stdout.log

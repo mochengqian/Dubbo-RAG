@@ -1,0 +1,10 @@
+usage: run_experiment.py [-h] --config CONFIG --run-id RUN_ID [--limit LIMIT]
+                         [--retrieval-only] [--output-root OUTPUT_ROOT]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --run-id RUN_ID
+  --limit LIMIT
+  --retrieval-only
+  --output-root OUTPUT_ROOT

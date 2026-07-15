@@ -1,0 +1,67 @@
+spring:
+  datasource:
+    username: ${RAG_POSTGRES_USER}
+    password: ${RAG_POSTGRES_PASSWORD}
+    url: jdbc:postgresql://127.0.0.1:${RAG_POSTGRES_PORT:5432}/${RAG_POSTGRES_DB:ragent}?client_encoding=UTF8
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${RAG_REDIS_PORT:6379}
+      password: ${RAG_REDIS_PASSWORD}
+
+rag:
+  async:
+    enabled: false
+  dubbo:
+    fielded-retrieval:
+      enabled: ${RAG_DUBBO_FIELDED_RETRIEVAL_ENABLED:true}
+    evidence-gate:
+      enabled: ${RAG_DUBBO_EVIDENCE_GATE_ENABLED:true}
+      max-citations: ${RAG_DUBBO_EVIDENCE_MAX_CITATIONS:20}
+      min-lexical-coverage: ${RAG_DUBBO_EVIDENCE_MIN_LEXICAL_COVERAGE:0.08}
+  storage:
+    type: s3
+    s3:
+      endpoint: ${RAG_S3_ENDPOINT:http://127.0.0.1:9000}
+      access-key: ${RAG_S3_ACCESS_KEY}
+      secret-key: ${RAG_S3_SECRET_KEY}
+  vector:
+    type: pg
+  keyword:
+    type: none
+  default:
+    dimension: 1024
+  query-rewrite:
+    enabled: false
+  rerank:
+    enabled: false
+  mcp:
+    servers: []
+
+ai:
+  providers:
+    ollama:
+      url: ${RAG_OLLAMA_ENDPOINT:http://127.0.0.1:11434}
+  chat:
+    default-model: qwen3-local-4b-instruct
+    deep-thinking-model: qwen3-local-4b-instruct
+    candidates:
+      - id: qwen3-local-4b-instruct
+        provider: ollama
+        model: qwen3:4b-instruct
+        priority: 1
+  embedding:
+    default-model: qwen3-embedding-local-0.6b
+    candidates:
+      - id: qwen3-embedding-local-0.6b
+        provider: ollama
+        model: qwen3-embedding:0.6b
+        dimension: ${rag.default.dimension}
+        priority: 1
+  rerank:
+    default-model: rerank-noop
+    candidates:
+      - id: rerank-noop
+        provider: noop
+        model: noop
+        priority: 1

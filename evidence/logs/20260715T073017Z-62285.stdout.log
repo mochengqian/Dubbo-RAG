@@ -1,0 +1,18 @@
+22aca657189374de108cc5da929c43b203f1f82f
+upstream/main
+feat/dubbo-rag
+22aca65 (HEAD -> feat/dubbo-rag) docs: add evidence-backed resume and interview guide
+c55fa15 docs: add experiment and failure analysis reports
+703f530 fix: correct evaluation denominator metadata
+da5dfe4 test: add raw A-E experiment results
+fdfe8ee fix: recover exact field candidates before truncation
+8c075d6 test: add reproducible rag experiment runner
+6d5013e test: add frozen dubbo evaluation dataset
+4b28227 feat: add citation and evidence gate
+c4fa21c feat: add dubbo retrieval adaptation
+74a89a2 feat: add dubbo metadata and query parser
+4136c20 feat: add dubbo corpus collection pipeline
+fb696ce chore: add reproducible local runtime
+6234d69 docs: add repository and runtime audit
+2c9c473 (origin/main, main) Merge remote-tracking branch 'origin/main'
+7cbb02c refactor(storage): 移除 S3 存储相关旧代码，新增抽象文件存储服务接口

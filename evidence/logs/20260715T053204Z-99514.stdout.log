@@ -1,0 +1,1 @@
+{"model": "qwen3:4b", "content": "{\n  \"faithful\": true,\n  \"score\": 1\n}", "thinking": null, "prompt_eval_count": 31, "eval_count": 17, "done_reason": "stop"}

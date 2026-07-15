@@ -1,0 +1,61 @@
+    metadata_configs = {str(value).casefold() for value in chunk.get("config_keys") or []}
+    for key in query["config_keys"]:
+        if key.casefold() in metadata_configs or key.casefold() in content:
+            score += 1.50
+    metadata_versions = {str(value).casefold().lstrip("v") for value in ([chunk.get("version")] + (chunk.get("related_release_tags") or [])) if value}
+    for version in query["versions"]:
+        if version.casefold() in metadata_versions or version.casefold() in content:
+            score += 0.75
+    return score
+
+
+def field_adapt(candidates: list[dict[str, Any]], query: dict[str, Any], score_field: str) -> list[dict[str, Any]]:
+    filtered = []
+    for candidate in candidates:
+        chunk = candidate["chunk"]
+        if query["repositories"] and chunk.get("repository") not in query["repositories"]:
+            continue
+        if query["number"] is not None and chunk.get("number") != query["number"]:
+            continue
+        if query["source_type"] and chunk.get("source_type") != query["source_type"]:
+            continue
+        updated = dict(candidate)
+        updated["field_boost"] = field_match_score(chunk, query)
+        updated[score_field] = float(updated[score_field]) + updated["field_boost"]
+        filtered.append(updated)
+    return sorted(filtered, key=lambda row: (-float(row[score_field]), row["chunk"]["chunk_id"]))
+
+
+def rrf(vector: list[dict[str, Any]], keyword: list[dict[str, Any]], rrf_k: int) -> list[dict[str, Any]]:
+    combined: dict[str, dict[str, Any]] = {}
+    for channel, rows in (("vector", vector), ("keyword", keyword)):
+        for rank, row in enumerate(rows, start=1):
+            chunk_id = row["chunk"]["chunk_id"]
+            target = combined.setdefault(chunk_id, {"chunk": row["chunk"], "rrf_score": 0.0, "channel_ranks": {}, "vector_score": None, "keyword_score": None})
+            target["rrf_score"] += 1.0 / (rrf_k + rank)
+            target["channel_ranks"][channel] = rank
+            if channel == "vector":
+                target["vector_score"] = row.get("vector_score")
+            else:
+                target["keyword_score"] = row.get("keyword_score")
+    return sorted(combined.values(), key=lambda row: (-row["rrf_score"], row["chunk"]["chunk_id"]))
+
+
+def rerank(endpoint: str, model: str, question: str, candidates: list[dict[str, Any]], timeout: int, chunk_chars: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    documents = [
+        f"repository={row['chunk'].get('repository')} source_type={row['chunk'].get('source_type')} number={row['chunk'].get('number')} title={row['chunk'].get('title')}\n{str(row['chunk'].get('content', ''))[:chunk_chars]}"
+        for row in candidates
+    ]
+    result = http_json(endpoint, {"model": model, "query": question, "documents": documents}, timeout)
+    reranked = []
+    for hit in result.get("results") or []:
+        index = int(hit["index"])
+        updated = dict(candidates[index])
+        updated["rerank_score"] = float(hit["relevance_score"])
+        reranked.append(updated)
+    if len(reranked) != len(candidates):
+        raise RuntimeError(f"rerank result count mismatch: {len(reranked)} != {len(candidates)}")
+    return reranked, result.get("usage") or {}
+
+
+def evidence_gate(question: str, candidates: list[dict[str, Any]], query: dict[str, Any]) -> dict[str, Any]:

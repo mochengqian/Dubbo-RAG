@@ -1,0 +1,14 @@
+[feat/dubbo-rag 15caa5c] chore: archive final execution logs
+ 13 files changed, 54 insertions(+)
+ create mode 100644 evidence/logs/20260715T073221Z-66281.stderr.log
+ create mode 100644 evidence/logs/20260715T073221Z-66281.stdout.log
+ create mode 100644 evidence/logs/20260715T073248Z-67045.stderr.log
+ create mode 100644 evidence/logs/20260715T073248Z-67045.stdout.log
+ create mode 100644 evidence/logs/20260715T073304Z-67554.stderr.log
+ create mode 100644 evidence/logs/20260715T073304Z-67554.stdout.log
+ create mode 100644 evidence/logs/20260715T073320Z-68084.stderr.log
+ create mode 100644 evidence/logs/20260715T073320Z-68084.stdout.log
+ create mode 100644 evidence/logs/20260715T073331Z-68586.stderr.log
+ create mode 100644 evidence/logs/20260715T073331Z-68586.stdout.log
+ create mode 100644 evidence/logs/20260715T073347Z-69151.stderr.log
+ create mode 100644 evidence/logs/20260715T073347Z-69151.stdout.log

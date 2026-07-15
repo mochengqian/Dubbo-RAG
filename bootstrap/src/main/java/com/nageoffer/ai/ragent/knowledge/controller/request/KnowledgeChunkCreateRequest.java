@@ -19,6 +19,9 @@ package com.nageoffer.ai.ragent.knowledge.controller.request;
 
 import lombok.Data;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * 知识库 Chunk 创建请求
  */
@@ -39,4 +42,7 @@ public class KnowledgeChunkCreateRequest {
      * 分块 ID
      */
     private String chunkId;
+
+    /** Stable source metadata propagated to vector and keyword indexes. */
+    private Map<String, Object> metadata = new HashMap<>();
 }

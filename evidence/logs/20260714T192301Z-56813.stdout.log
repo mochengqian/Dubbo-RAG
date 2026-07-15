@@ -1,0 +1,31 @@
+COMMENT ON COLUMN t_knowledge_document.chunk_config IS '分块配置JSON';
+COMMENT ON COLUMN t_knowledge_document.pipeline_id IS 'Pipeline ID';
+COMMENT ON COLUMN t_knowledge_document.created_by IS '创建人';
+COMMENT ON COLUMN t_knowledge_document.updated_by IS '修改人';
+COMMENT ON COLUMN t_knowledge_document.create_time IS '创建时间';
+COMMENT ON COLUMN t_knowledge_document.update_time IS '更新时间';
+COMMENT ON COLUMN t_knowledge_document.deleted IS '是否删除 0：正常 1：删除';
+
+-- t_knowledge_chunk
+COMMENT ON COLUMN t_knowledge_chunk.id IS 'ID';
+COMMENT ON COLUMN t_knowledge_chunk.kb_id IS '知识库ID';
+COMMENT ON COLUMN t_knowledge_chunk.doc_id IS '文档ID';
+COMMENT ON COLUMN t_knowledge_chunk.chunk_index IS '分块序号';
+COMMENT ON COLUMN t_knowledge_chunk.content IS '分块内容';
+COMMENT ON COLUMN t_knowledge_chunk.content_hash IS '内容哈希';
+COMMENT ON COLUMN t_knowledge_chunk.char_count IS '字符数';
+COMMENT ON COLUMN t_knowledge_chunk.token_count IS 'Token数';
+COMMENT ON COLUMN t_knowledge_chunk.enabled IS '是否启用';
+COMMENT ON COLUMN t_knowledge_chunk.created_by IS '创建人';
+COMMENT ON COLUMN t_knowledge_chunk.updated_by IS '修改人';
+COMMENT ON COLUMN t_knowledge_chunk.create_time IS '创建时间';
+COMMENT ON COLUMN t_knowledge_chunk.update_time IS '更新时间';
+COMMENT ON COLUMN t_knowledge_chunk.deleted IS '是否删除 0：正常 1：删除';
+
+-- t_knowledge_document_chunk_log
+COMMENT ON COLUMN t_knowledge_document_chunk_log.id IS 'ID';
+COMMENT ON COLUMN t_knowledge_document_chunk_log.doc_id IS '文档ID';
+COMMENT ON COLUMN t_knowledge_document_chunk_log.status IS '状态';
+COMMENT ON COLUMN t_knowledge_document_chunk_log.process_mode IS '处理模式';
+COMMENT ON COLUMN t_knowledge_document_chunk_log.chunk_strategy IS '分块策略';
+COMMENT ON COLUMN t_knowledge_document_chunk_log.pipeline_id IS 'Pipeline ID';

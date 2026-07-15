@@ -1,0 +1,25 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:20:import co.elastic.clients.elasticsearch.ElasticsearchClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:35: * Elasticsearch 客户端配置
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:42:@ConditionalOnClass(ElasticsearchClient.class)
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:47:    public ElasticsearchClient elasticsearchClient(KeywordProperties keywordProperties) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:57:        log.info("Elasticsearch 关键词检索客户端已初始化, uris={}", uris);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/EsClientConfig.java:58:        return new ElasticsearchClient(transport);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/KeywordIndexService.java:28: * 负责把 chunk 的关键词文本写入全文检索引擎（本期为 Elasticsearch）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:21:import co.elastic.clients.elasticsearch._types.ElasticsearchException;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:22:import co.elastic.clients.elasticsearch.ElasticsearchClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:39: * 基于 Elasticsearch 的关键词索引服务
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:56:    private final ElasticsearchClient esClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:175:        return e instanceof ElasticsearchException esException
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/vector/keyword/EsKeywordIndexService.java:186:        return e instanceof ElasticsearchException esException
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/config/KeywordProperties.java:41:     * Elasticsearch 配置
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:22:import co.elastic.clients.elasticsearch.ElasticsearchClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:38: * 基于 Elasticsearch 的关键词检索服务
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:52:    private final ElasticsearchClient esClient;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/EsKeywordRetrieverService.java:99:        return new RetrievedChunk(hit.id(), content, score);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/PgRetrieverService.java:93:                (rs, rowNum) -> RetrievedChunk.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/keyword/KeywordRetrieverService.java:28: * 负责基于分词的关键词（全文）检索，本期实现为 Elasticsearch（BM25）
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/MilvusRetrieverService.java:115:                .map(r -> new RetrievedChunk(
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/RetrieverService.java:28: * - 封装对向量数据库（如 Milvus / pgVector / Elasticsearch KNN）的检索能力
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/SearchChannelType.java:39:     * 基于全文检索引擎（如 Elasticsearch）的关键词分词检索，后端为实现细节
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:47:public class KeywordSearchChannel implements SearchChannel {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/retrieve/channel/KeywordSearchChannel.java:58:        return "KeywordSearch";

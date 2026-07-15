@@ -1,0 +1,19 @@
+ M evidence/commands/execution.log
+?? evidence/logs/20260715T073347Z-69142.stderr.log
+?? evidence/logs/20260715T073347Z-69142.stdout.log
+?? evidence/logs/20260715T073615Z-70348.stderr.log
+?? evidence/logs/20260715T073615Z-70348.stdout.log
+?? findings.md
+?? outputs/
+?? progress.md
+?? task_plan.md
+origin	git@github.com:mochengqian/Dubbo-RAG.git (fetch)
+origin	git@github.com:mochengqian/Dubbo-RAG.git (push)
+* feat/dubbo-rag 15caa5c chore: archive final execution logs
+  main           2c9c473 [origin/main] Merge remote-tracking branch 'origin/main'
+github.com
+  ✓ Logged in to github.com account mochengqian (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'

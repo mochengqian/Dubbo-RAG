@@ -17,6 +17,9 @@
 
 package com.nageoffer.ai.ragent.rag.core.retrieve;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
 import com.nageoffer.ai.ragent.infra.embedding.EmbeddingService;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +28,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -35,6 +40,7 @@ public class PgRetrieverService implements RetrieverService {
 
     private final JdbcTemplate jdbcTemplate;
     private final EmbeddingService embeddingService;
+    private final ObjectMapper objectMapper;
 
     @Override
     public List<RetrievedChunk> retrieve(RetrieveRequest request) {
@@ -89,14 +95,33 @@ public class PgRetrieverService implements RetrieverService {
         args[collectionNames.size() + 2] = limit;
 
         // noinspection SqlDialectInspection,SqlNoDataSourceInspection
-        return jdbcTemplate.query("SELECT id, content, 1 - (embedding <=> ?::vector) AS score FROM t_knowledge_vector WHERE collection_name IN (" + placeholders + ") ORDER BY embedding <=> ?::vector LIMIT ?",
-                (rs, rowNum) -> RetrievedChunk.builder()
-                        .id(rs.getString("id"))
-                        .text(rs.getString("content"))
-                        .score(rs.getFloat("score"))
-                        .build(),
+        return jdbcTemplate.query("SELECT id, content, collection_name, metadata, 1 - (embedding <=> ?::vector) AS score FROM t_knowledge_vector WHERE collection_name IN (" + placeholders + ") ORDER BY embedding <=> ?::vector LIMIT ?",
+                (rs, rowNum) -> {
+                    String id = rs.getString("id");
+                    Map<String, Object> metadata = parseMetadata(id, rs.getString("metadata"));
+                    metadata.putIfAbsent("collection_name", rs.getString("collection_name"));
+                    return RetrievedChunk.builder()
+                            .id(id)
+                            .text(rs.getString("content"))
+                            .score(rs.getFloat("score"))
+                            .metadata(metadata)
+                            .citation(ChunkCitation.from(id, metadata))
+                            .build();
+                },
                 args
         );
+    }
+
+    private Map<String, Object> parseMetadata(String chunkId, String json) {
+        if (json == null || json.isBlank()) {
+            return new HashMap<>();
+        }
+        try {
+            return new HashMap<>(objectMapper.readValue(json, new TypeReference<Map<String, Object>>() { }));
+        } catch (Exception e) {
+            log.warn("Failed to parse vector metadata, chunkId={}", chunkId, e);
+            return new HashMap<>();
+        }
     }
 
     private float[] normalize(float[] vector) {

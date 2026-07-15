@@ -18,9 +18,12 @@
 package com.nageoffer.ai.ragent.rag.core.retrieve;
 
 import cn.hutool.core.util.StrUtil;
-import com.nageoffer.ai.ragent.rag.config.RAGDefaultProperties;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
 import com.nageoffer.ai.ragent.infra.embedding.EmbeddingService;
+import com.nageoffer.ai.ragent.rag.config.RAGDefaultProperties;
 import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.service.vector.request.SearchReq;
 import io.milvus.v2.service.vector.request.data.BaseVector;
@@ -42,6 +45,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "rag.vector.type", havingValue = "milvus", matchIfMissing = true)
 public class MilvusRetrieverService implements RetrieverService {
+
+    private static final Gson GSON = new Gson();
 
     private final EmbeddingService embeddingService;
     private final MilvusClientV2 milvusClient;
@@ -112,11 +117,37 @@ public class MilvusRetrieverService implements RetrieverService {
         }
 
         return results.get(0).stream()
-                .map(r -> new RetrievedChunk(
-                        Objects.toString(r.getEntity().get("id"), ""),
-                        Objects.toString(r.getEntity().get("content"), ""),
-                        r.getScore()))
+                .map(r -> {
+                    String id = Objects.toString(r.getEntity().get("id"), "");
+                    Map<String, Object> metadata = parseMetadata(r.getEntity().get("metadata"));
+                    return RetrievedChunk.builder()
+                            .id(id)
+                            .text(Objects.toString(r.getEntity().get("content"), ""))
+                            .score(r.getScore())
+                            .metadata(metadata)
+                            .citation(ChunkCitation.from(id, metadata))
+                            .build();
+                })
                 .collect(Collectors.toList());
+    }
+
+    private Map<String, Object> parseMetadata(Object value) {
+        if (value == null) {
+            return new HashMap<>();
+        }
+        try {
+            if (value instanceof Map<?, ?> values) {
+                Map<String, Object> metadata = new HashMap<>();
+                values.forEach((key, item) -> metadata.put(String.valueOf(key), item));
+                return metadata;
+            }
+            Map<String, Object> metadata = GSON.fromJson(
+                    String.valueOf(value), new TypeToken<Map<String, Object>>() { }.getType());
+            return metadata == null ? new HashMap<>() : metadata;
+        } catch (Exception e) {
+            log.warn("Failed to parse Milvus chunk metadata", e);
+            return new HashMap<>();
+        }
     }
 
     private static float[] toArray(List<Float> list) {

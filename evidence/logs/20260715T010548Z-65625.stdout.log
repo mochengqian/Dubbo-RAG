@@ -1,0 +1,28 @@
+{"candidate_count": 109, "output": "datasets/evaluation/candidate/candidates-v2.jsonl", "question_type_counts": {"config_usage": 24, "cross_repository_relationship": 12, "fault_localization": 15, "issue_pr_tracking": 24, "unanswerable": 24, "version_compatibility": 10}}
+count 109
+types {'config_usage': 24, 'fault_localization': 15, 'version_compatibility': 10, 'issue_pr_tracking': 24, 'cross_repository_relationship': 12, 'unanswerable': 24}
+dubbo-eval-fault-001 While tracing `the reported failure` in apache/dubbo-admin issue #1337, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-002 While tracing `the reported failure` in apache/dubbo-go issue #2220, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-003 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #949, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-004 While tracing `the reported failure` in apache/dubbo-go issue #3480, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-005 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #938, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-006 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #952, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-007 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #989, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-008 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #976, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-009 While tracing `ctx.BackendError` in apache/dubbo-go-pixiu issue #869, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-010 While tracing `the reported failure` in apache/dubbo-go issue #3444, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-011 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #975, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-012 While tracing `the reported failure` in apache/dubbo-go issue #3431, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-013 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #868, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-014 While tracing `UnknownError` in apache/dubbo-admin issue #1351, what failure evidence is recorded and what is the item's state?
+dubbo-eval-fault-015 While tracing `the reported failure` in apache/dubbo-go-pixiu issue #920, what failure evidence is recorded and what is the item's state?
+dubbo-eval-ver-001 How do the documented Spring Boot compatibility ranges differ for Dubbo 3.3.x/3.2.x versus 3.1.x/2.7.x?
+dubbo-eval-ver-002 What changed in Dubbo 3.1.7 for the ZooKeeper address check triggered by service group or version mismatch?
+dubbo-eval-ver-003 Where should users of Dubbo 3.1.4 or 3.2.0-beta.3 and earlier look up the former meaning of error code 1-36?
+dubbo-eval-ver-004 Where should Dubbo 3.1.4 or 3.2.0-beta.3 and earlier users look up the former meaning of Javassist error code 3-3?
+dubbo-eval-ver-005 What version boundary does the error-code 4-19 page give for its older meaning, and which old code should be consulted?
+dubbo-eval-ver-006 What lifecycle-method version status is documented on the Dubbo error-code 5-21 page?
+dubbo-eval-ver-007 How does annotation scanning differ before and after Dubbo 2.7.7 according to error-code page 5-28?
+dubbo-eval-ver-008 Where should Dubbo 3.1.4 or 3.2.0-beta.3 and earlier users look up the former meaning of network error code 6-4?
+dubbo-eval-ver-009 From which Dubbo version does the documentation say the linked error-code mechanism was introduced?
+dubbo-eval-ver-010 Which maintained Dubbo Go version line does the frozen website documentation target, and what should users of other lines consult?

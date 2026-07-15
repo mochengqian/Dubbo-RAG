@@ -1,0 +1,48 @@
+START_UTC=2026-07-14T15:51:40Z
+END_UTC=2026-07-14T15:52:03Z
+EXIT_CODE=0
+GIT_SHA=unavailable
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash work/audit_environment.sh
+STDOUT=evidence/logs/20260714T155140Z-49272.stdout.log
+STDERR=evidence/logs/20260714T155140Z-49272.stderr.log
+---
+START_UTC=2026-07-14T15:52:19Z
+END_UTC=2026-07-14T15:52:23Z
+EXIT_CODE=0
+GIT_SHA=unavailable
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git ls-remote https://github.com/mochengqian/Dubbo-RAG.git refs/heads/main
+STDOUT=evidence/logs/20260714T155219Z-49496.stdout.log
+STDERR=evidence/logs/20260714T155219Z-49496.stderr.log
+---
+START_UTC=2026-07-14T15:52:35Z
+END_UTC=2026-07-14T15:52:35Z
+EXIT_CODE=0
+GIT_SHA=HEAD
+unborn
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git init -b main
+STDOUT=evidence/logs/20260714T155235Z-49539.stdout.log
+STDERR=evidence/logs/20260714T155235Z-49539.stderr.log
+---
+START_UTC=2026-07-14T15:52:35Z
+END_UTC=2026-07-14T15:52:35Z
+EXIT_CODE=0
+GIT_SHA=HEAD
+unborn
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git remote add origin https://github.com/mochengqian/Dubbo-RAG.git
+STDOUT=evidence/logs/20260714T155235Z-49563.stdout.log
+STDERR=evidence/logs/20260714T155235Z-49563.stderr.log
+---
+START_UTC=2026-07-14T15:53:16Z
+END_UTC=2026-07-14T15:53:16Z
+EXIT_CODE=1
+GIT_SHA=HEAD
+unborn
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git show-ref --head
+STDOUT=evidence/logs/20260714T155316Z-50063.stdout.log
+STDERR=evidence/logs/20260714T155316Z-50063.stderr.log
+---

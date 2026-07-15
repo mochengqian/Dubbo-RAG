@@ -1,0 +1,21 @@
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/RAGChatService.java:36:    void streamChat(String question, String conversationId, Boolean deepThinking, SseEmitter emitter);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:31:import com.nageoffer.ai.ragent.rag.core.prompt.PromptContext;
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:91:        if (handleEmptyRetrieval(ctx, retrievalCtx)) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:160:    private boolean handleEmptyRetrieval(StreamChatContext ctx, RetrievalContext retrievalCtx) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:205:        return llmService.streamChat(req, callback);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:211:        PromptContext promptContext = PromptContext.builder()
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/pipeline/StreamChatPipeline.java:233:        return llmService.streamChat(chatRequest, callback);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/trace/StreamChatTraceRunner.java:46:    private static final String ENTRY_METHOD = "RAGChatService#streamChat";
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/controller/RAGChatController.java:55:        ragChatService.streamChat(question, conversationId, deepThinking, emitter);
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:49:public class RAGPromptService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:56:    public String buildSystemPrompt(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:67:    public List<ChatMessage> buildStructuredMessages(PromptContext context,
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:131:    private PromptBuildPlan plan(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:141:        throw new IllegalStateException("PromptContext requires MCP or KB context.");
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:144:    private PromptBuildPlan planKbOnly(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:155:    private PromptBuildPlan planMcpOnly(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:175:    private PromptBuildPlan planMixed(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/RAGPromptService.java:219:    private String buildEvidenceBody(PromptContext context) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:42:public class RAGChatServiceImpl implements RAGChatService {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/service/impl/RAGChatServiceImpl.java:51:    public void streamChat(String question, String conversationId, Boolean deepThinking, SseEmitter emitter) {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/core/prompt/PromptContext.java:34:public class PromptContext {

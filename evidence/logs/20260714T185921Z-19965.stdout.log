@@ -1,0 +1,10 @@
+{
+  "bot_comment": 20,
+  "duplicate_comment": 2,
+  "duplicate_content": 1,
+  "nontechnical_short_comment": 124,
+  "redacted_jwt_example": 4,
+  "redacted_known_secret_example": 0,
+  "retained_comment": 370,
+  "trivial_comment": 15
+}

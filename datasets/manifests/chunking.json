@@ -1,0 +1,10 @@
+{
+  "chunks": 4668,
+  "documents": 1047,
+  "input": "datasets/processed/documents.jsonl",
+  "max_chars": 1200,
+  "output": "datasets/processed/chunks.jsonl",
+  "overlap_chars": 150,
+  "schema_version": 1,
+  "strategy": "blank-line/section aware packing with deterministic character fallback"
+}

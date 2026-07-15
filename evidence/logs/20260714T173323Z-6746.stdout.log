@@ -1,0 +1,3 @@
+/dubbo-rag-local-postgres-1=healthy
+/dubbo-rag-local-redis-1=healthy
+/dubbo-rag-local-minio-1=healthy
