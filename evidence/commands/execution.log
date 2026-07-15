@@ -8943,3 +8943,75 @@ COMMAND=bash -lc matches=\$\(rg\ -l\ \"\(github_pat_\[A-Za-z0-9_\]\{20\,\}\|ghp_
 STDOUT=evidence/logs/20260715T071956Z-49245.stdout.log
 STDERR=evidence/logs/20260715T071956Z-49245.stderr.log
 ---
+START_UTC=2026-07-15T07:20:14Z
+END_UTC=2026-07-15T07:20:14Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add evidence/commands evidence/logs experiments/configs experiments/judging experiments/runs experiments/summaries scripts/dubbo/evaluate/judge_answers.py scripts/dubbo/evaluate/merge_judgments.py scripts/dubbo/evaluate/retry_failed_judgments.py scripts/dubbo/evaluate/validate_runs.py scripts/dubbo/evaluate/validate_frozen.py scripts/dubbo/report/analyze_failures.py scripts/dubbo/report/compute_metrics.py scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T072014Z-49644.stdout.log
+STDERR=evidence/logs/20260715T072014Z-49644.stderr.log
+---
+START_UTC=2026-07-15T07:20:41Z
+END_UTC=2026-07-15T07:20:41Z
+EXIT_CODE=0
+GIT_SHA=fdfe8ee905a14b4dfb8fdd89cf9294b2ecb583bb
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git status --short
+STDOUT=evidence/logs/20260715T072041Z-50430.stdout.log
+STDERR=evidence/logs/20260715T072041Z-50430.stderr.log
+---
+START_UTC=2026-07-15T07:21:38Z
+END_UTC=2026-07-15T07:21:38Z
+EXIT_CODE=0
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m test:\ add\ raw\ A-E\ experiment\ results
+STDOUT=evidence/logs/20260715T072138Z-50881.stdout.log
+STDERR=evidence/logs/20260715T072138Z-50881.stderr.log
+---
+START_UTC=2026-07-15T07:23:14Z
+END_UTC=2026-07-15T07:23:15Z
+EXIT_CODE=1
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T072314Z-51475.stdout.log
+STDERR=evidence/logs/20260715T072314Z-51475.stderr.log
+---
+START_UTC=2026-07-15T07:23:36Z
+END_UTC=2026-07-15T07:23:36Z
+EXIT_CODE=0
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 1\,280p scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T072336Z-51743.stdout.log
+STDERR=evidence/logs/20260715T072336Z-51743.stderr.log
+---
+START_UTC=2026-07-15T07:24:57Z
+END_UTC=2026-07-15T07:24:57Z
+EXIT_CODE=0
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=rg -n $'54|18 refusal|18 permit|ç\213¬ç«\213|independent qwen3|independent `qwen3|retrieval denominator' scripts/dubbo/report reports experiments/README.md
+STDOUT=evidence/logs/20260715T072457Z-52498.stdout.log
+STDERR=evidence/logs/20260715T072457Z-52498.stderr.log
+---
+START_UTC=2026-07-15T07:25:12Z
+END_UTC=2026-07-15T07:25:12Z
+EXIT_CODE=0
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=sed -n 130\,220p scripts/dubbo/report/compute_metrics.py
+STDOUT=evidence/logs/20260715T072512Z-52727.stdout.log
+STDERR=evidence/logs/20260715T072512Z-52727.stderr.log
+---
+START_UTC=2026-07-15T07:25:53Z
+END_UTC=2026-07-15T07:25:54Z
+EXIT_CODE=0
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc work/experiment-venv/bin/python\ scripts/dubbo/report/compute_metrics.py\ \&\&\ shasum\ -a\ 256\ experiments/summaries/metrics.json\ experiments/summaries/metrics.csv\ experiments/summaries/judge-review-checklist.csv\ \>\ work/metrics-hash-pass1.txt\ \&\&\ work/experiment-venv/bin/python\ scripts/dubbo/report/compute_metrics.py\ \&\&\ shasum\ -a\ 256\ experiments/summaries/metrics.json\ experiments/summaries/metrics.csv\ experiments/summaries/judge-review-checklist.csv\ \>\ work/metrics-hash-pass2.txt\ \&\&\ diff\ -u\ work/metrics-hash-pass1.txt\ work/metrics-hash-pass2.txt\ \&\&\ cat\ work/metrics-hash-pass2.txt
+STDOUT=evidence/logs/20260715T072553Z-53342.stdout.log
+STDERR=evidence/logs/20260715T072553Z-53342.stderr.log
+---

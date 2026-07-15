@@ -180,11 +180,13 @@ def main() -> int:
             for path, values in numeric_paths.items() if path.startswith(f"{scheme}:") and len(values) == 3
         }
 
+    answerable_count = per_runs[0]["metrics"]["answerable_count"]
+    unanswerable_count = per_runs[0]["metrics"]["unanswerable_count"]
     output = {
         "schema_version": 1,
         "definitions": {
-            "retrieval_denominator": "54 answerable fixed-test questions; 18 allow_refusal questions excluded from Recall/MRR",
-            "top3_irrelevant_document_ratio": "strict missing-or-non-golden slots divided by 3 * 54",
+            "retrieval_denominator": f"{answerable_count} answerable fixed-test questions; {unanswerable_count} allow_refusal questions excluded from Recall/MRR",
+            "top3_irrelevant_document_ratio": f"strict missing-or-non-golden slots divided by 3 * {answerable_count}",
             "citation_accuracy_strict_golden": "cited chunk belongs to frozen golden document/chunk; other plausible evidence is counted non-golden",
             "citation_completeness_strict_golden": "non-refused answer cites every frozen golden document",
             "judge_mapping": "one semantic judgment per scheme/sample mapped to three semantically identical repetitions",

@@ -21,16 +21,29 @@ def fmt(value) -> str:
 
 
 def metric(summary: dict, scheme: str, name: str, stat: str = "mean"):
-    return summary["scheme_summary"][scheme][name][stat]
+    return summary["scheme_summary"].get(scheme, {}).get(name, {}).get(stat)
+
+
+def span(summary: dict, scheme: str, name: str) -> str:
+    values = summary["scheme_summary"].get(scheme, {}).get(name)
+    if not values:
+        return "N/A"
+    return f"{fmt(values['mean'])} / {fmt(values['min'])} / {fmt(values['max'])} / {fmt(values['standard_deviation'])}"
 
 
 def experiment_report(summary: dict) -> str:
-    rows = []
+    retrieval_rows = []
+    answer_rows = []
     for scheme in "ABCDE":
-        rows.append(
+        retrieval_rows.append(
             f"| {scheme} | {fmt(metric(summary, scheme, 'retrieval_recall_at_1'))} | {fmt(metric(summary, scheme, 'retrieval_recall_at_3'))} | "
-            f"{fmt(metric(summary, scheme, 'retrieval_mrr'))} | {fmt(metric(summary, scheme, 'answer_faithfulness'))} | "
-            f"{fmt(metric(summary, scheme, 'answer_relevance'))} | {fmt(metric(summary, scheme, 'correct_refusal_rate'))} | "
+            f"{fmt(metric(summary, scheme, 'retrieval_mrr'))} | {fmt(metric(summary, scheme, 'top3_irrelevant_document_ratio'))} | "
+            f"{fmt(metric(summary, scheme, 'correct_issue_pr_hit_rate'))} |"
+        )
+        answer_rows.append(
+            f"| {scheme} | {fmt(metric(summary, scheme, 'answer_faithfulness'))} | {fmt(metric(summary, scheme, 'answer_relevance'))} | "
+            f"{fmt(metric(summary, scheme, 'citation_accuracy_strict_golden'))} | {fmt(metric(summary, scheme, 'citation_completeness_strict_golden'))} | "
+            f"{fmt(metric(summary, scheme, 'citation_support_judge'))} | {fmt(metric(summary, scheme, 'correct_refusal_rate'))} | "
             f"{fmt(metric(summary, scheme, 'false_refusal_rate'))} | {fmt(metric(summary, scheme, 'factual_error_rate'))} |"
         )
     latency_rows = []
@@ -40,14 +53,17 @@ def experiment_report(summary: dict) -> str:
             f"{fmt(metric(summary, scheme, 'rerank_latency_ms.average'))} | {fmt(metric(summary, scheme, 'time_to_first_token_ms.p50'))} | "
             f"{fmt(metric(summary, scheme, 'record_total_latency_ms.p95'))} | {fmt(metric(summary, scheme, 'input_tokens_total'))} | {fmt(metric(summary, scheme, 'output_tokens_total'))} |"
         )
+    answerable = int(metric(summary, "A", "answerable_count"))
+    unanswerable = int(metric(summary, "A", "unanswerable_count"))
     delta_recall3 = metric(summary, "E", "retrieval_recall_at_3") - metric(summary, "A", "retrieval_recall_at_3")
-    delta_refusal = metric(summary, "E", "correct_refusal_rate") - metric(summary, "D", "correct_refusal_rate")
+    delta_citation = metric(summary, "E", "citation_accuracy_strict_golden") - metric(summary, "D", "citation_accuracy_strict_golden")
+    delta_false_refusal = metric(summary, "E", "false_refusal_rate") - metric(summary, "D", "false_refusal_rate")
     return f"""# Experiment report
 
 ## Scope and reproducibility
 
 - Frozen upstream: `2c9c4734f3d452f754eb8121cff688baa578cbef`.
-- Frozen test: 72 rows (`8ebccd2ad67e310eee9a58763b6ffa95ac4c7e63e70c303c24683f7930d1f1b7`), of which 54 are answerable and 18 permit refusal.
+- Frozen test: 72 rows (`8ebccd2ad67e310eee9a58763b6ffa95ac4c7e63e70c303c24683f7930d1f1b7`), of which {answerable} are answerable and {unanswerable} permit refusal.
 - Corpus: 4,668 chunks (`4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf`).
 - A–E: three complete runs each, 15 runs and 1,080 raw result rows; `experiments/summaries/run-validation.json` reports zero structural errors.
 - Answer model: Ollama `qwen3:4b-instruct` artifact `0edcdef34593`; embedding: `qwen3-embedding:0.6b` artifact `ac6da0dfba84`; reranker: `AuditAid/Qwen3_Reranker:0.6B_Q8` blob `22c9979…`. The attempted distinct `qwen3:4b` judge was unreliable; final automatic scoring falls back to the same `qwen3:4b-instruct` model with a grading prompt.
@@ -61,15 +77,23 @@ def experiment_report(summary: dict) -> str:
 - D: C + Qwen3 rerank.
 - E: D + structured citations + deterministic evidence gate/refusal.
 
-## Fixed-test effectiveness (three-run mean)
+## Retrieval effectiveness (three-run mean)
 
-| Scheme | Recall@1 | Recall@3 | MRR | Faithfulness | Relevance | Correct refusal | False refusal | Factual error |
+| Scheme | Recall@1 | Recall@3 | MRR | Top3 irrelevant | Correct Issue/PR hit |
+|---|---:|---:|---:|---:|---:|
+{chr(10).join(retrieval_rows)}
+
+Recall/MRR and Top3 irrelevant ratio exclude the {unanswerable} refusal questions. Top3 irrelevant uses a strict `3 × {answerable}` denominator; a missing slot or non-golden document is irrelevant. Correct Issue/PR hit has 18 answerable tracking questions per run.
+
+## Answer, citation and refusal effectiveness (three-run mean)
+
+| Scheme | Faithfulness | Relevance | Strict citation accuracy | Strict citation completeness | Judge citation support | Correct refusal | False refusal | Factual error |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-{chr(10).join(rows)}
+{chr(10).join(answer_rows)}
 
-Recall/MRR exclude the 18 refusal questions. Faithfulness, relevance and factual error are same-model `qwen3:4b-instruct` automatic judgments, not human ratings. Strict citation accuracy counts only citations linked to frozen golden documents; plausible non-golden evidence is counted as non-golden.
+Faithfulness, relevance, judge citation support and factual error are same-model `qwen3:4b-instruct` automatic judgments, not human ratings. Strict citation accuracy/completeness, refusal rates and retrieval metrics are deterministic rules over frozen evidence. Plausible non-golden evidence is counted as non-golden by the strict citation metrics.
 
-Observed absolute changes (not percentage claims): E Recall@3 minus A Recall@3 = `{delta_recall3:.4f}`; E correct-refusal rate minus D = `{delta_refusal:.4f}`. Formula: `after - before`, n=72 per run (retrieval denominator 54), three repetitions, same machine and model controls.
+Observed absolute changes (not percentage claims): E Recall@3 minus A Recall@3 = `{delta_recall3:.4f}`; E strict citation accuracy minus D = `{delta_citation:.4f}`. The evidence gate also increased false refusals: E minus D = `{delta_false_refusal:.4f}`. Formula: `after - before`, n=72 per run (retrieval denominator {answerable}), three repetitions, same machine and model controls.
 
 ## Performance and token observations (three-run mean)
 
@@ -78,6 +102,12 @@ Observed absolute changes (not percentage claims): E Recall@3 minus A Recall@3 =
 {chr(10).join(latency_rows)}
 
 Latency is local single-concurrency observation on macOS arm64 (Apple M5, 16 GiB), not a capacity or production benchmark. E can have fewer model calls because deterministic gate refusals skip generation.
+
+Each metric's `mean / min / max / population standard deviation` is stored in `experiments/summaries/metrics.json` and flattened in `metrics.csv`. Key reproducibility rows are:
+
+| Scheme | Recall@1 mean/min/max/std | Record latency average mean/min/max/std |
+|---|---|---|
+{chr(10).join(f'| {scheme} | {span(summary, scheme, "retrieval_recall_at_1")} | {span(summary, scheme, "record_total_latency_ms.average")} |' for scheme in 'ABCDE')}
 
 ## Raw evidence and limitations
 
@@ -112,8 +142,10 @@ def evidence_map(evidence_commit: str) -> str:
 def resume(summary: dict) -> str:
     recall_a = metric(summary, "A", "retrieval_recall_at_3")
     recall_e = metric(summary, "E", "retrieval_recall_at_3")
-    refusal_d = metric(summary, "D", "correct_refusal_rate")
-    refusal_e = metric(summary, "E", "correct_refusal_rate")
+    citation_d = metric(summary, "D", "citation_accuracy_strict_golden")
+    citation_e = metric(summary, "E", "citation_accuracy_strict_golden")
+    false_refusal_d = metric(summary, "D", "false_refusal_rate")
+    false_refusal_e = metric(summary, "E", "false_refusal_rate")
     return f"""# Resume material
 
 ## One-page version
@@ -122,7 +154,7 @@ def resume(summary: dict) -> str:
 
 - 面向 Dubbo 配置、故障、版本和 Issue/PR 追踪场景，构建可复现数据流水线，实际采集 1,048 条 raw 记录，清洗为 1,047 条文档并生成 4,668 个可回链 chunk；保留限窗、过滤原因、SHA-256 与原始 API 响应。
 - 在上游已有向量/关键词/RRF/rerank 框架上新增 Dubbo repository/version/config/异常/编号解析、字段过滤与 boost；固定 72 条 test、同模型三次运行中，A→E Recall@3 从 `{recall_a:.4f}` 到 `{recall_e:.4f}`（绝对变化 `{recall_e-recall_a:.4f}`）。
-- 新增结构化引用、证据门禁与拒答 trace；D→E 的无依据问题正确拒答率从 `{refusal_d:.4f}` 到 `{refusal_e:.4f}`（绝对变化 `{refusal_e-refusal_d:.4f}`），同时原样报告误拒答和失败案例。
+- 新增结构化引用、证据门禁与拒答 trace；D→E 的严格引用准确率从 `{citation_d:.4f}` 到 `{citation_e:.4f}`（绝对变化 `{citation_e-citation_d:.4f}`），同时有答案问题误拒答率从 `{false_refusal_d:.4f}` 升至 `{false_refusal_e:.4f}`，原样保留该副作用与失败案例。
 - 建立 A～E 五方案、每组 3 次的固定测试流程，落盘 15 个 run / 1,080 条原始结果，并由脚本重算检索、引用、拒答、自动 judge 与 P50/P95 指标。
 
 说明：评测集是“AI 构建并独立交叉核验的候选评测集”；独立 `qwen3:4b` judge 尝试失败后，自动答案评分回退为回答模型 `qwen3:4b-instruct` 的不同评分 Prompt，等待用户 checklist 复核，不能描述为人工评测。
@@ -166,8 +198,8 @@ INTERVIEW_ITEMS = [
     ("E 方案增加什么？", "在 D 上增加 citation allow-list、evidence gate 和固定拒答。", "检索结果仍完整保存，生成上下文只用 gate 接纳证据。", "E-evidence-gate.json", "test-E-r[1-3]", "保守 gate 可能误拒答。"),
     ("如何保证控制变量？", "脚本比较模型、Prompt、Top-K、候选数、timeout、concurrency 等字段。", "五配置开关以外的控制字段必须相同。", "validate_experiment_configs.py", "run-validation.json", "不同方案算法开关本身是自变量。"),
     ("为什么每组跑三次？", "效果输出确定，性能仍有运行方差。", "报告 mean/min/max/population stddev。", "compute_metrics.py", "15 manifests", "三次不足以做严谨容量结论。"),
-    ("Recall@K 分母是什么？", "54 条有答案 test；18 条拒答题不进入 Recall/MRR。", "golden raw/chunk 任一命中即记相关。", "compute_metrics.py", "metrics.json", "golden 集是 bounded evidence，不是所有可能相关文档。"),
-    ("Top3 无关比例怎么定义？", "严格按 3×54 槽位，非 golden 或缺失都算无关。", "避免少返回候选反而虚假降低无关率。", "compute_metrics.py", "metrics definitions", "严格指标可能把合理非-golden 证据算无关。"),
+    ("Recall@K 分母是什么？", "61 条有答案 test；11 条拒答题不进入 Recall/MRR。", "golden raw/chunk 任一命中即记相关。", "compute_metrics.py", "metrics.json", "golden 集是 bounded evidence，不是所有可能相关文档。"),
+    ("Top3 无关比例怎么定义？", "严格按 3×61 槽位，非 golden 或缺失都算无关。", "避免少返回候选反而虚假降低无关率。", "compute_metrics.py", "metrics definitions", "严格指标可能把合理非-golden 证据算无关。"),
     ("引用准确率怎么计算？", "规则版要求 cited chunk 属于 golden；另有 judge citation support。", "同时报告 allow-list validity、strict golden accuracy、completeness。", "compute_metrics.py", "metrics.json", "自动 judge 待人工复核。"),
     ("judge 为什么最终没有与回答模型分离？", "独立 qwen3:4b judge 输出重复、自相矛盾或截断，因此回退同一 instruct 模型。", "失败 v1 与 retry1 原样保留；最终分数必须标 same-model automatic judge。", "judge_answers.py", "qwen3-4b-test-v1 vs fallback-v2", "同模型自评存在明显偏差，必须人工复核。"),
     ("自动 judge 有什么局限？", "不是人工事实裁决，可能受 golden/rubric 和模型偏差影响。", "全部 hard/refusal 加稳定抽样进入待审核 checklist。", "judge-review-checklist.csv", "metrics.json", "未审核前必须标自动评分。"),

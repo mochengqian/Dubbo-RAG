@@ -1,0 +1,26 @@
+reports/failure-cases.md:24:    "chunk_id": "dubbo-8f44542a23a4dc632cd433d0",
+reports/failure-cases.md:56:The failure evidence recorded is that the JWT validation in pixiu-admin allows a hardcoded default key and does not restrict signing methods [dubbo-8f44542a23a4dc632cd433d0]. The item's state is open [dubbo-8f44542a23a4dc632cd433d0].
+reports/failure-cases.md:90:        "chunk_id": "dubbo-8f44542a23a4dc632cd433d0",
+reports/failure-cases.md:117:    "answer": "The failure evidence recorded is that the JWT validation in pixiu-admin allows a hardcoded default key and does not restrict signing methods [dubbo-8f44542a23a4dc632cd433d0]. The item's state is open [dubbo-8f44542a23a4dc632cd433d0].",
+reports/failure-cases.md:179:    "chunk_id": "dubbo-f670065b1e54cbc4221397b5",
+reports/failure-cases.md:187:    "keyword_score": 14.491673469543457,
+reports/failure-cases.md:417:    "rerank_score": 0.9980816841125488
+reports/failure-cases.md:476:    "vector_score": 2.3669991970062254,
+reports/failure-cases.md:511:    "vector_score": 2.417544412612915,
+reports/failure-cases.md:739:    "vector_score": 2.3669991970062254,
+reports/failure-cases.md:774:    "vector_score": 2.417544412612915,
+reports/failure-cases.md:870:    "keyword_score": 69.45484924316406,
+reports/failure-cases.md:888:    "rrf_score": 0.025488400488400488,
+reports/failure-cases.md:963:    "rerank_score": 0.9980816841125488
+scripts/dubbo/report/compute_metrics.py:186:            "retrieval_denominator": "54 answerable fixed-test questions; 18 allow_refusal questions excluded from Recall/MRR",
+scripts/dubbo/report/compute_metrics.py:187:            "top3_irrelevant_document_ratio": "strict missing-or-non-golden slots divided by 3 * 54",
+scripts/dubbo/report/generate_reports.py:65:- Frozen upstream: `2c9c4734f3d452f754eb8121cff688baa578cbef`.
+scripts/dubbo/report/generate_reports.py:96:Observed absolute changes (not percentage claims): E Recall@3 minus A Recall@3 = `{delta_recall3:.4f}`; E strict citation accuracy minus D = `{delta_citation:.4f}`. The evidence gate also increased false refusals: E minus D = `{delta_false_refusal:.4f}`. Formula: `after - before`, n=72 per run (retrieval denominator {answerable}), three repetitions, same machine and model controls.
+scripts/dubbo/report/generate_reports.py:160:说明：评测集是“AI 构建并独立交叉核验的候选评测集”；独立 `qwen3:4b` judge 尝试失败后，自动答案评分回退为回答模型 `qwen3:4b-instruct` 的不同评分 Prompt，等待用户 checklist 复核，不能描述为人工评测。
+scripts/dubbo/report/generate_reports.py:177:    ("如何避免 Pixiu 被误识别成 dubbo-go？", "先识别并移除复合名 dubbo-go-pixiu，再匹配独立 dubbo-go。", "首次实验静态测试暴露子串冲突，增加边界单测。", "scripts/dubbo/evaluate/run_experiment.py", "test_run_experiment.py", "别名表仍需随仓库命名变化维护。"),
+scripts/dubbo/report/generate_reports.py:181:    ("重排服务为何出现 HTTP 500？", "540-token 输入超过 llama.cpp 默认 512 physical batch。", "同时把 batch 与 ubatch 固定为 2048 后通过；只改 batch 会被 ubatch 降回 512。", "start_reranker_server.sh", "dev-E-retrieval-001", "内存占用随 batch 增加。"),
+scripts/dubbo/report/generate_reports.py:190:    ("评测集为什么不能叫人工？", "候选由 AI/确定性模板生成并由独立程序回开证据交叉验证，用户尚未审核。", "manifest 明确 user_confirmed=false。", "0004-evaluation-protocol.md", "6d5013e", "交叉验证证明来源，不证明人类认可。"),
+scripts/dubbo/report/generate_reports.py:193:    ("冻结后如何防止数据泄漏？", "tune/test 独立，test hash 固定，golden 不根据系统输出改。", "A–E 只读 frozen/test.jsonl。", "datasets/evaluation/v3/frozen", "run manifests", "用户审核只能标注，不应改本轮 golden。"),
+scripts/dubbo/report/generate_reports.py:201:    ("Recall@K 分母是什么？", "54 条有答案 test；18 条拒答题不进入 Recall/MRR。", "golden raw/chunk 任一命中即记相关。", "compute_metrics.py", "metrics.json", "golden 集是 bounded evidence，不是所有可能相关文档。"),
+scripts/dubbo/report/generate_reports.py:202:    ("Top3 无关比例怎么定义？", "严格按 3×54 槽位，非 golden 或缺失都算无关。", "避免少返回候选反而虚假降低无关率。", "compute_metrics.py", "metrics definitions", "严格指标可能把合理非-golden 证据算无关。"),
+scripts/dubbo/report/generate_reports.py:204:    ("judge 为什么最终没有与回答模型分离？", "独立 qwen3:4b judge 输出重复、自相矛盾或截断，因此回退同一 instruct 模型。", "失败 v1 与 retry1 原样保留；最终分数必须标 same-model automatic judge。", "judge_answers.py", "qwen3-4b-test-v1 vs fallback-v2", "同模型自评存在明显偏差，必须人工复核。"),

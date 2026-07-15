@@ -4,9 +4,9 @@
     "citation_completeness_strict_golden": "non-refused answer cites every frozen golden document",
     "cost": "local models; billed API cost is 0 USD; electricity not estimated",
     "judge_mapping": "one semantic judgment per scheme/sample mapped to three semantically identical repetitions",
-    "retrieval_denominator": "54 answerable fixed-test questions; 18 allow_refusal questions excluded from Recall/MRR",
+    "retrieval_denominator": "61 answerable fixed-test questions; 11 allow_refusal questions excluded from Recall/MRR",
     "standard_deviation": "population standard deviation over three runs",
-    "top3_irrelevant_document_ratio": "strict missing-or-non-golden slots divided by 3 * 54"
+    "top3_irrelevant_document_ratio": "strict missing-or-non-golden slots divided by 3 * 61"
   },
   "judge_model": "qwen3:4b-instruct artifact 0edcdef34593 (same as answer model; fallback limitation)",
   "manual_review": {

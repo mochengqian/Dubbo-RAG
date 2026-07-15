@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/report/generate_reports.py", line 223, in <module>
+    raise SystemExit(main())
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/report/generate_reports.py", line 214, in main
+    (REPORTS / "experiment-report.md").write_text(experiment_report(summary), encoding="utf-8")
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/report/generate_reports.py", line 40, in experiment_report
+    f"{fmt(metric(summary, scheme, 'rerank_latency_ms.average'))} | {fmt(metric(summary, scheme, 'time_to_first_token_ms.p50'))} | "
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/report/generate_reports.py", line 24, in metric
+    return summary["scheme_summary"][scheme][name][stat]
+KeyError: 'rerank_latency_ms.average'
