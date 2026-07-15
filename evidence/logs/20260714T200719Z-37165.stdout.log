@@ -1,0 +1,73 @@
+# Progress
+
+## 2026-07-14
+
+- 已读取并启用 `project-owner` 与 `planning-with-files-zh` 技能。
+- 已确认初始目录不是 Git 仓库。
+- 已建立十阶段持久化执行计划。
+- 当前阶段：1（环境检测、上游冻结、源码事实审计）。
+- 已完成环境探测并保存到 `evidence/environment/environment-audit.txt`。
+- 已冻结并检出上游 SHA `2c9c4734f3d452f754eb8121cff688baa578cbef`。
+- 已创建 `feat/dubbo-rag` 分支。
+- 已开始读取 README、Maven 模块与全量源码文件清单；README 声明暂不视为源码事实。
+- 已定位主启动入口、SSE API、文档/ingestion API 候选，以及默认基础设施与模型 Provider 配置。
+- 一次 `rg` glob 转义错误已记录并修正，后续静态检索成功。
+- 已逐方法追踪主问答链路至记忆、改写、意图、检索、Prompt、LLM 和 SSE 持久化。
+- 已确认上游只有“空检索”级拒答，尚无用户要求的字段化证据门禁和结构化引用输出。
+- 已逐方法验证上游并行多通道、去重、RRF 融合和 rerank 的真实实现及默认启用条件；这些将明确列为上游能力。
+- 已验证 query rewrite/split 与意图分类实现、失败回退路径，以及 Provider 客户端候选范围。
+- 已验证 Prompt 证据拼接与 LLM routing/fallback 主链路，确认结构化 citation 缺口位于数据模型和编排层。
+- 已追踪知识文档上传/异步分块和同步 ingestion pipeline 两条真实入库链路，确认 RocketMQ 与同步替代路径的边界。
+- 已验证 PG、Milvus、ES 写入与检索字段映射，确认上游元数据在 `RetrievedChunk` 边界丢失，这是领域引用改造的核心代码证据。
+- 已审计会话记忆、Redis、分布式限流、RocketMQ 使用位置和现有测试目录边界。
+- 已审计提交/MQ 幂等、模型熔断/降级、RAG trace 和上游 eval 入口，明确可复用与不可宣称边界。
+- 阶段 1 已完成并提交：`6234d69 docs: add repository and runtime audit`。
+- 阶段 1 产物：3 份审计文档、28 项机器能力清单、上游 baseline JSON、环境/命令/源码阅读原始日志。
+- 一致性修正：数据库 schema 实际为 22 张表，已替代 README/初稿数字。
+- 当前进入阶段 2：最小可运行环境。
+- 阶段 2 首次 Maven package 因 Maven Central 内容长度不完整失败；重试后依赖下载完成并进入 Java 编译，JDK 25 下 Lombok 注解处理未生效，错误已完整保留。
+- 已启动 Docker Desktop并确认 daemon 29.3.1 可用。
+- 已新增固定镜像的最小 Compose（pgvector、Redis、MinIO）、无密钥示例环境文件、被忽略的本机环境文件与 `local` Spring profile。
+- 已确认上游目标是 Java 17，正在安装 JDK 17 并拉取三个基础容器镜像。
+
+## 2026-07-15
+
+- Homebrew OpenJDK 17.0.19 下 Maven clean package 已成功；默认 JDK 25 失败日志保留。
+- Compose 服务 PostgreSQL/pgvector、Redis、MinIO 均已健康，数据库 schema 为 22 张表，向量维度已以本地迁移固定为 1024。
+- `local` profile 后端已在 9090 启动，登录、受保护设置 API、Redis PONG、MinIO bucket 初始化均有真实日志。
+- 已下载 `qwen3:4b` 和 `qwen3-embedding:0.6b`；后者 OpenAI-compatible embedding 返回确认为 1024 维。
+- 最小知识库、文档和 chunk 已通过真实 API 创建，并在 `t_knowledge_vector` 确认 1 条 1024 维向量。
+- 首个 RAG SSE 请求失败已由 PostgreSQL trace 定位为会话标题超长，不是检索或向量写入失败。
+- 已为 `ConversationTitleGenerator` 增加按配置和数据库列上限的确定性截断，4 个新增单测全部通过。
+- 正在下载不输出思考链的 `qwen3:4b-instruct` 作为本地 Chat 模型，完成后将重建并重跑 RAG smoke。
+- `qwen3:4b-instruct` 已下载，原始 chat 验证在 0.866 秒内精确返回 `OLLAMA_OK`，未输出 reasoning。
+- 重建后的真实 RAG smoke 已成功：创建 KB/document/chunk、写入 1024 维向量、检索、流式回答和会话持久化均完成。
+- 成功 trace `2077097118966747136` 总耗时 11,106 ms，检索 140 ms；这是 smoke 观测而非实验指标。
+- 阶段 2 已完成并提交：`fb696ce chore: add reproducible local runtime`。
+- 当前进入阶段 3：Dubbo 结构化数据采集、清洗、去重、分块与统计。
+- GitHub 认证账号 core quota 为 5,000；已估算三个代码仓库共 2,011 Issue、3,824 PR、64 Release，决定每仓库取最近 40 Issue + 40 PR 和全部 Release。
+- 官方文档 Git sparse clone 与 raw host 分别超时；改用 Tree + 认证 Blob API 后成功采集 744 条冻结文档。
+- GitHub GraphQL 成功采集 304 条结构化记录：240 条 Issue/PR 和 64 条 Release；原始 GraphQL 响应已保留。
+- 数据 pipeline 实际输出 1,048 原始记录、1,047 清洗记录和 4,668 chunks；过滤原因、缺失率、分布、manifest 和 SHA-256 均由脚本生成。
+- 数据不变条件检查通过：必填字段、唯一 ID、引用完整性、内容哈希和 chunk 上限；下游流水线重跑后四个核心文件 SHA-256 完全一致。
+- 敏感模式检查发现上游 Pixiu 文档有 4 处重复的完整示例 JWT；raw 层保留原文，processed 层自动替换为占位符并重建 chunk。
+- 已通过真实 HTTP API 分层导入 100/4,668 chunks；PostgreSQL 确认 collection `dubbo_corpus_4af9251a0997` 有 100 条 1024 维向量，未宣称为全量导入。
+- 阶段 3 已完成并提交：`4136c20 feat: add dubbo corpus collection pipeline`。
+- 当前进入阶段 4：Dubbo 元数据、查询解析和字段化混合检索适配。
+
+## 验证状态
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| 初始 Git 状态 | 非 Git 仓库 | 首次终端输出；后续归档到执行日志 |
+| 上游 SHA | 远端、本地一致 | `evidence/commands/execution.log` 与对应 stdout |
+| 环境检测 | 完成；Docker daemon、Java shim、模型密钥存在阻塞/缺口 | `evidence/environment/environment-audit.txt` |
+## 2026-07-15 阶段 4：元数据与查询解析
+
+- 新增确定性 Dubbo 查询解析器，覆盖 repository、version、配置键、类/异常、错误签名、Issue/PR/Release、source type 和 state。
+- `RetrievedChunk` 增加后端原始 metadata 与稳定 `ChunkCitation` 投影。
+- PG、Milvus、ES 检索结果均开始透传引用元数据；ES 索引限制为受控字段白名单。
+- Java 17 下 10 个聚焦测试通过；未显式指定 JDK 的失败作为环境证据保留。
+- 字段适配接入 `MultiChannelRetrievalEngine`，在 Fusion 截断前处理 repository/source/state/Issue/PR/Release 冲突，并对 config/version/class/exception 等精确命中加权。
+- 新 metadata collection `dubbo_corpus_4af9251a0997_meta_v1` 真实导入 100 条；SQL 验证 100 条均有 raw_id/repository/url，向量维度均为 1024。
+- 首次 smoke 暴露 exact candidate 被提前截断；修复后相同 `dubbo-admin issue #1178` 查询的首个 chunk 为该公开 Issue 的映射 chunk，验证脚本退出 0。

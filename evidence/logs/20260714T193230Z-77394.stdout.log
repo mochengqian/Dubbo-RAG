@@ -1,0 +1,192 @@
+ .../request/KnowledgeChunkCreateRequest.java       |   6 +
+ .../knowledge/dao/entity/KnowledgeChunkDO.java     |   3 +
+ .../service/impl/KnowledgeChunkServiceImpl.java    |  30 +
+ .../core/retrieve/MultiChannelRetrievalEngine.java |  15 +
+ .../postprocessor/FusionPostProcessor.java         |  13 +-
+ .../DubboFieldedRetrievalPostProcessor.java        | 289 ++++++++
+ .../framework/convention/ChunkCitationTest.java    |   2 +-
+ .../postprocessor/FusionPostProcessorTest.java     |  69 ++
+ .../DubboFieldedRetrievalPostProcessorTest.java    | 158 +++++
+ datasets/manifests/ragent-import-metadata-v1.json  | 637 ++++++++++++++++++
+ docs/audit/upstream-vs-custom.md                   |   2 +-
+ docs/decisions/0003-retrieval-strategy.md          |   4 +-
+ evidence/commands/execution.log                    | 747 +++++++++++++++++++++
+ evidence/hashes/phase4-fielded-retrieval.sha256    |   4 +
+ evidence/logs/20260714T182446Z-79022.stdout.log    |   5 +
+ evidence/logs/20260714T191713Z-48123.stderr.log    |   0
+ evidence/logs/20260714T191713Z-48123.stdout.log    | 292 ++++++++
+ evidence/logs/20260714T191713Z-48140.stderr.log    |   0
+ evidence/logs/20260714T191713Z-48140.stdout.log    | 138 ++++
+ evidence/logs/20260714T191713Z-48156.stderr.log    |   0
+ evidence/logs/20260714T191713Z-48156.stdout.log    | 146 ++++
+ evidence/logs/20260714T191724Z-48968.stderr.log    |   0
+ evidence/logs/20260714T191724Z-48968.stdout.log    | 132 ++++
+ evidence/logs/20260714T191724Z-48977.stderr.log    |   0
+ evidence/logs/20260714T191724Z-48977.stdout.log    |   0
+ evidence/logs/20260714T191736Z-49594.stderr.log    |   0
+ evidence/logs/20260714T191736Z-49594.stdout.log    |   4 +
+ evidence/logs/20260714T191736Z-49603.stderr.log    |   0
+ evidence/logs/20260714T191736Z-49603.stdout.log    |   7 +
+ evidence/logs/20260714T191736Z-49619.stderr.log    |   0
+ evidence/logs/20260714T191736Z-49619.stdout.log    | 219 ++++++
+ evidence/logs/20260714T191736Z-49635.stderr.log    |   1 +
+ evidence/logs/20260714T191736Z-49635.stdout.log    |   0
+ evidence/logs/20260714T191736Z-49651.stderr.log    |   1 +
+ evidence/logs/20260714T191736Z-49651.stdout.log    |   0
+ evidence/logs/20260714T191746Z-49990.stderr.log    |   0
+ evidence/logs/20260714T191746Z-49990.stdout.log    | 121 ++++
+ evidence/logs/20260714T191746Z-49999.stderr.log    |   0
+ evidence/logs/20260714T191746Z-49999.stdout.log    |  74 ++
+ evidence/logs/20260714T191746Z-50015.stderr.log    |   0
+ evidence/logs/20260714T191746Z-50015.stdout.log    |  68 ++
+ evidence/logs/20260714T191746Z-50031.stderr.log    |   0
+ evidence/logs/20260714T191746Z-50031.stdout.log    | 145 ++++
+ evidence/logs/20260714T191746Z-50047.stderr.log    |   0
+ evidence/logs/20260714T191746Z-50047.stdout.log    |  75 +++
+ evidence/logs/20260714T191755Z-50393.stderr.log    |   0
+ evidence/logs/20260714T191755Z-50393.stdout.log    |  31 +
+ evidence/logs/20260714T191755Z-50409.stderr.log    |   0
+ evidence/logs/20260714T191755Z-50409.stdout.log    |   2 +
+ evidence/logs/20260714T191755Z-50425.stderr.log    |   0
+ evidence/logs/20260714T191755Z-50425.stdout.log    | 213 ++++++
+ evidence/logs/20260714T192056Z-51536.stderr.log    |   0
+ evidence/logs/20260714T192056Z-51536.stdout.log    | 133 ++++
+ evidence/logs/20260714T192113Z-52777.stderr.log    |   0
+ evidence/logs/20260714T192113Z-52777.stdout.log    |   6 +
+ evidence/logs/20260714T192113Z-52786.stderr.log    |   0
+ evidence/logs/20260714T192113Z-52786.stdout.log    |   1 +
+ evidence/logs/20260714T192113Z-52802.stderr.log    |   0
+ evidence/logs/20260714T192113Z-52802.stdout.log    |  65 ++
+ evidence/logs/20260714T192121Z-53346.stderr.log    |   0
+ evidence/logs/20260714T192121Z-53346.stdout.log    | 220 ++++++
+ evidence/logs/20260714T192121Z-53355.stderr.log    |   0
+ evidence/logs/20260714T192121Z-53355.stdout.log    |  29 +
+ evidence/logs/20260714T192121Z-53372.stderr.log    |   1 +
+ evidence/logs/20260714T192121Z-53372.stdout.log    |   0
+ evidence/logs/20260714T192128Z-53838.stderr.log    |   0
+ evidence/logs/20260714T192128Z-53838.stdout.log    | 168 +++++
+ evidence/logs/20260714T192128Z-53854.stderr.log    |   0
+ evidence/logs/20260714T192128Z-53854.stdout.log    | 120 ++++
+ evidence/logs/20260714T192137Z-54192.stderr.log    |   0
+ evidence/logs/20260714T192137Z-54192.stdout.log    |   8 +
+ evidence/logs/20260714T192138Z-54183.stderr.log    |   0
+ evidence/logs/20260714T192138Z-54183.stdout.log    |   1 +
+ evidence/logs/20260714T192138Z-54209.stderr.log    |   0
+ evidence/logs/20260714T192138Z-54209.stdout.log    | 190 ++++++
+ evidence/logs/20260714T192138Z-54225.stderr.log    |   0
+ evidence/logs/20260714T192138Z-54225.stdout.log    |  83 +++
+ evidence/logs/20260714T192146Z-54475.stderr.log    |   0
+ evidence/logs/20260714T192146Z-54475.stdout.log    | 111 +++
+ evidence/logs/20260714T192146Z-54484.stderr.log    |   0
+ evidence/logs/20260714T192146Z-54484.stdout.log    |  42 ++
+ evidence/logs/20260714T192146Z-54500.stderr.log    |   0
+ evidence/logs/20260714T192146Z-54500.stdout.log    |  91 +++
+ evidence/logs/20260714T192146Z-54516.stderr.log    |   0
+ evidence/logs/20260714T192146Z-54516.stdout.log    |  21 +
+ evidence/logs/20260714T192157Z-54758.stderr.log    |   0
+ evidence/logs/20260714T192157Z-54758.stdout.log    | 124 ++++
+ evidence/logs/20260714T192157Z-54767.stderr.log    |   0
+ evidence/logs/20260714T192157Z-54767.stdout.log    |   1 +
+ evidence/logs/20260714T192157Z-54783.stderr.log    |   0
+ evidence/logs/20260714T192157Z-54783.stdout.log    |  91 +++
+ evidence/logs/20260714T192157Z-54799.stderr.log    |   0
+ evidence/logs/20260714T192157Z-54799.stdout.log    | 127 ++++
+ evidence/logs/20260714T192206Z-55048.stderr.log    |   0
+ evidence/logs/20260714T192206Z-55048.stdout.log    |  91 +++
+ evidence/logs/20260714T192206Z-55057.stderr.log    |   0
+ evidence/logs/20260714T192206Z-55057.stdout.log    | 101 +++
+ evidence/logs/20260714T192214Z-55191.stderr.log    |   0
+ evidence/logs/20260714T192214Z-55191.stdout.log    |   6 +
+ evidence/logs/20260714T192214Z-55210.stderr.log    |   0
+ evidence/logs/20260714T192214Z-55210.stdout.log    |   3 +
+ evidence/logs/20260714T192226Z-55673.stderr.log    |   0
+ evidence/logs/20260714T192226Z-55673.stdout.log    | 116 ++++
+ evidence/logs/20260714T192226Z-55689.stderr.log    |   0
+ evidence/logs/20260714T192226Z-55689.stdout.log    |   0
+ evidence/logs/20260714T192236Z-56000.stderr.log    |   0
+ evidence/logs/20260714T192236Z-56000.stdout.log    |  51 ++
+ evidence/logs/20260714T192236Z-56029.stderr.log    |   0
+ evidence/logs/20260714T192236Z-56029.stdout.log    |  19 +
+ evidence/logs/20260714T192248Z-56276.stderr.log    |   0
+ evidence/logs/20260714T192248Z-56276.stdout.log    | 110 +++
+ evidence/logs/20260714T192248Z-56285.stderr.log    |   0
+ evidence/logs/20260714T192248Z-56285.stdout.log    |  31 +
+ evidence/logs/20260714T192301Z-56797.stderr.log    |   0
+ evidence/logs/20260714T192301Z-56797.stdout.log    |  95 +++
+ evidence/logs/20260714T192301Z-56813.stderr.log    |   0
+ evidence/logs/20260714T192301Z-56813.stdout.log    |  31 +
+ evidence/logs/20260714T192301Z-56829.stderr.log    |   0
+ evidence/logs/20260714T192301Z-56829.stdout.log    | 112 +++
+ evidence/logs/20260714T192358Z-57416.stderr.log    |   0
+ evidence/logs/20260714T192358Z-57416.stdout.log    | 131 ++++
+ evidence/logs/20260714T192413Z-58627.stderr.log    |   0
+ evidence/logs/20260714T192413Z-58627.stdout.log    |   0
+ evidence/logs/20260714T192429Z-59608.stderr.log    |   0
+ evidence/logs/20260714T192429Z-59608.stdout.log    |   1 +
+ evidence/logs/20260714T192435Z-59958.stderr.log    |   0
+ evidence/logs/20260714T192435Z-59958.stdout.log    | 172 +++++
+ evidence/logs/20260714T192448Z-60567.stderr.log    |   0
+ evidence/logs/20260714T192448Z-60567.stdout.log    | 277 ++++++++
+ evidence/logs/20260714T192505Z-60949.stderr.log    |   0
+ evidence/logs/20260714T192505Z-60949.stdout.log    |   5 +
+ evidence/logs/20260714T192538Z-61667.stderr.log    |   0
+ evidence/logs/20260714T192538Z-61667.stdout.log    |   7 +
+ evidence/logs/20260714T192538Z-61676.stderr.log    |   0
+ evidence/logs/20260714T192538Z-61676.stdout.log    |   5 +
+ evidence/logs/20260714T192538Z-61734.stderr.log    |   0
+ evidence/logs/20260714T192538Z-61734.stdout.log    |   5 +
+ evidence/logs/20260714T192558Z-63204.stderr.log    |   0
+ evidence/logs/20260714T192558Z-63204.stdout.log    |   1 +
+ evidence/logs/20260714T192558Z-63213.stderr.log    |   0
+ evidence/logs/20260714T192558Z-63213.stdout.log    |  26 +
+ evidence/logs/20260714T192624Z-64243.stderr.log    |   0
+ evidence/logs/20260714T192624Z-64243.stdout.log    |   1 +
+ evidence/logs/20260714T192736Z-67420.stderr.log    |   0
+ evidence/logs/20260714T192736Z-67420.stdout.log    | 173 +++++
+ evidence/logs/20260714T192736Z-67429.stderr.log    |   0
+ evidence/logs/20260714T192736Z-67429.stdout.log    |   0
+ evidence/logs/20260714T192736Z-67445.stderr.log    |   1 +
+ evidence/logs/20260714T192736Z-67445.stdout.log    |   0
+ evidence/logs/20260714T192743Z-67800.stderr.log    |   0
+ evidence/logs/20260714T192743Z-67800.stdout.log    |  54 ++
+ evidence/logs/20260714T192743Z-67809.stderr.log    |   0
+ evidence/logs/20260714T192743Z-67809.stdout.log    |  62 ++
+ evidence/logs/20260714T192853Z-68390.stderr.log    |   0
+ evidence/logs/20260714T192853Z-68390.stdout.log    | 134 ++++
+ evidence/logs/20260714T192906Z-69415.stderr.log    |   0
+ evidence/logs/20260714T192906Z-69415.stdout.log    |   0
+ evidence/logs/20260714T192918Z-70278.stderr.log    |   0
+ evidence/logs/20260714T192918Z-70278.stdout.log    | 172 +++++
+ evidence/logs/20260714T192934Z-71305.stderr.log    |   0
+ evidence/logs/20260714T192934Z-71305.stdout.log    |  71 ++
+ evidence/logs/20260714T192957Z-72039.stderr.log    |   0
+ evidence/logs/20260714T192957Z-72039.stdout.log    |   1 +
+ evidence/logs/20260714T193050Z-74043.stderr.log    |   0
+ evidence/logs/20260714T193050Z-74043.stdout.log    |   1 +
+ evidence/logs/20260714T193134Z-75197.stderr.log    |   0
+ evidence/logs/20260714T193134Z-75197.stdout.log    | 131 ++++
+ evidence/logs/20260714T193134Z-75206.stderr.log    |   0
+ evidence/logs/20260714T193134Z-75206.stdout.log    |   0
+ evidence/logs/20260714T193134Z-75222.stderr.log    |   0
+ evidence/logs/20260714T193134Z-75222.stdout.log    | 637 ++++++++++++++++++
+ evidence/logs/20260714T193153Z-76234.stderr.log    |   0
+ evidence/logs/20260714T193153Z-76234.stdout.log    |   4 +
+ evidence/logs/20260714T193153Z-76250.stderr.log    |   0
+ evidence/logs/20260714T193153Z-76250.stdout.log    |   0
+ evidence/logs/20260714T193153Z-76266.stderr.log    |   0
+ evidence/logs/20260714T193153Z-76266.stdout.log    |  15 +
+ evidence/logs/20260714T193153Z-76282.stderr.log    |   0
+ evidence/logs/20260714T193153Z-76282.stdout.log    | 191 ++++++
+ evidence/logs/20260714T193222Z-76980.stderr.log    |   0
+ evidence/logs/20260714T193222Z-76980.stdout.log    |   0
+ .../fielded-retrieval-smoke-after-order-fix.json   | 180 +++++
+ evidence/logs/fielded-retrieval-smoke.json         | 132 ++++
+ evidence/logs/fielded-retrieval-verification.json  |  13 +
+ .../ragent/framework/convention/ChunkCitation.java |   9 +-
+ infra/init/004-chunk-metadata.sql                  |   5 +
+ infra/postgres.Dockerfile                          |   1 +
+ resources/database/schema_pg.sql                   |   2 +
+ scripts/dubbo/import/import_to_ragent.py           |  15 +-
+ scripts/dubbo/report/verify_fielded_smoke.py       |  41 ++
+ scripts/dubbo/runtime/smoke-fielded-retrieval.py   |  46 ++
+ 191 files changed, 8765 insertions(+), 9 deletions(-)

@@ -20,6 +20,7 @@ package com.nageoffer.ai.ragent.rag.core.retrieve;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
 import com.nageoffer.ai.ragent.framework.trace.RagTraceNode;
 import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
 import com.nageoffer.ai.ragent.rag.core.intent.IntentNode;
@@ -33,6 +34,8 @@ import com.nageoffer.ai.ragent.rag.core.prompt.PromptTemplateLoader;
 import com.nageoffer.ai.ragent.rag.dto.KbResult;
 import com.nageoffer.ai.ragent.rag.dto.RetrievalContext;
 import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.DubboEvidenceGate;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.EvidenceDecision;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
 import io.modelcontextprotocol.spec.McpSchema.TextContent;
 import io.modelcontextprotocol.spec.McpSchema.Tool;
@@ -41,10 +44,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.stream.Collectors;
@@ -69,6 +74,7 @@ public class RetrievalEngine {
     private final MultiChannelRetrievalEngine multiChannelRetrievalEngine;
     private final Executor ragContextExecutor;
     private final Executor mcpBatchExecutor;
+    private final DubboEvidenceGate dubboEvidenceGate;
 
     /**
      * 检索方法：根据子问题意图列表执行检索，整合知识库和MCP工具的结果
@@ -78,6 +84,7 @@ public class RetrievalEngine {
         if (CollUtil.isEmpty(subIntents)) {
             return RetrievalContext.builder()
                     .intentChunks(Map.of())
+                    .evidenceDecision(dubboEvidenceGate.evaluate("", List.of()))
                     .build();
         }
 
@@ -92,7 +99,7 @@ public class RetrievalEngine {
                                 );
                             } catch (Exception e) {
                                 log.error("子问题上下文构建失败，降级为空上下文，question：{}", si.subQuestion(), e);
-                                return new SubQuestionContext(si.subQuestion(), "", "", Map.of());
+                                return new SubQuestionContext(si.subQuestion(), "", "", Map.of(), List.of(), finalTopK);
                             }
                         },
                         ragContextExecutor
@@ -109,19 +116,35 @@ public class RetrievalEngine {
             }
         }
 
-        boolean singleQuestion = contexts.size() == 1;
+        String evidenceQuestion = subIntents.stream()
+                .map(SubQuestionIntent::subQuestion)
+                .filter(StrUtil::isNotBlank)
+                .collect(Collectors.joining("\n"));
+        EvidenceDecision evidenceDecision = dubboEvidenceGate.evaluate(
+                evidenceQuestion,
+                uniqueChunks(mergedIntentChunks)
+        );
+        // Keep complete retrieval results in intentChunks for deterministic retrieval metrics, but
+        // expose only gate-admitted chunks to the LLM context. When the gate is disabled (A-D
+        // controlled experiments), the original context remains unchanged.
+        List<SubQuestionContext> promptContexts = evidenceDecision.isGateEnabled()
+                        && evidenceDecision.isAnswerAllowed()
+                ? admitForPrompt(contexts, Set.copyOf(evidenceDecision.getUsedChunkIds()))
+                : contexts;
+
+        boolean singleQuestion = promptContexts.size() == 1;
         String kbContext;
         String mcpContext;
 
         if (singleQuestion) {
-            SubQuestionContext only = contexts.get(0);
+            SubQuestionContext only = promptContexts.get(0);
             kbContext = StrUtil.emptyIfNull(only.kbContext()).trim();
             mcpContext = StrUtil.emptyIfNull(only.mcpContext()).trim();
         } else {
             StringBuilder kbBuilder = new StringBuilder();
             StringBuilder mcpBuilder = new StringBuilder();
             int globalIndex = 0;
-            for (SubQuestionContext context : contexts) {
+            for (SubQuestionContext context : promptContexts) {
                 boolean hasKb = StrUtil.isNotBlank(context.kbContext());
                 boolean hasMcp = StrUtil.isNotBlank(context.mcpContext());
                 if (hasKb || hasMcp) {
@@ -142,7 +165,56 @@ public class RetrievalEngine {
                 .mcpContext(mcpContext)
                 .kbContext(kbContext)
                 .intentChunks(mergedIntentChunks)
+                .evidenceDecision(evidenceDecision)
                 .build();
+    }
+
+    private List<SubQuestionContext> admitForPrompt(List<SubQuestionContext> contexts, Set<String> admittedIds) {
+        return contexts.stream().map(context -> {
+            Map<String, List<RetrievedChunk>> admitted = new LinkedHashMap<>();
+            context.intentChunks().forEach((intentId, chunks) -> admitted.put(
+                    intentId,
+                    chunks.stream()
+                            .filter(chunk -> admittedIds.contains(citationId(chunk)))
+                            .toList()
+            ));
+            String kbContext = contextFormatter.formatKbContext(
+                    context.kbIntents(),
+                    admitted,
+                    context.topK()
+            );
+            return new SubQuestionContext(
+                    context.question(),
+                    kbContext,
+                    context.mcpContext(),
+                    admitted,
+                    context.kbIntents(),
+                    context.topK()
+            );
+        }).toList();
+    }
+
+    private String citationId(RetrievedChunk chunk) {
+        ChunkCitation citation = chunk.getCitation() != null
+                ? chunk.getCitation()
+                : ChunkCitation.from(chunk.getId(), chunk.getMetadata());
+        return citation.getChunkId();
+    }
+
+    private List<RetrievedChunk> uniqueChunks(Map<String, List<RetrievedChunk>> intentChunks) {
+        Map<String, RetrievedChunk> unique = new LinkedHashMap<>();
+        if (intentChunks == null) {
+            return List.of();
+        }
+        intentChunks.values().stream()
+                .filter(Objects::nonNull)
+                .flatMap(List::stream)
+                .filter(Objects::nonNull)
+                .forEach(chunk -> unique.putIfAbsent(
+                        StrUtil.blankToDefault(chunk.getId(), String.valueOf(System.identityHashCode(chunk))),
+                        chunk
+                ));
+        return List.copyOf(unique.values());
     }
 
     private SubQuestionContext buildSubQuestionContext(SubQuestionIntent intent, int topK) {
@@ -155,7 +227,14 @@ public class RetrievalEngine {
                 ? executeMcpAndMerge(intent.subQuestion(), mcpIntents)
                 : "";
 
-        return new SubQuestionContext(intent.subQuestion(), kbResult.groupedContext(), mcpContext, kbResult.intentChunks());
+        return new SubQuestionContext(
+                intent.subQuestion(),
+                kbResult.groupedContext(),
+                mcpContext,
+                kbResult.intentChunks(),
+                kbIntents,
+                topK
+        );
     }
 
     /**
@@ -285,6 +364,8 @@ public class RetrievalEngine {
     private record SubQuestionContext(String question,
                                       String kbContext,
                                       String mcpContext,
-                                      Map<String, List<RetrievedChunk>> intentChunks) {
+                                      Map<String, List<RetrievedChunk>> intentChunks,
+                                      List<NodeScore> kbIntents,
+                                      int topK) {
     }
 }

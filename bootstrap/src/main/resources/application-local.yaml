@@ -12,6 +12,13 @@ spring:
 rag:
   async:
     enabled: false
+  dubbo:
+    fielded-retrieval:
+      enabled: ${RAG_DUBBO_FIELDED_RETRIEVAL_ENABLED:true}
+    evidence-gate:
+      enabled: ${RAG_DUBBO_EVIDENCE_GATE_ENABLED:true}
+      max-citations: ${RAG_DUBBO_EVIDENCE_MAX_CITATIONS:20}
+      min-lexical-coverage: ${RAG_DUBBO_EVIDENCE_MIN_LEXICAL_COVERAGE:0.08}
   storage:
     type: s3
     s3:

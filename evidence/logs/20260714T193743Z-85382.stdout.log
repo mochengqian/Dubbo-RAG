@@ -1,0 +1,10 @@
+39:    private static final Pattern ISSUE_NUMBER = Pattern.compile("(?i)\\bissue\\s*#?\\s*(\\d+)\\b");
+63:        Set<Integer> issueNumbers = integerMatches(ISSUE_NUMBER, safe);
+66:        ambiguousNumbers.removeAll(issueNumbers);
+69:        Set<String> sourceTypes = new LinkedHashSet<>();
+70:        if (lower.matches("(?s).*\\b(?:docs?|documentation|readme)\\b.*")) sourceTypes.add("documentation");
+71:        if (lower.matches("(?s).*\\bissues?\\b.*")) sourceTypes.add("issue");
+72:        if (lower.matches("(?s).*\\b(?:pr|pull request)s?\\b.*")) sourceTypes.add("pull_request");
+73:        if (lower.matches("(?s).*\\breleases?\\b.*")) sourceTypes.add("release");
+88:                .issueNumbers(issueNumbers.stream().toList())
+92:                .sourceTypes(sourceTypes.stream().toList())

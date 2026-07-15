@@ -20,6 +20,7 @@ package com.nageoffer.ai.ragent.rag.core.prompt;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
 import com.nageoffer.ai.ragent.rag.core.intent.IntentNode;
 import com.nageoffer.ai.ragent.rag.core.intent.NodeScore;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
@@ -101,8 +102,8 @@ public class DefaultContextFormatter implements ContextFormatter {
         }
 
         String body = allChunks.stream()
-                .map(RetrievedChunk::getText)
-                .collect(Collectors.joining("\n"));
+                .map(this::formatEvidenceChunk)
+                .collect(Collectors.joining("\n\n"));
         return renderKbSection(snippetSection, body);
     }
 
@@ -128,8 +129,8 @@ public class DefaultContextFormatter implements ContextFormatter {
         }
 
         String body = chunks.stream()
-                .map(RetrievedChunk::getText)
-                .collect(Collectors.joining("\n"));
+                .map(this::formatEvidenceChunk)
+                .collect(Collectors.joining("\n\n"));
         return renderKbSection("", body);
     }
 
@@ -195,8 +196,43 @@ public class DefaultContextFormatter implements ContextFormatter {
     private String joinChunkTexts(List<RetrievedChunk> chunks, int topK) {
         return chunks.stream()
                 .limit(topK)
-                .map(RetrievedChunk::getText)
-                .collect(Collectors.joining("\n"));
+                .map(this::formatEvidenceChunk)
+                .collect(Collectors.joining("\n\n"));
+    }
+
+    /**
+     * Keep citation metadata adjacent to the exact text shown to the model. This boundary makes a
+     * citation auditable and prevents a URL/title from being inferred from a different chunk.
+     */
+    private String formatEvidenceChunk(RetrievedChunk chunk) {
+        ChunkCitation citation = chunk.getCitation() != null
+                ? chunk.getCitation()
+                : ChunkCitation.from(chunk.getId(), chunk.getMetadata());
+        chunk.setCitation(citation);
+        return "<evidence-chunk>\n"
+                + tag("chunk-id", citation.getChunkId())
+                + tag("raw-id", citation.getRawId())
+                + tag("source-type", citation.getSourceType())
+                + tag("repository", citation.getRepository())
+                + tag("number", citation.getNumber())
+                + tag("versions", String.join(",", citation.getVersions()))
+                + tag("title", citation.getTitle())
+                + tag("url", citation.getUrl())
+                + tag("collected-at", citation.getCollectedAt())
+                + tag("state", citation.getState())
+                + tag("release-tag", citation.getReleaseTag())
+                + "<text>\n" + StrUtil.emptyIfNull(chunk.getText()) + "\n</text>\n"
+                + "</evidence-chunk>";
+    }
+
+    private String tag(String name, String value) {
+        return "<" + name + ">" + escapeMetadata(StrUtil.emptyIfNull(value)) + "</" + name + ">\n";
+    }
+
+    private String escapeMetadata(String value) {
+        return value.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
     }
 
     private String mergeAllResultsToText(Map<String, List<CallToolResult>> toolResults) {

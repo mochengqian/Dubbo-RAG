@@ -1,0 +1,2 @@
+4622:COMMAND=python3 -c import\ json\;\ \[print\(json.dumps\(x\,ensure_ascii=False\)\)\ for\ x\ in\ map\(json.loads\,open\(\"datasets/processed/chunks.jsonl\"\)\)\ if\ x.get\(\"raw_id\"\)==\"github:apache/dubbo-admin:issue:1178\"\]
+4631:COMMAND=python3 -c import\ json\;\ m=json.load\(open\(\"datasets/manifests/ragent-import-metadata-v1.json\"\)\)\;\ print\(\[x\ for\ x\ in\ m\[\"mappings\"\]\ if\ x\[\"raw_id\"\]==\"github:apache/dubbo-admin:issue:1178\"\]\)

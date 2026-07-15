@@ -154,6 +154,14 @@ public class StreamChatEventHandler implements StreamCallback {
     }
 
     @Override
+    public void onEvidence(Object evidence) {
+        if (taskManager.isCancelled(taskId) || evidence == null) {
+            return;
+        }
+        sender.sendEvent(SSEEventType.EVIDENCE.value(), evidence);
+    }
+
+    @Override
     public void onComplete() {
         if (taskManager.isCancelled(taskId)) {
             return;

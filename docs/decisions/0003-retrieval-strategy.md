@@ -26,3 +26,11 @@
 - 旧数据缺少元数据时保留 chunk id 和文本，不伪造 URL、仓库或版本。
 - 现有 ES 索引可通过 `putMapping` 增加 keyword 字段，但旧文档需要重新索引才会获得字段值。
 - 查询解析是规则与正则实现，不替代语义召回；未识别出的自然语言仍由上游通用检索处理。
+
+## 证据准入补充决策
+
+生成前执行代码级 `DubboEvidenceGate`，而不是把拒答仅交给 Prompt。门禁要求候选具备稳定 chunk/raw/source/repository/URL/采集时间字段，并逐一验证用户显式给出的仓库、来源类型、状态、Issue/PR 编号、Release、版本、配置键、类/异常和错误签名。领域外、低词面相关、字段冲突或无完整引用候选会返回稳定拒答原因并跳过 LLM。
+
+门禁接纳的 chunk 才进入生成上下文；完整召回列表仍保留在评测响应中，避免因证据过滤破坏 Recall@K/MRR 的可重算性。SSE 单独发送 `evidence` 事件，包含 `usedChunkIds`、`citationUrls`、引用对象、`refusalReason` 和 retrieval trace。回答 Prompt 中的每个事实结论要求使用 `[真实 chunk id]`，但结构化 SSE 引用才是机器可核验的权威记录。
+
+门禁可通过 `RAG_DUBBO_EVIDENCE_GATE_ENABLED=false` 关闭，以支持 A-D 控制实验；E 方案启用。固定阈值不跨模型声称为最优，后续只能用 tune 集调整，冻结 test 集不得参与调参。

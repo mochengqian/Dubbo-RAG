@@ -26,14 +26,14 @@ Only code and evidence added after the frozen baseline may be described as this 
 | Metadata dropped at retrieval boundary | PG/Milvus/ES retrievers return id/text/score only | persist and restore structured metadata through retrieval | Implemented for PG, Milvus and ES; runtime query validation follows after restart |
 | No Dubbo query parser | generic term mapping + LLM rewrite only | deterministic repository/version/config/class/error/number/state parser | Implemented with 8 parser tests |
 | No field filters/boosts | PG vector collection filter and ES collection filter only | exact-field matching, conflict-safe filters and boosts | Implemented in the main postprocessor chain; 19 focused tests and real issue-query smoke pass |
-| No structured citations | context formatter concatenates text | used chunk IDs, source URLs and citation payload | Not implemented yet |
-| Refusal only on empty context | `handleEmptyRetrieval` | explicit evidence gate with source/score/support/conflict/out-of-scope reasons | Not implemented yet |
+| No structured citations | context formatter concatenates text | used chunk IDs, source URLs and citation payload | Implemented in the answer main chain, SSE and `/rag/eval`; 31 focused tests and real SSE smoke pass |
+| Refusal only on empty context | `handleEmptyRetrieval` | explicit evidence gate with source/score/support/conflict/out-of-scope reasons | Implemented before LLM invocation; real out-of-scope SSE returns `OUT_OF_SCOPE` |
 | No frozen evaluation corpus | no evaluation dataset files | AI-built, cross-verified candidate set; frozen tune/test manifest and hash | Not implemented yet |
 | No A-E reproducible runner | `/rag/eval` has one hard-coded pipeline | independent configs, smoke/full runs, three repetitions, raw JSONL | Not implemented yet |
 | No required metric/report pipeline | no report scripts/raw runs | deterministic retrieval metrics, answer/judge records, latency/cost summaries | Not implemented yet |
 
 ## Current contribution wording boundary
 
-The branch may claim the committed data pipeline and the query/metadata code only with their exact code, test and commit references. It must not yet claim completed fielded retrieval, evidence gating, a frozen evaluation set, A-E experiments, or numeric improvements.
+The branch may claim the committed data pipeline, query/metadata adaptation, fielded retrieval, structured citations and deterministic evidence gate only with their exact code, test and commit references. It must not yet claim a frozen evaluation set, completed A-E experiments, answer-quality metrics or numeric improvements. The single allow/refuse SSE smoke establishes runtime behavior only and is not an effectiveness benchmark.
 
 Each later contribution will require all of: code diff, focused tests, generated data or run records where applicable, an independent Git commit, and an entry in `reports/evidence-map.md`.

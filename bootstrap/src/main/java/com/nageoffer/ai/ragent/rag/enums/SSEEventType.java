@@ -35,6 +35,9 @@ public enum SSEEventType {
      */
     MESSAGE("message"),
 
+    /** Structured citations, evidence decision and retrieval trace. */
+    EVIDENCE("evidence"),
+
     /**
      * 模型回复完成事件
      */

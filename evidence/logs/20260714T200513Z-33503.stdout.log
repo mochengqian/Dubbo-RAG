@@ -1,0 +1,2 @@
+The status of dubbo-admin issue #1178 is **closed**.[dubbo-026be90245dfcfa9fa639ddb]
+{'chunkId': 'dubbo-026be90245dfcfa9fa639ddb', 'collectedAt': '2026-07-14T18:48:27Z', 'number': '1178', 'rawId': 'github:apache/dubbo-admin:issue:1178', 'releaseTag': None, 'repository': 'apache/dubbo-admin', 'sourceType': 'issue', 'state': 'closed', 'title': 'Admin第一版迭代：dubboctl 部分', 'url': 'https://github.com/apache/dubbo-admin/issues/1178', 'versions': ['0.3.0', '0.5.0', '11.1.6', '20.0.2', '4.3.0', '6.52.4']}

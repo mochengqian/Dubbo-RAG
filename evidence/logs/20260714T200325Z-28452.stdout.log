@@ -1,0 +1,142 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ragent-ai                                                          [pom]
+[INFO] framework                                                          [jar]
+[INFO] infra-ai                                                           [jar]
+[INFO] bootstrap                                                          [jar]
+[INFO] 
+[INFO] ----------------------< com.nageoffer.ai:ragent >-----------------------
+[INFO] Building ragent-ai 0.0.1-SNAPSHOT                                  [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ ragent ---
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ ragent ---
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:framework >---------------------
+[INFO] Building framework 0.0.1-SNAPSHOT                                  [2/4]
+[INFO]   from framework/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ framework ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ framework ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/framework/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ framework ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ framework ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:infra-ai >----------------------
+[INFO] Building infra-ai 0.0.1-SNAPSHOT                                   [3/4]
+[INFO]   from infra-ai/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ infra-ai ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ infra-ai ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ infra-ai ---
+[INFO] skip non existing resourceDirectory /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/infra-ai/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ infra-ai ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ infra-ai ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.nageoffer.ai:bootstrap >---------------------
+[INFO] Building bootstrap 0.0.1-SNAPSHOT                                  [4/4]
+[INFO]   from bootstrap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ bootstrap ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ bootstrap ---
+[INFO] Copying 20 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ bootstrap ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 438 source files with javac [debug parameters target 17] to target/classes
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/JsonResponseParser.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/main/java/com/nageoffer/ai/ragent/ingestion/util/JsonResponseParser.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ bootstrap ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ bootstrap ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ bootstrap ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug parameters target 17] to target/test-classes
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java: /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java uses or overrides a deprecated API.
+[INFO] /Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/bootstrap/src/test/java/com/nageoffer/ai/ragent/rag/Intent/VectorIntentClassifier.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ bootstrap ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.nageoffer.ai.ragent.framework.convention.ChunkCitationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.nageoffer.ai.ragent.framework.convention.ChunkCitationTest
+[INFO] Running com.nageoffer.ai.ragent.rag.core.prompt.DefaultContextFormatterCitationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in com.nageoffer.ai.ragent.rag.core.prompt.DefaultContextFormatterCitationTest
+[INFO] Running com.nageoffer.ai.ragent.rag.core.retrieve.postprocessor.FusionPostProcessorTest
+04:03:32.733 [main] INFO com.nageoffer.ai.ragent.rag.core.retrieve.postprocessor.FusionPostProcessor -- RRF 融合完成 - 通道数: 2, k: 60, 融合后: 2 个, 截断上限: 50, 送入 Rerank: 2 个
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.nageoffer.ai.ragent.rag.core.retrieve.postprocessor.FusionPostProcessorTest
+[INFO] Running com.nageoffer.ai.ragent.rag.core.retrieve.RetrievalEngineEvidenceBoundaryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.nageoffer.ai.ragent.rag.core.retrieve.RetrievalEngineEvidenceBoundaryTest
+[INFO] Running com.nageoffer.ai.ragent.rag.dubbo.evidence.DubboEvidenceGateTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.nageoffer.ai.ragent.rag.dubbo.evidence.DubboEvidenceGateTest
+[INFO] Running com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessorTest
+04:03:32.792 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=2, kept=1, dropped=1
+04:03:32.793 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=3, kept=2, dropped=1
+04:03:32.794 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=1, kept=1, dropped=0
+04:03:32.795 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=2, kept=1, dropped=1
+04:03:32.795 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=2, kept=1, dropped=1
+04:03:32.796 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=3, kept=2, dropped=1
+04:03:32.797 [main] INFO com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessor -- Dubbo fielded retrieval completed - input=2, kept=2, dropped=0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.nageoffer.ai.ragent.rag.dubbo.retrieval.DubboFieldedRetrievalPostProcessorTest
+[INFO] Running com.nageoffer.ai.ragent.rag.dubbo.query.DubboQueryParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.nageoffer.ai.ragent.rag.dubbo.query.DubboQueryParserTest
+[INFO] Running com.nageoffer.ai.ragent.rag.service.pipeline.StreamChatPipelineEvidenceGateTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.nageoffer.ai.ragent.rag.service.pipeline.StreamChatPipelineEvidenceGateTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ragent-ai 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] ragent-ai .......................................... SUCCESS [  0.459 s]
+[INFO] framework .......................................... SUCCESS [  0.399 s]
+[INFO] infra-ai ........................................... SUCCESS [  0.043 s]
+[INFO] bootstrap .......................................... SUCCESS [  5.464 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.488 s
+[INFO] Finished at: 2026-07-15T04:03:32+08:00
+[INFO] ------------------------------------------------------------------------

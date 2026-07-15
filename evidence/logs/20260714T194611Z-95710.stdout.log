@@ -1,0 +1,4 @@
+44: * - 默认方法 chat(String) / streamChat(String) 主要用于简单问答
+115:    default StreamCancellationHandle streamChat(String prompt, StreamCallback callback) {
+119:        return streamChat(req, callback);
+136:    StreamCancellationHandle streamChat(ChatRequest request, StreamCallback callback);

@@ -93,6 +93,14 @@ public class DubboFieldedRetrievalPostProcessor implements SearchResultPostProce
         }
         kept.sort(Comparator.comparing(DubboFieldedRetrievalPostProcessor::scoreOf).reversed());
         context.getMetadata().put(TRACE_CONTEXT_KEY, trace);
+        // SearchContext is request-local and otherwise disappears after the processor chain. Attach
+        // the immutable trace rows to surviving chunks so the evidence gate/evaluation API can expose
+        // both kept and rejected candidates without shared mutable request state.
+        for (RetrievedChunk chunk : kept) {
+            Map<String, Object> metadata = mutableMetadata(chunk);
+            metadata.put(TRACE_CONTEXT_KEY, List.copyOf(trace));
+            chunk.setMetadata(metadata);
+        }
         long dropped = trace.stream().filter(row -> Boolean.FALSE.equals(row.get("kept"))).count();
         log.info("Dubbo fielded retrieval completed - input={}, kept={}, dropped={}", chunks.size(), kept.size(), dropped);
         return kept;

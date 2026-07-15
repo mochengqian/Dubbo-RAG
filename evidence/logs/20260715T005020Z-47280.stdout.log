@@ -1,0 +1,21 @@
+ .../rag/core/prompt/DefaultContextFormatter.java   |  48 +-
+ .../ragent/rag/core/retrieve/RetrievalEngine.java  |  93 +-
+ .../ai/ragent/rag/dto/RetrievalContext.java        |   4 +
+ .../DubboFieldedRetrievalPostProcessor.java        |   8 +
+ .../ai/ragent/rag/enums/SSEEventType.java          |   3 +
+ .../ai/ragent/rag/eval/EvalController.java         |   8 +
+ .../nageoffer/ai/ragent/rag/eval/EvalResponse.java |  16 +
+ .../service/handler/StreamChatEventHandler.java    |   8 +
+ .../rag/service/pipeline/StreamChatPipeline.java   |  23 +
+ .../src/main/resources/application-local.yaml      |   7 +
+ .../src/main/resources/prompt/answer-chat-kb.st    |   5 +-
+ .../resources/prompt/answer-chat-mcp-kb-mixed.st   |   6 +
+ docs/audit/upstream-vs-custom.md                   |   6 +-
+ docs/decisions/0003-retrieval-strategy.md          |   8 +
+ evidence/commands/execution.log                    | 963 +++++++++++++++++++++
+ evidence/logs/20260714T192934Z-71305.stdout.log    |   5 +
+ .../infra/chat/ForwardingStreamCallback.java       |   5 +
+ .../ai/ragent/infra/chat/StreamCallback.java       |   7 +
+ .../ragent/infra/rerank/BaiLianRerankClient.java   |  10 +-
+ infra/env.example                                  |   4 +
+ 20 files changed, 1220 insertions(+), 17 deletions(-)

@@ -17,10 +17,13 @@
 
 package com.nageoffer.ai.ragent.rag.eval;
 
+import com.nageoffer.ai.ragent.framework.convention.ChunkCitation;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.EvidenceDecision;
 import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 评测检索接口出参（纯检索证据，无 LLM 输出）
@@ -80,4 +83,17 @@ public class EvalResponse {
      * 总耗时（毫秒）
      */
     private long latencyMs;
+
+    /** Stable citation projection for all chunks admitted by the evidence gate. */
+    private List<ChunkCitation> citations;
+
+    private List<String> usedChunkIds;
+
+    private List<String> citationUrls;
+
+    private String refusalReason;
+
+    private Map<String, Object> retrievalTrace;
+
+    private EvidenceDecision evidenceDecision;
 }

@@ -37,6 +37,7 @@ import com.nageoffer.ai.ragent.rag.core.rewrite.RewriteResult;
 import com.nageoffer.ai.ragent.rag.dto.IntentGroup;
 import com.nageoffer.ai.ragent.rag.dto.RetrievalContext;
 import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.EvidenceDecision;
 import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
 import com.nageoffer.ai.ragent.rag.service.handler.StreamTaskManager;
 import lombok.RequiredArgsConstructor;
@@ -88,6 +89,9 @@ public class StreamChatPipeline {
         }
 
         RetrievalContext retrievalCtx = retrieve(ctx);
+        if (handleEvidenceDecision(ctx, retrievalCtx)) {
+            return;
+        }
         if (handleEmptyRetrieval(ctx, retrievalCtx)) {
             return;
         }
@@ -163,6 +167,25 @@ public class StreamChatPipeline {
         }
         StreamCallback callback = ctx.getCallback();
         callback.onContent("未检索到与问题相关的文档内容。");
+        callback.onComplete();
+        return true;
+    }
+
+    /**
+     * Evidence is always emitted as a separate SSE event. A rejected decision short-circuits before
+     * prompt construction and LLM invocation, so refusal cannot be bypassed by model behavior.
+     */
+    private boolean handleEvidenceDecision(StreamChatContext ctx, RetrievalContext retrievalCtx) {
+        EvidenceDecision decision = retrievalCtx == null ? null : retrievalCtx.getEvidenceDecision();
+        if (decision == null) {
+            return false;
+        }
+        StreamCallback callback = ctx.getCallback();
+        callback.onEvidence(decision);
+        if (decision.isAnswerAllowed()) {
+            return false;
+        }
+        callback.onContent(decision.getRefusalMessage());
         callback.onComplete();
         return true;
     }

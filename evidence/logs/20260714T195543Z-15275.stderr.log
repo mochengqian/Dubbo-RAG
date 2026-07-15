@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/runtime/smoke-evidence-gate.py", line 109, in <module>
+    main()
+    ~~~~^^
+  File "/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com/scripts/dubbo/runtime/smoke-evidence-gate.py", line 83, in main
+    raise RuntimeError(f"allow path did not emit an admitted evidence decision; raw prefix={allow['raw_sse'][:500]!r}")
+RuntimeError: allow path did not emit an admitted evidence decision; raw prefix='event:meta\ndata:{"conversationId":"2077119872084496384","taskId":"2077119872084496385"}\n\nevent:message\ndata:{"type":"response","delta":"T"}\n\nevent:message\ndata:{"type":"response","delta":"h"}\n\nevent:message\ndata:{"type":"response","delta":"e"}\n\nevent:message\ndata:{"type":"response","delta":" "}\n\nevent:message\ndata:{"type":"response","delta":"s"}\n\nevent:message\ndata:{"type":"response","delta":"t"}\n\nevent:message\ndata:{"type":"response","delta":"a"}\n\nevent:message\ndata:{"type":"response","delta":"'

@@ -1,0 +1,2225 @@
+{
+  "allow": {
+    "answer": "The status of dubbo-admin issue #1178 is **closed**.[dubbo-026be90245dfcfa9fa639ddb]",
+    "elapsed_ms": 10932.44,
+    "evidence": {
+      "answerAllowed": true,
+      "citationUrls": [
+        "https://github.com/apache/dubbo-admin/issues/1178"
+      ],
+      "citations": [
+        {
+          "chunkId": "dubbo-026be90245dfcfa9fa639ddb",
+          "collectedAt": "2026-07-14T18:48:27Z",
+          "number": "1178",
+          "rawId": "github:apache/dubbo-admin:issue:1178",
+          "releaseTag": null,
+          "repository": "apache/dubbo-admin",
+          "sourceType": "issue",
+          "state": "closed",
+          "title": "Admin第一版迭代：dubboctl 部分",
+          "url": "https://github.com/apache/dubbo-admin/issues/1178",
+          "versions": [
+            "0.3.0",
+            "0.5.0",
+            "11.1.6",
+            "20.0.2",
+            "4.3.0",
+            "6.52.4"
+          ]
+        }
+      ],
+      "gateEnabled": true,
+      "refusalMessage": null,
+      "refusalReason": null,
+      "retrievalTrace": {
+        "admitted_chunk_count": 1,
+        "candidate_count": 50,
+        "citation_complete_candidates": 1,
+        "exact_field_check": "passed",
+        "fielded_retrieval": [
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105752790536192",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.67324007,
+            "score_before": 0.67324007
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112192456466432",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.67324007
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104378510053376",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.67324007,
+            "score_before": 0.67324007
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104405475233792",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.65725875,
+            "score_before": 0.65725875
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105776819703808",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.65725875,
+            "score_before": 0.65725875
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112217211248640",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.65725875
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105765025320960",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6520658,
+            "score_before": 0.6520658
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104392196067328",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6520658,
+            "score_before": 0.6520658
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112204619948032",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.6520658
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105736168509440",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.62603843,
+            "score_before": 0.62603843
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104360159973376",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.62603843,
+            "score_before": 0.62603843
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112174085414912",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.62603843
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104416602722304",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6259082,
+            "score_before": 0.6259082
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104364467523584",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6259082,
+            "score_before": 0.6259082
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112178120335360",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.6259082
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105786969919488",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6259082,
+            "score_before": 0.6259082
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112227701202944",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.6259082
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105739742056448",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6259082,
+            "score_before": 0.6259082
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112191240118272",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.6055787
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105751469330432",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6055787,
+            "score_before": 0.6055787
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104377272733696",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.6055787,
+            "score_before": 0.6055787
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112220256313344",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.59970623
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105779831214080",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59970623,
+            "score_before": 0.59970623
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104409019420672",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59970623,
+            "score_before": 0.59970623
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105773556535296",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59825474,
+            "score_before": 0.59825474
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104401931046912",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59825474,
+            "score_before": 0.59825474
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112213545426944",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.59825474
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112177407303680",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.59411585
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104363796434944",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59411585,
+            "score_before": 0.59411585
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105739121299456",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59411585,
+            "score_before": 0.59411585
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105740404756480",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59369993,
+            "score_before": 0.59369993
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112178925641728",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.59369993
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104365151195136",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59369993,
+            "score_before": 0.59369993
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104397166317568",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59295017,
+            "score_before": 0.59295017
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112208914915328",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.59295017
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105769290928128",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59295017,
+            "score_before": 0.59295017
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112227101417472",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.59073555
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105786412077056",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59073555,
+            "score_before": 0.59073555
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104416023908352",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.59073555,
+            "score_before": 0.59073555
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105789553610752",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5898586,
+            "score_before": 0.5898586
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104419823947776",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5898586,
+            "score_before": 0.5898586
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112230389751808",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5898586
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112185787523072",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5846473
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112235242561536",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5846473
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105794054098944",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5846473,
+            "score_before": 0.5846473
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104371518148608",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5846473,
+            "score_before": 0.5846473
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105746801070080",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5846473,
+            "score_before": 0.5846473
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104424462848000",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5846473,
+            "score_before": 0.5846473
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104392992985088",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57866603,
+            "score_before": 0.57866603
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105765671243776",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57866603,
+            "score_before": 0.57866603
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112205274259456",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.57866603
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104384415633408",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57702404,
+            "score_before": 0.57702404
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105758045999104",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57702404,
+            "score_before": 0.57702404
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112197867118592",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.57702404
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105762395492352",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5747233,
+            "score_before": 0.5747233
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104389532684288",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5747233,
+            "score_before": 0.5747233
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112202447298560",
+            "drop_reason": "source_type_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5747233
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112207144919040",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.573073
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104395203383296",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.573073,
+            "score_before": 0.573073
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105767520931840",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.573073,
+            "score_before": 0.573073
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112223221686272",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.57278407
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104412353892352",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57278407,
+            "score_before": 0.57278407
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105782796587008",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57278407,
+            "score_before": 0.57278407
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105784000352256",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57044786,
+            "score_before": 0.57044786
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112224421257216",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.57044786
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104413566046208",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.57044786,
+            "score_before": 0.57044786
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105779294343168",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5654075,
+            "score_before": 0.5654075
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104408428023808",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5654075,
+            "score_before": 0.5654075
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112219706859520",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5654075
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104386756055040",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5639245,
+            "score_before": 0.5639245
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112199712612352",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5639245
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105759878909952",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5639245,
+            "score_before": 0.5639245
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105755214843904",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.56300956,
+            "score_before": 0.56300956
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104381089550336",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.56300956,
+            "score_before": 0.56300956
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112195027574784",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.56300956
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112195665108992",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5601888
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104381748056064",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5601888,
+            "score_before": 0.5601888
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105755864961024",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5601888,
+            "score_before": 0.5601888
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105741197479936",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.55669403,
+            "score_before": 0.55669403
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104365801312256",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.55669403,
+            "score_before": 0.55669403
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112179684810752",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.55669403
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112222663843840",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.55507594
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104411770884096",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.55507594,
+            "score_before": 0.55507594
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105782238744576",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.55507594,
+            "score_before": 0.55507594
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105773053218816",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.552059,
+            "score_before": 0.552059
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112213071470592",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.552059
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104401444507648",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.552059,
+            "score_before": 0.552059
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105775821459456",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.55123436,
+            "score_before": 0.55123436
+          },
+          {
+            "boost": 1.0,
+            "chunk_id": "2077112216007483392",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [
+              "issue_number",
+              "repository",
+              "source_type"
+            ],
+            "score_after": 1.1024687,
+            "score_before": 0.55123436
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104404258885632",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.55123436,
+            "score_before": 0.55123436
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104415562534912",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5489748,
+            "score_before": 0.5489748
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105785959092224",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5489748,
+            "score_before": 0.5489748
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112226589712384",
+            "drop_reason": "issue_number_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.5489748
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105754673778688",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.54604644,
+            "score_before": 0.54604644
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104380535902208",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.54604644,
+            "score_before": 0.54604644
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112194448760832",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.54604644
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077112234579861504",
+            "drop_reason": "repository_conflict",
+            "kept": false,
+            "matched_fields": [],
+            "score_after": null,
+            "score_before": 0.54443824
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077104423800147968",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.54443824,
+            "score_before": 0.54443824
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105793412370432",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.54443824,
+            "score_before": 0.54443824
+          },
+          {
+            "boost": 0.0,
+            "chunk_id": "2077105778166075392",
+            "drop_reason": null,
+            "kept": true,
+            "matched_fields": [],
+            "score_after": 0.5441228,
+            "score_before": 0.5441228
+          }
+        ],
+        "lexical_coverage": 0.0,
+        "min_lexical_coverage": 0.08,
+        "outcome": "evidence_admitted",
+        "parsed_fields": {
+          "ambiguous_numbers": [],
+          "class_names": [],
+          "config_keys": [],
+          "error_signatures": [],
+          "exception_names": [],
+          "issue_numbers": [
+            1178
+          ],
+          "pr_numbers": [],
+          "release_tags": [],
+          "repositories": [
+            "apache/dubbo-admin"
+          ],
+          "source_types": [
+            "issue"
+          ],
+          "states": [],
+          "versions": []
+        },
+        "question": "What is the status of dubbo-admin issue #1178？",
+        "ranked_candidates": [
+          {
+            "chunk_id": "dubbo-026be90245dfcfa9fa639ddb",
+            "matched_fields": [
+              "issue_number",
+              "repository",
+              "source_type"
+            ],
+            "number": "1178",
+            "raw_id": "github:apache/dubbo-admin:issue:1178",
+            "repository": "apache/dubbo-admin",
+            "score": 1.1024687,
+            "source_type": "issue",
+            "url": "https://github.com/apache/dubbo-admin/issues/1178",
+            "versions": [
+              "0.3.0",
+              "0.5.0",
+              "11.1.6",
+              "20.0.2",
+              "4.3.0",
+              "6.52.4"
+            ]
+          },
+          {
+            "chunk_id": "2077105752790536192",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.67324007,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104378510053376",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.67324007,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104405475233792",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.65725875,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105776819703808",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.65725875,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105765025320960",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6520658,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104392196067328",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6520658,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105736168509440",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.62603843,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104360159973376",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.62603843,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104416602722304",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6259082,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104364467523584",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6259082,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105786969919488",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6259082,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105739742056448",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6259082,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105751469330432",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6055787,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104377272733696",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.6055787,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105779831214080",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59970623,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104409019420672",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59970623,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105773556535296",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59825474,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104401931046912",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59825474,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104363796434944",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59411585,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105739121299456",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59411585,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105740404756480",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59369993,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104365151195136",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59369993,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104397166317568",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59295017,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105769290928128",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59295017,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105786412077056",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59073555,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104416023908352",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.59073555,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105789553610752",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5898586,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104419823947776",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5898586,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105794054098944",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5846473,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104371518148608",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5846473,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105746801070080",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5846473,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104424462848000",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5846473,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104392992985088",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57866603,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105765671243776",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57866603,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104384415633408",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57702404,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105758045999104",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57702404,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105762395492352",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5747233,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104389532684288",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5747233,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104395203383296",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.573073,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105767520931840",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.573073,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104412353892352",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57278407,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105782796587008",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57278407,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105784000352256",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57044786,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104413566046208",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.57044786,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105779294343168",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5654075,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104408428023808",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5654075,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104386756055040",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5639245,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105759878909952",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.5639245,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105755214843904",
+            "matched_fields": [],
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.56300956,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          }
+        ],
+        "scope_hint": true
+      },
+      "usedChunkIds": [
+        "dubbo-026be90245dfcfa9fa639ddb"
+      ]
+    },
+    "question": "What is the status of dubbo-admin issue #1178?",
+    "raw_sse": "event:meta\ndata:{\"conversationId\":\"2077122155283247104\",\"taskId\":\"2077122155283247105\"}\n\nevent:evidence\ndata:{\"gateEnabled\":true,\"answerAllowed\":true,\"refusalReason\":null,\"refusalMessage\":null,\"usedChunkIds\":[\"dubbo-026be90245dfcfa9fa639ddb\"],\"citationUrls\":[\"https://github.com/apache/dubbo-admin/issues/1178\"],\"citations\":[{\"chunkId\":\"dubbo-026be90245dfcfa9fa639ddb\",\"rawId\":\"github:apache/dubbo-admin:issue:1178\",\"sourceType\":\"issue\",\"repository\":\"apache/dubbo-admin\",\"number\":\"1178\",\"versions\":[\"0.3.0\",\"0.5.0\",\"11.1.6\",\"20.0.2\",\"4.3.0\",\"6.52.4\"],\"title\":\"Admin第一版迭代：dubboctl 部分\",\"url\":\"https://github.com/apache/dubbo-admin/issues/1178\",\"collectedAt\":\"2026-07-14T18:48:27Z\",\"state\":\"closed\",\"releaseTag\":null}],\"retrievalTrace\":{\"question\":\"What is the status of dubbo-admin issue #1178？\",\"candidate_count\":50,\"parsed_fields\":{\"repositories\":[\"apache/dubbo-admin\"],\"versions\":[],\"config_keys\":[],\"class_names\":[],\"exception_names\":[],\"error_signatures\":[],\"issue_numbers\":[1178],\"pr_numbers\":[],\"ambiguous_numbers\":[],\"release_tags\":[],\"source_types\":[\"issue\"],\"states\":[]},\"ranked_candidates\":[{\"chunk_id\":\"dubbo-026be90245dfcfa9fa639ddb\",\"score\":1.1024687,\"raw_id\":\"github:apache/dubbo-admin:issue:1178\",\"source_type\":\"issue\",\"repository\":\"apache/dubbo-admin\",\"number\":\"1178\",\"versions\":[\"0.3.0\",\"0.5.0\",\"11.1.6\",\"20.0.2\",\"4.3.0\",\"6.52.4\"],\"url\":\"https://github.com/apache/dubbo-admin/issues/1178\",\"matched_fields\":[\"issue_number\",\"repository\",\"source_type\"]},{\"chunk_id\":\"2077105752790536192\",\"score\":0.67324007,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104378510053376\",\"score\":0.67324007,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104405475233792\",\"score\":0.65725875,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105776819703808\",\"score\":0.65725875,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105765025320960\",\"score\":0.6520658,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104392196067328\",\"score\":0.6520658,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105736168509440\",\"score\":0.62603843,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104360159973376\",\"score\":0.62603843,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104416602722304\",\"score\":0.6259082,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104364467523584\",\"score\":0.6259082,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105786969919488\",\"score\":0.6259082,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105739742056448\",\"score\":0.6259082,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105751469330432\",\"score\":0.6055787,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104377272733696\",\"score\":0.6055787,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105779831214080\",\"score\":0.59970623,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104409019420672\",\"score\":0.59970623,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105773556535296\",\"score\":0.59825474,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104401931046912\",\"score\":0.59825474,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104363796434944\",\"score\":0.59411585,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105739121299456\",\"score\":0.59411585,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105740404756480\",\"score\":0.59369993,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104365151195136\",\"score\":0.59369993,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104397166317568\",\"score\":0.59295017,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105769290928128\",\"score\":0.59295017,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105786412077056\",\"score\":0.59073555,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104416023908352\",\"score\":0.59073555,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105789553610752\",\"score\":0.5898586,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104419823947776\",\"score\":0.5898586,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105794054098944\",\"score\":0.5846473,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104371518148608\",\"score\":0.5846473,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105746801070080\",\"score\":0.5846473,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104424462848000\",\"score\":0.5846473,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104392992985088\",\"score\":0.57866603,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105765671243776\",\"score\":0.57866603,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104384415633408\",\"score\":0.57702404,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105758045999104\",\"score\":0.57702404,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105762395492352\",\"score\":0.5747233,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104389532684288\",\"score\":0.5747233,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104395203383296\",\"score\":0.573073,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105767520931840\",\"score\":0.573073,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104412353892352\",\"score\":0.57278407,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105782796587008\",\"score\":0.57278407,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105784000352256\",\"score\":0.57044786,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104413566046208\",\"score\":0.57044786,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105779294343168\",\"score\":0.5654075,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104408428023808\",\"score\":0.5654075,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077104386756055040\",\"score\":0.5639245,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105759878909952\",\"score\":0.5639245,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]},{\"chunk_id\":\"2077105755214843904\",\"score\":0.56300956,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":[]}],\"fielded_retrieval\":[{\"chunk_id\":\"2077105752790536192\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.67324007,\"score_after\":0.67324007},{\"chunk_id\":\"2077112192456466432\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.67324007,\"score_after\":null},{\"chunk_id\":\"2077104378510053376\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.67324007,\"score_after\":0.67324007},{\"chunk_id\":\"2077104405475233792\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.65725875,\"score_after\":0.65725875},{\"chunk_id\":\"2077105776819703808\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.65725875,\"score_after\":0.65725875},{\"chunk_id\":\"2077112217211248640\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.65725875,\"score_after\":null},{\"chunk_id\":\"2077105765025320960\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6520658,\"score_after\":0.6520658},{\"chunk_id\":\"2077104392196067328\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6520658,\"score_after\":0.6520658},{\"chunk_id\":\"2077112204619948032\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6520658,\"score_after\":null},{\"chunk_id\":\"2077105736168509440\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.62603843,\"score_after\":0.62603843},{\"chunk_id\":\"2077104360159973376\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.62603843,\"score_after\":0.62603843},{\"chunk_id\":\"2077112174085414912\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.62603843,\"score_after\":null},{\"chunk_id\":\"2077104416602722304\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6259082,\"score_after\":0.6259082},{\"chunk_id\":\"2077104364467523584\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6259082,\"score_after\":0.6259082},{\"chunk_id\":\"2077112178120335360\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6259082,\"score_after\":null},{\"chunk_id\":\"2077105786969919488\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6259082,\"score_after\":0.6259082},{\"chunk_id\":\"2077112227701202944\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6259082,\"score_after\":null},{\"chunk_id\":\"2077105739742056448\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6259082,\"score_after\":0.6259082},{\"chunk_id\":\"2077112191240118272\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6055787,\"score_after\":null},{\"chunk_id\":\"2077105751469330432\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6055787,\"score_after\":0.6055787},{\"chunk_id\":\"2077104377272733696\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.6055787,\"score_after\":0.6055787},{\"chunk_id\":\"2077112220256313344\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59970623,\"score_after\":null},{\"chunk_id\":\"2077105779831214080\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59970623,\"score_after\":0.59970623},{\"chunk_id\":\"2077104409019420672\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59970623,\"score_after\":0.59970623},{\"chunk_id\":\"2077105773556535296\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59825474,\"score_after\":0.59825474},{\"chunk_id\":\"2077104401931046912\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59825474,\"score_after\":0.59825474},{\"chunk_id\":\"2077112213545426944\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59825474,\"score_after\":null},{\"chunk_id\":\"2077112177407303680\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59411585,\"score_after\":null},{\"chunk_id\":\"2077104363796434944\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59411585,\"score_after\":0.59411585},{\"chunk_id\":\"2077105739121299456\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59411585,\"score_after\":0.59411585},{\"chunk_id\":\"2077105740404756480\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59369993,\"score_after\":0.59369993},{\"chunk_id\":\"2077112178925641728\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59369993,\"score_after\":null},{\"chunk_id\":\"2077104365151195136\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59369993,\"score_after\":0.59369993},{\"chunk_id\":\"2077104397166317568\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59295017,\"score_after\":0.59295017},{\"chunk_id\":\"2077112208914915328\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59295017,\"score_after\":null},{\"chunk_id\":\"2077105769290928128\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59295017,\"score_after\":0.59295017},{\"chunk_id\":\"2077112227101417472\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59073555,\"score_after\":null},{\"chunk_id\":\"2077105786412077056\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59073555,\"score_after\":0.59073555},{\"chunk_id\":\"2077104416023908352\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.59073555,\"score_after\":0.59073555},{\"chunk_id\":\"2077105789553610752\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5898586,\"score_after\":0.5898586},{\"chunk_id\":\"2077104419823947776\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5898586,\"score_after\":0.5898586},{\"chunk_id\":\"2077112230389751808\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5898586,\"score_after\":null},{\"chunk_id\":\"2077112185787523072\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5846473,\"score_after\":null},{\"chunk_id\":\"2077112235242561536\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5846473,\"score_after\":null},{\"chunk_id\":\"2077105794054098944\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5846473,\"score_after\":0.5846473},{\"chunk_id\":\"2077104371518148608\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5846473,\"score_after\":0.5846473},{\"chunk_id\":\"2077105746801070080\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5846473,\"score_after\":0.5846473},{\"chunk_id\":\"2077104424462848000\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5846473,\"score_after\":0.5846473},{\"chunk_id\":\"2077104392992985088\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57866603,\"score_after\":0.57866603},{\"chunk_id\":\"2077105765671243776\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57866603,\"score_after\":0.57866603},{\"chunk_id\":\"2077112205274259456\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57866603,\"score_after\":null},{\"chunk_id\":\"2077104384415633408\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57702404,\"score_after\":0.57702404},{\"chunk_id\":\"2077105758045999104\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57702404,\"score_after\":0.57702404},{\"chunk_id\":\"2077112197867118592\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57702404,\"score_after\":null},{\"chunk_id\":\"2077105762395492352\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5747233,\"score_after\":0.5747233},{\"chunk_id\":\"2077104389532684288\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5747233,\"score_after\":0.5747233},{\"chunk_id\":\"2077112202447298560\",\"kept\":false,\"drop_reason\":\"source_type_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5747233,\"score_after\":null},{\"chunk_id\":\"2077112207144919040\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.573073,\"score_after\":null},{\"chunk_id\":\"2077104395203383296\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.573073,\"score_after\":0.573073},{\"chunk_id\":\"2077105767520931840\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.573073,\"score_after\":0.573073},{\"chunk_id\":\"2077112223221686272\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57278407,\"score_after\":null},{\"chunk_id\":\"2077104412353892352\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57278407,\"score_after\":0.57278407},{\"chunk_id\":\"2077105782796587008\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57278407,\"score_after\":0.57278407},{\"chunk_id\":\"2077105784000352256\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57044786,\"score_after\":0.57044786},{\"chunk_id\":\"2077112224421257216\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57044786,\"score_after\":null},{\"chunk_id\":\"2077104413566046208\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.57044786,\"score_after\":0.57044786},{\"chunk_id\":\"2077105779294343168\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5654075,\"score_after\":0.5654075},{\"chunk_id\":\"2077104408428023808\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5654075,\"score_after\":0.5654075},{\"chunk_id\":\"2077112219706859520\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5654075,\"score_after\":null},{\"chunk_id\":\"2077104386756055040\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5639245,\"score_after\":0.5639245},{\"chunk_id\":\"2077112199712612352\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5639245,\"score_after\":null},{\"chunk_id\":\"2077105759878909952\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5639245,\"score_after\":0.5639245},{\"chunk_id\":\"2077105755214843904\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.56300956,\"score_after\":0.56300956},{\"chunk_id\":\"2077104381089550336\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.56300956,\"score_after\":0.56300956},{\"chunk_id\":\"2077112195027574784\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.56300956,\"score_after\":null},{\"chunk_id\":\"2077112195665108992\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5601888,\"score_after\":null},{\"chunk_id\":\"2077104381748056064\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5601888,\"score_after\":0.5601888},{\"chunk_id\":\"2077105755864961024\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5601888,\"score_after\":0.5601888},{\"chunk_id\":\"2077105741197479936\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55669403,\"score_after\":0.55669403},{\"chunk_id\":\"2077104365801312256\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55669403,\"score_after\":0.55669403},{\"chunk_id\":\"2077112179684810752\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55669403,\"score_after\":null},{\"chunk_id\":\"2077112222663843840\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55507594,\"score_after\":null},{\"chunk_id\":\"2077104411770884096\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55507594,\"score_after\":0.55507594},{\"chunk_id\":\"2077105782238744576\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55507594,\"score_after\":0.55507594},{\"chunk_id\":\"2077105773053218816\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.552059,\"score_after\":0.552059},{\"chunk_id\":\"2077112213071470592\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.552059,\"score_after\":null},{\"chunk_id\":\"2077104401444507648\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.552059,\"score_after\":0.552059},{\"chunk_id\":\"2077105775821459456\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55123436,\"score_after\":0.55123436},{\"chunk_id\":\"2077112216007483392\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[\"issue_number\",\"repository\",\"source_type\"],\"boost\":1.0,\"score_before\":0.55123436,\"score_after\":1.1024687},{\"chunk_id\":\"2077104404258885632\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.55123436,\"score_after\":0.55123436},{\"chunk_id\":\"2077104415562534912\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5489748,\"score_after\":0.5489748},{\"chunk_id\":\"2077105785959092224\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5489748,\"score_after\":0.5489748},{\"chunk_id\":\"2077112226589712384\",\"kept\":false,\"drop_reason\":\"issue_number_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5489748,\"score_after\":null},{\"chunk_id\":\"2077105754673778688\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.54604644,\"score_after\":0.54604644},{\"chunk_id\":\"2077104380535902208\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.54604644,\"score_after\":0.54604644},{\"chunk_id\":\"2077112194448760832\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.54604644,\"score_after\":null},{\"chunk_id\":\"2077112234579861504\",\"kept\":false,\"drop_reason\":\"repository_conflict\",\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.54443824,\"score_after\":null},{\"chunk_id\":\"2077104423800147968\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.54443824,\"score_after\":0.54443824},{\"chunk_id\":\"2077105793412370432\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.54443824,\"score_after\":0.54443824},{\"chunk_id\":\"2077105778166075392\",\"kept\":true,\"drop_reason\":null,\"matched_fields\":[],\"boost\":0.0,\"score_before\":0.5441228,\"score_after\":0.5441228}],\"citation_complete_candidates\":1,\"exact_field_check\":\"passed\",\"lexical_coverage\":0.0,\"min_lexical_coverage\":0.08,\"scope_hint\":true,\"outcome\":\"evidence_admitted\",\"admitted_chunk_count\":1}}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"T\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"h\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"e\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"s\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"t\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"a\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"t\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"u\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"s\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"o\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"f\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"u\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"o\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"-\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"a\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"m\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"i\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"n\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"i\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"s\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"s\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"u\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"e\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"#\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"1\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"1\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"7\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"8\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"i\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"s\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"*\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"*\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"c\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"l\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"o\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"s\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"e\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"*\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"*\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\".\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"[\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"u\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"o\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"-\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"0\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"2\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"6\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"e\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"9\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"0\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"2\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"4\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"5\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"f\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"c\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"f\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"a\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"9\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"f\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"a\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"6\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"3\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"9\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"d\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"]\"}\n\nevent:finish\ndata:{\"messageId\":\"2077122200921468928\",\"title\":\"dubbo-admin issue #1178 状态\"}\n\nevent:done\ndata:[DONE]\n\n"
+  },
+  "refuse": {
+    "answer": "证据不足，无法基于当前 Dubbo 知识库可靠回答。原因：OUT_OF_SCOPE",
+    "elapsed_ms": 1049.186,
+    "evidence": {
+      "answerAllowed": false,
+      "citationUrls": [],
+      "citations": [],
+      "gateEnabled": true,
+      "refusalMessage": "证据不足，无法基于当前 Dubbo 知识库可靠回答。原因：OUT_OF_SCOPE",
+      "refusalReason": "OUT_OF_SCOPE",
+      "retrievalTrace": {
+        "candidate_count": 50,
+        "citation_complete_candidates": 17,
+        "exact_field_check": "passed",
+        "fielded_retrieval": [],
+        "lexical_coverage": 0.0,
+        "min_lexical_coverage": 0.08,
+        "outcome": "refused",
+        "parsed_fields": {
+          "ambiguous_numbers": [],
+          "class_names": [],
+          "config_keys": [],
+          "error_signatures": [],
+          "exception_names": [],
+          "issue_numbers": [],
+          "pr_numbers": [],
+          "release_tags": [],
+          "repositories": [],
+          "source_types": [],
+          "states": [],
+          "versions": []
+        },
+        "question": "How do I bake sourdough bread？",
+        "ranked_candidates": [
+          {
+            "chunk_id": "2077105785409638400",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.26602024,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-0152c5388c523dd30e506922",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0probeCustomResourceDefinition.yaml",
+            "repository": "apache/dubbo-admin",
+            "score": 0.26602024,
+            "source_type": "config_example",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0probeCustomResourceDefinition.yaml",
+            "versions": [
+              "0.18.0",
+              "0.25.0",
+              "0.28.0.",
+              "0.31.0.",
+              "0.32.0.",
+              "0.85.0",
+              "2.0",
+              "2.27.0",
+              "2.35.0",
+              "2.36.0.",
+              "2.41.0",
+              "2.41.0.",
+              "2.43.0",
+              "2.43.0.",
+              "2.45.0.",
+              "2.47.0.",
+              "2.49.0.",
+              "2.50.0.",
+              "3.0.0."
+            ]
+          },
+          {
+            "chunk_id": "2077104415017275392",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.26602024,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104363343450112",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.25233138,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-440289f2a261efd285b0a44b",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/swagger/README.md",
+            "repository": "apache/dubbo-admin",
+            "score": 0.25233138,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/swagger/README.md",
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105738701869056",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.25233138,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104407865987072",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.2472668,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105778841358336",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.2472668,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-29fd281e930bd3504e15cb7c",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md",
+            "repository": "apache/dubbo-go",
+            "score": 0.2472668,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md",
+            "versions": [
+              "1.21.0",
+              "1.24",
+              "127.0.0.1",
+              "2.0-green.svg",
+              "3.3.0",
+              "3.3.1"
+            ]
+          },
+          {
+            "chunk_id": "2077104395979329536",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.22252336,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105768158466048",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.22252336,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-246298f63481b30878ecee73",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md",
+            "repository": "apache/dubbo-go",
+            "score": 0.22252336,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md",
+            "versions": [
+              "1.21.0",
+              "1.24",
+              "127.0.0.1",
+              "2.0-green.svg",
+              "3.3.0",
+              "3.3.1"
+            ]
+          },
+          {
+            "chunk_id": "2077104371094523904",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.20143712,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-0563644db82d9320ec58403d",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/sample/README.md",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.20143712,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/sample/README.md",
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105746390028288",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.20143712,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105774907101184",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19635779,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104403285807104",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19635779,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-0082cee5ede9bdb944f73c2e",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml",
+            "repository": "apache/dubbo-admin",
+            "score": 0.19635779,
+            "source_type": "config_example",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml",
+            "versions": [
+              "0.18.0",
+              "0.25.0",
+              "0.28.0.",
+              "0.31.0.",
+              "0.32.0.",
+              "0.85.0",
+              "2.0",
+              "2.17.0.",
+              "2.27.0.",
+              "2.28.0.",
+              "2.35.0",
+              "2.36.0.",
+              "2.37.0.",
+              "2.41.0",
+              "2.41.0.",
+              "2.43.0",
+              "2.43.0.",
+              "2.45.0.",
+              "2.47.0.",
+              "2.48.0.",
+              "2.49.0.",
+              "2.50.0.",
+              "3.0.0."
+            ]
+          },
+          {
+            "chunk_id": "2077105740404756480",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19264407,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-001eef8da2b365a7210b9a70",
+            "matched_fields": null,
+            "number": "2",
+            "raw_id": "github:apache/dubbo-go:issue:2",
+            "repository": "apache/dubbo-go",
+            "score": 0.19264407,
+            "source_type": "issue",
+            "url": "https://github.com/apache/dubbo-go/issues/2",
+            "versions": [
+              "1.5.5"
+            ]
+          },
+          {
+            "chunk_id": "2077104365151195136",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19264407,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-321a1f1706cfc2091b930556",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.19183941,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md",
+            "versions": [
+              "2.0",
+              "2.0-green.svg"
+            ]
+          },
+          {
+            "chunk_id": "2077104412353892352",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19183941,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105782796587008",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19183941,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104423317803008",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19107509,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-02359b295c02a064a2bf4ad1",
+            "matched_fields": null,
+            "number": "979",
+            "raw_id": "github:apache/dubbo-go-pixiu:pull_request:979",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.19107509,
+            "source_type": "pull_request",
+            "url": "https://github.com/apache/dubbo-go-pixiu/pull/979",
+            "versions": [
+              "0.0",
+              "0.5.2",
+              "1.6.0",
+              "26.29"
+            ]
+          },
+          {
+            "chunk_id": "2077105792963579904",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.19107509,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-33ccb0e337810d7ca8f3be5a",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.18105242,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md",
+            "versions": [
+              "2.0",
+              "2.0-green.svg"
+            ]
+          },
+          {
+            "chunk_id": "2077104423800147968",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18105242,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105793412370432",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18105242,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104365801312256",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18084276,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105741197479936",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18084276,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-01b3361fbf28ca5e79c59670",
+            "matched_fields": null,
+            "number": "3325",
+            "raw_id": "github:apache/dubbo-go:pull_request:3325",
+            "repository": "apache/dubbo-go",
+            "score": 0.18084276,
+            "source_type": "pull_request",
+            "url": "https://github.com/apache/dubbo-go/pull/3325",
+            "versions": [
+              "0.0",
+              "0.39",
+              "50.79",
+              "51.18"
+            ]
+          },
+          {
+            "chunk_id": "2077105762395492352",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18050417,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-b26dc5eb8c66f8a5754181aa",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md",
+            "repository": "apache/dubbo-admin",
+            "score": 0.18050417,
+            "source_type": "documentation",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md",
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104389532684288",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18050417,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104401016688640",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18033661,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105772549902336",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.18033661,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-29200971e4c52e1f09ec7505",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/developer/README.md",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.18033661,
+            "source_type": "readme",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/developer/README.md",
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-01057e857c6e7aed43a32fa7",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/user/filter/metric.md",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.17991655,
+            "source_type": "documentation",
+            "url": "https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/user/filter/metric.md",
+            "versions": [
+              "0.0.0.0",
+              "1.0"
+            ]
+          },
+          {
+            "chunk_id": "2077105770687631360",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.17991655,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104398785318912",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.17991655,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-019a6797a54960ae1f936116",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/nodeExporter-prometheusRule.yaml",
+            "repository": "apache/dubbo-admin",
+            "score": 0.17129634,
+            "source_type": "config_example",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/nodeExporter-prometheusRule.yaml",
+            "versions": [
+              "0.01",
+              "0.05",
+              "0.75",
+              "1.9.1",
+              "2.0"
+            ]
+          },
+          {
+            "chunk_id": "2077105796058976256",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.17129634,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104426375450624",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.17129634,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105736168509440",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.17105536,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-3b9ed31bf40e9c3f29388614",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md",
+            "repository": "apache/dubbo-admin",
+            "score": 0.17105536,
+            "source_type": "documentation",
+            "url": "https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md",
+            "versions": []
+          },
+          {
+            "chunk_id": "2077104360159973376",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.17105536,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "2077105773053218816",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": null,
+            "repository": null,
+            "score": 0.1703178,
+            "source_type": null,
+            "url": null,
+            "versions": []
+          },
+          {
+            "chunk_id": "dubbo-06cffcebcf789df7abfc37c0",
+            "matched_fields": null,
+            "number": null,
+            "raw_id": "github:apache/dubbo-go-pixiu:release:v1.0.0-rc3",
+            "repository": "apache/dubbo-go-pixiu",
+            "score": 0.1703178,
+            "source_type": "release",
+            "url": "https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.0.0-rc3",
+            "versions": [
+              "1.0.0-rc2",
+              "1.0.0-rc3",
+              "1.0.4",
+              "1.11.3"
+            ]
+          }
+        ],
+        "refusal_reason": "OUT_OF_SCOPE",
+        "scope_hint": false
+      },
+      "usedChunkIds": []
+    },
+    "question": "How do I bake sourdough bread?",
+    "raw_sse": "event:meta\ndata:{\"conversationId\":\"2077122201093435392\",\"taskId\":\"2077122201093435393\"}\n\nevent:evidence\ndata:{\"gateEnabled\":true,\"answerAllowed\":false,\"refusalReason\":\"OUT_OF_SCOPE\",\"refusalMessage\":\"证据不足，无法基于当前 Dubbo 知识库可靠回答。原因：OUT_OF_SCOPE\",\"usedChunkIds\":[],\"citationUrls\":[],\"citations\":[],\"retrievalTrace\":{\"question\":\"How do I bake sourdough bread？\",\"candidate_count\":50,\"parsed_fields\":{\"repositories\":[],\"versions\":[],\"config_keys\":[],\"class_names\":[],\"exception_names\":[],\"error_signatures\":[],\"issue_numbers\":[],\"pr_numbers\":[],\"ambiguous_numbers\":[],\"release_tags\":[],\"source_types\":[],\"states\":[]},\"ranked_candidates\":[{\"chunk_id\":\"2077105785409638400\",\"score\":0.26602024,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-0152c5388c523dd30e506922\",\"score\":0.26602024,\"raw_id\":\"git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0probeCustomResourceDefinition.yaml\",\"source_type\":\"config_example\",\"repository\":\"apache/dubbo-admin\",\"number\":null,\"versions\":[\"0.18.0\",\"0.25.0\",\"0.28.0.\",\"0.31.0.\",\"0.32.0.\",\"0.85.0\",\"2.0\",\"2.27.0\",\"2.35.0\",\"2.36.0.\",\"2.41.0\",\"2.41.0.\",\"2.43.0\",\"2.43.0.\",\"2.45.0.\",\"2.47.0.\",\"2.49.0.\",\"2.50.0.\",\"3.0.0.\"],\"url\":\"https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0probeCustomResourceDefinition.yaml\",\"matched_fields\":null},{\"chunk_id\":\"2077104415017275392\",\"score\":0.26602024,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104363343450112\",\"score\":0.25233138,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-440289f2a261efd285b0a44b\",\"score\":0.25233138,\"raw_id\":\"git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/swagger/README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-admin\",\"number\":null,\"versions\":[],\"url\":\"https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/swagger/README.md\",\"matched_fields\":null},{\"chunk_id\":\"2077105738701869056\",\"score\":0.25233138,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104407865987072\",\"score\":0.2472668,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105778841358336\",\"score\":0.2472668,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-29fd281e930bd3504e15cb7c\",\"score\":0.2472668,\"raw_id\":\"git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-go\",\"number\":null,\"versions\":[\"1.21.0\",\"1.24\",\"127.0.0.1\",\"2.0-green.svg\",\"3.3.0\",\"3.3.1\"],\"url\":\"https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md\",\"matched_fields\":null},{\"chunk_id\":\"2077104395979329536\",\"score\":0.22252336,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105768158466048\",\"score\":0.22252336,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-246298f63481b30878ecee73\",\"score\":0.22252336,\"raw_id\":\"git:apache/dubbo-go:b87881aa2982cdef7b8e7a74a78b3b9682c5af48:README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-go\",\"number\":null,\"versions\":[\"1.21.0\",\"1.24\",\"127.0.0.1\",\"2.0-green.svg\",\"3.3.0\",\"3.3.1\"],\"url\":\"https://github.com/apache/dubbo-go/blob/b87881aa2982cdef7b8e7a74a78b3b9682c5af48/README.md\",\"matched_fields\":null},{\"chunk_id\":\"2077104371094523904\",\"score\":0.20143712,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-0563644db82d9320ec58403d\",\"score\":0.20143712,\"raw_id\":\"git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/sample/README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":null,\"versions\":[],\"url\":\"https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/sample/README.md\",\"matched_fields\":null},{\"chunk_id\":\"2077105746390028288\",\"score\":0.20143712,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105774907101184\",\"score\":0.19635779,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104403285807104\",\"score\":0.19635779,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-0082cee5ede9bdb944f73c2e\",\"score\":0.19635779,\"raw_id\":\"git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml\",\"source_type\":\"config_example\",\"repository\":\"apache/dubbo-admin\",\"number\":null,\"versions\":[\"0.18.0\",\"0.25.0\",\"0.28.0.\",\"0.31.0.\",\"0.32.0.\",\"0.85.0\",\"2.0\",\"2.17.0.\",\"2.27.0.\",\"2.28.0.\",\"2.35.0\",\"2.36.0.\",\"2.37.0.\",\"2.41.0\",\"2.41.0.\",\"2.43.0\",\"2.43.0.\",\"2.45.0.\",\"2.47.0.\",\"2.48.0.\",\"2.49.0.\",\"2.50.0.\",\"3.0.0.\"],\"url\":\"https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/setup/0servicemonitorCustomResourceDefinition.yaml\",\"matched_fields\":null},{\"chunk_id\":\"2077105740404756480\",\"score\":0.19264407,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-001eef8da2b365a7210b9a70\",\"score\":0.19264407,\"raw_id\":\"github:apache/dubbo-go:issue:2\",\"source_type\":\"issue\",\"repository\":\"apache/dubbo-go\",\"number\":\"2\",\"versions\":[\"1.5.5\"],\"url\":\"https://github.com/apache/dubbo-go/issues/2\",\"matched_fields\":null},{\"chunk_id\":\"2077104365151195136\",\"score\":0.19264407,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-321a1f1706cfc2091b930556\",\"score\":0.19183941,\"raw_id\":\"git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":null,\"versions\":[\"2.0\",\"2.0-green.svg\"],\"url\":\"https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md\",\"matched_fields\":null},{\"chunk_id\":\"2077104412353892352\",\"score\":0.19183941,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105782796587008\",\"score\":0.19183941,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104423317803008\",\"score\":0.19107509,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-02359b295c02a064a2bf4ad1\",\"score\":0.19107509,\"raw_id\":\"github:apache/dubbo-go-pixiu:pull_request:979\",\"source_type\":\"pull_request\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":\"979\",\"versions\":[\"0.0\",\"0.5.2\",\"1.6.0\",\"26.29\"],\"url\":\"https://github.com/apache/dubbo-go-pixiu/pull/979\",\"matched_fields\":null},{\"chunk_id\":\"2077105792963579904\",\"score\":0.19107509,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-33ccb0e337810d7ca8f3be5a\",\"score\":0.18105242,\"raw_id\":\"git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":null,\"versions\":[\"2.0\",\"2.0-green.svg\"],\"url\":\"https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/README.md\",\"matched_fields\":null},{\"chunk_id\":\"2077104423800147968\",\"score\":0.18105242,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105793412370432\",\"score\":0.18105242,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104365801312256\",\"score\":0.18084276,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105741197479936\",\"score\":0.18084276,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-01b3361fbf28ca5e79c59670\",\"score\":0.18084276,\"raw_id\":\"github:apache/dubbo-go:pull_request:3325\",\"source_type\":\"pull_request\",\"repository\":\"apache/dubbo-go\",\"number\":\"3325\",\"versions\":[\"0.0\",\"0.39\",\"50.79\",\"51.18\"],\"url\":\"https://github.com/apache/dubbo-go/pull/3325\",\"matched_fields\":null},{\"chunk_id\":\"2077105762395492352\",\"score\":0.18050417,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-b26dc5eb8c66f8a5754181aa\",\"score\":0.18050417,\"raw_id\":\"git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md\",\"source_type\":\"documentation\",\"repository\":\"apache/dubbo-admin\",\"number\":null,\"versions\":[],\"url\":\"https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md\",\"matched_fields\":null},{\"chunk_id\":\"2077104389532684288\",\"score\":0.18050417,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104401016688640\",\"score\":0.18033661,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105772549902336\",\"score\":0.18033661,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-29200971e4c52e1f09ec7505\",\"score\":0.18033661,\"raw_id\":\"git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/developer/README.md\",\"source_type\":\"readme\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":null,\"versions\":[],\"url\":\"https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/developer/README.md\",\"matched_fields\":null},{\"chunk_id\":\"dubbo-01057e857c6e7aed43a32fa7\",\"score\":0.17991655,\"raw_id\":\"git:apache/dubbo-go-pixiu:08c072042220cf33f6b9af2d74a5f8c49a430971:docs/user/filter/metric.md\",\"source_type\":\"documentation\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":null,\"versions\":[\"0.0.0.0\",\"1.0\"],\"url\":\"https://github.com/apache/dubbo-go-pixiu/blob/08c072042220cf33f6b9af2d74a5f8c49a430971/docs/user/filter/metric.md\",\"matched_fields\":null},{\"chunk_id\":\"2077105770687631360\",\"score\":0.17991655,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104398785318912\",\"score\":0.17991655,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-019a6797a54960ae1f936116\",\"score\":0.17129634,\"raw_id\":\"git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:release/kubernetes/monitoring/nodeExporter-prometheusRule.yaml\",\"source_type\":\"config_example\",\"repository\":\"apache/dubbo-admin\",\"number\":null,\"versions\":[\"0.01\",\"0.05\",\"0.75\",\"1.9.1\",\"2.0\"],\"url\":\"https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/release/kubernetes/monitoring/nodeExporter-prometheusRule.yaml\",\"matched_fields\":null},{\"chunk_id\":\"2077105796058976256\",\"score\":0.17129634,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077104426375450624\",\"score\":0.17129634,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105736168509440\",\"score\":0.17105536,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-3b9ed31bf40e9c3f29388614\",\"score\":0.17105536,\"raw_id\":\"git:apache/dubbo-admin:b4c6cbfcc546d19fd19acda72c52a830941e2c6d:docs/server-develop.md\",\"source_type\":\"documentation\",\"repository\":\"apache/dubbo-admin\",\"number\":null,\"versions\":[],\"url\":\"https://github.com/apache/dubbo-admin/blob/b4c6cbfcc546d19fd19acda72c52a830941e2c6d/docs/server-develop.md\",\"matched_fields\":null},{\"chunk_id\":\"2077104360159973376\",\"score\":0.17105536,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"2077105773053218816\",\"score\":0.1703178,\"raw_id\":null,\"source_type\":null,\"repository\":null,\"number\":null,\"versions\":[],\"url\":null,\"matched_fields\":null},{\"chunk_id\":\"dubbo-06cffcebcf789df7abfc37c0\",\"score\":0.1703178,\"raw_id\":\"github:apache/dubbo-go-pixiu:release:v1.0.0-rc3\",\"source_type\":\"release\",\"repository\":\"apache/dubbo-go-pixiu\",\"number\":null,\"versions\":[\"1.0.0-rc2\",\"1.0.0-rc3\",\"1.0.4\",\"1.11.3\"],\"url\":\"https://github.com/apache/dubbo-go-pixiu/releases/tag/v1.0.0-rc3\",\"matched_fields\":null}],\"fielded_retrieval\":[],\"citation_complete_candidates\":17,\"exact_field_check\":\"passed\",\"lexical_coverage\":0.0,\"min_lexical_coverage\":0.08,\"scope_hint\":false,\"outcome\":\"refused\",\"refusal_reason\":\"OUT_OF_SCOPE\"}}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"证\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"据\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"不\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"足\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"，\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"无\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"法\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"基\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"于\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"当\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"前\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"D\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"u\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"b\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"o\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\" \"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"知\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"识\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"库\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"可\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"靠\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"回\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"答\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"。\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"原\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"因\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"：\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"O\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"U\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"T\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"_\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"O\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"F\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"_\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"S\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"C\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"O\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"P\"}\n\nevent:message\ndata:{\"type\":\"response\",\"delta\":\"E\"}\n\nevent:finish\ndata:{\"messageId\":\"2077122205447122944\",\"title\":\"如何制作酸面包\"}\n\nevent:done\ndata:[DONE]\n\n"
+  }
+}
