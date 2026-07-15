@@ -1,0 +1,14 @@
+[feat/dubbo-rag c55fa15] docs: add experiment and failure analysis reports
+ 13 files changed, 1092 insertions(+)
+ create mode 100644 evidence/logs/20260715T072603Z-53902.stderr.log
+ create mode 100644 evidence/logs/20260715T072603Z-53902.stdout.log
+ create mode 100644 evidence/logs/20260715T072610Z-54402.stderr.log
+ create mode 100644 evidence/logs/20260715T072610Z-54402.stdout.log
+ create mode 100644 evidence/logs/20260715T072619Z-54653.stderr.log
+ create mode 100644 evidence/logs/20260715T072619Z-54653.stdout.log
+ create mode 100644 evidence/logs/20260715T072706Z-55109.stderr.log
+ create mode 100644 evidence/logs/20260715T072706Z-55109.stdout.log
+ create mode 100644 evidence/logs/20260715T072752Z-55776.stderr.log
+ create mode 100644 evidence/logs/20260715T072752Z-55776.stdout.log
+ create mode 100644 reports/experiment-report.md
+ create mode 100644 reports/failure-cases.md

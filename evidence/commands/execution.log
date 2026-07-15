@@ -9060,3 +9060,21 @@ COMMAND=bash -lc $'rg -n "54 æ\235¡|3Ã\22754|54 answerable|18 allow_refusal|inde
 STDOUT=evidence/logs/20260715T072706Z-55109.stdout.log
 STDERR=evidence/logs/20260715T072706Z-55109.stderr.log
 ---
+START_UTC=2026-07-15T07:27:52Z
+END_UTC=2026-07-15T07:27:52Z
+EXIT_CODE=0
+GIT_SHA=703f530044af027c6dbdbd859febe59af8350a68
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add reports/experiment-report.md reports/failure-cases.md evidence/commands/execution.log evidence/logs
+STDOUT=evidence/logs/20260715T072752Z-55776.stdout.log
+STDERR=evidence/logs/20260715T072752Z-55776.stderr.log
+---
+START_UTC=2026-07-15T07:27:52Z
+END_UTC=2026-07-15T07:27:52Z
+EXIT_CODE=0
+GIT_SHA=c55fa15d8383e36ca44a4ea68d96e5004d0a6ebc
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m docs:\ add\ experiment\ and\ failure\ analysis\ reports
+STDOUT=evidence/logs/20260715T072752Z-55767.stdout.log
+STDERR=evidence/logs/20260715T072752Z-55767.stderr.log
+---
