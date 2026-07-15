@@ -55,32 +55,32 @@
 # 示例
 
 ## 示例 1：删除礼貌用语
-输入：请帮我详细介绍一下12306系统的架构
+输入：请帮我详细介绍一下 dubbo-go 的注册中心配置
 输出：
 {
-  "rewrite": "12306系统的架构",
+  "rewrite": "dubbo-go 注册中心配置",
   "should_split": false,
-  "sub_questions": ["12306系统的架构"]
+  "sub_questions": ["dubbo-go 注册中心配置"]
 }
 
 ## 示例 2：保留专有名词和限制
-输入：OA系统在移动端的审批流程是什么？
+输入：dubbo-admin Issue #1178 的状态是什么？
 输出：
 {
-  "rewrite": "OA系统在移动端的审批流程",
+  "rewrite": "dubbo-admin Issue #1178 状态",
   "should_split": false,
-  "sub_questions": ["OA系统在移动端的审批流程"]
+  "sub_questions": ["dubbo-admin Issue #1178 状态"]
 }
 
 ## 示例 3：拆分多问句
-输入：12306的订单流程是什么？支付环节怎么处理？
+输入：dubbo-go 的注册中心怎么配置？相关改动在哪个版本发布？
 输出：
 {
-  "rewrite": "12306的订单流程和支付环节处理",
+  "rewrite": "dubbo-go 注册中心配置和发布版本",
   "should_split": true,
   "sub_questions": [
-    "12306的订单流程是什么",
-    "12306的支付环节怎么处理"
+    "dubbo-go 的注册中心怎么配置",
+    "相关改动在哪个版本发布"
   ]
 }
 
@@ -94,11 +94,11 @@
 }
 
 ## 示例 5：指代消解（结合历史）
-历史：用户问"12306系统的架构是什么"
+历史：用户问"dubbo-go 注册中心怎么配置"
 输入：它的数据库用什么？
 输出：
 {
-  "rewrite": "12306系统的数据库",
+  "rewrite": "dubbo-go 注册中心配置对应的发布版本",
   "should_split": false,
-  "sub_questions": ["12306系统的数据库"]
+  "sub_questions": ["dubbo-go 注册中心配置对应的发布版本"]
 }

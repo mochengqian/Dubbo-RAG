@@ -9,7 +9,7 @@
 - Method: read concrete method bodies, follow callers/callees, inspect conditional registration and tests. README statements are not treated as implementation proof.
 - Machine-readable mirror: `evidence/code-capabilities.json`
 
-The repository is a Ragent AI codebase with four Maven modules (`bootstrap`, `framework`, `infra-ai`, `mcp-server`) and a Vite/React frontend. The main backend requires Java 17 at compile target and exposes port 9090 with context path `/api/ragent` by default.
+The repository retains the upstream ragent codebase with four Maven modules (`bootstrap`, `framework`, `infra-ai`, `mcp-server`) and a Vite/React frontend. The main backend requires Java 17 at compile target and exposes port 9090 with the compatibility context path `/api/ragent` by default.
 
 ## Real chat call chain
 

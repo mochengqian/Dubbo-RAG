@@ -2,7 +2,7 @@ spring:
   datasource:
     username: ${RAG_POSTGRES_USER}
     password: ${RAG_POSTGRES_PASSWORD}
-    url: jdbc:postgresql://127.0.0.1:${RAG_POSTGRES_PORT:5432}/${RAG_POSTGRES_DB:ragent}?client_encoding=UTF8
+    url: jdbc:postgresql://127.0.0.1:${RAG_POSTGRES_PORT:5432}/${RAG_POSTGRES_DB:dubbo_rag}?client_encoding=UTF8
   data:
     redis:
       host: 127.0.0.1

@@ -65,9 +65,9 @@ export function CreateKnowledgeBaseDialog({
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: "",
+      name: "Dubbo Knowledge Base",
       embeddingModel: "",
-      collectionName: "",
+      collectionName: "dubbo_knowledge_base",
     },
   });
 
@@ -127,9 +127,9 @@ export function CreateKnowledgeBaseDialog({
   const handleDialogOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) {
       form.reset({
-        name: "",
+        name: "Dubbo Knowledge Base",
         embeddingModel: "",
-        collectionName: "",
+        collectionName: "dubbo_knowledge_base",
       });
     }
     onOpenChange(nextOpen);
@@ -157,7 +157,7 @@ export function CreateKnowledgeBaseDialog({
                 <FormItem>
                   <FormLabel>知识库名称</FormLabel>
                   <FormControl>
-                    <Input placeholder="例如：产品文档库" {...field} />
+                    <Input placeholder="例如：Dubbo Knowledge Base" {...field} />
                   </FormControl>
                   <FormDescription>
                     为知识库起一个易于识别的名称
@@ -217,7 +217,7 @@ export function CreateKnowledgeBaseDialog({
                 <FormItem>
                   <FormLabel>Collection名称</FormLabel>
                   <FormControl>
-                    <Input placeholder="例如：productdocs" {...field} />
+                    <Input placeholder="例如：dubbo_knowledge_base" {...field} />
                   </FormControl>
                   <FormDescription>
                     只能包含小写英文字母和数字

@@ -5,7 +5,7 @@ server:
 
 spring:
   application:
-    name: ragent${unique-name:}-service
+    name: dubbo-rag${unique-name:}
 
   servlet:
     multipart:
@@ -17,14 +17,14 @@ spring:
     type: com.zaxxer.hikari.HikariDataSource
     username: postgres
     password: postgres
-    url: jdbc:postgresql://127.0.0.1:5432/ragent?client_encoding=UTF8
+    url: jdbc:postgresql://127.0.0.1:5432/dubbo_rag?client_encoding=UTF8
     hikari:
       connection-timeout: 5000
       idle-timeout: 600000
       max-lifetime: 1800000
       maximum-pool-size: 10
       minimum-idle: 5
-      pool-name: RagentHikariPool
+      pool-name: DubboRagHikariPool
 
   data:
     redis:
@@ -35,7 +35,7 @@ spring:
 rocketmq:
   name-server: 127.0.0.1:9876
   producer:
-    group: ragent-producer${unique-name:}_pg
+    group: dubbo-rag-producer${unique-name:}_pg
     send-message-timeout: 2000
 
 milvus:
@@ -44,8 +44,8 @@ milvus:
 rag:
   storage:
     type: s3  # 可选 s3（rustfs / minio）/ oss（阿里云）
-    kb-bucket: ragent-sources        # 全局知识库桶（私有），所有知识库文档按 collectionName 目录隔离；OSS 桶名全局唯一，生产需按部署覆盖
-    asset-bucket: ragent-assets # 多模态资产桶（公共读），PDF 抽出的图片等供浏览器匿名直连预览
+    kb-bucket: dubbo-rag-sources        # 全局知识库桶（私有），所有知识库文档按 collectionName 目录隔离；OSS 桶名全局唯一，部署时需覆盖
+    asset-bucket: dubbo-rag-assets # 多模态资产桶（公共读），PDF 抽出的图片等供浏览器匿名直连预览
     s3:
       endpoint: http://localhost:9000
       access-key: rustfsadmin
@@ -58,7 +58,7 @@ rag:
       access-key: ${OSS_ACCESS_KEY:}
       secret-key: ${OSS_SECRET_KEY:}
       region: cn-hangzhou
-      public-url:  # 虚拟主机式基址（含 bucket 子域），如 https://ragent-assets.oss-cn-hangzhou.aliyuncs.com；留空由 endpoint 推导
+      public-url:  # 虚拟主机式基址（含 bucket 子域）；留空由 endpoint 推导
 
   vector:
     type: pg  # 可选 milvus / pg
@@ -72,7 +72,7 @@ rag:
       search-analyzer: ik_smart
 
   default:
-    collection-name: rag_default_store
+    collection-name: dubbo_knowledge_base
     dimension: 1536
     metric-type: COSINE
     sse-timeout-ms: 300000  # SSE 全局超时（毫秒），默认 5 分钟
