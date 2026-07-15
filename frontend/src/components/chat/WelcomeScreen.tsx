@@ -17,22 +17,34 @@ const PRESET_ICONS = [BookOpen, Check, Lightbulb];
 
 const DEFAULT_PRESETS: PromptPreset[] = [
   {
-    title: "内容总结",
-    description: "提炼 3-5 条关键信息与行动点",
-    prompt: "请帮我总结以下内容，并列出3-5条要点：",
+    title: "注册中心配置",
+    description: "检索 dubbo-go 的公开配置资料",
+    prompt: "dubbo-go 中如何配置服务注册中心？",
     icon: BookOpen
   },
   {
-    title: "任务拆解",
-    description: "把目标拆成可执行步骤与优先级",
-    prompt: "请把下面需求拆解为步骤，并给出优先级和里程碑：",
+    title: "错误与配置",
+    description: "按错误线索查找可能相关的配置项",
+    prompt: "这个错误可能与哪个配置项有关？",
     icon: Check
   },
   {
-    title: "灵感扩展",
-    description: "给出多个方案并比较优缺点",
-    prompt: "围绕以下主题给出5-8个方案，并注明优缺点：",
+    title: "Issue 与修复",
+    description: "核对公开 Issue 和对应 PR",
+    prompt: "某个 Issue 是否已经有对应修复 PR？",
     icon: Lightbulb
+  },
+  {
+    title: "版本状态",
+    description: "查找改动对应的公开 Release 信息",
+    prompt: "某项改动在哪个版本发布？",
+    icon: BookOpen
+  },
+  {
+    title: "跨仓库关系",
+    description: "检索两个 Dubbo 子项目的公开关联资料",
+    prompt: "dubbo-admin 与 dubbo-go-pixiu 在该功能上有什么关系？",
+    icon: Check
   }
 ];
 
@@ -151,14 +163,14 @@ export function WelcomeScreen() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/70 px-3 py-1 text-xs font-medium text-[#2563EB] shadow-sm">
             <Bot className="h-3.5 w-3.5" />
-            RAG 智能问答
+            Dubbo-RAG · 非 Apache 官方项目
           </span>
           <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight text-[#111827] sm:text-5xl md:text-6xl">
-            把问题变成
-            <span className="text-gradient">清晰答案</span>
+            Dubbo 技术知识检索
+            <span className="text-gradient">与故障排查</span>
           </h1>
           <p className="mt-4 text-base text-[#4B5563] sm:text-lg">
-            结构化提问、知识检索与深度思考，一次对话给出可执行方案
+            基于已采集的公开资料回答；证据不足时拒绝回答
           </p>
         </div>
 
@@ -179,7 +191,7 @@ export function WelcomeScreen() {
                 ref={textareaRef}
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
-                placeholder={deepThinkingEnabled ? "输入需要深度分析的问题..." : "输入你的问题..."}
+                placeholder={deepThinkingEnabled ? "输入需要分析的 Dubbo 技术问题..." : "输入 Dubbo 配置、错误、Issue 或版本问题..."}
                 className="max-h-40 min-h-[52px] w-full resize-none border-0 bg-transparent px-2 pt-2 pb-2 text-[15px] text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none sm:text-base"
                 rows={1}
                 onFocus={() => setIsFocused(true)}
@@ -307,6 +319,9 @@ export function WelcomeScreen() {
             })}
           </div>
         </div>
+        <p className="mt-8 text-center text-xs text-[#94A3B8]">
+          Maintained by mochengqian · 结果受当前公开资料快照范围限制
+        </p>
       </div>
     </div>
   );
