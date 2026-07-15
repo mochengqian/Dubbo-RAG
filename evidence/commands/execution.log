@@ -5856,3 +5856,354 @@ COMMAND=sh -c git\ diff\ --cached\ --numstat\ \|\ awk\ \"\{a+=\\\$1\;\ d+=\\\$2\
 STDOUT=evidence/logs/20260715T005156Z-50336.stdout.log
 STDERR=evidence/logs/20260715T005156Z-50336.stderr.log
 ---
+START_UTC=2026-07-15T00:52:07Z
+END_UTC=2026-07-15T00:52:07Z
+EXIT_CODE=0
+GIT_SHA=c4fa21c8f6ce884cb986539f2bb2910e7ac7fc64
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add evidence/commands/execution.log evidence/logs
+STDOUT=evidence/logs/20260715T005207Z-50828.stdout.log
+STDERR=evidence/logs/20260715T005207Z-50828.stderr.log
+---
+START_UTC=2026-07-15T00:52:14Z
+END_UTC=2026-07-15T00:52:14Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m feat:\ add\ citation\ and\ evidence\ gate
+STDOUT=evidence/logs/20260715T005214Z-51315.stdout.log
+STDERR=evidence/logs/20260715T005214Z-51315.stderr.log
+---
+START_UTC=2026-07-15T00:53:07Z
+END_UTC=2026-07-15T00:53:07Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=python3 -c import\ json\,collections\;\ p=\"datasets/processed/documents.jsonl\"\;\ rows=\[json.loads\(x\)\ for\ x\ in\ open\(p\)\]\;\ print\(\"rows\"\,len\(rows\)\)\;\ print\(\"types\"\,collections.Counter\(r\[\"source_type\"\]\ for\ r\ in\ rows\)\)\;\ print\(\"repos\"\,collections.Counter\(r\[\"repository\"\]\ for\ r\ in\ rows\)\)\;\ print\(\"fields\"\,sorted\(rows\[0\]\)\)\;\ print\(\"sample_issue\"\,next\(r\ for\ r\ in\ rows\ if\ r\[\"source_type\"\]==\"issue\"\)\)\;\ print\(\"sample_release\"\,next\(r\ for\ r\ in\ rows\ if\ r\[\"source_type\"\]==\"release\"\)\)
+STDOUT=evidence/logs/20260715T005307Z-52149.stdout.log
+STDERR=evidence/logs/20260715T005307Z-52149.stderr.log
+---
+START_UTC=2026-07-15T00:53:26Z
+END_UTC=2026-07-15T00:53:26Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find datasets -maxdepth 3 -type d -print
+STDOUT=evidence/logs/20260715T005326Z-52696.stdout.log
+STDERR=evidence/logs/20260715T005326Z-52696.stderr.log
+---
+START_UTC=2026-07-15T00:53:53Z
+END_UTC=2026-07-15T00:53:54Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=python3 -c $'import json,re,collections; rows=[json.loads(x) for x in open("datasets/processed/documents.jsonl")]; fault=[r for r in rows if r["source_type"] in ("issue","pull_request") and (r.get("exception_names") or re.search(r"(?i)error|exception|panic|fail|npe|timeout|crash|æ\212¥é\224\231|å¼\202å¸¸|å¤±è´¥",r.get("title","")+" "+r.get("body","")))]; cfg=[r for r in rows if r.get("config_keys")]; ver=[r for r in rows if len(r.get("normalized_versions",[]))>=2 and re.search(r"(?i)compatib|support|version|ç\211\210æ\234¬|migration|upgrade|difference",r.get("body",""))]; print("fault",len(fault),"cfg",len(cfg),"ver",len(ver)); print("readmes",[(r["repository"],r["raw_id"],r["url"]) for r in rows if r["source_type"]=="readme"][:20]); print("config keys",collections.Counter(k for r in cfg for k in r["config_keys"]).most_common(30))'
+STDOUT=evidence/logs/20260715T005353Z-52986.stdout.log
+STDERR=evidence/logs/20260715T005353Z-52986.stderr.log
+---
+START_UTC=2026-07-15T00:54:08Z
+END_UTC=2026-07-15T00:54:08Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=python3 -c import\ json\,re\,collections\;\ rows=\[json.loads\(x\)\ for\ x\ in\ open\(\"datasets/processed/documents.jsonl\"\)\]\;\ c=collections.Counter\(k\ for\ r\ in\ rows\ for\ k\ in\ r.get\(\"config_keys\"\,\[\]\)\ if\ \(k.startswith\(\"DUBBO_\"\)\ or\ \(re.fullmatch\(r\"dubbo\(\?:\\.\[a-z\]\[a-z0-9_-\]\*\)\{2\,\}\"\,k\)\ and\ not\ any\(x\ in\ k\ for\ x\ in\ \(\".apache.org\"\,\".quickstart.\"\,\".sample.\"\,\".samples.\"\,\".demo.\"\)\)\)\)\)\;\ print\(\*c.most_common\(100\)\,sep=\"\\n\"\)
+STDOUT=evidence/logs/20260715T005408Z-53484.stdout.log
+STDERR=evidence/logs/20260715T005408Z-53484.stderr.log
+---
+START_UTC=2026-07-15T00:54:17Z
+END_UTC=2026-07-15T00:54:17Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=python3 -c import\ json\;\ r=json.loads\(next\(open\(\"datasets/processed/chunks.jsonl\"\)\)\)\;\ print\(sorted\(r\)\)\;\ print\(r\)
+STDOUT=evidence/logs/20260715T005417Z-53891.stdout.log
+STDERR=evidence/logs/20260715T005417Z-53891.stderr.log
+---
+START_UTC=2026-07-15T00:54:49Z
+END_UTC=2026-07-15T00:54:49Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=find datasets/raw -maxdepth 2 -type f -print
+STDOUT=evidence/logs/20260715T005449Z-54436.stdout.log
+STDERR=evidence/logs/20260715T005449Z-54436.stderr.log
+---
+START_UTC=2026-07-15T00:55:00Z
+END_UTC=2026-07-15T00:55:00Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=python3 -c import\ json\;\ print\(sorted\(json.loads\(next\(open\(\"datasets/raw/github-records.jsonl\"\)\)\)\)\)\;\ print\(sorted\(json.loads\(next\(open\(\"datasets/raw/git-documents.jsonl\"\)\)\)\)\)
+STDOUT=evidence/logs/20260715T005500Z-54661.stdout.log
+STDERR=evidence/logs/20260715T005500Z-54661.stderr.log
+---
+START_UTC=2026-07-15T00:58:01Z
+END_UTC=2026-07-15T00:58:01Z
+EXIT_CODE=127
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=phase6-candidate-script-check -- bash -lc python3\ -m\ py_compile\ scripts/dubbo/evaluate/generate_candidates.py\ \&\&\ sed\ -n\ \"1\,260p\"\ scripts/dubbo/evaluate/generate_candidates.py
+STDOUT=evidence/logs/20260715T005801Z-55673.stdout.log
+STDERR=evidence/logs/20260715T005801Z-55673.stderr.log
+---
+START_UTC=2026-07-15T00:58:10Z
+END_UTC=2026-07-15T00:58:10Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc python3\ -m\ py_compile\ scripts/dubbo/evaluate/generate_candidates.py\ \&\&\ sed\ -n\ \"1\,300p\"\ scripts/dubbo/evaluate/generate_candidates.py
+STDOUT=evidence/logs/20260715T005810Z-56188.stdout.log
+STDERR=evidence/logs/20260715T005810Z-56188.stderr.log
+---
+START_UTC=2026-07-15T00:58:19Z
+END_UTC=2026-07-15T00:58:20Z
+EXIT_CODE=1
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'sed -n "301,520p" scripts/dubbo/evaluate/generate_candidates.py && python3 scripts/dubbo/evaluate/generate_candidates.py && wc -l datasets/evaluation/candidate/candidates.jsonl && python3 - <<"PY"\nimport json,collections,pathlib\np=pathlib.Path("datasets/evaluation/candidate/candidates.jsonl")\nrows=[json.loads(x) for x in p.read_text().splitlines() if x.strip()]\nprint("types",dict(collections.Counter(r["question_type"] for r in rows)))\nprint("difficulty",dict(collections.Counter(r["difficulty"] for r in rows)))\nprint("answerable",sum(not r["allow_refusal"] for r in rows),"unanswerable",sum(r["allow_refusal"] for r in rows))\nprint("missing_chunks",[r["id"] for r in rows if not r["allow_refusal"] and not r["golden_chunk_ids"]][:20])\nprint("duplicate_questions",len(rows)-len({r["question"] for r in rows}))\nPY'
+STDOUT=evidence/logs/20260715T005819Z-56701.stdout.log
+STDERR=evidence/logs/20260715T005819Z-56701.stderr.log
+---
+START_UTC=2026-07-15T00:58:44Z
+END_UTC=2026-07-15T00:58:45Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 -m py_compile scripts/dubbo/evaluate/generate_candidates.py && python3 scripts/dubbo/evaluate/generate_candidates.py && wc -l datasets/evaluation/candidate/candidates.jsonl && python3 - <<"PY"\nimport json,collections,pathlib\np=pathlib.Path("datasets/evaluation/candidate/candidates.jsonl")\nrows=[json.loads(x) for x in p.read_text().splitlines() if x.strip()]\nprint("types",dict(collections.Counter(r["question_type"] for r in rows)))\nprint("difficulty",dict(collections.Counter(r["difficulty"] for r in rows)))\nprint("answerable",sum(not r["allow_refusal"] for r in rows),"unanswerable",sum(r["allow_refusal"] for r in rows))\nprint("missing_chunks",[r["id"] for r in rows if not r["allow_refusal"] and not r["golden_chunk_ids"]][:20])\nprint("duplicate_questions",len(rows)-len({r["question"].casefold() for r in rows}))\nprint("pending",sum(r["verifier_status"]=="pending" for r in rows))\nPY'
+STDOUT=evidence/logs/20260715T005844Z-57498.stdout.log
+STDERR=evidence/logs/20260715T005844Z-57498.stderr.log
+---
+START_UTC=2026-07-15T00:58:58Z
+END_UTC=2026-07-15T00:58:58Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,collections,re\nrows=[json.loads(x) for x in open("datasets/processed/documents.jsonl") if x.strip()]\nprint("source_types",collections.Counter(r.get("source_type") for r in rows))\nfor st in sorted(set(r.get("source_type") for r in rows)):\n g=[r for r in rows if r.get("source_type")==st]\n print(st,"numbered",sum(r.get("number") is not None for r in g),"exceptions",sum(bool(r.get("exception_names")) for r in g),"fault_words",sum(bool(re.search(r"error|exception|panic|fail|npe|timeout|crash|æ\212¥é\224\231|å¼\202å¸¸|å¤±è´¥",r.get("title","")+" "+r.get("body",""),re.I)) for r in g))\nPY'
+STDOUT=evidence/logs/20260715T005858Z-57853.stdout.log
+STDERR=evidence/logs/20260715T005858Z-57853.stderr.log
+---
+START_UTC=2026-07-15T00:59:15Z
+END_UTC=2026-07-15T00:59:15Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 scripts/dubbo/evaluate/generate_candidates.py && python3 - <<"PY"\nimport json,collections\nrows=[json.loads(x) for x in open("datasets/evaluation/candidate/candidates.jsonl") if x.strip()]\nprint("count",len(rows))\nprint("types",dict(collections.Counter(r["question_type"] for r in rows)))\nprint("difficulty",dict(collections.Counter(r["difficulty"] for r in rows)))\nprint("unique",len({r["question"].casefold() for r in rows}))\nPY'
+STDOUT=evidence/logs/20260715T005915Z-58432.stdout.log
+STDERR=evidence/logs/20260715T005915Z-58432.stderr.log
+---
+START_UTC=2026-07-15T00:59:23Z
+END_UTC=2026-07-15T00:59:23Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json\nfor p in ["datasets/raw/github-records.jsonl","datasets/raw/git-documents.jsonl","datasets/processed/documents.jsonl","datasets/processed/chunks.jsonl","datasets/evaluation/candidate/candidates.jsonl"]:\n with open(p) as f: row=json.loads(next(line for line in f if line.strip()))\n print("PATH",p)\n print("KEYS",sorted(row))\n print("SAMPLE",{k:row.get(k) for k in ("raw_id","source_id","source_type","repository","number","state","release_tag","url","path","title","upstream_commit_or_version")})\nPY'
+STDOUT=evidence/logs/20260715T005923Z-58860.stdout.log
+STDERR=evidence/logs/20260715T005923Z-58860.stderr.log
+---
+START_UTC=2026-07-15T00:59:31Z
+END_UTC=2026-07-15T00:59:31Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc rg\ -n\ \"def\ \(clean\|process\)\|comments_filtered\|body\ =\|redact\"\ scripts/dubbo/clean\ scripts/dubbo\ -g\ \"\*.py\"\ \|\ head\ -120
+STDOUT=evidence/logs/20260715T005931Z-59190.stdout.log
+STDERR=evidence/logs/20260715T005931Z-59190.stderr.log
+---
+START_UTC=2026-07-15T00:59:39Z
+END_UTC=2026-07-15T00:59:39Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc sed\ -n\ \"1\,150p\"\ scripts/dubbo/clean/clean_corpus.py
+STDOUT=evidence/logs/20260715T005939Z-59681.stdout.log
+STDERR=evidence/logs/20260715T005939Z-59681.stderr.log
+---
+START_UTC=2026-07-15T01:01:20Z
+END_UTC=2026-07-15T01:01:21Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ python3\ -m\ py_compile\ scripts/dubbo/evaluate/generate_candidates.py\ scripts/dubbo/evaluate/verify_and_freeze.py\;\ FROZEN_AT=\$\(date\ -u\ +%Y-%m-%dT%H:%M:%SZ\)\;\ echo\ \"frozen_at=\$FROZEN_AT\"\;\ python3\ scripts/dubbo/evaluate/verify_and_freeze.py\ --frozen-at\ \"\$FROZEN_AT\"
+STDOUT=evidence/logs/20260715T010120Z-60526.stdout.log
+STDERR=evidence/logs/20260715T010120Z-60526.stderr.log
+---
+START_UTC=2026-07-15T01:01:32Z
+END_UTC=2026-07-15T01:01:32Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,collections,csv\nrows=[json.loads(x) for x in open("datasets/evaluation/candidate/verified-candidates.jsonl") if x.strip()]\nfor r in rows:\n if r["verifier_status"]=="disputed": print(r["id"],r["question_type"],r["verifier_notes"])\nprint("stats")\nprint(open("datasets/evaluation/statistics.json").read())\nprint("manifest label",json.load(open("datasets/manifests/dubbo-evaluation-frozen.json"))["evaluation_label"])\nPY'
+STDOUT=evidence/logs/20260715T010132Z-61464.stdout.log
+STDERR=evidence/logs/20260715T010132Z-61464.stderr.log
+---
+START_UTC=2026-07-15T01:02:36Z
+END_UTC=2026-07-15T01:02:37Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ python3\ -m\ py_compile\ scripts/dubbo/evaluate/verify_and_freeze.py\ scripts/dubbo/evaluate/validate_frozen.py\;\ python3\ scripts/dubbo/evaluate/validate_frozen.py\;\ paths=\"datasets/evaluation/candidate/verified-candidates.jsonl\ datasets/evaluation/frozen/all.jsonl\ datasets/evaluation/frozen/tune.jsonl\ datasets/evaluation/frozen/test.jsonl\ datasets/evaluation/frozen/review-checklist.csv\ datasets/evaluation/statistics.json\ datasets/manifests/dubbo-evaluation-frozen.json\"\;\ before=\$\(shasum\ -a\ 256\ \$paths\ \|\ shasum\ -a\ 256\ \|\ cut\ -d\"\ \"\ -f1\)\;\ python3\ scripts/dubbo/evaluate/verify_and_freeze.py\ --frozen-at\ 2026-07-15T01:01:20Z\;\ after=\$\(shasum\ -a\ 256\ \$paths\ \|\ shasum\ -a\ 256\ \|\ cut\ -d\"\ \"\ -f1\)\;\ echo\ \"aggregate_before=\$before\"\;\ echo\ \"aggregate_after=\$after\"\;\ test\ \"\$before\"\ =\ \"\$after\"\;\ python3\ scripts/dubbo/evaluate/validate_frozen.py
+STDOUT=evidence/logs/20260715T010236Z-61982.stdout.log
+STDERR=evidence/logs/20260715T010236Z-61982.stderr.log
+---
+START_UTC=2026-07-15T01:02:48Z
+END_UTC=2026-07-15T01:02:48Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json\nrows=[json.loads(x) for x in open("datasets/evaluation/frozen/all.jsonl") if x.strip()]\nfor typ in ["config_usage","fault_localization","version_compatibility","issue_pr_tracking","cross_repository_relationship","unanswerable"]:\n print("\\nTYPE",typ)\n group=[r for r in rows if r["question_type"]==typ]\n for r in group[:4]:\n  print(r["id"],r["question"])\n  print("  points:"," | ".join(r["golden_points"])[:500])\n  print("  urls:",r["golden_urls"])\nPY'
+STDOUT=evidence/logs/20260715T010248Z-62730.stdout.log
+STDERR=evidence/logs/20260715T010248Z-62730.stderr.log
+---
+START_UTC=2026-07-15T01:03:14Z
+END_UTC=2026-07-15T01:03:14Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ mkdir\ -p\ datasets/evaluation/archive/v1\;\ cp\ datasets/evaluation/frozen/all.jsonl\ datasets/evaluation/archive/v1/all.jsonl\;\ cp\ datasets/evaluation/frozen/tune.jsonl\ datasets/evaluation/archive/v1/tune.jsonl\;\ cp\ datasets/evaluation/frozen/test.jsonl\ datasets/evaluation/archive/v1/test.jsonl\;\ cp\ datasets/evaluation/frozen/review-checklist.csv\ datasets/evaluation/archive/v1/review-checklist.csv\;\ cp\ datasets/evaluation/statistics.json\ datasets/evaluation/archive/v1/statistics.json\;\ cp\ datasets/evaluation/candidate/candidates.jsonl\ datasets/evaluation/archive/v1/candidates.jsonl\;\ cp\ datasets/evaluation/candidate/verified-candidates.jsonl\ datasets/evaluation/archive/v1/verified-candidates.jsonl\;\ cp\ datasets/manifests/dubbo-evaluation-frozen.json\ datasets/manifests/dubbo-evaluation-frozen-v1.json\;\ shasum\ -a\ 256\ datasets/evaluation/archive/v1/\*\ datasets/manifests/dubbo-evaluation-frozen-v1.json
+STDOUT=evidence/logs/20260715T010314Z-63134.stdout.log
+STDERR=evidence/logs/20260715T010314Z-63134.stderr.log
+---
+START_UTC=2026-07-15T01:03:26Z
+END_UTC=2026-07-15T01:03:26Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,re\nrows=[json.loads(x) for x in open("datasets/processed/documents.jsonl") if x.strip()]\nkw=re.compile(r"compatib|support(?:ed|s|ing)?|migration|upgrade|migrat|requires?|minimum|maximum|before|after|since|deprecated|breaking|ç\211\210æ\234¬|å\205¼å®¹|å\215\207çº§|è¿\201ç§»",re.I)\nfor r in rows:\n vs=[v for v in r.get("normalized_versions",[]) if re.fullmatch(r"\\d+\\.\\d+(?:\\.\\d+)?(?:[-._][0-9A-Za-z.-]+)?",v) and "..." not in v]\n text=re.sub(r"\\s+"," ",r.get("body", ""))\n if len(vs)>=1 and kw.search(text) and r["source_type"] not in {"config_example"}:\n  m=kw.search(text); s=text[max(0,m.start()-180):m.start()+350]\n  print("\\n",r["raw_id"],r["source_type"],r["repository"],vs[:5],r.get("title"))\n  print(s[:530])\nPY'
+STDOUT=evidence/logs/20260715T010326Z-63637.stdout.log
+STDERR=evidence/logs/20260715T010326Z-63637.stderr.log
+---
+START_UTC=2026-07-15T01:03:41Z
+END_UTC=2026-07-15T01:03:41Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,re\nrows=[json.loads(x) for x in open("datasets/processed/documents.jsonl") if x.strip()]\npat=re.compile(r"error|exception|panic|fail|npe|timeout|crash|æ\212¥é\224\231|å¼\202å¸¸|å¤±è´¥|æ\227 æ³\225|ä¸\215ç\224\237æ\225\210|ä¸\215è\203½|é\227®é¢\230",re.I)\ng=[]\nfor r in rows:\n if r["source_type"]=="issue" and (r.get("exception_names") or pat.search(r.get("title",""))): g.append(r)\nfor r in g: print(r["raw_id"],r.get("exception_names"),r["title"])\nprint("count",len(g))\nPY'
+STDOUT=evidence/logs/20260715T010341Z-64007.stdout.log
+STDERR=evidence/logs/20260715T010341Z-64007.stderr.log
+---
+START_UTC=2026-07-15T01:04:07Z
+END_UTC=2026-07-15T01:04:07Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,re\nrows=[json.loads(x) for x in open("datasets/evaluation/frozen/all.jsonl") if x.strip()]\nfor r in rows:\n if r["question_type"]=="config_usage":\n  key=re.search(r"`([^`]+)`",r["question"]).group(1)\n  ex=" ".join(r["golden_points"])\n  if key not in ex: print("missing",r["id"],key,ex[-250:])\nPY'
+STDOUT=evidence/logs/20260715T010407Z-64406.stdout.log
+STDERR=evidence/logs/20260715T010407Z-64406.stderr.log
+---
+START_UTC=2026-07-15T01:04:31Z
+END_UTC=2026-07-15T01:04:31Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,re\nrows=[json.loads(x) for x in open("datasets/processed/documents.jsonl") if x.strip()]\npat=re.compile(r"\\b(?:bug|error|exception|panic|fail(?:ed|ure|s)?|timeout|crash|deadlock)\\b|æ\212¥é\224\231|å¼\202å¸¸|å¤±è´¥|æ\227 æ³\225|ä¸\215è\203½|ä¸\215ç\224\237æ\225\210",re.I)\ng=[r for r in rows if r["source_type"]=="issue" and (r.get("exception_names") or pat.search(r.get("title","")))]\nfor r in g: print(r["raw_id"],r["title"])\nprint(len(g))\nPY'
+STDOUT=evidence/logs/20260715T010431Z-64794.stdout.log
+STDERR=evidence/logs/20260715T010431Z-64794.stderr.log
+---
+START_UTC=2026-07-15T01:05:48Z
+END_UTC=2026-07-15T01:05:48Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'set -euo pipefail; python3 -m py_compile scripts/dubbo/evaluate/generate_candidates.py; python3 scripts/dubbo/evaluate/generate_candidates.py --output datasets/evaluation/candidate/candidates-v2.jsonl; python3 - <<"PY"\nimport json,collections\nrows=[json.loads(x) for x in open("datasets/evaluation/candidate/candidates-v2.jsonl") if x.strip()]\nprint("count",len(rows))\nprint("types",dict(collections.Counter(r["question_type"] for r in rows)))\nfor r in rows:\n if r["question_type"] in {"fault_localization","version_compatibility"}: print(r["id"],r["question"])\nPY'
+STDOUT=evidence/logs/20260715T010548Z-65625.stdout.log
+STDERR=evidence/logs/20260715T010548Z-65625.stderr.log
+---
+START_UTC=2026-07-15T01:06:55Z
+END_UTC=2026-07-15T01:06:55Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ python3\ -m\ py_compile\ scripts/dubbo/evaluate/generate_candidates.py\ scripts/dubbo/evaluate/verify_and_freeze.py\;\ python3\ scripts/dubbo/evaluate/generate_candidates.py\ --output\ datasets/evaluation/candidate/candidates-v2.jsonl\;\ FROZEN_AT=\$\(date\ -u\ +%Y-%m-%dT%H:%M:%SZ\)\;\ echo\ \"frozen_at=\$FROZEN_AT\"\;\ python3\ scripts/dubbo/evaluate/verify_and_freeze.py\ --candidates\ datasets/evaluation/candidate/candidates-v2.jsonl\ --output-root\ datasets/evaluation/v2\ --manifest\ datasets/manifests/dubbo-evaluation-frozen-v2.json\ --frozen-at\ \"\$FROZEN_AT\"
+STDOUT=evidence/logs/20260715T010655Z-66883.stdout.log
+STDERR=evidence/logs/20260715T010655Z-66883.stderr.log
+---
+START_UTC=2026-07-15T01:07:07Z
+END_UTC=2026-07-15T01:07:07Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'python3 - <<"PY"\nimport json,collections\nrows=[json.loads(x) for x in open("datasets/evaluation/v2/candidate/verified-candidates.jsonl") if x.strip()]\nd=[r for r in rows if r["verifier_status"]=="disputed"]\nprint(collections.Counter(r["question_type"] for r in d))\nfor r in d: print(r["id"],r["question_type"],r["verifier_notes"])\nPY'
+STDOUT=evidence/logs/20260715T010707Z-67733.stdout.log
+STDERR=evidence/logs/20260715T010707Z-67733.stderr.log
+---
+START_UTC=2026-07-15T01:07:47Z
+END_UTC=2026-07-15T01:07:47Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ python3\ -m\ py_compile\ scripts/dubbo/evaluate/generate_candidates.py\ scripts/dubbo/evaluate/verify_and_freeze.py\;\ python3\ scripts/dubbo/evaluate/generate_candidates.py\ --output\ datasets/evaluation/candidate/candidates-v3.jsonl\;\ FROZEN_AT=\$\(date\ -u\ +%Y-%m-%dT%H:%M:%SZ\)\;\ echo\ \"frozen_at=\$FROZEN_AT\"\;\ python3\ scripts/dubbo/evaluate/verify_and_freeze.py\ --candidates\ datasets/evaluation/candidate/candidates-v3.jsonl\ --output-root\ datasets/evaluation/v3\ --manifest\ datasets/manifests/dubbo-evaluation-frozen-v3.json\ --frozen-at\ \"\$FROZEN_AT\"
+STDOUT=evidence/logs/20260715T010747Z-68357.stdout.log
+STDERR=evidence/logs/20260715T010747Z-68357.stderr.log
+---
+START_UTC=2026-07-15T01:08:03Z
+END_UTC=2026-07-15T01:08:04Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ python3\ scripts/dubbo/evaluate/validate_frozen.py\ --manifest\ datasets/manifests/dubbo-evaluation-frozen-v3.json\ --frozen-root\ datasets/evaluation/v3/frozen\;\ paths=\"datasets/evaluation/v3/candidate/verified-candidates.jsonl\ datasets/evaluation/v3/frozen/all.jsonl\ datasets/evaluation/v3/frozen/tune.jsonl\ datasets/evaluation/v3/frozen/test.jsonl\ datasets/evaluation/v3/frozen/review-checklist.csv\ datasets/evaluation/v3/statistics.json\ datasets/manifests/dubbo-evaluation-frozen-v3.json\"\;\ before=\$\(shasum\ -a\ 256\ \$paths\ \|\ shasum\ -a\ 256\ \|\ cut\ -d\"\ \"\ -f1\)\;\ python3\ scripts/dubbo/evaluate/verify_and_freeze.py\ --candidates\ datasets/evaluation/candidate/candidates-v3.jsonl\ --output-root\ datasets/evaluation/v3\ --manifest\ datasets/manifests/dubbo-evaluation-frozen-v3.json\ --frozen-at\ 2026-07-15T01:07:47Z\;\ after=\$\(shasum\ -a\ 256\ \$paths\ \|\ shasum\ -a\ 256\ \|\ cut\ -d\"\ \"\ -f1\)\;\ echo\ \"aggregate_before=\$before\"\;\ echo\ \"aggregate_after=\$after\"\;\ test\ \"\$before\"\ =\ \"\$after\"\;\ python3\ scripts/dubbo/evaluate/validate_frozen.py\ --manifest\ datasets/manifests/dubbo-evaluation-frozen-v3.json\ --frozen-root\ datasets/evaluation/v3/frozen
+STDOUT=evidence/logs/20260715T010803Z-69156.stdout.log
+STDERR=evidence/logs/20260715T010803Z-69156.stderr.log
+---
+START_UTC=2026-07-15T01:08:26Z
+END_UTC=2026-07-15T01:08:27Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc sed\ -n\ \"1\,260p\"\ docs/audit/upstream-vs-custom.md\;\ printf\ \"\\n---PLAN---\\n\"\;\ sed\ -n\ \"1\,240p\"\ task_plan.md\;\ printf\ \"\\n---PROGRESS---\\n\"\;\ tail\ -160\ progress.md\;\ printf\ \"\\n---STATUS---\\n\"\;\ git\ status\ --short
+STDOUT=evidence/logs/20260715T010827Z-69742.stdout.log
+STDERR=evidence/logs/20260715T010827Z-69742.stderr.log
+---
+START_UTC=2026-07-15T01:10:07Z
+END_UTC=2026-07-15T01:10:07Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc shasum\ -a\ 256\ datasets/evaluation/candidate/candidates-v3.jsonl\ datasets/evaluation/v3/candidate/verified-candidates.jsonl\ datasets/evaluation/v3/frozen/all.jsonl\ datasets/evaluation/v3/frozen/tune.jsonl\ datasets/evaluation/v3/frozen/test.jsonl\ datasets/evaluation/v3/frozen/review-checklist.csv\ datasets/evaluation/v3/statistics.json\ datasets/manifests/dubbo-evaluation-frozen-v3.json\ scripts/dubbo/evaluate/generate_candidates.py\ scripts/dubbo/evaluate/verify_and_freeze.py\ scripts/dubbo/evaluate/validate_frozen.py
+STDOUT=evidence/logs/20260715T011007Z-70917.stdout.log
+STDERR=evidence/logs/20260715T011007Z-70917.stderr.log
+---
+START_UTC=2026-07-15T01:12:12Z
+END_UTC=2026-07-15T01:12:12Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc tail\ -20\ task_plan.md\;\ tail\ -20\ progress.md\;\ tail\ -60\ findings.md
+STDOUT=evidence/logs/20260715T011212Z-71944.stdout.log
+STDERR=evidence/logs/20260715T011212Z-71944.stderr.log
+---
+START_UTC=2026-07-15T01:12:57Z
+END_UTC=2026-07-15T01:12:57Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ mv\ datasets/manifests/dubbo-evaluation-frozen-v1.json\ datasets/evaluation/archive/v1/original-manifest.json\;\ du\ -sh\ datasets/evaluation\;\ find\ datasets/evaluation\ -maxdepth\ 3\ -type\ f\ \|\ sort\;\ git\ status\ --short\ \|\ sed\ -n\ \"1\,260p\"
+STDOUT=evidence/logs/20260715T011257Z-72718.stdout.log
+STDERR=evidence/logs/20260715T011257Z-72718.stderr.log
+---
+START_UTC=2026-07-15T01:13:22Z
+END_UTC=2026-07-15T01:13:23Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'set -euo pipefail; python3 -m py_compile scripts/dubbo/evaluate/*.py; python3 scripts/dubbo/evaluate/validate_frozen.py --manifest datasets/manifests/dubbo-evaluation-frozen-v3.json --frozen-root datasets/evaluation/v3/frozen; shasum -a 256 -c evidence/hashes/evaluation-v3.sha256; git diff --check; python3 - <<"PY"\nimport json,collections\nrows=[json.loads(x) for x in open("datasets/evaluation/v3/frozen/all.jsonl") if x.strip()]\nprint("canonical_count",len(rows))\nprint("types",dict(collections.Counter(r["question_type"] for r in rows)))\nprint("difficulty",dict(collections.Counter(r["difficulty"] for r in rows)))\nprint("splits",dict(collections.Counter(r["split"] for r in rows)))\nprint("refusal",sum(r["allow_refusal"] for r in rows))\nPY'
+STDOUT=evidence/logs/20260715T011322Z-73446.stdout.log
+STDERR=evidence/logs/20260715T011322Z-73446.stderr.log
+---
+START_UTC=2026-07-15T01:13:37Z
+END_UTC=2026-07-15T01:13:37Z
+EXIT_CODE=2
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc set\ -euo\ pipefail\;\ git\ add\ docs/audit/upstream-vs-custom.md\ docs/decisions/0004-evaluation-protocol.md\ datasets/evaluation\ datasets/manifests/dubbo-evaluation-frozen-v2.json\ datasets/manifests/dubbo-evaluation-frozen-v3.json\ scripts/dubbo/evaluate\ evidence/commands/execution.log\ evidence/logs\ evidence/hashes/evaluation-v3.sha256\;\ git\ diff\ --cached\ --check\;\ echo\ \"staged_files=\$\(git\ diff\ --cached\ --name-only\ \|\ wc\ -l\ \|\ tr\ -d\ \"\ \"\)\"\;\ if\ git\ diff\ --cached\ --name-only\ -z\ \|\ xargs\ -0\ rg\ -n\ --no-messages\ \"\(gh\[oprsu\]_\[A-Za-z0-9\]\{20\,\}\|sk-\[A-Za-z0-9_-\]\{20\,\}\|eyJ\[A-Za-z0-9_-\]\{10\,\}\\\\.\[A-Za-z0-9_-\]\{10\,\}\\\\.\[A-Za-z0-9_-\]\{10\,\}\)\"\;\ then\ echo\ \"sensitive-pattern-found\"\;\ exit\ 1\;\ else\ echo\ \"staged-sensitive-pattern-scan=clean\"\;\ fi\;\ git\ diff\ --cached\ --stat
+STDOUT=evidence/logs/20260715T011337Z-73803.stdout.log
+STDERR=evidence/logs/20260715T011337Z-73803.stderr.log
+---
+START_UTC=2026-07-15T01:13:51Z
+END_UTC=2026-07-15T01:13:51Z
+EXIT_CODE=0
+GIT_SHA=4b2822776976dd46c463b10997e54088aa5efd17
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc if\ test\ -f\ .gitattributes\;\ then\ sed\ -n\ \"1\,200p\"\ .gitattributes\;\ else\ echo\ \"NO_GITATTRIBUTES\"\;\ fi
+STDOUT=evidence/logs/20260715T011351Z-74584.stdout.log
+STDERR=evidence/logs/20260715T011351Z-74584.stderr.log
+---

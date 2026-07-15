@@ -1,0 +1,5 @@
+{"candidate_count": 119, "output": "datasets/evaluation/candidate/candidates.jsonl", "question_type_counts": {"config_usage": 24, "cross_repository_relationship": 12, "fault_localization": 18, "issue_pr_tracking": 24, "unanswerable": 24, "version_compatibility": 17}}
+count 119
+types {'config_usage': 24, 'fault_localization': 18, 'version_compatibility': 17, 'issue_pr_tracking': 24, 'cross_repository_relationship': 12, 'unanswerable': 24}
+difficulty {'easy': 16, 'medium': 42, 'hard': 61}
+unique 119

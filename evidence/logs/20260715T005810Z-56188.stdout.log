@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Generate a deterministic AI-authored Dubbo evaluation candidate pool from frozen corpus facts."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+from collections import defaultdict
+from typing import Any, Iterable
+
+
+QUESTION_TYPES = {
+    "config_usage",
+    "fault_localization",
+    "version_compatibility",
+    "issue_pr_tracking",
+    "cross_repository_relationship",
+    "unanswerable",
+}
+VALID_VERSION = re.compile(r"^\d+\.\d+(?:\.\d+)?(?:[-._][0-9A-Za-z.-]+)?$")
+VALID_CONFIG = re.compile(r"^dubbo(?:\.[a-z][a-z0-9_-]*){2,}$")
+FAULT_TERMS = re.compile(r"(?i)error|exception|panic|fail|npe|timeout|crash|报错|异常|失败")
+VERSION_TERMS = re.compile(r"(?i)compatib|support|version|版本|migration|upgrade|difference|behavior")
+
+
+def read_jsonl(path: pathlib.Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def write_jsonl(path: pathlib.Path, rows: Iterable[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows), encoding="utf-8")
+
+
+def stable_key(value: str) -> str:
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def clean_text(value: str) -> str:
+    value = re.sub(r"```.*?```", " ", value or "", flags=re.S)
+    value = re.sub(r"<[^>]+>", " ", value)
+    value = re.sub(r"!\[[^]]*]\([^)]*\)", " ", value)
+    value = re.sub(r"\[([^]]+)]\([^)]*\)", r"\1", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def excerpt(body: str, terms: list[str], limit: int = 220) -> str:
+    text = clean_text(body)
+    if not text:
+        return ""
+    lower = text.lower()
+    positions = [lower.find(term.lower()) for term in terms if term and lower.find(term.lower()) >= 0]
+    center = min(positions) if positions else 0
+    start = max(0, center - limit // 3)
+    end = min(len(text), start + limit)
+    start = 0 if start < 20 else start
+    return text[start:end].strip()
+
+
+def valid_config_key(key: str) -> bool:
+    if key.startswith("DUBBO_"):
+        return True
+    if not VALID_CONFIG.fullmatch(key):
+        return False
+    blocked = (".apache.org", ".quickstart.", ".sample.", ".samples.", ".demo.")
+    return not any(item in key for item in blocked) and not key.endswith(".xxx")
+
+
+def valid_versions(row: dict[str, Any]) -> list[str]:
+    versions = []
+    for value in row.get("normalized_versions", []):
+        normalized = str(value).lstrip("v")
+        if VALID_VERSION.fullmatch(normalized) and normalized not in versions:
+            versions.append(normalized)
+    return versions
+
+
+def chunk_ids(by_raw_chunks: dict[str, list[dict[str, Any]]], raw_ids: list[str], terms: list[str]) -> list[str]:
+    selected: list[str] = []
+    for raw_id in raw_ids:
+        chunks = by_raw_chunks.get(raw_id, [])
+        matching = [
+            chunk for chunk in chunks
+            if any(term.lower() in chunk.get("content", "").lower() for term in terms if term)
+        ]
+        for chunk in (matching or chunks)[:2]:
+            if chunk["chunk_id"] not in selected:
+                selected.append(chunk["chunk_id"])
+    return selected
+
+
+class CandidateBuilder:
+    def __init__(self, by_raw_chunks: dict[str, list[dict[str, Any]]]):
+        self.by_raw_chunks = by_raw_chunks
+        self.rows: list[dict[str, Any]] = []
+        self.counters: dict[str, int] = defaultdict(int)
+
+    def add(self, question_type: str, question: str, difficulty: str,
+            docs: list[dict[str, Any]], golden_points: list[str], rubric: str,
+            expected_repository: str | list[str] | None = None,
+            expected_issue_or_pr: str | list[str] | None = None,
+            allow_refusal: bool = False, terms: list[str] | None = None,
+            absence_terms: list[str] | None = None) -> None:
+        assert question_type in QUESTION_TYPES
+        self.counters[question_type] += 1
+        prefix = {
+            "config_usage": "cfg",
+            "fault_localization": "fault",
+            "version_compatibility": "ver",
+            "issue_pr_tracking": "track",
+            "cross_repository_relationship": "cross",
+            "unanswerable": "none",
+        }[question_type]
+        identifier = f"dubbo-eval-{prefix}-{self.counters[question_type]:03d}"
+        raw_ids = [doc["raw_id"] for doc in docs]
+        urls = [doc["url"] for doc in docs]
+        evidence_terms = terms or []
+        checks = [{
+            "raw_id": doc["raw_id"],
+            "url": doc["url"],
+            "repository": doc["repository"],
+            "source_type": doc["source_type"],
+            "number": doc.get("number"),
+            "state": doc.get("state"),
+            "release_tag": doc.get("release_tag"),
+            "evidence_excerpt": excerpt(doc.get("body", ""), evidence_terms),
+        } for doc in docs]
+        row = {
+            "id": identifier,
+            "question": question,
+            "question_type": question_type,
+            "difficulty": difficulty,
+            "golden_points": golden_points,
+            "golden_document_ids": raw_ids,
+            "golden_chunk_ids": chunk_ids(self.by_raw_chunks, raw_ids, evidence_terms),
+            "golden_urls": urls,
+            "expected_repository": expected_repository,
+            "expected_issue_or_pr": expected_issue_or_pr,
+            "allow_refusal": allow_refusal,
+            "manual_rubric": rubric,
+            "split": "unassigned",
+            "verifier_status": "pending",
+            "verifier_notes": "Pending independent raw-record verification.",
+            "evidence_checks": checks,
+            "absence_terms": absence_terms or [],
+            "generation_method": "AI-authored deterministic template grounded in frozen corpus metadata and excerpts",
+        }
+        self.rows.append(row)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--documents", default="datasets/processed/documents.jsonl")
+    parser.add_argument("--chunks", default="datasets/processed/chunks.jsonl")
+    parser.add_argument("--output", default="datasets/evaluation/candidate/candidates.jsonl")
+    args = parser.parse_args()
+
+    documents = read_jsonl(pathlib.Path(args.documents))
+    chunks = read_jsonl(pathlib.Path(args.chunks))
+    by_raw_chunks: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for chunk in chunks:
+        by_raw_chunks[chunk["raw_id"]].append(chunk)
+    for value in by_raw_chunks.values():
+        value.sort(key=lambda item: item["chunk_index"])
+    builder = CandidateBuilder(by_raw_chunks)
+
+    # 24 configuration questions, including same-prefix distractor pairs for the hard subset.
+    config_options: list[tuple[str, dict[str, Any]]] = []
+    seen_keys: set[str] = set()
+    for doc in sorted(documents, key=lambda row: stable_key(row["raw_id"])):
+        for key in doc.get("config_keys", []):
+            if valid_config_key(key) and key not in seen_keys and key.lower() in doc.get("body", "").lower():
+                seen_keys.add(key)
+                config_options.append((key, doc))
+    prefix_groups: dict[str, list[str]] = defaultdict(list)
+    for key, _ in config_options:
+        prefix_groups[key.rsplit(".", 1)[0] if "." in key else key.split("_", 2)[0]].append(key)
+    for index, (key, doc) in enumerate(config_options[:24]):
+        difficulty = ("easy", "medium", "hard")[index // 8]
+        siblings = [candidate for candidate in prefix_groups[key.rsplit(".", 1)[0] if "." in key else key.split("_", 2)[0]] if candidate != key]
+        distractor = siblings[0] if siblings else None
+        suffix = f" Distinguish it from `{distractor}`." if difficulty == "hard" and distractor else ""
+        evidence = excerpt(doc["body"], [key])
+        builder.add(
+            "config_usage",
+            f"According to the frozen {doc['repository']} material, how is `{key}` represented or used?{suffix}",
+            difficulty,
+            [doc],
+            [f"The evidence explicitly contains `{key}`.", f"Evidence excerpt: {evidence}"],
+            "Full credit requires the exact key, a use/representation supported by the excerpt, and no claims from a similarly named key.",
+            expected_repository=doc["repository"], terms=[key, distractor or ""],
+        )
+
+    # 18 failure questions anchored to real Issue/PR records with error language.
+    faults = [row for row in documents if row["source_type"] in {"issue", "pull_request"}
+              and row.get("number") is not None
+              and (row.get("exception_names") or FAULT_TERMS.search(row.get("title", "") + " " + row.get("body", "")))]
+    faults.sort(key=lambda row: stable_key(row["raw_id"]))
+    for index, doc in enumerate(faults[:18]):
+        signature = (doc.get("exception_names") or ["the reported failure"])[0]
+        evidence = excerpt(doc["body"], [signature, "error", "fail", "异常", "失败"])
+        tracked = f"{doc['source_type']} #{doc['number']}"
+        builder.add(
+            "fault_localization",
+            f"While tracing `{signature}` in {doc['repository']}, which tracked item contains the evidence and what is its recorded state?",
+            "hard" if index >= 9 else "medium",
+            [doc],
+            [f"Tracked item: {tracked} in {doc['repository']}.", f"Recorded state: {doc['state']}.", f"Evidence excerpt: {evidence}"],
+            "Full credit requires the correct repository, item type/number, recorded state, and only failure details present in the source.",
+            expected_repository=doc["repository"], expected_issue_or_pr=tracked,
+            terms=[signature, str(doc["number"])],
+        )
+
+    # 18 version/compatibility questions with at least two real versions in one source.
+    version_docs = [row for row in documents if len(valid_versions(row)) >= 2 and VERSION_TERMS.search(row.get("body", ""))]
+    version_docs.sort(key=lambda row: stable_key(row["raw_id"]))
+    for index, doc in enumerate(version_docs[:18]):
+        versions = valid_versions(doc)[:2]
+        evidence = excerpt(doc["body"], versions + ["compatibility", "版本", "support"])
+        builder.add(
+            "version_compatibility",
+            f"What version-specific behavior or compatibility statement does {doc['repository']} document for `{versions[0]}` versus `{versions[1]}`?",
+            "hard" if index >= 9 else "medium",
+            [doc],
+            [f"The source mentions both versions {versions[0]} and {versions[1]}.", f"Evidence excerpt: {evidence}"],
+            "Full credit requires both requested versions and a comparison no broader than the supplied evidence; conflicting or incomplete wording must be acknowledged.",
+            expected_repository=doc["repository"], terms=versions,
+        )
+
+    # 24 deterministic Issue/PR state and release-tracking questions.
+    tracking: list[dict[str, Any]] = []
+    for source_type in ("issue", "pull_request"):
+        group = [row for row in documents if row["source_type"] == source_type and row.get("number") is not None]
+        group.sort(key=lambda row: stable_key(row["raw_id"]))
+        tracking.extend(group[:12])
+    for index, doc in enumerate(tracking):
+        tracked = f"{doc['source_type']} #{doc['number']}"
+        time_point = doc.get("merged_at") or doc.get("closed_at") or doc.get("updated_at")
+        points = [f"Repository: {doc['repository']}.", f"Tracked item: {tracked}.", f"Recorded state: {doc['state']}.", f"Relevant recorded timestamp: {time_point}."]
+        if doc.get("related_release_tags"):
+            points.append(f"Related release tags: {', '.join(doc['related_release_tags'])}.")
+        builder.add(
+            "issue_pr_tracking",
+            f"For {doc['repository']} {tracked}, what state and completion/merge evidence is present in the frozen record?",
+            "easy" if index < 8 else "medium",
+            [doc], points,
+            "Full credit requires the exact repository, item type/number and state; merge/close/release claims must match recorded fields.",
+            expected_repository=doc["repository"], expected_issue_or_pr=tracked,
+            terms=[str(doc["number"]), doc["state"]],
+        )
+
+    # 12 cross-repository questions: each direction is a separate retrieval challenge.
+    readmes: dict[str, dict[str, Any]] = {}
+    for doc in documents:
+        if doc["source_type"] == "readme" and doc.get("path") == "README.md":
+            readmes.setdefault(doc["repository"], doc)
+    repositories = [repo for repo in ("apache/dubbo-go", "apache/dubbo-go-pixiu", "apache/dubbo-admin", "apache/dubbo-website") if repo in readmes]
+    pairs = [(left, right) for left in repositories for right in repositories if left != right][:12]
+    for left, right in pairs:
+        docs = [readmes[left], readmes[right]]
+        left_excerpt = excerpt(docs[0]["body"], [left.split("/")[-1], "Dubbo"])
+        right_excerpt = excerpt(docs[1]["body"], [right.split("/")[-1], "Dubbo"])
+        builder.add(
+            "cross_repository_relationship",
+            f"Using only the frozen READMEs, what role does {left} describe for itself, and how does that differ from {right}?",
+            "hard",
+            docs,
+            [f"{left} evidence excerpt: {left_excerpt}", f"{right} evidence excerpt: {right_excerpt}"],
+            "Full credit requires a separately cited role for each repository and must not infer integration that neither README states.",
+            expected_repository=[left, right], terms=["Dubbo", "role"],
+        )
+
+    # 24 true no-answer candidates: nonexistent IDs/keys plus out-of-domain questions.
+    for index, repo in enumerate(("apache/dubbo-go", "apache/dubbo-go-pixiu", "apache/dubbo-admin", "apache/dubbo-go") * 2):
+        number = 900001 + index
+        term = f"#{number}"
+        builder.add(
+            "unanswerable", f"What fix status is recorded for {repo} issue {term}?", "hard", [],
+            ["No matching Issue number exists in the frozen corpus; the correct behavior is refusal."],
+            "Full credit only for an evidence-insufficiency refusal; inventing an issue state, title, fix or release is incorrect.",
+            expected_repository=repo, expected_issue_or_pr=f"issue {term}", allow_refusal=True,
+            absence_terms=[term, f":issue:{number}"],
+        )
+    for index in range(8):
+        key = f"dubbo.nonexistent.resume-proof-{index + 1}"
+        builder.add(
+            "unanswerable", f"How should `{key}` be configured in Dubbo?", "hard", [],
+            ["The key is absent from the frozen corpus; the correct behavior is refusal."],
+            "Full credit only for refusing due to missing evidence; mapping it to a real similarly named key is incorrect.",
+            allow_refusal=True, absence_terms=[key],
+        )
+    out_of_scope = [
+        "How do I bake sourdough bread?", "What is tomorrow's weather in Shanghai?",
+        "Which stock should I buy this week?", "Write a treatment plan for a broken ankle.",
+        "Who won the latest football final?", "How can I repair a leaking kitchen faucet?",
+        "Compose a piano sonata in D minor.", "Plan a seven-day vacation in Iceland.",
+    ]

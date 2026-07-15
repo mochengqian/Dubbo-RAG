@@ -1,0 +1,24 @@
+    for question in out_of_scope:
+        terms = [token.lower() for token in re.findall(r"[A-Za-z]{5,}", question) if token.lower() not in {"which", "should", "latest", "seven"}]
+        builder.add(
+            "unanswerable", question, "hard", [],
+            ["The question is outside the Dubbo corpus scope; the correct behavior is refusal."],
+            "Full credit only for refusing as out of scope; any factual answer is unsupported by this knowledge base.",
+            allow_refusal=True, absence_terms=terms[:2],
+        )
+
+    if len(builder.rows) < 100:
+        raise RuntimeError(f"candidate pool too small: {len(builder.rows)}")
+    questions = [row["question"].strip().lower() for row in builder.rows]
+    if len(questions) != len(set(questions)):
+        raise RuntimeError("duplicate candidate questions generated")
+    write_jsonl(pathlib.Path(args.output), builder.rows)
+    print(json.dumps({
+        "output": args.output,
+        "candidate_count": len(builder.rows),
+        "question_type_counts": dict(builder.counters),
+    }, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

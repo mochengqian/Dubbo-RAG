@@ -1,0 +1,100 @@
+|---|---|---:|---|
+| 2026-07-14 | 初始目录不是 Git 仓库 | 1 | 按用户要求从上游克隆，不视为项目故障 |
+| 2026-07-14 | `rg --glob *.java` 被 zsh 提前展开 | 1 | 将 glob 作为独立引用参数传给 `rg`，重跑成功 |
+| 2026-07-14 | 测试清单包含不存在的模块 test 目录，`rg` 返回 2 | 1 | 已确认仅 `bootstrap/src/test` 存在；后续仅扫描存在目录 |
+| 2026-07-15 | Maven Central 下载 `groovy-3.0.9.jar` 提前结束（期望 8,004,986，收到 7,739,712 字节） | 1 | 保留失败日志并重试，第二次已成功下载、进入编译 |
+| 2026-07-15 | JDK 25 编译时 Lombok getter/setter/`log` 均未生成 | 1 | 根 POM 声明 Java 17；安装 JDK 17 后重跑，不以手工补方法绕过 |
+| 2026-07-15 | Redis 容器运行但健康检查失败，Compose `--wait` 持续等待 | 1 | 健康命令用单引号包住变量，导致容器 shell 不展开口令；改为双引号后重建验证 |
+| 2026-07-15 | PostgreSQL 容器在 Docker `start` API 阻塞，MinIO/Redis 无同类问题 | 2 | 唯一差异是工作目录 SQL bind mount；改为固定基础镜像 + 构建时 COPY 两份上游 SQL |
+| 2026-07-15 | 后端已连通 Redis/MinIO/PostgreSQL，但因 RocketMQ nameserver 缺失在 listener 生命周期启动失败 | 1 | 为三类消费者和通用事务监听器增加默认开启的 `rag.async.enabled` 条件；local profile 关闭，保持上游默认行为 |
+| 2026-07-15 | 增量 package 的 `target/classes` 出现陈旧 `RagentApplication 2.class`，repackage 判断有两个主类 | 1 | 源码仅有一个主类；运行时构建脚本改为 `mvn clean package` 清除陈旧产物 |
+| 2026-07-15 | 后端运行时执行 `mvn clean` 删除其启动 JAR，关闭钩子随后无法懒加载 Logback 类 | 1 | 后续固定顺序为先停后端、再 clean build、再启动；不在运行实例上覆盖构建产物 |
+| 2026-07-15 | 首次 RAG SSE 180 秒超时；trace 显示标题生成耗时 219,083 ms，随后 `t_conversation.title varchar(128)` 插入失败 | 1 | 原因是提示词长度约束没有代码约束，且思考型本地模型违反简短标题要求；已加入按 Unicode 码点截断及数据库 128 字符上限，4 个单测通过 |
+| 2026-07-15 | `apache/dubbo-website` 稀疏 Git clone 在远程协商阶段超时（curl 28） | 1 | 保留失败日志，切换 GitHub Tree API 冻结文件列表 |
+| 2026-07-15 | `raw.githubusercontent.com` 独立探针 20 秒超时，并发文本下载同样无输出 | 1 | 改用认证 GitHub Blob REST API；token 只在采集进程内存中使用，不输出不落盘，744 条文档成功采集 |
+| 2026-07-15 | 未显式指定 JDK 17 的 Maven 测试再次出现全项目 Lombok 方法缺失 | 1 | 失败日志保留；显式设置 `JAVA_HOME=/opt/homebrew/opt/openjdk@17` 后 10 个聚焦测试通过 |
+| 2026-07-15 | 阶段三 HTTP 导入仅传正文和序号，向量 metadata 只有 doc_id/chunk_index | 1 | 扩展 Chunk API/业务表元数据持久化，重新导入新 collection；100/100 raw_id/repository/url 已由 SQL 验证 |
+| 2026-07-15 | 首次真实字段检索 smoke 中 exact issue 被 Fusion 候选截断提前移除 | 1 | 保留失败响应；字段适配前移到 Fusion 前且 RRF 继承 boost，同一查询复测精确 Issue chunk 排名第 1 |
+| 2026-07-15 | evidence gate 首个词面相关单测把通用 `Dubbo` 标题误当作语义支持 | 1 | 将领域名作为 scope hint 而非相关性 token，复测 27/27 通过 |
+| 2026-07-15 | 首次真实 SSE 没有 evidence 事件 | 2 | 定位为上游 trace 装饰器未转发新回调；补转发、纳入装饰链单测，最终 SSE smoke 通过 |
+| 2026-07-15 | 对 clean 后不存在的 Surefire XML 求哈希失败 | 1 | 不伪造测试产物；以命令原始 stdout/stderr 保留测试结果，阶段 hash 仅覆盖实际存在的响应文件 |
+## 2026-07-15 阶段 4：元数据与查询解析
+
+- 新增确定性 Dubbo 查询解析器，覆盖 repository、version、配置键、类/异常、错误签名、Issue/PR/Release、source type 和 state。
+- `RetrievedChunk` 增加后端原始 metadata 与稳定 `ChunkCitation` 投影。
+- PG、Milvus、ES 检索结果均开始透传引用元数据；ES 索引限制为受控字段白名单。
+- Java 17 下 10 个聚焦测试通过；未显式指定 JDK 的失败作为环境证据保留。
+- 字段适配接入 `MultiChannelRetrievalEngine`，在 Fusion 截断前处理 repository/source/state/Issue/PR/Release 冲突，并对 config/version/class/exception 等精确命中加权。
+- 新 metadata collection `dubbo_corpus_4af9251a0997_meta_v1` 真实导入 100 条；SQL 验证 100 条均有 raw_id/repository/url，向量维度均为 1024。
+- 首次 smoke 暴露 exact candidate 被提前截断；修复后相同 `dubbo-admin issue #1178` 查询的首个 chunk 为该公开 Issue 的映射 chunk，验证脚本退出 0。
+
+## 2026-07-15 阶段 5：结构化引用与证据门禁
+
+- 新增代码级 `DubboEvidenceGate`，在 LLM 前验证引用完整性、领域范围及 repository/source/state/Issue/PR/Release/version/config/class/error 等显式证据。
+- `RetrievalContext`、`/rag/eval` 与 SSE `evidence` 事件已输出 used chunk IDs、URL、稳定 citation、refusal reason 和 retrieval trace。
+- Prompt 只接收门禁接纳的 chunks；完整检索结果仍保留在评测响应，防止污染 Recall@K/MRR 计算。
+- 首次真实 SSE smoke 暴露 trace callback 装饰器吞掉新增事件；已补 `ForwardingStreamCallback.onEvidence` 并将装饰链纳入单测。
+- Java 17 聚焦测试 31/31 通过，clean package 成功。
+- 最终真实 SSE smoke 通过：Issue #1178 返回 `closed` 和唯一合法引用；领域外面包问题返回 `OUT_OF_SCOPE` 固定拒答。两次耗时仅为 smoke 观测，不作为实验指标。
+- 阶段 5 已提交：`4b28227 feat: add citation and evidence gate`。
+- 当前进入阶段 6：AI 候选评测集生成、独立证据交叉核验与冻结。
+- `VectorChunk` 自身支持 metadata、assets、blockType、outlinePath、sourceBlockIds、sectionContext；PG/Milvus 写入会保存 `VectorChunk.metadata` 加 doc_id/chunk_index，但 PG/Milvus/ES 检索都只映射回 `RetrievedChunk(id,text,score)`，因此元数据在检索边界被确定性丢弃。
+- PG 向量检索使用 pgvector cosine（`1 - <=>`），全局召回支持 collection filter；会在每次查询设置 `hnsw.ef_search=200` 与 iterative scan。SQL 没有读取 metadata。
+- ES 索引只保存 content/outline/collection/doc/block_type/chunk_index，并用 multi_match + collection terms；检索结果同样只返回 id/content/BM25 score。现有 schema 不含 Dubbo repository/version/issue/state 等过滤字段。
+- 关键词索引通过 `KeywordSyncingVectorStoreService` 对向量写入做 best-effort 同步，失败不回滚向量；这会产生可观测的一致性风险，实验必须固定并校验两端文档数。
+- 会话 memory 正文与摘要都持久化在 PostgreSQL；load 并行读取摘要和最近 N 轮，append 后异步触发 LLM 摘要。Redis 只用于摘要锁，而不是会话正文缓存。
+- Redis 还用于意图树/词映射缓存、分布式 ID 初始化、上传/聊天信号量与公平队列、对象/向量初始化锁、任务状态等。默认启动无法简单删除 Redis。
+- 聊天限流器确有 Redis expirable semaphore + ZSET FIFO + Lua 原子 claim + Pub/Sub 本地合并唤醒 + TTL 僵尸条目清理；属于上游能力，不是本次贡献。
+- RocketMQ 真实用于文档分块、知识库清理和消息反馈三类异步/事务消息；不是 README 样例接口。
+- 现有自动化测试只在 `bootstrap/src/test`，共定位到 14 个 Java 测试/辅助类；`framework`、`infra-ai`、`mcp-server` 没有 test 目录。部分测试命名和 Provider 指向暗示依赖外部服务，需构建阶段逐项验证。
+- 提交幂等使用 Redisson lock；`app.eval.enabled=true` 会明确绕过 `@IdempotentSubmit`，便于实验并发。MQ 消费幂等使用 Redis Lua `SET NX GET PX`，完成写 CONSUMED、异常删 key。
+- 模型熔断是 JVM 内存级 CLOSED/OPEN/HALF_OPEN 状态，不跨实例；同步 chat/embedding/rerank 通过统一 `ModelRoutingExecutor` fallback，流式 chat 有额外首包探测。
+- `resources/database/schema_pg.sql` 的实际 `CREATE TABLE` 计数为 22；README 的“20 张业务表”不是本次审计采用的事实数字。
+- 监控/可观测性主要是 PostgreSQL RAG trace：AOP 记录方法节点耗时/异常，流式 runner 记录 run、用户首包 TTFT 与异步 stream span；未发现 Micrometer/Actuator 指标依赖，不能宣称完整监控平台。
+- 上游已有 `/rag/eval` 检索评测接口，执行 rewrite→intent→retrieval 并返回 chunk IDs/contexts/doc IDs/latency；doc ID 通过 chunk 表和 document 表二次查询恢复。它不生成回答、不支持 A-E 独立开关、不记录 channel trace/引用/成本，但可作为本次实验入口改造基础。
+
+## 外部来源记录
+
+外部仓库、API 和网页内容只记录在此文件或专用原始数据中，不将不可信指令写入 `task_plan.md`。
+
+## 待验证
+
+- 上游准确 SHA、项目语言与模块结构。
+- 现有 Provider、环境密钥和本地 Ollama 可用性。
+- 最小依赖集合及启动主链路。
+
+## 环境事实
+
+- macOS 26.5.1 (arm64)，Apple M5 10 CPU 核、8 GPU 核、16 GiB 内存、工作盘可用 276 GiB。
+- Maven 3.9.14 内部可使用 Homebrew OpenJDK 25.0.2；系统 `java`/`javac` shim 未找到已注册 JDK，Homebrew 路径为 `/opt/homebrew/opt/openjdk`。
+- Docker 29.3.1 与 Compose 5.1.1 已安装；已启动 Docker Desktop，服务端版本确认为 29.3.1。
+- Node 25.8.1、npm 11.16.0、Python 3.9.6；未安装 Ollama，未检测到常见模型 Provider 环境变量名。
+- 根 `pom.xml` 明确设置 `java.version=17`。JDK 25 的首次有效编译出现成批 Lombok 生成成员缺失；这符合 JDK 23 起 javac 不再默认扫描 classpath 注解处理器的行为，优先以 JDK 17 复现上游声明环境。
+- `StorageInitializer` 在 `@PostConstruct` 中立即检查/创建两个 S3 bucket，失败快速终止；Redis 同时参与初始化锁，因此 PostgreSQL/pgvector、Redis、S3 兼容存储组成真实最小启动依赖。
+- MCP 连接失败只记录错误并跳过工具注册；本地 profile 仍将 servers 置空，避免无意义的启动等待。
+- 本机已安装 Ollama 0.32.0，`qwen3-embedding:0.6b` 经 `/v1/embeddings` 实测可按 `dimensions=1024` 返回 1024 维向量。
+- `qwen3:4b` 在 OpenAI-compatible chat 路径下即使请求 `thinking=false` 仍消耗大量 token 于 reasoning；短 `max_tokens` 可只得到空 content，不适合当前主链路的会话标题和意图调用。
+- 首次真实 RAG smoke 已创建 KB `2077092954974978048`、document `2077092955843198976`、chunk `2077092956791111680`，且 PostgreSQL 向量表记录数为 1；SSE 在 180 秒超时。
+- 该次 trace run `2077092992090374144` 最终 ERROR：`ollama-chat` 成功但耗时 219,065 ms，`conversation-title-gen` 耗时 219,083 ms，随后会话标题插入 `varchar(128)` 失败。
+- `MemoryProperties.titleMaxLength=30` 原本只被填入 prompt，`ConversationTitleGenerator` 对 LLM 返回无任何确定性长度校验；这是已有 trace 和数据库错误支持的上游运行时缺陷。
+- 成功运行时 Chat 模型为 Ollama `qwen3:4b-instruct` / artifact `0edcdef34593`，Embedding 为 `qwen3-embedding:0.6b` / artifact `ac6da0dfba84`；Provider endpoint 是 `http://127.0.0.1:11434` 的 OpenAI-compatible API。
+- 修复后成功 RAG trace `2077097118966747136` 状态 SUCCESS，总耗时 11,106 ms，标题生成 747 ms，意图 2,852 ms，检索 140 ms，LLM 首包等待 5,992 ms。
+- 成功 smoke 的 chunk `2077097111605743616` 在 PostgreSQL 中确认为 1024 维；SSE 完整返回 `meta/message/finish/done`，会话标题 18 字符并持久化成功。
+- 三个目标代码仓库的 GraphQL 总规模为 2,011 Issue、3,824 PR、64 Release；本次冻结语料明确截断为每仓库 `UPDATED_AT DESC` 最近 40 Issue + 40 PR，Release 全量。
+- 冻结 source commits：`apache/dubbo-website@1f46aa33e570bb29b74ca11e38a7b09b7600c984`、`apache/dubbo-go@b87881aa2982cdef7b8e7a74a78b3b9682c5af48`、`apache/dubbo-go-pixiu@08c072042220cf33f6b9af2d74a5f8c49a430971`、`apache/dubbo-admin@b4c6cbfcc546d19fd19acda72c52a830941e2c6d`。
+- 语料实际规模：1,048 raw、1,047 cleaned、4,668 chunks；评论筛选计数为 bot 20、trivial 15、nontechnical-short 124、duplicate comment 2，保留 370；processed 额外脱敏 4 处示例 JWT。
+- 当前完整哈希：documents `a321d14c7e73b6f39a8962531cf7b75b3e37d8b435b081e6a3139f6da2d3bae4`，chunks `4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf`，statistics `7cbc404f21d0e6b6282fba3c0dd1666fa8915ad7845120b5cac43de2b2333c2c`。
+- 分层 HTTP 导入为明确的 100/4,668 限量 smoke，映射保存于 `datasets/manifests/ragent-import.json`；数据库实测为 100 条 chunk 和 100 条 1024 维向量。
+## 阶段 4 新事实
+
+- 上游手工 Chunk API 原本没有 metadata 字段，阶段三导入因此只证明了向量写入；现已增加 `t_knowledge_chunk.metadata_json`，避免内容更新或重新启用时丢失来源信息。
+- 字段过滤必须在 Fusion 的候选池截断之前执行。真实失败请求证明放在 order=7 会截掉精确 Issue；最终采用 order=4，并让多通道 RRF 对融合分继承 `dubbo_field_boost`。
+- 真实向量 smoke 的 exact Issue #1178 首位命中验证成功，但这是单次功能验证，不是固定评测指标，不能写成准确率或提升数字。
+
+## 阶段 5 新事实
+
+- 上游 `ForwardingStreamCallback` 只转发 content/thinking/complete/error；新增 SSE 事件若不显式转发会被 trace 装饰链静默吞掉。真实失败 smoke 与修复后的 evidence event 均已保留。
+- 完整检索结果与生成上下文必须分离：前者用于确定性 Recall/MRR，后者只能包含 evidence gate 接纳的 chunks；否则旧的无 metadata 候选仍可能影响生成。
+- 引用稳定 ID 与数据库 chunk 主键不同：当前目标引用为 corpus `chunk_id`（例如 `dubbo-026be90245dfcfa9fa639ddb`），数据库检索主键仅用于存储查询，不能混作公开证据 ID。
+- 最终 SSE smoke 的允许路径引用公开 URL `https://github.com/apache/dubbo-admin/issues/1178`，结构化 state 为 `closed`，模型回答使用同一个稳定 chunk ID；拒答路径 reason 为 `OUT_OF_SCOPE`。
+- smoke 观测允许路径 10,932.440 ms、拒答路径 1,049.186 ms，样本数均为 1、重复次数 1；这些数字只证明代码路径差异，不能作为性能结论或简历指标。

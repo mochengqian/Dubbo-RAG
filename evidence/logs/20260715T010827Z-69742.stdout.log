@@ -1,0 +1,264 @@
+# Upstream versus this branch
+
+Baseline: `mochengqian/Dubbo-RAG@2c9c4734f3d452f754eb8121cff688baa578cbef`.
+
+## Attribution rule
+
+Only code and evidence added after the frozen baseline may be described as this project’s contribution. An upstream implementation remains upstream even when this branch configures, exercises, or evaluates it.
+
+## Upstream capabilities that must not be claimed as new work
+
+- Java/Spring Boot RAG application, SSE chat, authentication-facing controllers, PostgreSQL business schema and frontend.
+- Document upload, MIME parser selection, structured/block-aware chunking, embedding invocation and PG/Milvus vector storage.
+- Parallel vector/intent/keyword channels, deduplication, RRF fusion, optional rerank and query rewrite.
+- LLM intent classifier, prompt templates, conversation memory and LLM-based memory summary.
+- Model provider routing, in-JVM three-state circuit breaker, first-packet probing and candidate fallback.
+- Redis fair queue/rate limit, HTTP/MQ idempotency, RocketMQ async processing and PostgreSQL RAG trace.
+- MCP client/registry/tool execution and the sample MCP server.
+- Retrieval-only `/rag/eval` endpoint.
+
+## Confirmed gaps that define custom work
+
+| Gap at baseline | Evidence | Planned branch contribution | Status |
+|---|---|---|---|
+| No Dubbo corpus pipeline or source manifest | no `datasets/` or Dubbo collector | raw-preserving official docs/GitHub collection, cleaning, dedup, chunking, statistics, hashes | Implemented in `4136c20`; generated corpus and hashes committed |
+| No Dubbo metadata schema | `RetrievedChunk` has id/text/score only | repository/version/config/error/issue/PR/release/source metadata | Implemented and covered by focused tests; commit SHA is this change's Git history entry |
+| Metadata dropped at retrieval boundary | PG/Milvus/ES retrievers return id/text/score only | persist and restore structured metadata through retrieval | Implemented for PG, Milvus and ES; runtime query validation follows after restart |
+| No Dubbo query parser | generic term mapping + LLM rewrite only | deterministic repository/version/config/class/error/number/state parser | Implemented with 8 parser tests |
+| No field filters/boosts | PG vector collection filter and ES collection filter only | exact-field matching, conflict-safe filters and boosts | Implemented in the main postprocessor chain; 19 focused tests and real issue-query smoke pass |
+| No structured citations | context formatter concatenates text | used chunk IDs, source URLs and citation payload | Implemented in the answer main chain, SSE and `/rag/eval`; 31 focused tests and real SSE smoke pass |
+| Refusal only on empty context | `handleEmptyRetrieval` | explicit evidence gate with source/score/support/conflict/out-of-scope reasons | Implemented before LLM invocation; real out-of-scope SSE returns `OUT_OF_SCOPE` |
+| No frozen evaluation corpus | no evaluation dataset files | AI-built, cross-verified candidate set; frozen tune/test manifest and hash | Not implemented yet |
+| No A-E reproducible runner | `/rag/eval` has one hard-coded pipeline | independent configs, smoke/full runs, three repetitions, raw JSONL | Not implemented yet |
+| No required metric/report pipeline | no report scripts/raw runs | deterministic retrieval metrics, answer/judge records, latency/cost summaries | Not implemented yet |
+
+## Current contribution wording boundary
+
+The branch may claim the committed data pipeline, query/metadata adaptation, fielded retrieval, structured citations and deterministic evidence gate only with their exact code, test and commit references. It must not yet claim a frozen evaluation set, completed A-E experiments, answer-quality metrics or numeric improvements. The single allow/refuse SSE smoke establishes runtime behavior only and is not an effectiveness benchmark.
+
+Each later contribution will require all of: code diff, focused tests, generated data or run records where applicable, an independent Git commit, and an entry in `reports/evidence-map.md`.
+
+---PLAN---
+# Apache Dubbo 领域 RAG 执行计划
+
+## 目标
+
+基于 `mochengqian/Dubbo-RAG` 的 `main` 精确基线，在 `feat/dubbo-rag` 分支完成可运行、可复现、可评测、证据可追溯的 Dubbo 领域 RAG 改造。严禁虚构数据与指标。
+
+## Owner 判断
+
+- 是否值得做：值得；工程价值来自领域数据治理、字段化检索和证据门禁，而非重复宣称上游 RAG 框架能力。
+- 应该放在哪一层：数据采集/清洗独立脚本；查询解析与检索适配进入现有检索链路；引用和门禁进入回答编排层。
+- 最小正确方案：先冻结上游与运行时事实，再用小规模真实数据打通端到端，最后冻结评测并执行 A-E 对比。
+- 不应该做：不为凑齐目录写空壳；不在无原始结果时写指标；不更改冻结测试标准答案；不提交密钥。
+- 主要风险：上游依赖不可用、API 密钥缺失、GitHub 限流、模型成本、两天窗口内数据规模过大。
+- 验证方式：命令日志、源码调用链审计、测试、真实 API 响应、数据哈希、独立实验配置与可重算报告。
+
+## 阶段
+
+| 阶段 | 内容 | 状态 | 验收证据 |
+|---|---|---|---|
+| 1 | 环境检测、克隆、冻结 SHA、开发分支、源码事实审计 | 已完成 | `evidence/environment/`、`docs/audit/`、`evidence/code-capabilities.json`、commit `6234d69` |
+| 2 | 最小可运行环境与端到端 smoke | 已完成 | `infra/`、启动日志、API 响应、commit `fb696ce` |
+| 3 | Dubbo 结构化采集、清洗、去重、分块 | 已完成 | `datasets/`、manifest、统计、哈希、commit `4136c20` |
+| 4 | 元数据、查询解析、字段化混合检索 | 已完成 | commits `74a89a2`、`c4fa21c`；19 tests、100 metadata vectors、exact issue smoke |
+| 5 | 结构化引用、证据门禁、拒答 | 已完成 | commit `4b28227`；31 focused tests、真实 allow/refuse SSE |
+| 6 | 候选生成、证据交叉核验、冻结评测集 | 进行中 | 不少于 80 条 frozen、SHA-256、checklist、独立 commit |
+| 7 | A-E 实验 runner、10 条 smoke、每组 3 次完整运行 | 待执行 | 配置、原始 JSONL/日志、独立 commit |
+| 8 | 指标汇总和至少 10 个失败案例 | 待执行 | 可重算 summary、报告、独立 commit |
+| 9 | 证据映射、简历和面试材料 | 待执行 | `reports/`、独立 commit |
+| 10 | 最终验收、人工确认清单 | 待执行 | 状态表、Git 历史、待确认项 |
+
+## 当前执行顺序（阶段 6）
+
+1. 从冻结 processed corpus 生成不少于 100 条候选，类别/难度/来源/仓库配额由脚本确定性控制。
+2. 每条候选重新读取独立原始/清洗记录和公开 URL 对应的已采集证据，生成 verifier 状态与 notes；矛盾项保留为 disputed。
+3. 分离 tune 30% 与 test 70%，冻结不少于 80 条通过核验的候选，不修改 golden points 适配系统输出。
+4. 自动生成困难、无答案全量加其余至少 20% 随机抽样的 review checklist，标记等待用户人工确认。
+5. 运行 schema/引用/分割/哈希校验并独立提交；在用户确认前始终称 AI 构建并交叉核验的候选评测集。
+
+## 错误记录
+
+| 时间 | 错误 | 尝试 | 处理 |
+|---|---|---:|---|
+| 2026-07-14 | 初始目录不是 Git 仓库 | 1 | 按用户要求从上游克隆，不视为项目故障 |
+| 2026-07-14 | `rg --glob *.java` 被 zsh 提前展开 | 1 | 将 glob 作为独立引用参数传给 `rg`，重跑成功 |
+| 2026-07-14 | 测试清单包含不存在的模块 test 目录，`rg` 返回 2 | 1 | 已确认仅 `bootstrap/src/test` 存在；后续仅扫描存在目录 |
+| 2026-07-15 | Maven Central 下载 `groovy-3.0.9.jar` 提前结束（期望 8,004,986，收到 7,739,712 字节） | 1 | 保留失败日志并重试，第二次已成功下载、进入编译 |
+| 2026-07-15 | JDK 25 编译时 Lombok getter/setter/`log` 均未生成 | 1 | 根 POM 声明 Java 17；安装 JDK 17 后重跑，不以手工补方法绕过 |
+| 2026-07-15 | Redis 容器运行但健康检查失败，Compose `--wait` 持续等待 | 1 | 健康命令用单引号包住变量，导致容器 shell 不展开口令；改为双引号后重建验证 |
+| 2026-07-15 | PostgreSQL 容器在 Docker `start` API 阻塞，MinIO/Redis 无同类问题 | 2 | 唯一差异是工作目录 SQL bind mount；改为固定基础镜像 + 构建时 COPY 两份上游 SQL |
+| 2026-07-15 | 后端已连通 Redis/MinIO/PostgreSQL，但因 RocketMQ nameserver 缺失在 listener 生命周期启动失败 | 1 | 为三类消费者和通用事务监听器增加默认开启的 `rag.async.enabled` 条件；local profile 关闭，保持上游默认行为 |
+| 2026-07-15 | 增量 package 的 `target/classes` 出现陈旧 `RagentApplication 2.class`，repackage 判断有两个主类 | 1 | 源码仅有一个主类；运行时构建脚本改为 `mvn clean package` 清除陈旧产物 |
+| 2026-07-15 | 后端运行时执行 `mvn clean` 删除其启动 JAR，关闭钩子随后无法懒加载 Logback 类 | 1 | 后续固定顺序为先停后端、再 clean build、再启动；不在运行实例上覆盖构建产物 |
+| 2026-07-15 | 首次 RAG SSE 180 秒超时；trace 显示标题生成耗时 219,083 ms，随后 `t_conversation.title varchar(128)` 插入失败 | 1 | 原因是提示词长度约束没有代码约束，且思考型本地模型违反简短标题要求；已加入按 Unicode 码点截断及数据库 128 字符上限，4 个单测通过 |
+| 2026-07-15 | `apache/dubbo-website` 稀疏 Git clone 在远程协商阶段超时（curl 28） | 1 | 保留失败日志，切换 GitHub Tree API 冻结文件列表 |
+| 2026-07-15 | `raw.githubusercontent.com` 独立探针 20 秒超时，并发文本下载同样无输出 | 1 | 改用认证 GitHub Blob REST API；token 只在采集进程内存中使用，不输出不落盘，744 条文档成功采集 |
+| 2026-07-15 | 未显式指定 JDK 17 的 Maven 测试再次出现全项目 Lombok 方法缺失 | 1 | 失败日志保留；显式设置 `JAVA_HOME=/opt/homebrew/opt/openjdk@17` 后 10 个聚焦测试通过 |
+| 2026-07-15 | 阶段三 HTTP 导入仅传正文和序号，向量 metadata 只有 doc_id/chunk_index | 1 | 扩展 Chunk API/业务表元数据持久化，重新导入新 collection；100/100 raw_id/repository/url 已由 SQL 验证 |
+| 2026-07-15 | 首次真实字段检索 smoke 中 exact issue 被 Fusion 候选截断提前移除 | 1 | 保留失败响应；字段适配前移到 Fusion 前且 RRF 继承 boost，同一查询复测精确 Issue chunk 排名第 1 |
+| 2026-07-15 | evidence gate 首个词面相关单测把通用 `Dubbo` 标题误当作语义支持 | 1 | 将领域名作为 scope hint 而非相关性 token，复测 27/27 通过 |
+| 2026-07-15 | 首次真实 SSE 没有 evidence 事件 | 2 | 定位为上游 trace 装饰器未转发新回调；补转发、纳入装饰链单测，最终 SSE smoke 通过 |
+| 2026-07-15 | 对 clean 后不存在的 Surefire XML 求哈希失败 | 1 | 不伪造测试产物；以命令原始 stdout/stderr 保留测试结果，阶段 hash 仅覆盖实际存在的响应文件 |
+
+---PROGRESS---
+# Progress
+
+## 2026-07-14
+
+- 已读取并启用 `project-owner` 与 `planning-with-files-zh` 技能。
+- 已确认初始目录不是 Git 仓库。
+- 已建立十阶段持久化执行计划。
+- 当前阶段：1（环境检测、上游冻结、源码事实审计）。
+- 已完成环境探测并保存到 `evidence/environment/environment-audit.txt`。
+- 已冻结并检出上游 SHA `2c9c4734f3d452f754eb8121cff688baa578cbef`。
+- 已创建 `feat/dubbo-rag` 分支。
+- 已开始读取 README、Maven 模块与全量源码文件清单；README 声明暂不视为源码事实。
+- 已定位主启动入口、SSE API、文档/ingestion API 候选，以及默认基础设施与模型 Provider 配置。
+- 一次 `rg` glob 转义错误已记录并修正，后续静态检索成功。
+- 已逐方法追踪主问答链路至记忆、改写、意图、检索、Prompt、LLM 和 SSE 持久化。
+- 已确认上游只有“空检索”级拒答，尚无用户要求的字段化证据门禁和结构化引用输出。
+- 已逐方法验证上游并行多通道、去重、RRF 融合和 rerank 的真实实现及默认启用条件；这些将明确列为上游能力。
+- 已验证 query rewrite/split 与意图分类实现、失败回退路径，以及 Provider 客户端候选范围。
+- 已验证 Prompt 证据拼接与 LLM routing/fallback 主链路，确认结构化 citation 缺口位于数据模型和编排层。
+- 已追踪知识文档上传/异步分块和同步 ingestion pipeline 两条真实入库链路，确认 RocketMQ 与同步替代路径的边界。
+- 已验证 PG、Milvus、ES 写入与检索字段映射，确认上游元数据在 `RetrievedChunk` 边界丢失，这是领域引用改造的核心代码证据。
+- 已审计会话记忆、Redis、分布式限流、RocketMQ 使用位置和现有测试目录边界。
+- 已审计提交/MQ 幂等、模型熔断/降级、RAG trace 和上游 eval 入口，明确可复用与不可宣称边界。
+- 阶段 1 已完成并提交：`6234d69 docs: add repository and runtime audit`。
+- 阶段 1 产物：3 份审计文档、28 项机器能力清单、上游 baseline JSON、环境/命令/源码阅读原始日志。
+- 一致性修正：数据库 schema 实际为 22 张表，已替代 README/初稿数字。
+- 当前进入阶段 2：最小可运行环境。
+- 阶段 2 首次 Maven package 因 Maven Central 内容长度不完整失败；重试后依赖下载完成并进入 Java 编译，JDK 25 下 Lombok 注解处理未生效，错误已完整保留。
+- 已启动 Docker Desktop并确认 daemon 29.3.1 可用。
+- 已新增固定镜像的最小 Compose（pgvector、Redis、MinIO）、无密钥示例环境文件、被忽略的本机环境文件与 `local` Spring profile。
+- 已确认上游目标是 Java 17，正在安装 JDK 17 并拉取三个基础容器镜像。
+
+## 2026-07-15
+
+- Homebrew OpenJDK 17.0.19 下 Maven clean package 已成功；默认 JDK 25 失败日志保留。
+- Compose 服务 PostgreSQL/pgvector、Redis、MinIO 均已健康，数据库 schema 为 22 张表，向量维度已以本地迁移固定为 1024。
+- `local` profile 后端已在 9090 启动，登录、受保护设置 API、Redis PONG、MinIO bucket 初始化均有真实日志。
+- 已下载 `qwen3:4b` 和 `qwen3-embedding:0.6b`；后者 OpenAI-compatible embedding 返回确认为 1024 维。
+- 最小知识库、文档和 chunk 已通过真实 API 创建，并在 `t_knowledge_vector` 确认 1 条 1024 维向量。
+- 首个 RAG SSE 请求失败已由 PostgreSQL trace 定位为会话标题超长，不是检索或向量写入失败。
+- 已为 `ConversationTitleGenerator` 增加按配置和数据库列上限的确定性截断，4 个新增单测全部通过。
+- 正在下载不输出思考链的 `qwen3:4b-instruct` 作为本地 Chat 模型，完成后将重建并重跑 RAG smoke。
+- `qwen3:4b-instruct` 已下载，原始 chat 验证在 0.866 秒内精确返回 `OLLAMA_OK`，未输出 reasoning。
+- 重建后的真实 RAG smoke 已成功：创建 KB/document/chunk、写入 1024 维向量、检索、流式回答和会话持久化均完成。
+- 成功 trace `2077097118966747136` 总耗时 11,106 ms，检索 140 ms；这是 smoke 观测而非实验指标。
+- 阶段 2 已完成并提交：`fb696ce chore: add reproducible local runtime`。
+- 当前进入阶段 3：Dubbo 结构化数据采集、清洗、去重、分块与统计。
+- GitHub 认证账号 core quota 为 5,000；已估算三个代码仓库共 2,011 Issue、3,824 PR、64 Release，决定每仓库取最近 40 Issue + 40 PR 和全部 Release。
+- 官方文档 Git sparse clone 与 raw host 分别超时；改用 Tree + 认证 Blob API 后成功采集 744 条冻结文档。
+- GitHub GraphQL 成功采集 304 条结构化记录：240 条 Issue/PR 和 64 条 Release；原始 GraphQL 响应已保留。
+- 数据 pipeline 实际输出 1,048 原始记录、1,047 清洗记录和 4,668 chunks；过滤原因、缺失率、分布、manifest 和 SHA-256 均由脚本生成。
+- 数据不变条件检查通过：必填字段、唯一 ID、引用完整性、内容哈希和 chunk 上限；下游流水线重跑后四个核心文件 SHA-256 完全一致。
+- 敏感模式检查发现上游 Pixiu 文档有 4 处重复的完整示例 JWT；raw 层保留原文，processed 层自动替换为占位符并重建 chunk。
+- 已通过真实 HTTP API 分层导入 100/4,668 chunks；PostgreSQL 确认 collection `dubbo_corpus_4af9251a0997` 有 100 条 1024 维向量，未宣称为全量导入。
+- 阶段 3 已完成并提交：`4136c20 feat: add dubbo corpus collection pipeline`。
+- 当前进入阶段 4：Dubbo 元数据、查询解析和字段化混合检索适配。
+
+## 验证状态
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| 初始 Git 状态 | 非 Git 仓库 | 首次终端输出；后续归档到执行日志 |
+| 上游 SHA | 远端、本地一致 | `evidence/commands/execution.log` 与对应 stdout |
+| 环境检测 | 完成；Docker daemon、Java shim、模型密钥存在阻塞/缺口 | `evidence/environment/environment-audit.txt` |
+## 2026-07-15 阶段 4：元数据与查询解析
+
+- 新增确定性 Dubbo 查询解析器，覆盖 repository、version、配置键、类/异常、错误签名、Issue/PR/Release、source type 和 state。
+- `RetrievedChunk` 增加后端原始 metadata 与稳定 `ChunkCitation` 投影。
+- PG、Milvus、ES 检索结果均开始透传引用元数据；ES 索引限制为受控字段白名单。
+- Java 17 下 10 个聚焦测试通过；未显式指定 JDK 的失败作为环境证据保留。
+- 字段适配接入 `MultiChannelRetrievalEngine`，在 Fusion 截断前处理 repository/source/state/Issue/PR/Release 冲突，并对 config/version/class/exception 等精确命中加权。
+- 新 metadata collection `dubbo_corpus_4af9251a0997_meta_v1` 真实导入 100 条；SQL 验证 100 条均有 raw_id/repository/url，向量维度均为 1024。
+- 首次 smoke 暴露 exact candidate 被提前截断；修复后相同 `dubbo-admin issue #1178` 查询的首个 chunk 为该公开 Issue 的映射 chunk，验证脚本退出 0。
+
+## 2026-07-15 阶段 5：结构化引用与证据门禁
+
+- 新增代码级 `DubboEvidenceGate`，在 LLM 前验证引用完整性、领域范围及 repository/source/state/Issue/PR/Release/version/config/class/error 等显式证据。
+- `RetrievalContext`、`/rag/eval` 与 SSE `evidence` 事件已输出 used chunk IDs、URL、稳定 citation、refusal reason 和 retrieval trace。
+- Prompt 只接收门禁接纳的 chunks；完整检索结果仍保留在评测响应，防止污染 Recall@K/MRR 计算。
+- 首次真实 SSE smoke 暴露 trace callback 装饰器吞掉新增事件；已补 `ForwardingStreamCallback.onEvidence` 并将装饰链纳入单测。
+- Java 17 聚焦测试 31/31 通过，clean package 成功。
+- 最终真实 SSE smoke 通过：Issue #1178 返回 `closed` 和唯一合法引用；领域外面包问题返回 `OUT_OF_SCOPE` 固定拒答。两次耗时仅为 smoke 观测，不作为实验指标。
+- 阶段 5 已提交：`4b28227 feat: add citation and evidence gate`。
+- 当前进入阶段 6：AI 候选评测集生成、独立证据交叉核验与冻结。
+
+---STATUS---
+ M evidence/commands/execution.log
+?? datasets/evaluation/
+?? datasets/manifests/dubbo-evaluation-frozen-v1.json
+?? datasets/manifests/dubbo-evaluation-frozen-v2.json
+?? datasets/manifests/dubbo-evaluation-frozen-v3.json
+?? datasets/manifests/dubbo-evaluation-frozen.json
+?? evidence/logs/20260715T005214Z-51315.stderr.log
+?? evidence/logs/20260715T005214Z-51315.stdout.log
+?? evidence/logs/20260715T005307Z-52149.stderr.log
+?? evidence/logs/20260715T005307Z-52149.stdout.log
+?? evidence/logs/20260715T005326Z-52696.stderr.log
+?? evidence/logs/20260715T005326Z-52696.stdout.log
+?? evidence/logs/20260715T005353Z-52986.stderr.log
+?? evidence/logs/20260715T005353Z-52986.stdout.log
+?? evidence/logs/20260715T005408Z-53484.stderr.log
+?? evidence/logs/20260715T005408Z-53484.stdout.log
+?? evidence/logs/20260715T005417Z-53891.stderr.log
+?? evidence/logs/20260715T005417Z-53891.stdout.log
+?? evidence/logs/20260715T005449Z-54436.stderr.log
+?? evidence/logs/20260715T005449Z-54436.stdout.log
+?? evidence/logs/20260715T005500Z-54661.stderr.log
+?? evidence/logs/20260715T005500Z-54661.stdout.log
+?? evidence/logs/20260715T005801Z-55673.stderr.log
+?? evidence/logs/20260715T005801Z-55673.stdout.log
+?? evidence/logs/20260715T005810Z-56188.stderr.log
+?? evidence/logs/20260715T005810Z-56188.stdout.log
+?? evidence/logs/20260715T005819Z-56701.stderr.log
+?? evidence/logs/20260715T005819Z-56701.stdout.log
+?? evidence/logs/20260715T005844Z-57498.stderr.log
+?? evidence/logs/20260715T005844Z-57498.stdout.log
+?? evidence/logs/20260715T005858Z-57853.stderr.log
+?? evidence/logs/20260715T005858Z-57853.stdout.log
+?? evidence/logs/20260715T005915Z-58432.stderr.log
+?? evidence/logs/20260715T005915Z-58432.stdout.log
+?? evidence/logs/20260715T005923Z-58860.stderr.log
+?? evidence/logs/20260715T005923Z-58860.stdout.log
+?? evidence/logs/20260715T005931Z-59190.stderr.log
+?? evidence/logs/20260715T005931Z-59190.stdout.log
+?? evidence/logs/20260715T005939Z-59681.stderr.log
+?? evidence/logs/20260715T005939Z-59681.stdout.log
+?? evidence/logs/20260715T010120Z-60526.stderr.log
+?? evidence/logs/20260715T010120Z-60526.stdout.log
+?? evidence/logs/20260715T010132Z-61464.stderr.log
+?? evidence/logs/20260715T010132Z-61464.stdout.log
+?? evidence/logs/20260715T010236Z-61982.stderr.log
+?? evidence/logs/20260715T010236Z-61982.stdout.log
+?? evidence/logs/20260715T010248Z-62730.stderr.log
+?? evidence/logs/20260715T010248Z-62730.stdout.log
+?? evidence/logs/20260715T010314Z-63134.stderr.log
+?? evidence/logs/20260715T010314Z-63134.stdout.log
+?? evidence/logs/20260715T010326Z-63637.stderr.log
+?? evidence/logs/20260715T010326Z-63637.stdout.log
+?? evidence/logs/20260715T010341Z-64007.stderr.log
+?? evidence/logs/20260715T010341Z-64007.stdout.log
+?? evidence/logs/20260715T010407Z-64406.stderr.log
+?? evidence/logs/20260715T010407Z-64406.stdout.log
+?? evidence/logs/20260715T010431Z-64794.stderr.log
+?? evidence/logs/20260715T010431Z-64794.stdout.log
+?? evidence/logs/20260715T010548Z-65625.stderr.log
+?? evidence/logs/20260715T010548Z-65625.stdout.log
+?? evidence/logs/20260715T010655Z-66883.stderr.log
+?? evidence/logs/20260715T010655Z-66883.stdout.log
+?? evidence/logs/20260715T010707Z-67733.stderr.log
+?? evidence/logs/20260715T010707Z-67733.stdout.log
+?? evidence/logs/20260715T010747Z-68357.stderr.log
+?? evidence/logs/20260715T010747Z-68357.stdout.log
+?? evidence/logs/20260715T010803Z-69156.stderr.log
+?? evidence/logs/20260715T010803Z-69156.stdout.log
+?? evidence/logs/20260715T010827Z-69742.stderr.log
+?? evidence/logs/20260715T010827Z-69742.stdout.log
+?? findings.md
+?? progress.md
+?? scripts/dubbo/evaluate/
+?? task_plan.md

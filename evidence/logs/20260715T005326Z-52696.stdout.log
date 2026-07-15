@@ -1,0 +1,6 @@
+datasets
+datasets/statistics
+datasets/manifests
+datasets/processed
+datasets/raw
+datasets/raw/api-responses

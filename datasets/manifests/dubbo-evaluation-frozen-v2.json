@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "datasets/evaluation/candidate/candidates-v2.jsonl": {
+      "bytes": 202721,
+      "sha256": "4dc3ca5775166c72e81d7a52ebc4ccf60490740cb84402e9e5c2c2a82f22aafe"
+    },
+    "datasets/evaluation/v2/candidate/verified-candidates.jsonl": {
+      "bytes": 211838,
+      "sha256": "e03a71aabd226e364ec8bc628a7a27aa21b524e49206e6c5348f59871732e2b4"
+    },
+    "datasets/evaluation/v2/frozen/all.jsonl": {
+      "bytes": 161003,
+      "sha256": "693bfd221e318039b26050f3faaff04fb51218b1cf485fb2b6533672bbf43cd3"
+    },
+    "datasets/evaluation/v2/frozen/review-checklist.csv": {
+      "bytes": 13984,
+      "sha256": "5dd68a5d3b50bc9be48a4904cf30b20980dea854e7500e10be354519bd0c214f"
+    },
+    "datasets/evaluation/v2/frozen/test.jsonl": {
+      "bytes": 113054,
+      "sha256": "d59863a07584f41f8a75c86a0f0a1fd474b377e4d3319e3189783e555ee077e3"
+    },
+    "datasets/evaluation/v2/frozen/tune.jsonl": {
+      "bytes": 47949,
+      "sha256": "b5e1f4e18047a5adf0c027821526813fb6ff42f06ff2e89d84ff76bcd97c0c24"
+    },
+    "datasets/evaluation/v2/statistics.json": {
+      "bytes": 1507,
+      "sha256": "cf90f828cf2ecd88b7ff7d510179162f78256818389c4fd71e1c8e18bf4460fc"
+    },
+    "datasets/processed/chunks.jsonl": {
+      "bytes": 10446228,
+      "sha256": "4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf"
+    },
+    "datasets/processed/documents.jsonl": {
+      "bytes": 5210046,
+      "sha256": "a321d14c7e73b6f39a8962531cf7b75b3e37d8b435b081e6a3139f6da2d3bae4"
+    },
+    "datasets/raw/git-documents.jsonl": {
+      "bytes": 3033124,
+      "sha256": "0a2fa2da5d87aa7885256741c796ccecc8ed9596f2051ca42217fb4bbc95a432"
+    },
+    "datasets/raw/github-records.jsonl": {
+      "bytes": 1806763,
+      "sha256": "6539e1a6d6f720fdfd517523dbffd666f422cf20895ba3c269c3c8428cbd4ced"
+    }
+  },
+  "candidate_generation": "deterministic AI-authored templates grounded only in frozen corpus metadata and excerpts",
+  "counts": {
+    "allow_refusal_counts": {
+      "False": 65,
+      "True": 18
+    },
+    "candidate_count": 109,
+    "difficulty_counts": {
+      "easy": 10,
+      "hard": 42,
+      "medium": 31
+    },
+    "disputed_count": 26,
+    "disputed_ids": [
+      "dubbo-eval-cfg-001",
+      "dubbo-eval-cfg-003",
+      "dubbo-eval-cfg-004",
+      "dubbo-eval-cfg-005",
+      "dubbo-eval-cfg-007",
+      "dubbo-eval-cfg-008",
+      "dubbo-eval-cfg-009",
+      "dubbo-eval-cfg-010",
+      "dubbo-eval-cfg-011",
+      "dubbo-eval-cfg-012",
+      "dubbo-eval-cfg-013",
+      "dubbo-eval-cfg-015",
+      "dubbo-eval-cfg-017",
+      "dubbo-eval-cfg-018",
+      "dubbo-eval-cfg-020",
+      "dubbo-eval-cfg-021",
+      "dubbo-eval-cfg-022",
+      "dubbo-eval-cfg-023",
+      "dubbo-eval-cfg-024",
+      "dubbo-eval-fault-014",
+      "dubbo-eval-none-018",
+      "dubbo-eval-none-019",
+      "dubbo-eval-none-020",
+      "dubbo-eval-none-021",
+      "dubbo-eval-none-022",
+      "dubbo-eval-none-023"
+    ],
+    "question_type_counts": {
+      "config_usage": 5,
+      "cross_repository_relationship": 12,
+      "fault_localization": 14,
+      "issue_pr_tracking": 24,
+      "unanswerable": 18,
+      "version_compatibility": 10
+    },
+    "review_checklist_count": 51,
+    "review_remaining_population": 41,
+    "review_remaining_sample_count": 9,
+    "review_remaining_sample_ratio": 0.21951219512195122,
+    "split_counts": {
+      "test": 58,
+      "tune": 25
+    },
+    "test_count": 58,
+    "tune_count": 25,
+    "verified_count": 83,
+    "verifier_status_counts": {
+      "cross_verified": 65,
+      "disputed": 26,
+      "verified_absent": 18
+    }
+  },
+  "dataset_id": "dubbo-rag-evaluation-v1",
+  "evaluation_label": "AI-built and independently cross-verified candidate evaluation set; not a human evaluation set",
+  "frozen_at": "2026-07-15T01:06:55Z",
+  "schema_version": 1,
+  "split_policy": "stable SHA-256 ordering; 30% tune and 70% test over accepted candidates",
+  "standard_answers_frozen": true,
+  "user_confirmed": false,
+  "verification_policy": "reopen frozen raw JSONL; match source metadata/URL/redacted body excerpt and processed/chunk linkage; absence checks search every raw record"
+}

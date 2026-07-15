@@ -1,0 +1,45 @@
+{
+  "allow_refusal_counts": {
+    "False": 85,
+    "True": 18
+  },
+  "candidate_count": 109,
+  "difficulty_counts": {
+    "easy": 16,
+    "hard": 50,
+    "medium": 37
+  },
+  "disputed_count": 6,
+  "disputed_ids": [
+    "dubbo-eval-none-018",
+    "dubbo-eval-none-019",
+    "dubbo-eval-none-020",
+    "dubbo-eval-none-021",
+    "dubbo-eval-none-022",
+    "dubbo-eval-none-023"
+  ],
+  "question_type_counts": {
+    "config_usage": 24,
+    "cross_repository_relationship": 12,
+    "fault_localization": 15,
+    "issue_pr_tracking": 24,
+    "unanswerable": 18,
+    "version_compatibility": 10
+  },
+  "review_checklist_count": 61,
+  "review_remaining_population": 53,
+  "review_remaining_sample_count": 11,
+  "review_remaining_sample_ratio": 0.20754716981132076,
+  "split_counts": {
+    "test": 72,
+    "tune": 31
+  },
+  "test_count": 72,
+  "tune_count": 31,
+  "verified_count": 103,
+  "verifier_status_counts": {
+    "cross_verified": 85,
+    "disputed": 6,
+    "verified_absent": 18
+  }
+}
