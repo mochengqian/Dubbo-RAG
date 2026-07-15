@@ -189,9 +189,9 @@ infra/                  本地可复现依赖配置
 - 固定评测集和自动评分清单仍等待人工复核。
 - 没有生产流量、高可用、容量或线上用户数据，项目不作相关声明。
 
-## 个人贡献边界
+## 维护者与贡献边界
 
-本项目由 [mochengqian](https://github.com/mochengqian) 维护。
+当前项目维护者与代码所有者为 [mochengqian](https://github.com/mochengqian)。
 
 Dubbo 领域数据、检索适配、评测和后续功能迭代由 mochengqian 在本仓库中完成。通用 RAG 框架、模型路由、通用文档 Pipeline、会话、限流、MQ 和基础管理界面来源于上游，不作为个人从零实现成果。
 
