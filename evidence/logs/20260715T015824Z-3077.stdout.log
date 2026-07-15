@@ -1,0 +1,52 @@
+{
+  "id": "dubbo-eval-cfg-009",
+  "question": "According to the frozen apache/dubbo-website material, how is `dubbo.protocol.port` represented or used?",
+  "gold": [
+    "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+  ],
+  "query": {
+    "config_keys": [
+      "dubbo.protocol.port"
+    ],
+    "domain_scope": true,
+    "number": null,
+    "repositories": [
+      "apache/dubbo-website"
+    ],
+    "source_type": null,
+    "versions": []
+  },
+  "top3": [
+    {
+      "chunk_id": "dubbo-04106d16f4ea8dad736cf513",
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+      "repository": "apache/dubbo-website",
+      "score": 0.7195964455604553,
+      "title": "aliases:"
+    },
+    {
+      "chunk_id": "dubbo-36fe68332ca22bc9cf1242c3",
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+      "repository": "apache/dubbo-website",
+      "score": 0.6986621618270874,
+      "title": "aliases:"
+    },
+    {
+      "chunk_id": "dubbo-0fbd6e0d3212c7e57f8c411b",
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/zh-cn/overview/mannual/java-sdk/reference-manual/config/properties.md",
+      "repository": "apache/dubbo-website",
+      "score": 0.691464364528656,
+      "title": "aliases:"
+    }
+  ],
+  "timing": {
+    "fielded": null,
+    "fusion": null,
+    "keyword": null,
+    "query_embedding": 2074.032,
+    "rerank": null,
+    "retrieval_total": 2081.204,
+    "vector": 7.128
+  },
+  "status": "success"
+}

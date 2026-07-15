@@ -1,0 +1,111 @@
+    return sorted(combined.values(), key=lambda row: (-row["rrf_score"], row["chunk"]["chunk_id"]))
+
+
+def rerank(endpoint: str, model: str, question: str, candidates: list[dict[str, Any]], timeout: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    documents = [
+        f"repository={row['chunk'].get('repository')} source_type={row['chunk'].get('source_type')} number={row['chunk'].get('number')} title={row['chunk'].get('title')}\n{row['chunk'].get('content', '')}"
+        for row in candidates
+    ]
+    result = http_json(endpoint, {"model": model, "query": question, "documents": documents}, timeout)
+    reranked = []
+    for hit in result.get("results") or []:
+        index = int(hit["index"])
+        updated = dict(candidates[index])
+        updated["rerank_score"] = float(hit["relevance_score"])
+        reranked.append(updated)
+    if len(reranked) != len(candidates):
+        raise RuntimeError(f"rerank result count mismatch: {len(reranked)} != {len(candidates)}")
+    return reranked, result.get("usage") or {}
+
+
+def evidence_gate(question: str, candidates: list[dict[str, Any]], query: dict[str, Any]) -> dict[str, Any]:
+    trace = {"parsed_query": query, "candidate_count": len(candidates)}
+    if not query["domain_scope"]:
+        return {"allowed": False, "reason": "OUT_OF_SCOPE", "used": [], "trace": trace}
+    if not candidates:
+        return {"allowed": False, "reason": "NO_EVIDENCE", "used": [], "trace": trace}
+    chunks = [row["chunk"] for row in candidates]
+    required_metadata = ("chunk_id", "raw_id", "source_type", "repository", "title", "url", "collected_at")
+    if any(not chunk.get(field) for chunk in chunks for field in required_metadata):
+        return {"allowed": False, "reason": "MISSING_CITATION_METADATA", "used": [], "trace": trace}
+    if query["repositories"] and not set(query["repositories"]) <= {chunk.get("repository") for chunk in chunks}:
+        return {"allowed": False, "reason": "REPOSITORY_CONFLICT", "used": [], "trace": trace}
+    if query["number"] is not None and not any(chunk.get("number") == query["number"] and chunk.get("source_type") == query["source_type"] for chunk in chunks):
+        return {"allowed": False, "reason": "NUMBER_CONFLICT", "used": [], "trace": trace}
+    joined = "\n".join(json.dumps(chunk, ensure_ascii=False, sort_keys=True) for chunk in chunks).casefold()
+    for key in query["config_keys"]:
+        if key.casefold() not in joined:
+            return {"allowed": False, "reason": "UNSUPPORTED_CONFIG_KEY", "used": [], "trace": trace}
+    meaningful = [token for token in tokenize(question) if token not in STOPWORDS and len(token) > 1]
+    coverage = (sum(token in joined for token in set(meaningful)) / len(set(meaningful))) if meaningful else 0.0
+    trace["lexical_coverage"] = coverage
+    if coverage < 0.08:
+        return {"allowed": False, "reason": "LOW_RELEVANCE", "used": [], "trace": trace}
+    used = candidates[:5]
+    return {"allowed": True, "reason": None, "used": used, "trace": trace}
+
+
+def format_evidence(candidates: list[dict[str, Any]]) -> str:
+    if not candidates:
+        return "(none)"
+    blocks = []
+    for row in candidates[:5]:
+        chunk = row["chunk"]
+        metadata = (
+            f"chunk_id={chunk.get('chunk_id')} raw_id={chunk.get('raw_id')} repository={chunk.get('repository')} "
+            f"source_type={chunk.get('source_type')} number={chunk.get('number')} version={chunk.get('version')} "
+            f"state={chunk.get('state')} title={chunk.get('title')} url={chunk.get('url')}"
+        )
+        blocks.append(metadata + "\n" + str(chunk.get("content") or "")[:1800])
+    return "\n\n---\n\n".join(blocks)
+
+
+def stream_answer(config: dict[str, Any], prompt: str) -> dict[str, Any]:
+    answer_config = config["answer"]
+    payload = {
+        "model": answer_config["model"],
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": True,
+        "think": False,
+        "options": {
+            "temperature": answer_config["temperature"], "seed": answer_config["seed"],
+            "num_predict": answer_config["max_tokens"], "num_ctx": answer_config["context_tokens"],
+        },
+    }
+    request = urllib.request.Request(answer_config["endpoint"], data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    started = time.perf_counter()
+    first_packet_ms = None
+    parts = []
+    event_count = 0
+    final_event: dict[str, Any] = {}
+    with urllib.request.urlopen(request, timeout=config["timeout_seconds"]) as response:
+        for raw_line in response:
+            if not raw_line.strip():
+                continue
+            event = json.loads(raw_line)
+            event_count += 1
+            content = str((event.get("message") or {}).get("content") or "")
+            if content and first_packet_ms is None:
+                first_packet_ms = (time.perf_counter() - started) * 1000
+            parts.append(content)
+            if event.get("done"):
+                final_event = event
+    total_ms = (time.perf_counter() - started) * 1000
+    return {
+        "content": "".join(parts).strip(), "ttft_ms": round(first_packet_ms, 3) if first_packet_ms is not None else None,
+        "total_ms": round(total_ms, 3), "stream_event_count": event_count, "raw_final_event": final_event,
+        "input_tokens": final_event.get("prompt_eval_count"), "output_tokens": final_event.get("eval_count"),
+    }
+
+
+def serialize_candidate(row: dict[str, Any], rank: int) -> dict[str, Any]:
+    chunk = row["chunk"]
+    return {
+        "rank": rank, "chunk_id": chunk.get("chunk_id"), "raw_id": chunk.get("raw_id"),
+        "repository": chunk.get("repository"), "source_type": chunk.get("source_type"), "number": chunk.get("number"),
+        "version": chunk.get("version"), "state": chunk.get("state"), "title": chunk.get("title"), "url": chunk.get("url"),
+        "collected_at": chunk.get("collected_at"), "content": chunk.get("content"),
+        "vector_score": row.get("vector_score"), "keyword_score": row.get("keyword_score"),
+        "rrf_score": row.get("rrf_score"), "rerank_score": row.get("rerank_score"),
+        "field_boost": row.get("field_boost"), "channel_ranks": row.get("channel_ranks"),
+    }

@@ -1,0 +1,45 @@
+['channel_ranks', 'chunk_id', 'collected_at', 'content', 'field_boost', 'keyword_score', 'number', 'rank', 'raw_id', 'repository', 'rerank_score', 'rrf_score', 'source_type', 'state', 'title', 'url', 'vector_score', 'version']
+{
+  "absence_terms": [],
+  "allow_refusal": false,
+  "difficulty": "medium",
+  "evidence_checks": [
+    {
+      "evidence_excerpt": "me=annotation-provider dubbo.registry.address=zookeeper://127.0.0.1:2181 dubbo.protocol.name=dubbo dubbo.protocol.port=20880 ### Spring Boot Configuration > Using Spring Boot to reduce unnecessary configurations, combini",
+      "number": null,
+      "raw_id": "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md",
+      "release_tag": null,
+      "repository": "apache/dubbo-website",
+      "source_type": "documentation",
+      "state": "published",
+      "url": "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+    }
+  ],
+  "expected_issue_or_pr": null,
+  "expected_repository": "apache/dubbo-website",
+  "generation_method": "AI-authored deterministic template grounded in frozen corpus metadata and excerpts",
+  "golden_chunk_ids": [
+    "dubbo-ead00021600196ca60376512",
+    "dubbo-d096dfe0406fd4fd76bd752e"
+  ],
+  "golden_document_ids": [
+    "git:apache/dubbo-website:1f46aa33e570bb29b74ca11e38a7b09b7600c984:content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+  ],
+  "golden_points": [
+    "The evidence explicitly contains `dubbo.protocol.port`.",
+    "Evidence excerpt: bo.registry.address=zookeeper://127.0.0.1:2181 dubbo.protocol.name=dubbo dubbo.protocol.port=20880 ### Spring Boot Configuration > Using Spring Boot to reduce unnecessary configurations, combining Annotation with applica"
+  ],
+  "golden_urls": [
+    "https://github.com/apache/dubbo-website/blob/1f46aa33e570bb29b74ca11e38a7b09b7600c984/content/en/overview/mannual/java-sdk/reference-manual/config/principle.md"
+  ],
+  "id": "dubbo-eval-cfg-009",
+  "manual_rubric": "Full credit requires the exact key, a use/representation supported by the excerpt, and no claims from a similarly named key.",
+  "question": "According to the frozen apache/dubbo-website material, how is `dubbo.protocol.port` represented or used?",
+  "question_type": "config_usage",
+  "required_evidence_terms": [
+    "dubbo.protocol.port"
+  ],
+  "split": "test",
+  "verifier_notes": "Independent verifier reopened the frozen raw record(s), matched metadata, URL, redacted body excerpt, processed document and golden chunk linkage.",
+  "verifier_status": "cross_verified"
+}

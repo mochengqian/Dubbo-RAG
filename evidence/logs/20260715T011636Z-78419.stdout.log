@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -u
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+mkdir -p "$ROOT/evidence/commands" "$ROOT/evidence/logs"
+
+start_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+run_id="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+stdout_file="$ROOT/evidence/logs/${run_id}.stdout.log"
+stderr_file="$ROOT/evidence/logs/${run_id}.stderr.log"
+
+printf -v command_q '%q ' "$@"
+command_q="${command_q% }"
+
+set +e
+"$@" > >(tee "$stdout_file") 2> >(tee "$stderr_file" >&2)
+exit_code=$?
+set -e
+
+end_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+git_sha="unavailable"
+if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git_sha="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || printf 'unborn')"
+fi
+
+{
+  printf 'START_UTC=%s\n' "$start_iso"
+  printf 'END_UTC=%s\n' "$end_iso"
+  printf 'EXIT_CODE=%s\n' "$exit_code"
+  printf 'GIT_SHA=%s\n' "$git_sha"
+  printf 'CWD=%s\n' "$ROOT"
+  printf 'COMMAND=%s\n' "$command_q"
+  printf 'STDOUT=%s\n' "${stdout_file#$ROOT/}"
+  printf 'STDERR=%s\n' "${stderr_file#$ROOT/}"
+  printf '%s\n' '---'
+} >> "$ROOT/evidence/commands/execution.log"
+
+exit "$exit_code"
+PROVIDER_ENV_NAMES
+PYTHON_LIBS
+numpy missing ModuleNotFoundError
+scipy missing ModuleNotFoundError
+sklearn missing ModuleNotFoundError
+torch missing ModuleNotFoundError
+transformers missing ModuleNotFoundError
+sentence_transformers missing ModuleNotFoundError
+httpx missing ModuleNotFoundError
+requests missing ModuleNotFoundError
+OLLAMA_MODELS
+NAME                    ID              SIZE      MODIFIED    
+qwen3:4b-instruct       0edcdef34593    2.5 GB    7 hours ago    
+qwen3-embedding:0.6b    ac6da0dfba84    639 MB    7 hours ago    
+qwen3:4b                359d7dd4bcda    2.5 GB    7 hours ago    
+BATCH_EMBED
+{'count': 2, 'dims': [1024, 1024], 'model': 'qwen3-embedding:0.6b', 'usage': {'prompt_tokens': 10, 'total_tokens': 10}}

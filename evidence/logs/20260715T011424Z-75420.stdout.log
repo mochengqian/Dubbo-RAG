@@ -1,0 +1,42 @@
+staged_files=111
+staged-sensitive-pattern-scan=clean
+ evidence/logs/20260715T010314Z-63134.stderr.log    | Bin
+ evidence/logs/20260715T010314Z-63134.stdout.log    | Bin 0 -> 908 bytes
+ evidence/logs/20260715T010326Z-63637.stderr.log    | Bin
+ evidence/logs/20260715T010326Z-63637.stdout.log    | Bin 0 -> 184666 bytes
+ evidence/logs/20260715T010341Z-64007.stderr.log    | Bin
+ evidence/logs/20260715T010341Z-64007.stdout.log    | Bin 0 -> 1359 bytes
+ evidence/logs/20260715T010407Z-64406.stderr.log    | Bin
+ evidence/logs/20260715T010407Z-64406.stdout.log    | Bin
+ evidence/logs/20260715T010431Z-64794.stderr.log    | Bin
+ evidence/logs/20260715T010431Z-64794.stdout.log    | Bin 0 -> 1932 bytes
+ evidence/logs/20260715T010548Z-65625.stderr.log    | Bin
+ evidence/logs/20260715T010548Z-65625.stdout.log    | Bin 0 -> 4070 bytes
+ evidence/logs/20260715T010655Z-66883.stderr.log    | Bin
+ evidence/logs/20260715T010655Z-66883.stdout.log    | Bin 0 -> 449 bytes
+ evidence/logs/20260715T010707Z-67733.stderr.log    | Bin
+ evidence/logs/20260715T010707Z-67733.stdout.log    | Bin 0 -> 2980 bytes
+ evidence/logs/20260715T010747Z-68357.stderr.log    | Bin
+ evidence/logs/20260715T010747Z-68357.stdout.log    | Bin 0 -> 449 bytes
+ evidence/logs/20260715T010803Z-69156.stderr.log    | Bin
+ evidence/logs/20260715T010803Z-69156.stdout.log    | Bin 0 -> 698 bytes
+ evidence/logs/20260715T010827Z-69742.stderr.log    | Bin
+ evidence/logs/20260715T010827Z-69742.stdout.log    | Bin 0 -> 22960 bytes
+ evidence/logs/20260715T011007Z-70917.stderr.log    | Bin
+ evidence/logs/20260715T011007Z-70917.stdout.log    | Bin 0 -> 1230 bytes
+ evidence/logs/20260715T011212Z-71944.stderr.log    | Bin
+ evidence/logs/20260715T011212Z-71944.stdout.log    | Bin 0 -> 14790 bytes
+ evidence/logs/20260715T011257Z-72718.stderr.log    | Bin
+ evidence/logs/20260715T011257Z-72718.stdout.log    | Bin 0 -> 5012 bytes
+ evidence/logs/20260715T011322Z-73446.stderr.log    | Bin
+ evidence/logs/20260715T011322Z-73446.stdout.log    | Bin 0 -> 1019 bytes
+ evidence/logs/20260715T011337Z-73803.stderr.log    | Bin
+ evidence/logs/20260715T011337Z-73803.stdout.log    | Bin 0 -> 79654 bytes
+ evidence/logs/20260715T011351Z-74584.stderr.log    | Bin
+ evidence/logs/20260715T011351Z-74584.stdout.log    | Bin 0 -> 38 bytes
+ evidence/logs/20260715T011424Z-75420.stderr.log    | Bin
+ evidence/logs/20260715T011424Z-75420.stdout.log    | Bin
+ scripts/dubbo/evaluate/generate_candidates.py      | 388 +++++++++++++++++++++
+ scripts/dubbo/evaluate/validate_frozen.py          | 111 ++++++
+ scripts/dubbo/evaluate/verify_and_freeze.py        | 297 ++++++++++++++++
+ 111 files changed, 2977 insertions(+), 2 deletions(-)

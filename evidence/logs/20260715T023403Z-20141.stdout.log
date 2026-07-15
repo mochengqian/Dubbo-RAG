@@ -1,0 +1,6 @@
+NAME                               ID              SIZE      MODIFIED          
+AuditAid/Qwen3_Reranker:0.6B_Q8    9d1fcd629ff2    639 MB    About an hour ago    
+sam860/qwen3-reranker:0.6b-Q8_0    c9da58824943    639 MB    About an hour ago    
+qwen3:4b-instruct                  0edcdef34593    2.5 GB    8 hours ago          
+qwen3-embedding:0.6b               ac6da0dfba84    639 MB    8 hours ago          
+qwen3:4b                           359d7dd4bcda    2.5 GB    8 hours ago          

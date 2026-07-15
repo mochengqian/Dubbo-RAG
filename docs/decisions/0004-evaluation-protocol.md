@@ -45,3 +45,11 @@ The third iteration preserves fenced code content, restricts failure questions t
 ## Consequences and limitations
 
 Cross-verification proves provenance and deterministic linkage, not human correctness. The checklist therefore remains a required owner task. Golden points often contain bounded excerpts rather than exhaustive prose answers, so answer grading must use the manual rubric and preserve raw judge output. No result from tune may be reported as a fixed-test result.
+
+## Controlled experiment runtime
+
+All A–E schemes use the same frozen test SHA-256 `8ebccd2ad67e310eee9a58763b6ffa95ac4c7e63e70c303c24683f7930d1f1b7`, corpus chunk SHA-256 `4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf`, answer model, embedding model, reranker, prompt, Top-K, candidate limits, truncation limits, concurrency and timeout. `scripts/dubbo/evaluate/validate_experiment_configs.py` enforces these controls before experiments.
+
+The full index has shape 4,668 × 1,024 and SHA-256 `d974cbc345f73308389a1e253e138abac418f1cd0e385a99a9dcdab44449f37b`. Its build manifest records 1,097,849 embedding usage tokens and 589,440.074 ms elapsed time. Those figures describe this one index build and are not query-performance claims.
+
+Answer and embedding requests are isolated into Ollama processes on ports 11436 and 11434 respectively. An observed development run showed alternating models in one process incurred a 3.70-second model load, so process isolation removes that avoidable setup artifact while leaving models and per-scheme controls identical. Reranking runs in llama.cpp on port 11435 with physical batch 2,048; the initial 512-token batch rejected a 540-token input and its failed run is retained.

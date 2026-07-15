@@ -1,0 +1,66 @@
+0.00.062.255 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.062.272 W srv  llama_server: embeddings enabled with n_batch (2048) > n_ubatch (512)
+0.00.062.273 W srv  llama_server: setting n_batch = n_ubatch = 512 to avoid assertion failure
+0.00.063.743 I srv    load_model: loading model '/Users/luan/.ollama/models/blobs/sha256-22c9979ce4fbcdc5acdc310c6641c32797eff1aa980b8f7a2db8a8ea23429a48'
+0.00.408.625 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.850.300 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.00.860.044 I srv  llama_server: model loaded
+0.00.860.051 I srv  llama_server: listening on http://127.0.0.1:11435
+0.12.797.314 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.12.797.328 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.12.842.815 I slot      release: id  0 | task 0 | stop processing: n_tokens = 92, truncated = 0
+0.12.842.829 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.798 (> 0.100 thold), f_keep = 0.772
+0.12.842.831 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.12.871.732 I slot      release: id  0 | task 1 | stop processing: n_tokens = 89, truncated = 0
+0.12.871.744 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.789 (> 0.100 thold), f_keep = 0.798
+0.12.871.748 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+0.12.913.254 I slot      release: id  0 | task 2 | stop processing: n_tokens = 90, truncated = 0
+62.14.305.451 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.175 (> 0.100 thold), f_keep = 0.667
+62.14.305.463 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+62.14.759.443 I slot      release: id  0 | task 6 | stop processing: n_tokens = 342, truncated = 0
+62.14.759.471 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.276 (> 0.100 thold), f_keep = 0.298
+62.14.759.475 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0
+62.14.917.912 I slot      release: id  0 | task 7 | stop processing: n_tokens = 369, truncated = 0
+62.14.917.924 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.269 (> 0.100 thold), f_keep = 0.276
+62.14.917.927 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+62.15.095.465 I slot      release: id  0 | task 8 | stop processing: n_tokens = 379, truncated = 0
+62.15.095.502 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.268 (> 0.100 thold), f_keep = 0.269
+62.15.095.510 I slot launch_slot_: id  0 | task 9 | processing task, is_child = 0
+62.15.368.518 I slot      release: id  0 | task 9 | stop processing: n_tokens = 380, truncated = 0
+62.15.368.567 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.259 (> 0.100 thold), f_keep = 0.268
+62.15.368.575 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+62.15.602.618 I slot      release: id  0 | task 10 | stop processing: n_tokens = 394, truncated = 0
+62.15.602.638 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.276 (> 0.100 thold), f_keep = 0.259
+62.15.602.643 I slot launch_slot_: id  0 | task 11 | processing task, is_child = 0
+62.15.774.756 I slot      release: id  0 | task 11 | stop processing: n_tokens = 370, truncated = 0
+62.15.774.766 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.261 (> 0.100 thold), f_keep = 0.276
+62.15.774.771 I slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+62.15.996.435 I slot      release: id  0 | task 12 | stop processing: n_tokens = 391, truncated = 0
+62.15.996.455 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.189 (> 0.100 thold), f_keep = 0.261
+62.15.996.458 I slot launch_slot_: id  0 | task 13 | processing task, is_child = 0
+62.15.996.464 E srv    send_error: task id = 13, error: input (540 tokens) is too large to process. increase the physical batch size (current batch size: 512)
+62.15.996.470 I slot      release: id  0 | task 13 | stop processing: n_tokens = 391, truncated = 0
+62.15.996.472 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.411 (> 0.100 thold), f_keep = 0.261
+62.15.996.478 I slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+62.15.996.491 W srv          stop: cancel task, id_task = 25
+62.15.996.496 W srv          stop: cancel task, id_task = 24
+62.15.996.497 W srv          stop: cancel task, id_task = 23
+62.15.996.497 W srv          stop: cancel task, id_task = 22
+62.15.996.498 W srv          stop: cancel task, id_task = 21
+62.15.996.499 W srv          stop: cancel task, id_task = 20
+62.15.996.499 W srv          stop: cancel task, id_task = 19
+62.15.996.500 W srv          stop: cancel task, id_task = 18
+62.15.996.500 W srv          stop: cancel task, id_task = 17
+62.15.996.502 W srv          stop: cancel task, id_task = 16
+62.15.996.503 W srv          stop: cancel task, id_task = 15
+62.15.996.503 W srv          stop: cancel task, id_task = 14
+62.15.996.504 W srv          stop: cancel task, id_task = 13
+62.15.996.504 W srv          stop: cancel task, id_task = 12
+62.15.996.505 W srv          stop: cancel task, id_task = 11
+62.15.996.505 W srv          stop: cancel task, id_task = 10
+62.15.996.506 W srv          stop: cancel task, id_task = 9
+62.15.996.506 W srv          stop: cancel task, id_task = 8
+62.15.996.507 W srv          stop: cancel task, id_task = 7
+62.15.996.507 W srv          stop: cancel task, id_task = 6
+62.16.247.105 I slot      release: id  0 | task 14 | stop processing: n_tokens = 248, truncated = 0
+62.31.601.704 I srv    operator(): operator(): cleaning up before exit...

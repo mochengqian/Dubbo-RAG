@@ -1,0 +1,21 @@
+{"embedded": 16, "total": 4668, "usage_tokens": 2095}
+{"embedded": 256, "total": 4668, "usage_tokens": 35651}
+{"embedded": 512, "total": 4668, "usage_tokens": 85161}
+{"embedded": 768, "total": 4668, "usage_tokens": 132798}
+{"embedded": 1024, "total": 4668, "usage_tokens": 166092}
+{"embedded": 1280, "total": 4668, "usage_tokens": 229584}
+{"embedded": 1536, "total": 4668, "usage_tokens": 294549}
+{"embedded": 1792, "total": 4668, "usage_tokens": 367793}
+{"embedded": 2048, "total": 4668, "usage_tokens": 440158}
+{"embedded": 2304, "total": 4668, "usage_tokens": 506795}
+{"embedded": 2560, "total": 4668, "usage_tokens": 572102}
+{"embedded": 2816, "total": 4668, "usage_tokens": 638516}
+{"embedded": 3072, "total": 4668, "usage_tokens": 708108}
+{"embedded": 3328, "total": 4668, "usage_tokens": 779528}
+{"embedded": 3584, "total": 4668, "usage_tokens": 841501}
+{"embedded": 3840, "total": 4668, "usage_tokens": 895304}
+{"embedded": 4096, "total": 4668, "usage_tokens": 947916}
+{"embedded": 4352, "total": 4668, "usage_tokens": 1032862}
+{"embedded": 4608, "total": 4668, "usage_tokens": 1086573}
+{"embedded": 4668, "total": 4668, "usage_tokens": 1097849}
+{"artifact": "ac6da0dfba84", "batch_size": 16, "chunk_count": 4668, "chunk_order": "exact JSONL row order", "corpus": "datasets/processed/chunks.jsonl", "corpus_sha256": "4af9251a09977753d9ce4d19dc49307a1938afa5a1ad628decb07ffbbb144ecf", "created_at": "2026-07-15T01:36:55Z", "dimensions": 1024, "elapsed_ms": 589440.074, "endpoint": "http://127.0.0.1:11434/v1/embeddings", "index": "experiments/index/qwen3-embedding-0.6b-1024.npz", "index_bytes": 17480560, "index_sha256": "d974cbc345f73308389a1e253e138abac418f1cd0e385a99a9dcdab44449f37b", "model": "qwen3-embedding:0.6b", "normalized": true, "provider": "ollama-openai-compatible", "schema_version": 1, "usage_tokens": 1097849}

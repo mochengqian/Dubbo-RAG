@@ -1,0 +1,9 @@
+{
+  "input_tokens": 1584,
+  "output_tokens": 94,
+  "ttft_ms": 4978.259,
+  "total_ms": 10157.956,
+  "load_ms": 225.407458,
+  "prompt_eval_ms": 4695.105,
+  "answer": "The evidence does not specify how `dubbo.protocol.port` is represented or used. While it mentions related configuration keys such as `DUBBO_{PROTOCOL}_PORT_TO_REGISTRY` and `DUBBO_PORT_TO_REGISTRY`, there is no direct information about the `dubbo.protocol.port` property. Therefore, based on the provided evidence, it is not possible to determine the representation or usage of `dubbo.protocol.port`. \n\nINSUFFICIENT_EVIDENCE"
+}

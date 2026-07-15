@@ -1,0 +1,10 @@
+0.00.061.975 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.061.993 W srv  llama_server: embeddings enabled with n_batch (2048) > n_ubatch (512)
+0.00.061.994 W srv  llama_server: setting n_batch = n_ubatch = 512 to avoid assertion failure
+0.00.063.498 I srv    load_model: loading model '/Users/luan/.ollama/models/blobs/sha256-ad693e485b0b193e1fa84c92c1fc195c05958d7b836fcb201c3828a31a3eb8ea'
+0.00.410.689 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.510.640 W llama_init_from_model: model default pooling_type is [-1], but [4] was specified
+0.00.584.237 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.00.592.271 I srv  llama_server: model loaded
+0.00.592.276 I srv  llama_server: listening on http://127.0.0.1:11435
+0.16.421.421 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,5 @@
+PATH_BINARIES
+OLLAMA_APP_BINARIES
+/opt/homebrew/Cellar/ollama/0.32.0/libexec/lib/ollama/llama-server
+MODEL_BLOB
+-rw-r--r--@ 1 luan  staff   610M Jul 15 09:20 /Users/luan/.ollama/models/blobs/sha256-ad693e485b0b193e1fa84c92c1fc195c05958d7b836fcb201c3828a31a3eb8ea

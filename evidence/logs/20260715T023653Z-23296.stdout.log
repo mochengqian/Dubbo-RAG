@@ -1,0 +1,1 @@
+{"controlled_fields": ["corpus", "evaluation", "index", "prompt", "top_k", "vector_candidate_limit", "keyword_candidate_limit", "rerank_candidate_limit", "rerank_chunk_chars", "prompt_chunk_chars", "prompt_evidence_limit", "rrf_k", "concurrency", "timeout_seconds", "answer", "embedding", "rerank", "query_rewrite_enabled"], "schemes": ["A", "B", "C", "D", "E"], "status": "valid"}

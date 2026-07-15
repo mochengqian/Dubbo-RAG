@@ -1,0 +1,499 @@
+#!/usr/bin/env python3
+"""Import a deterministic, bounded corpus slice through Ragent's real HTTP APIs."""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import mimetypes
+import os
+import pathlib
+import sys
+import urllib.error
+import urllib.request
+import uuid
+from typing import Any
+
+
+METADATA_FIELDS = (
+    "chunk_id", "raw_id", "source_type", "repository", "number", "version", "title", "url",
+    "collected_at", "state", "release_tag", "config_keys", "class_names", "exception_names",
+    "closing_issue_numbers", "referenced_numbers", "related_release_tags", "upstream_commit_or_version",
+)
+
+
+def read_jsonl(path: pathlib.Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
+
+
+def sha256(path: pathlib.Path) -> str:
+    value = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
+def request_json(url: str, method: str = "GET", payload: object | None = None, token: str | None = None, body: bytes | None = None, content_type: str = "application/json") -> dict[str, Any]:
+    headers = {"User-Agent": "dubbo-rag-corpus-importer/1", "Content-Type": content_type}
+    if token:
+        headers["Authorization"] = token
+    data = body if body is not None else (json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None)
+    request = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"HTTP {error.code} {method} {url}: {detail[:1000]}") from error
+
+
+def multipart(fields: dict[str, str], file_field: str, file_path: pathlib.Path) -> tuple[bytes, str]:
+    boundary = "----dubbo-rag-" + uuid.uuid4().hex
+    lines: list[bytes] = []
+    for name, value in fields.items():
+        lines.extend([
+            f"--{boundary}\r\n".encode(),
+            f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode(),
+            value.encode("utf-8"), b"\r\n",
+        ])
+    mime = mimetypes.guess_type(file_path.name)[0] or "application/octet-stream"
+    lines.extend([
+        f"--{boundary}\r\n".encode(),
+        f'Content-Disposition: form-data; name="{file_field}"; filename="{file_path.name}"\r\n'.encode(),
+        f"Content-Type: {mime}\r\n\r\n".encode(),
+        file_path.read_bytes(), b"\r\n", f"--{boundary}--\r\n".encode(),
+    ])
+    return b"".join(lines), f"multipart/form-data; boundary={boundary}"
+
+
+def stratified(records: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    groups: dict[tuple[str, str], collections.deque[dict[str, Any]]] = {}
+    for record in sorted(records, key=lambda item: str(item["chunk_id"])):
+        key = (str(record.get("repository")), str(record.get("source_type")))
+        groups.setdefault(key, collections.deque()).append(record)
+    selected = []
+    keys = sorted(groups)
+    while len(selected) < limit and keys:
+        remaining = []
+        for key in keys:
+            queue = groups[key]
+            if queue and len(selected) < limit:
+                selected.append(queue.popleft())
+            if queue:
+                remaining.append(key)
+        keys = remaining
+    return selected
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", default="datasets/processed/chunks.jsonl")
+    parser.add_argument("--output", default="datasets/manifests/ragent-import.json")
+    parser.add_argument("--base-url", default=os.getenv("RAG_BASE_URL", "http://127.0.0.1:9090/api/ragent"))
+    parser.add_argument("--limit", type=int, default=100)
+    args = parser.parse_args()
+    if args.limit <= 0:
+        parser.error("limit must be positive")
+    username = os.getenv("RAG_SMOKE_USERNAME", "admin")
+    password = os.getenv("RAG_SMOKE_PASSWORD", "admin")
+    input_path = pathlib.Path(args.input)
+    output_path = pathlib.Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    records = read_jsonl(input_path)
+    selected = stratified(records, min(args.limit, len(records)))
+    dataset_sha = sha256(input_path)
+    collection = f"dubbo_corpus_{dataset_sha[:12]}_meta_v1"
+    manifest: dict[str, Any] = {
+        "schema_version": 2,
+        "input": str(input_path),
+        "input_sha256": dataset_sha,
+        "total_available_chunks": len(records),
+        "requested_limit": args.limit,
+        "selected_chunks": len(selected),
+        "selection": "deterministic round-robin by repository and source_type, then chunk_id",
+        "is_full_import": len(selected) == len(records),
+        "truncation_reason": None if len(selected) == len(records) else "bounded phase-3 API import smoke; full corpus remains frozen for experiment indexing",
+        "collection": collection,
+        "metadata_fields": list(METADATA_FIELDS),
+        "status": "running",
+        "mappings": [],
+    }
+    output_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    try:
+        login = request_json(f"{args.base_url}/auth/login", "POST", {"username": username, "password": password})
+        token = str(login["data"]["token"])
+        kb = request_json(f"{args.base_url}/knowledge-base", "POST", {
+            "name": f"Dubbo Corpus {dataset_sha[:12]}",
+            "embeddingModel": "qwen3-embedding-local-0.6b",
+            "collectionName": collection,
+        }, token)
+        kb_id = str(kb["data"])
+        provenance = pathlib.Path("work/import/dubbo-corpus-provenance.md")
+        provenance.parent.mkdir(parents=True, exist_ok=True)
+        provenance.write_text(
+            f"# Dubbo corpus import provenance\n\nDataset SHA-256: `{dataset_sha}`\n\n"
+            f"This HTTP import contains {len(selected)} deterministic smoke chunks out of {len(records)} frozen chunks.\n",
+            encoding="utf-8",
+        )
+        body, content_type = multipart({
+            "sourceType": "file", "processMode": "chunk", "chunkStrategy": "fixed_size",
+            "chunkConfig": '{"chunkSize":1200,"overlapSize":150}',
+        }, "file", provenance)
+        document = request_json(f"{args.base_url}/knowledge-base/{kb_id}/docs/upload", "POST", token=token, body=body, content_type=content_type)
+        document_id = str(document["data"]["id"])
+        mappings = []
+        for index, chunk in enumerate(selected):
+            metadata = {field: chunk.get(field) for field in METADATA_FIELDS}
+            response = request_json(f"{args.base_url}/knowledge-base/docs/{document_id}/chunks", "POST", {
+                "content": chunk["content"], "index": index, "metadata": metadata,
+            }, token)
+            mappings.append({
+                "corpus_chunk_id": chunk["chunk_id"],
+                "raw_id": chunk["raw_id"],
+                "url": chunk["url"],
+                "ragent_chunk_id": str(response["data"]["id"]),
+            })
+            if (index + 1) % 25 == 0:
+                print(json.dumps({"imported": index + 1, "selected": len(selected)}, ensure_ascii=False))
+        manifest.update({"status": "success", "knowledge_base_id": kb_id, "document_id": document_id, "mappings": mappings})
+    except Exception as error:
+        manifest.update({"status": "failed", "error": f"{type(error).__name__}: {error}"})
+        output_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        raise
+    output_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "status": manifest["status"], "knowledge_base_id": manifest["knowledge_base_id"],
+        "document_id": manifest["document_id"], "imported_chunks": len(manifest["mappings"]),
+        "collection": collection, "manifest": str(output_path),
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.nageoffer.ai.ragent.rag.eval;
+
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.StrUtil;
+import com.nageoffer.ai.ragent.framework.convention.RetrievedChunk;
+import com.nageoffer.ai.ragent.knowledge.dao.entity.KnowledgeChunkDO;
+import com.nageoffer.ai.ragent.knowledge.dao.entity.KnowledgeDocumentDO;
+import com.nageoffer.ai.ragent.knowledge.dao.mapper.KnowledgeChunkMapper;
+import com.nageoffer.ai.ragent.knowledge.dao.mapper.KnowledgeDocumentMapper;
+import com.nageoffer.ai.ragent.rag.config.SearchChannelProperties;
+import com.nageoffer.ai.ragent.rag.core.intent.IntentResolver;
+import com.nageoffer.ai.ragent.rag.core.retrieve.RetrievalEngine;
+import com.nageoffer.ai.ragent.rag.core.rewrite.QueryRewriteService;
+import com.nageoffer.ai.ragent.rag.core.rewrite.RewriteResult;
+import com.nageoffer.ai.ragent.rag.dto.RetrievalContext;
+import com.nageoffer.ai.ragent.rag.dto.SubQuestionIntent;
+import com.nageoffer.ai.ragent.rag.dubbo.evidence.EvidenceDecision;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import com.nageoffer.ai.ragent.framework.convention.Result;
+import com.nageoffer.ai.ragent.framework.web.Results;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * 效果评测接口
+ */
+@RestController
+@RequiredArgsConstructor
+@ConditionalOnProperty(prefix = "app.eval", name = "enabled", havingValue = "true")
+public class EvalController {
+
+    private final QueryRewriteService queryRewriteService;
+    private final IntentResolver intentResolver;
+    private final RetrievalEngine retrievalEngine;
+    private final SearchChannelProperties searchProperties;
+    private final KnowledgeChunkMapper knowledgeChunkMapper;
+    private final KnowledgeDocumentMapper knowledgeDocumentMapper;
+
+    @GetMapping("/rag/eval")
+    public Result<EvalResponse> chat(@RequestParam String question) {
+        long start = System.currentTimeMillis();
+
+        RewriteResult rewriteResult = queryRewriteService.rewriteWithSplit(question, List.of());
+        List<SubQuestionIntent> subIntents = intentResolver.resolve(rewriteResult);
+        RetrievalContext rc = retrievalEngine.retrieve(subIntents, searchProperties.getDefaultTopK());
+
+        return Results.success(buildResponse(rc, subIntents, System.currentTimeMillis() - start));
+    }
+
+    private EvalResponse buildResponse(RetrievalContext rc, List<SubQuestionIntent> subIntents, long latencyMs) {
+        List<RetrievedChunk> uniqueChunks = flattenChunks(rc);
+        List<String> chunkIds = uniqueChunks.stream()
+                .map(RetrievedChunk::getId)
+                .filter(StrUtil::isNotBlank)
+                .collect(Collectors.toList());
+        List<String> contexts = uniqueChunks.stream()
+                .map(RetrievedChunk::getText)
+                .collect(Collectors.toList());
+
+        // chunk 维度的 docId 列表：与 contexts 一一对应、保留 null、不去重
+        List<String> contextDocIds = resolveContextDocIds(uniqueChunks);
+        // doc 维度的 docId 列表：保持原语义（按 chunk 顺序首次出现、过滤 null）
+        List<String> docIds = dedupNonBlank(contextDocIds);
+        EvidenceDecision decision = rc == null ? null : rc.getEvidenceDecision();
+
+        return EvalResponse.builder()
+                .retrievedDocIds(docIds)
+                .retrievedChunkIds(chunkIds)
+                .retrievedContexts(contexts)
+                .retrievedContextDocIds(contextDocIds)
+                .mcpContext(rc == null ? null : rc.getMcpContext())
+                .hasMcp(rc != null && rc.hasMcp())
+                .hasKb(rc != null && rc.hasKb())
+                .subIntents(extractSubIntents(subIntents))
+                .intentLeafIds(extractTopLeafIds(subIntents))
+                .latencyMs(latencyMs)
+                .citations(decision == null ? List.of() : decision.getCitations())
+                .usedChunkIds(decision == null ? List.of() : decision.getUsedChunkIds())
+                .citationUrls(decision == null ? List.of() : decision.getCitationUrls())
+                .refusalReason(decision == null ? null : decision.getRefusalReason())
+                .retrievalTrace(decision == null ? Map.of() : decision.getRetrievalTrace())
+                .evidenceDecision(decision)
+                .build();
+    }
+
+    /**
+     * 摊平 intentChunks（Map<intentId, List<RetrievedChunk>>），按 chunk id 去重并保留首次顺序
+     */
+    private List<RetrievedChunk> flattenChunks(RetrievalContext rc) {
+        if (rc == null || CollUtil.isEmpty(rc.getIntentChunks())) {
+            return Collections.emptyList();
+        }
+        Set<String> seen = new LinkedHashSet<>();
+        return rc.getIntentChunks().values().stream()
+                .filter(CollUtil::isNotEmpty)
+                .flatMap(List::stream)
+                .filter(c -> c != null && StrUtil.isNotBlank(c.getId()))
+                .filter(c -> seen.add(c.getId()))
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 与 chunks 一一对应的业务 docId 列表（长度相同、保留 null、不去重）
+     * 链路：chunkId → t_knowledge_chunk.docId（雪花）→ t_knowledge_document.doc_name → 剥文件后缀
+     * 评测集的 reference_doc_ids 用业务码（如 `FAQ_VAC_001`），与此处对齐
+     */
+    private List<String> resolveContextDocIds(List<RetrievedChunk> chunks) {
+        if (CollUtil.isEmpty(chunks)) {
+            return Collections.emptyList();
+        }
+        List<String> chunkIdsForLookup = chunks.stream()
+                .map(RetrievedChunk::getId)
+                .filter(StrUtil::isNotBlank)
+                .distinct()
+                .collect(Collectors.toList());
+        if (chunkIdsForLookup.isEmpty()) {
+            return new java.util.ArrayList<>(Collections.nCopies(chunks.size(), null));
+        }
+        // 第一跳：chunkId → 雪花 docId
+        Map<String, String> chunkIdToInternalDocId = knowledgeChunkMapper.selectByIds(chunkIdsForLookup).stream()
+                .filter(c -> StrUtil.isNotBlank(c.getId()) && StrUtil.isNotBlank(c.getDocId()))
+                .collect(Collectors.toMap(
+                        KnowledgeChunkDO::getId,
+                        KnowledgeChunkDO::getDocId,
+                        (a, b) -> a));
+        // 第二跳：雪花 docId → 业务码（doc_name 剥后缀）
+        List<String> internalDocIds = chunkIdToInternalDocId.values().stream().distinct().collect(Collectors.toList());
+        Map<String, String> internalToBizDocId = internalDocIds.isEmpty()
+                ? Map.of()
+                : knowledgeDocumentMapper.selectByIds(internalDocIds).stream()
+                        .filter(d -> StrUtil.isNotBlank(d.getId()) && StrUtil.isNotBlank(d.getDocName()))
+                        .collect(Collectors.toMap(
+                                KnowledgeDocumentDO::getId,
+                                d -> stripExtension(d.getDocName()),
+                                (a, b) -> a));
+        // 按 chunks 原顺序展开（null 占位保留）
+        return chunks.stream()
+                .map(c -> {
+                    if (StrUtil.isBlank(c.getId())) {
+                        return null;
+                    }
+                    String internal = chunkIdToInternalDocId.get(c.getId());
+                    if (StrUtil.isBlank(internal)) {
+                        return null;
+                    }
+                    return internalToBizDocId.get(internal);
+                })
+                .collect(Collectors.toCollection(java.util.ArrayList::new));
+    }
+
+    /**
+     * 剥掉最后一个 `.` 之后的文件扩展名；无后缀则原样返回
+     */
+    private static String stripExtension(String docName) {
+        if (docName == null) {
+            return null;
+        }
+        int dot = docName.lastIndexOf('.');
+        return (dot > 0 && dot < docName.length() - 1) ? docName.substring(0, dot) : docName;
+    }
+
+    /**
+     * 按首次出现顺序去重并过滤空值
+     */
+    private List<String> dedupNonBlank(List<String> in) {
+        if (CollUtil.isEmpty(in)) {
+            return Collections.emptyList();
+        }
+        Set<String> seen = new LinkedHashSet<>();
+        return in.stream()
+                .filter(StrUtil::isNotBlank)
+                .filter(seen::add)
+                .collect(Collectors.toList());
+    }
+
+    private List<String> extractSubIntents(List<SubQuestionIntent> intents) {
+        if (CollUtil.isEmpty(intents)) {
+            return Collections.emptyList();
+        }
+        return intents.stream()
+                .map(SubQuestionIntent::subQuestion)
+                .filter(StrUtil::isNotBlank)
+                .collect(Collectors.toList());
+    }
+
+    private List<String> extractTopLeafIds(List<SubQuestionIntent> intents) {
+        if (CollUtil.isEmpty(intents)) {
+            return Collections.emptyList();
+        }
+        return intents.stream()
+                .map(si -> {
+                    if (CollUtil.isEmpty(si.nodeScores())) {
+                        return null;
+                    }
+                    return si.nodeScores().get(0).getNode().getId();
+                })
+                .collect(Collectors.toList());
+    }
+}
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.nageoffer.ai.ragent.rag.eval;
+
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
+
+/**
+ * 评测模式配置
+ * <p>
+ * 用途：控制评测专用接口（/rag/eval/sync）和 AOP 切面是否启用
+ * 生产环境默认 false，评测环境通过 -Dragent.eval.enabled=true 或独立 profile 开启
+ */
+@Data
+@Component
+@ConfigurationProperties(prefix = "app.eval")
+public class EvalProperties {
+
+    /**
+     * 是否启用评测模式
+     * <p>
+     * false（默认）：EvalController 和 EvalRetrievalCaptureAspect 不注册，零运行时开销
+     * true：注册评测接口和切面，用于评测项目调用
+     */
+    private boolean enabled = false;
+}
+bootstrap/src/main/resources/application.yaml:66:  keyword:
+bootstrap/src/main/resources/application.yaml:70:      index: rag_keyword_store  # 全库共享索引，按 collection_name 字段区分知识库
+bootstrap/src/main/resources/application.yaml:80:  query-rewrite:
+bootstrap/src/main/resources/application.yaml:83:  rerank:
+bootstrap/src/main/resources/application.yaml:124:        top-k-multiplier: 3
+bootstrap/src/main/resources/application.yaml:129:        top-k-multiplier: 2
+bootstrap/src/main/resources/application.yaml:130:      keyword:
+bootstrap/src/main/resources/application.yaml:133:        top-k-multiplier: 2
+bootstrap/src/main/resources/application.yaml:134:    fusion:
+bootstrap/src/main/resources/application.yaml:137:      rerank-candidate-limit: 50  # RRF 融合后送入 Rerank 的候选上限，<=0 不截断（经验值 40~100）
+bootstrap/src/main/resources/application.yaml:167:        rerank: /api/v1/services/rerank/text-rerank/text-rerank
+bootstrap/src/main/resources/application.yaml:234:  rerank:
+bootstrap/src/main/resources/application.yaml:235:    default-model: qwen3-rerank
+bootstrap/src/main/resources/application.yaml:237:      - id: qwen3-rerank
+bootstrap/src/main/resources/application.yaml:239:        model: qwen3-rerank
+bootstrap/src/main/resources/application.yaml:241:      - id: rerank-noop
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RerankService.java:18:package com.nageoffer.ai.ragent.infra.rerank;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RerankService.java:34:     * @param candidates 向量检索出来的一批候选文档（通常是 topK 的 3~5 倍）
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RerankService.java:38:    List<RetrievedChunk> rerank(String query, List<RetrievedChunk> candidates, int topN);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/NoopRerankClient.java:18:package com.nageoffer.ai.ragent.infra.rerank;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/NoopRerankClient.java:37:    public List<RetrievedChunk> rerank(String query, List<RetrievedChunk> candidates, int topN, ModelTarget target) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:18:package com.nageoffer.ai.ragent.infra.rerank;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:63:    public List<RetrievedChunk> rerank(String query, List<RetrievedChunk> candidates, int topN, ModelTarget target) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:119:                log.warn("{} rerank 请求失败: status={}, body={}", provider(), response.code(), body);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:121:                        provider() + " rerank 请求失败: HTTP " + response.code(),
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:128:            throw new ModelClientException(provider() + " rerank 请求失败: " + e.getMessage(), ModelClientErrorType.NETWORK_ERROR, null, e);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:135:            throw new ModelClientException(provider() + " rerank results 为空", ModelClientErrorType.INVALID_RESPONSE, null);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:138:        List<RetrievedChunk> reranked = new ArrayList<>();
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:172:            reranked.add(hit);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:175:            if (reranked.size() >= topN) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:180:        if (reranked.size() < topN) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:183:                    reranked.add(c);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:185:                if (reranked.size() >= topN) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:191:        return reranked;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:196:            throw new ModelClientException(provider() + " rerank 响应缺少 output", ModelClientErrorType.INVALID_RESPONSE, null);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/BaiLianRerankClient.java:200:            throw new ModelClientException(provider() + " rerank 响应缺少 results", ModelClientErrorType.INVALID_RESPONSE, null);
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:18:package com.nageoffer.ai.ragent.infra.rerank;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:54:    public List<RetrievedChunk> rerank(String query, List<RetrievedChunk> candidates, int topN) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RoutingRerankService.java:59:                (client, target) -> client.rerank(query, candidates, topN, target)
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RerankClient.java:18:package com.nageoffer.ai.ragent.infra.rerank;
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/rerank/RerankClient.java:47:    List<RetrievedChunk> rerank(String query, List<RetrievedChunk> candidates, int topN, ModelTarget target);
+bootstrap/src/main/resources/application-local.yaml:16:    fielded-retrieval:
+bootstrap/src/main/resources/application-local.yaml:18:    evidence-gate:
+bootstrap/src/main/resources/application-local.yaml:30:  keyword:
+bootstrap/src/main/resources/application-local.yaml:34:  query-rewrite:
+bootstrap/src/main/resources/application-local.yaml:36:  rerank:
+bootstrap/src/main/resources/application-local.yaml:61:  rerank:
+bootstrap/src/main/resources/application-local.yaml:62:    default-model: rerank-noop
+bootstrap/src/main/resources/application-local.yaml:64:      - id: rerank-noop
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/StreamCallback.java:66:     * Emits structured evidence independently from generated text. The generic payload keeps the
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/StreamCallback.java:69:    default void onEvidence(Object evidence) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/config/AIModelProperties.java:57:    private ModelGroup rerank = new ModelGroup();
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/ForwardingStreamCallback.java:56:    public final void onEvidence(Object evidence) {
+infra-ai/src/main/java/com/nageoffer/ai/ragent/infra/chat/ForwardingStreamCallback.java:57:        delegate.onEvidence(evidence);
+framework/src/main/java/com/nageoffer/ai/ragent/framework/convention/ChatRequest.java:92:    private Integer topK;

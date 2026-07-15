@@ -1,0 +1,12 @@
+73:--no-host                               bypass host buffer allowing extra buffers to be used
+127:                                        proportions, e.g. 3,1
+146:--op-offload, --no-op-offload           whether to offload host tensor operations to device (default: true)
+429:--pooling {none,mean,cls,last,rank}     pooling type for embeddings, use model default if unspecified
+462:--embd-normalize N                      normalisation for embeddings (default: 2) (-1=none, 0=max absolute
+464:--host HOST                             ip address to listen, or bind to an UNIX socket if the address ends
+467:--port PORT                             port to listen (default: 8080)
+469:--reuse-port                            allow multiple sockets to bind to the same port (default: disabled)
+496:--embedding, --embeddings               restrict to only support embedding use case; use only with dedicated
+497:                                        embedding models (default: disabled)
+499:--rerank, --reranking                   enable reranking endpoint on server (default: disabled)
+569:                                        compatible with certain templates having 'supports_preserve_reasoning'

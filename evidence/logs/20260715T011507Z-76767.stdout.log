@@ -1,0 +1,43 @@
+SCRIPTS
+scripts/dubbo/audit/environment.sh
+scripts/dubbo/chunk/chunk_corpus.py
+scripts/dubbo/clean/clean_corpus.py
+scripts/dubbo/collect/collect_git_sources.py
+scripts/dubbo/collect/collect_github.py
+scripts/dubbo/collect/run_pipeline.sh
+scripts/dubbo/evaluate/generate_candidates.py
+scripts/dubbo/evaluate/validate_frozen.py
+scripts/dubbo/evaluate/verify_and_freeze.py
+scripts/dubbo/evidence/run_logged.sh
+scripts/dubbo/import/import_to_ragent.py
+scripts/dubbo/report/build_corpus_manifest.py
+scripts/dubbo/report/corpus_statistics.py
+scripts/dubbo/report/hash_artifacts.py
+scripts/dubbo/report/render_corpus_summary.py
+scripts/dubbo/report/validate_corpus.py
+scripts/dubbo/report/verify_fielded_smoke.py
+scripts/dubbo/runtime/build.sh
+scripts/dubbo/runtime/fixtures/dubbo-application-name.md
+scripts/dubbo/runtime/smoke-api.sh
+scripts/dubbo/runtime/smoke-evidence-gate.py
+scripts/dubbo/runtime/smoke-fielded-retrieval.py
+scripts/dubbo/runtime/smoke-rag.sh
+scripts/dubbo/runtime/start-backend.sh
+scripts/dubbo/runtime/up.sh
+IMPORT_MATCHES
+scripts/dubbo/import/import_to_ragent.py:95:    parser.add_argument("--output", default="datasets/manifests/ragent-import.json")
+scripts/dubbo/import/import_to_ragent.py:151:            response = request_json(f"{args.base_url}/knowledge-base/docs/{document_id}/chunks", "POST", {
+scripts/dubbo/report/render_corpus_summary.py:18:    imported = corpus.get("ragent_import") or {}
+scripts/dubbo/runtime/smoke-rag.sh:40:  -d "$chunk_payload" "$BASE_URL/knowledge-base/docs/$doc_id/chunks" > "$tmp_dir/chunk.json"
+scripts/dubbo/report/verify_fielded_smoke.py:13:    parser.add_argument("--manifest", default="datasets/manifests/ragent-import-metadata-v1.json")
+scripts/dubbo/report/build_corpus_manifest.py:21:    imported = load("datasets/manifests/ragent-import.json") if pathlib.Path("datasets/manifests/ragent-import.json").exists() else None
+scripts/dubbo/report/build_corpus_manifest.py:43:        "ragent_import": imported,
+EVAL_MATCHES
+framework/src/main/java/com/nageoffer/ai/ragent/framework/idempotent/IdempotentSubmitAspect.java:52:    @Value("${app.eval.enabled:false}")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:27: * 用途：控制评测专用接口（/rag/eval/sync）和 AOP 切面是否启用
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:32:@ConfigurationProperties(prefix = "app.eval")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalProperties.java:38:     * false（默认）：EvalController 和 EvalRetrievalCaptureAspect 不注册，零运行时开销
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:55:@ConditionalOnProperty(prefix = "app.eval", name = "enabled", havingValue = "true")
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:56:public class EvalController {
+bootstrap/src/main/java/com/nageoffer/ai/ragent/rag/eval/EvalController.java:65:    @GetMapping("/rag/eval")
+CONTROLLERS

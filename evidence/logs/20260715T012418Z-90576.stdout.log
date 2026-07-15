@@ -1,0 +1,23 @@
+elapsed_ms 184.251
+{
+  "model": "Qwen3-Reranker-0.6B-Q8_0",
+  "object": "list",
+  "usage": {
+    "prompt_tokens": 271,
+    "total_tokens": 271
+  },
+  "results": [
+    {
+      "index": 0,
+      "relevance_score": 0.9998222589492798
+    },
+    {
+      "index": 2,
+      "relevance_score": 0.08243388682603836
+    },
+    {
+      "index": 1,
+      "relevance_score": 6.497357389889657e-05
+    }
+  ]
+}
