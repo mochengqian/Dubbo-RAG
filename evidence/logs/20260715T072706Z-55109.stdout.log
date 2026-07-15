@@ -1,0 +1,20 @@
+reports/evidence-map.md:13:| Froze AI-built, cross-verified candidate evaluation set | `2c9c473…` | `6d5013e` | `validate_frozen.py` | 103 total, 31 tune, 72 test | no | conditional; never call human evaluation |
+reports/interview.md:387:- 简答：企业级、生产高并发、高可用、线上用户或虚构提升。
+reports/interview.md:435:- 生产流量、高并发、可用性和线上用户价值。
+scripts/dubbo/report/generate_reports.py:135:| Froze AI-built, cross-verified candidate evaluation set | `2c9c473…` | `6d5013e` | `validate_frozen.py` | 103 total, 31 tune, 72 test | no | conditional; never call human evaluation |
+scripts/dubbo/report/generate_reports.py:220:    ("哪些内容绝不能写简历？", "企业级、生产高并发、高可用、线上用户或虚构提升。", "evidence map 对无代码/实验声明标 prohibited。", "reports/evidence-map.md", "user constraints", "只写本地可复现实验与代码事实。"),
+scripts/dubbo/report/generate_reports.py:238:    lines.extend(["## Truthfulness pressure test", "", "- 能否在 30 秒内打开任一指标对应的 raw JSONL？", "- 能否指出上游 RRF 与本分支 field adapter 的不同 commit？", "- 能否解释为什么 user_confirmed=false？", "- 能否展示失败 run 而不是只展示最终结果？", "- 能否说明本地延迟为何不是生产容量数据？", "", "## Live demo questions", "", "1. `dubbo.protocol.port` 如何配置？", "2. apache/dubbo-admin Issue #1178 的状态是什么？", "3. dubbo-go 与 dubbo-go-pixiu 的关系证据来自哪里？", "4. 一个不存在的 Issue 应如何拒答？", "5. 面包配方为何返回 OUT_OF_SCOPE？", "", "## Still unproven", "", "- 生产流量、高并发、可用性和线上用户价值。", "- 人工评测一致性。", "- 超出冻结时间窗口的完整 GitHub 历史覆盖。", "- 云模型或不同硬件上的效果/成本。", "", "## Minimum owner tasks", "", "1. 审核 `datasets/evaluation/v3/review-checklist.csv`。", "2. 审核 `experiments/summaries/judge-review-checklist.csv`。", "3. 现场复跑至少一个 E 查询并确认公开引用。", "4. 只从 `reports/evidence-map.md` 中 allowed/conditional 条目选择简历表述。", ""])
+51
+10
+[
+  "field_filter_too_strict",
+  "data_missing",
+  "keyword_miss",
+  "vector_misrecall",
+  "rerank_error",
+  "citation_not_supported",
+  "generation_factual_error",
+  "generation_false_refusal_without_gate",
+  "version_conflict_or_miss",
+  "cross_repository_conflict_or_miss"
+]

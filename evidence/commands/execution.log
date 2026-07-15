@@ -9015,3 +9015,48 @@ COMMAND=bash -lc work/experiment-venv/bin/python\ scripts/dubbo/report/compute_m
 STDOUT=evidence/logs/20260715T072553Z-53342.stdout.log
 STDERR=evidence/logs/20260715T072553Z-53342.stderr.log
 ---
+START_UTC=2026-07-15T07:26:03Z
+END_UTC=2026-07-15T07:26:03Z
+EXIT_CODE=0
+GIT_SHA=da5dfe427eb67a460945aeca797799e464a57a14
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git add scripts/dubbo/report/compute_metrics.py scripts/dubbo/report/generate_reports.py experiments/summaries/metrics.json evidence/commands/execution.log evidence/logs
+STDOUT=evidence/logs/20260715T072603Z-53911.stdout.log
+STDERR=evidence/logs/20260715T072603Z-53911.stderr.log
+---
+START_UTC=2026-07-15T07:26:03Z
+END_UTC=2026-07-15T07:26:03Z
+EXIT_CODE=0
+GIT_SHA=703f530044af027c6dbdbd859febe59af8350a68
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=git commit -m fix:\ correct\ evaluation\ denominator\ metadata
+STDOUT=evidence/logs/20260715T072603Z-53902.stdout.log
+STDERR=evidence/logs/20260715T072603Z-53902.stderr.log
+---
+START_UTC=2026-07-15T07:26:10Z
+END_UTC=2026-07-15T07:26:10Z
+EXIT_CODE=0
+GIT_SHA=703f530044af027c6dbdbd859febe59af8350a68
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=work/experiment-venv/bin/python scripts/dubbo/report/generate_reports.py
+STDOUT=evidence/logs/20260715T072610Z-54402.stdout.log
+STDERR=evidence/logs/20260715T072610Z-54402.stderr.log
+---
+START_UTC=2026-07-15T07:26:19Z
+END_UTC=2026-07-15T07:26:19Z
+EXIT_CODE=0
+GIT_SHA=703f530044af027c6dbdbd859febe59af8350a68
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc sed\ -n\ \"1\,220p\"\ reports/experiment-report.md\;\ sed\ -n\ \"1\,180p\"\ reports/evidence-map.md\;\ sed\ -n\ \"1\,140p\"\ reports/resume.md
+STDOUT=evidence/logs/20260715T072619Z-54653.stdout.log
+STDERR=evidence/logs/20260715T072619Z-54653.stderr.log
+---
+START_UTC=2026-07-15T07:27:06Z
+END_UTC=2026-07-15T07:27:06Z
+EXIT_CODE=0
+GIT_SHA=703f530044af027c6dbdbd859febe59af8350a68
+CWD=/Users/luan/Documents/Codex/2026-07-14/apache-dubbo-rag-https-github-com
+COMMAND=bash -lc $'rg -n "54 æ\235¡|3Ã\22754|54 answerable|18 allow_refusal|independent qwen3:4b judge|human evaluation|äººå·¥è¯\204æµ\213é\233\206|ä¼\201ä¸\232çº§|ç\224\237äº§è\220½å\234°|é«\230å¹¶å\217\221|é«\230å\217¯ç\224¨" reports scripts/dubbo/report experiments/summaries || true; grep -c "^### [0-9]" reports/interview.md; jq ".case_count, [.cases[].error_type]" experiments/summaries/failure-cases.json'
+STDOUT=evidence/logs/20260715T072706Z-55109.stdout.log
+STDERR=evidence/logs/20260715T072706Z-55109.stderr.log
+---
