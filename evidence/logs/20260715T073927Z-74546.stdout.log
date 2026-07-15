@@ -1,0 +1,13 @@
+LOCAL=795233412db5f059d330c4ee41f4354b01c72e63
+REMOTE=795233412db5f059d330c4ee41f4354b01c72e63
+ M evidence/commands/execution.log
+?? evidence/logs/20260715T073800Z-73384.stderr.log
+?? evidence/logs/20260715T073800Z-73384.stdout.log
+?? evidence/logs/20260715T073911Z-73965.stderr.log
+?? evidence/logs/20260715T073911Z-73965.stdout.log
+?? evidence/logs/20260715T073927Z-74546.stderr.log
+?? evidence/logs/20260715T073927Z-74546.stdout.log
+?? findings.md
+?? outputs/
+?? progress.md
+?? task_plan.md
