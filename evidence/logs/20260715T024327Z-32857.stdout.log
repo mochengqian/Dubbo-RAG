@@ -1,0 +1,83 @@
+{
+  "id": "dubbo-eval-fault-008",
+  "q": "While tracing `the reported failure` in apache/dubbo-go-pixiu issue #976, what failure evidence is recorded and what is the item's state?",
+  "parsed": {
+    "config_keys": [],
+    "domain_scope": true,
+    "number": 976,
+    "repositories": [
+      "apache/dubbo-go-pixiu"
+    ],
+    "source_type": "issue",
+    "versions": []
+  },
+  "gold": [
+    "github:apache/dubbo-go-pixiu:issue:976"
+  ]
+}
+{
+  "id": "dubbo-eval-track-002",
+  "q": "For apache/dubbo-go issue #2218, what state and completion/merge evidence is present in the frozen record?",
+  "parsed": {
+    "config_keys": [],
+    "domain_scope": true,
+    "number": 2218,
+    "repositories": [
+      "apache/dubbo-go"
+    ],
+    "source_type": "issue",
+    "versions": []
+  },
+  "gold": [
+    "github:apache/dubbo-go:issue:2218"
+  ]
+}
+{
+  "id": "dubbo-eval-none-002",
+  "q": "What fix status is recorded for apache/dubbo-go-pixiu issue #900002?",
+  "parsed": {
+    "config_keys": [],
+    "domain_scope": true,
+    "number": 900002,
+    "repositories": [
+      "apache/dubbo-go-pixiu"
+    ],
+    "source_type": "issue",
+    "versions": []
+  },
+  "gold": []
+}
+{
+  "id": "dubbo-eval-fault-012",
+  "q": "While tracing `the reported failure` in apache/dubbo-go issue #3431, what failure evidence is recorded and what is the item's state?",
+  "parsed": {
+    "config_keys": [],
+    "domain_scope": true,
+    "number": 3431,
+    "repositories": [
+      "apache/dubbo-go"
+    ],
+    "source_type": "issue",
+    "versions": []
+  },
+  "gold": [
+    "github:apache/dubbo-go:issue:3431"
+  ]
+}
+{
+  "id": "dubbo-eval-track-001",
+  "q": "For apache/dubbo-go-pixiu issue #940, what state and completion/merge evidence is present in the frozen record?",
+  "parsed": {
+    "config_keys": [],
+    "domain_scope": true,
+    "number": 940,
+    "repositories": [
+      "apache/dubbo-go-pixiu"
+    ],
+    "source_type": "issue",
+    "versions": []
+  },
+  "gold": [
+    "github:apache/dubbo-go-pixiu:issue:940"
+  ]
+}

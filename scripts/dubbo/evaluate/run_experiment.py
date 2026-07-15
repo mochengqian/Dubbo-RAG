@@ -185,6 +185,14 @@ def field_adapt(candidates: list[dict[str, Any]], query: dict[str, Any], score_f
     return sorted(filtered, key=lambda row: (-float(row[score_field]), row["chunk"]["chunk_id"]))
 
 
+def field_adapt_full(
+    chunks: list[dict[str, Any]], scores: np.ndarray, query: dict[str, Any], score_field: str, limit: int,
+) -> list[dict[str, Any]]:
+    """Filter and boost before candidate truncation so exact records cannot be lost."""
+    candidates = [{"chunk": chunk, score_field: float(scores[index])} for index, chunk in enumerate(chunks)]
+    return field_adapt(candidates, query, score_field)[:limit]
+
+
 def rrf(vector: list[dict[str, Any]], keyword: list[dict[str, Any]], rrf_k: int) -> list[dict[str, Any]]:
     combined: dict[str, dict[str, Any]] = {}
     for channel, rows in (("vector", vector), ("keyword", keyword)):
@@ -392,6 +400,8 @@ def main() -> int:
                 retrieval_started = time.perf_counter()
                 vector_rows: list[dict[str, Any]] = []
                 keyword_rows: list[dict[str, Any]] = []
+                vector_scores: np.ndarray | None = None
+                keyword_scores: np.ndarray | None = None
                 if config["vector_enabled"]:
                     embed_started = time.perf_counter()
                     embedding_result = http_json(config["embedding"]["endpoint"], {
@@ -404,17 +414,21 @@ def main() -> int:
                     stage_ms["query_embedding"] = round((time.perf_counter() - embed_started) * 1000, 3)
                     vector_started = time.perf_counter()
                     vector_scores = embeddings @ query_vector
-                    vector_rows = [{"chunk": chunks[index], "vector_score": float(vector_scores[index])} for index in top_indices(vector_scores, config["vector_candidate_limit"])]
+                    if not config["fielded_retrieval_enabled"]:
+                        vector_rows = [{"chunk": chunks[index], "vector_score": float(vector_scores[index])} for index in top_indices(vector_scores, config["vector_candidate_limit"])]
                     stage_ms["vector"] = round((time.perf_counter() - vector_started) * 1000, 3)
                 if config["keyword_enabled"]:
                     keyword_started = time.perf_counter()
                     keyword_scores = bm25.scores(question)
-                    keyword_rows = [{"chunk": chunks[index], "keyword_score": float(keyword_scores[index])} for index in top_indices(keyword_scores, config["keyword_candidate_limit"])]
+                    if not config["fielded_retrieval_enabled"]:
+                        keyword_rows = [{"chunk": chunks[index], "keyword_score": float(keyword_scores[index])} for index in top_indices(keyword_scores, config["keyword_candidate_limit"])]
                     stage_ms["keyword"] = round((time.perf_counter() - keyword_started) * 1000, 3)
                 if config["fielded_retrieval_enabled"]:
                     field_started = time.perf_counter()
-                    vector_rows = field_adapt(vector_rows, query, "vector_score")
-                    keyword_rows = field_adapt(keyword_rows, query, "keyword_score")
+                    if vector_scores is not None:
+                        vector_rows = field_adapt_full(chunks, vector_scores, query, "vector_score", config["vector_candidate_limit"])
+                    if keyword_scores is not None:
+                        keyword_rows = field_adapt_full(chunks, keyword_scores, query, "keyword_score", config["keyword_candidate_limit"])
                     stage_ms["fielded"] = round((time.perf_counter() - field_started) * 1000, 3)
                 if config["fusion_enabled"]:
                     fusion_started = time.perf_counter()

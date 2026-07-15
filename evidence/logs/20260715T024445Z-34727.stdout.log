@@ -1,0 +1,11 @@
+lengths Counter({10: 5, 2: 1, 6: 1, 0: 1, 3: 1, 4: 1})
+dubbo-eval-cfg-009 10 1
+dubbo-eval-cross-008 10 2
+dubbo-eval-fault-008 2 1
+dubbo-eval-track-002 6 1
+dubbo-eval-none-002 0 None
+dubbo-eval-ver-005 10 3
+dubbo-eval-cfg-017 10 1
+dubbo-eval-cross-010 10 1
+dubbo-eval-fault-012 3 1
+dubbo-eval-track-001 4 1

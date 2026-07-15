@@ -28,6 +28,15 @@ class QueryParserTest(unittest.TestCase):
 
 
 class RetrievalAdaptationTest(unittest.TestCase):
+    def test_full_field_adaptation_recovers_exact_item_outside_global_top_k(self) -> None:
+        chunks = [
+            {"chunk_id": "wrong", "repository": "apache/dubbo-admin", "source_type": "issue", "number": 8, "content": "high score"},
+            {"chunk_id": "exact", "repository": "apache/dubbo-go", "source_type": "issue", "number": 7, "content": "low score"},
+        ]
+        query = {"repositories": ["apache/dubbo-go"], "number": 7, "source_type": "issue", "config_keys": [], "versions": []}
+        rows = RUNNER.field_adapt_full(chunks, RUNNER.np.asarray([0.99, 0.01]), query, "vector_score", 1)
+        self.assertEqual(rows[0]["chunk"]["chunk_id"], "exact")
+
     def test_rrf_preserves_max_field_boost(self) -> None:
         chunk = {"chunk_id": "c1"}
         merged = RUNNER.rrf(

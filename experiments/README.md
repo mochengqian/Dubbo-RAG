@@ -28,6 +28,8 @@ bash scripts/dubbo/evidence/run_logged.sh work/experiment-venv/bin/python script
 
 The runner refuses to overwrite an existing run directory. Each result row preserves the frozen sample, full Top-10 chunks and metadata, channel/rerank scores, evidence decision, answer, citations, token counts, raw final model event and stage latency. The manifest hashes config, corpus, evaluation file, vector index, prompt and raw results.
 
+The first `smoke-C/D/E-r1` runs exposed a candidate-ordering defect: applying exact repository/Issue filters only after global Top-50 truncation produced empty retrieval for four answerable smoke questions. Those runs are retained. The runner now applies field filters and boosts across the full scored corpus before each channel is truncated; `dev-C-fieldfix-001` confirms all four exact records return at rank 1, while the deliberately absent Issue remains empty.
+
 ## Rejected reranker paths
 
 `sam860/qwen3-reranker:0.6b-Q8_0` produced effectively constant scores through both Ollama chat and llama.cpp rerank probes, so it is retained only as failed evidence and is not used. A Hugging Face download/API attempt timed out. The selected AuditAid GGUF returned ordered relevance scores in a three-document functional probe; that single probe is not a benchmark metric.

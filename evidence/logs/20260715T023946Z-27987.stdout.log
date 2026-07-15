@@ -1,0 +1,6 @@
+27026 bash scripts/dubbo/evidence/run_logged.sh work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id smoke-C-r1 --limit 10
+27041 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id smoke-C-r1 --limit 10
+27042 bash scripts/dubbo/evidence/run_logged.sh work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id smoke-C-r1 --limit 10
+27043 bash scripts/dubbo/evidence/run_logged.sh work/experiment-venv/bin/python scripts/dubbo/evaluate/run_experiment.py --config experiments/configs/C-hybrid.json --run-id smoke-C-r1 --limit 10
+27997 bash scripts/dubbo/evidence/run_logged.sh pgrep -fl run_experiment.py.*smoke-C-r1
+27998 bash scripts/dubbo/evidence/run_logged.sh pgrep -fl run_experiment.py.*smoke-C-r1
